@@ -2287,6 +2287,13 @@ body.mask-both mark.hl rt {
             <path d="M7 7h10v10" />
           </svg>
         </a>
+        <a href="../ily-sensei/" class="lib-switch-btn" title="Tanya Tutor AI Ily Sensei">
+          <span>Ily Sensei</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+        </a>
       </div>
       <div class="chapter-picker-wrap">
         <label for="chapter-select" class="sr-only">Pilih Chapter</label>
@@ -2466,6 +2473,13 @@ body.mask-both mark.hl rt {
               <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
             </svg>
             <span>Buku: Nihongo no Mori N3</span>
+          </a>
+          <a href="../ily-sensei/" class="nav-link lib-nav-switch">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <span>Tutor AI: Ily Sensei</span>
           </a>
         </div>
 
@@ -4490,7 +4504,7 @@ body.mask-both mark.hl rt {
 
   // Init
   if (window.location.protocol === "file:") {
-    document.querySelectorAll('a[href="../"], a[href="../nihongo-no-mori/"]').forEach((a) => {
+    document.querySelectorAll('a[href="../"], a[href="../nihongo-no-mori/"], a[href="../ily-sensei/"]').forEach((a) => {
       a.setAttribute("href", a.getAttribute("href") + "index.html");
     });
   }
@@ -4519,6 +4533,7 @@ body.mask-both mark.hl rt {
 })();
 
 </script>
+<script defer src="../assets/ily-sensei-bridge.js" data-sensei-base="../ily-sensei/"></script>
 </body>
 
 </html>

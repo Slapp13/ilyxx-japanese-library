@@ -3619,7 +3619,7 @@
       background: var(--primary-light);
       color: var(--primary);
     }
-    @media (max-width: 900px) {
+    @media (max-width: 1200px) {
       .lib-switch-link { display: none; }
       .lib-back-link span { display: none; }
       .lib-back-link { padding: 0 8px; }
@@ -3910,6 +3910,10 @@
               <span>N3 Tango 2000</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
             </a>
+            <a href="../ily-sensei/" class="lib-switch-link" title="Tanya Tutor AI Ily Sensei">
+              <span>Ily Sensei</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </a>
           </div>
       </div>
 
@@ -4026,6 +4030,10 @@
         </a>
         <a href="../n3-tango/" class="lib-sidebar-btn">
           <span>Buka Buku: N3 Tango 2000</span>
+          <span style="color:var(--primary)">→</span>
+        </a>
+        <a href="../ily-sensei/" class="lib-sidebar-btn">
+          <span>Tutor AI: Ily Sensei (N3–N1)</span>
           <span style="color:var(--primary)">→</span>
         </a>
       </div>
@@ -6773,13 +6781,14 @@
 
     // file:// local preview compatibility for cross-book links
     if (window.location.protocol === "file:") {
-      document.querySelectorAll('a[href="../"], a[href="../n3-tango/"]').forEach(function (a) {
+      document.querySelectorAll('a[href="../"], a[href="../n3-tango/"], a[href="../ily-sensei/"]').forEach(function (a) {
         a.setAttribute("href", a.getAttribute("href") + "index.html");
       });
     }
   });
 })();
   </script>
+  <script defer src="../assets/ily-sensei-bridge.js" data-sensei-base="../ily-sensei/"></script>
 
 </body>
 </html>
