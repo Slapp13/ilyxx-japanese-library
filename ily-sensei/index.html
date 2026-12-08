@@ -354,6 +354,7 @@
       position: relative;
       box-shadow: var(--glow-soft);
       flex-shrink: 0;
+      contain: layout style;
     }
 
     .sensei-avatar-sm {
@@ -915,15 +916,15 @@
       transition: border-color 0.2s, color 0.2s, background-color 0.2s;
     }
 
-    .main-pane[data-enso-state="thinking"] .subbar-state-pill,
-    .main-pane[data-enso-state="responding"] .subbar-state-pill,
-    .main-pane[data-enso-state="waiting"] .subbar-state-pill {
+    .subbar-state-pill[data-enso-state="thinking"],
+    .subbar-state-pill[data-enso-state="responding"],
+    .subbar-state-pill[data-enso-state="waiting"] {
       border-color: var(--cyan-accent);
       background: var(--mori-soft);
       color: var(--mori-soft-ink);
     }
 
-    .main-pane[data-enso-state="error"] .subbar-state-pill {
+    .subbar-state-pill[data-enso-state="error"] {
       border-color: var(--danger-border);
       background: var(--danger-soft);
       color: var(--danger);
@@ -1071,69 +1072,85 @@
       75% { transform: translateX(2px); }
     }
 
-    body[data-enso-state="idle"] .enso-ring-anim {
+    .brand-enso[data-enso-state="idle"] .enso-ring-anim,
+    .hero-enso-wrap[data-enso-state="idle"] .enso-ring-anim {
       animation: ensoBreathe 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
-    body[data-enso-state="idle"] .enso-aura {
+    .brand-enso[data-enso-state="idle"] .enso-aura,
+    .hero-enso-wrap[data-enso-state="idle"] .enso-aura {
       animation: ensoAuraPulse 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
-    body[data-enso-state="waiting"] .enso-ring-anim {
+    .brand-enso[data-enso-state="waiting"] .enso-ring-anim,
+    .hero-enso-wrap[data-enso-state="waiting"] .enso-ring-anim {
       animation: ensoWaitSpin 1.2s linear infinite;
     }
 
-    body[data-enso-state="waiting"] .enso-aura {
+    .brand-enso[data-enso-state="waiting"] .enso-aura,
+    .hero-enso-wrap[data-enso-state="waiting"] .enso-aura {
       opacity: 0.95;
       transform: scale(1.1);
     }
 
-    body[data-enso-state="thinking"] .enso-ring-anim {
+    .brand-enso[data-enso-state="thinking"] .enso-ring-anim,
+    .hero-enso-wrap[data-enso-state="thinking"] .enso-ring-anim {
       animation: ensoThinkOuter 2.4s linear infinite;
     }
 
-    body[data-enso-state="thinking"] .enso-ring-inner {
+    .brand-enso[data-enso-state="thinking"] .enso-ring-inner,
+    .hero-enso-wrap[data-enso-state="thinking"] .enso-ring-inner {
       animation: ensoThinkInner 3.6s linear infinite;
     }
 
-    body[data-enso-state="thinking"] .enso-aura {
+    .brand-enso[data-enso-state="thinking"] .enso-aura,
+    .hero-enso-wrap[data-enso-state="thinking"] .enso-aura {
       animation: ensoAuraPulse 1.8s ease-in-out infinite;
     }
 
-    body[data-enso-state="responding"] .enso-ring-anim {
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
-      animation: ensoThinkOuter 6s linear infinite;
+    .brand-enso[data-enso-state="responding"] .enso-ring-anim,
+    .hero-enso-wrap[data-enso-state="responding"] .enso-ring-anim {
+      animation: ensoThinkOuter 4.2s linear infinite;
     }
 
-    body.enso-pulse-tick .enso-aura {
-      transform: scale(1.22) !important;
-      opacity: 1 !important;
+    .brand-enso[data-enso-state="responding"] .enso-aura,
+    .hero-enso-wrap[data-enso-state="responding"] .enso-aura {
+      animation: ensoAuraPulse 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
-    body[data-enso-state="completed"] .enso-ring-anim {
+    .brand-enso[data-enso-state="completed"] .enso-ring-anim,
+    .hero-enso-wrap[data-enso-state="completed"] .enso-ring-anim {
       animation: ensoComplete 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1;
     }
 
-    body[data-enso-state="error"] .enso-ring-anim {
+    .brand-enso[data-enso-state="error"] .enso-ring-anim,
+    .hero-enso-wrap[data-enso-state="error"] .enso-ring-anim {
       animation: ensoErrorShake 0.4s ease-in-out 2;
     }
 
-    body[data-enso-state="error"] .enso-stroke-main {
+    .brand-enso[data-enso-state="error"] .enso-stroke-main,
+    .hero-enso-wrap[data-enso-state="error"] .enso-stroke-main {
       stroke: var(--danger);
     }
 
-    body[data-enso-state="error"] .enso-stroke-accent {
+    .brand-enso[data-enso-state="error"] .enso-stroke-accent,
+    .hero-enso-wrap[data-enso-state="error"] .enso-stroke-accent {
       stroke: var(--warn);
       opacity: 0.7;
     }
 
-    body[data-enso-state="error"] .enso-aura {
+    .brand-enso[data-enso-state="error"] .enso-aura,
+    .hero-enso-wrap[data-enso-state="error"] .enso-aura {
       background: radial-gradient(circle, rgba(239, 68, 68, 0.26) 0%, transparent 72%);
     }
 
+    .is-offscreen .enso-ring-anim,
+    .is-offscreen .enso-ring-inner,
+    .is-offscreen .enso-aura,
     body.is-tab-hidden .enso-ring-anim,
     body.is-tab-hidden .enso-ring-inner,
-    body.is-tab-hidden .enso-aura {
+    body.is-tab-hidden .enso-aura,
+    body.is-tab-hidden .composer-beam-layer::before {
       animation-play-state: paused !important;
     }
 
@@ -1182,8 +1199,9 @@
       z-index: 1;
       flex: 1 1 auto;
       overflow-y: auto;
+      overflow-anchor: auto;
       padding: 22px 16px 20px;
-      scroll-behavior: smooth;
+      contain: layout style;
     }
 
     .messages-inner {
@@ -1234,6 +1252,7 @@
       display: grid;
       place-items: center;
       border-radius: 50%;
+      contain: layout style;
     }
 
     .hero-avatar-center {
@@ -1354,6 +1373,21 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
+      contain: layout style;
+    }
+
+    .turn:not(:last-child) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 220px;
+    }
+
+    .md-committed > *,
+    .md-committed li,
+    .md-tail,
+    .md-body .math-block-wrap,
+    .md-code-wrap,
+    .md-table-wrap {
+      contain: layout style;
     }
 
     .turn-user {
@@ -1523,6 +1557,74 @@
 
     .reasoning-box[open] .reasoning-body {
       animation: turnEnterUp 0.22s ease both;
+    }
+
+    /* KaTeX Math Rendering & Responsive Equations */
+    .md-body .math-block-wrap {
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+      margin: 0.8em 0;
+      padding: 6px 2px;
+    }
+
+    .md-body .math-block-inner {
+      min-width: max-content;
+      text-align: center;
+    }
+
+    .md-body .math-inline-wrap {
+      display: inline;
+    }
+
+    .md-body .katex,
+    .md-body .katex * {
+      letter-spacing: normal !important;
+      word-spacing: normal !important;
+    }
+
+    .md-body .katex-display {
+      margin: 0.2em 0;
+    }
+
+    .md-body .math-streaming {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78em;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: 4px;
+      padding: 1px 6px;
+    }
+
+    .incomplete-notice {
+      margin: 10px 0 0;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--warn-border);
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-size: 0.77rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .act-btn.is-continue {
+      border-color: rgba(21, 128, 61, 0.42);
+      background: var(--mori-soft);
+      color: var(--mori-soft-ink);
+    }
+
+    .act-btn.is-continue:hover:not(:disabled) {
+      border-color: var(--mori);
+      background: var(--mori);
+      color: #FFFFFF;
     }
 
     /* Inline Web Search Citations & Sources Section */
@@ -2351,6 +2453,7 @@
       flex-direction: column;
       gap: 8px;
       box-shadow: var(--shadow-md);
+      contain: layout style;
       transition: border-color 0.2s, box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -2389,11 +2492,10 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 960px;
-      height: 960px;
-      margin: -480px 0 0 -480px;
+      width: 680px;
+      height: 680px;
+      margin: -340px 0 0 -340px;
       background: conic-gradient(from 0deg, transparent 0deg, transparent 225deg, var(--mori) 285deg, var(--cyan-accent) 330deg, #86EFAC 352deg, transparent 360deg);
-      will-change: transform;
     }
 
     @keyframes borderBeamRotate {
@@ -2411,6 +2513,7 @@
     }
 
     .composer-box.is-generating .composer-beam-layer::before {
+      will-change: transform;
       animation: borderBeamRotate 1.85s linear infinite;
     }
 
@@ -3174,7 +3277,7 @@
       </button>
 
       <a href="../" class="brand" data-site-link="../">
-        <span class="brand-enso" aria-hidden="true">
+        <span class="brand-enso" id="brand-enso" data-enso-state="idle" aria-hidden="true">
           <span class="enso-aura"></span>
           <img class="sensei-avatar-sm" src="../assets/images/creator.webp?v=20261209e" alt="">
           <svg class="enso-svg" width="30" height="30" viewBox="0 0 48 48">
@@ -3302,7 +3405,7 @@
       </div>
     </aside>
 
-    <main class="main-pane is-empty-state" id="main-pane" data-enso-state="idle">
+    <main class="main-pane is-empty-state" id="main-pane">
       <div class="ambient-layer" id="ambient-layer" aria-hidden="true">
         <div class="ambient-orb ambient-orb-emerald"></div>
         <div class="ambient-orb ambient-orb-cyan"></div>
@@ -3534,8 +3637,8 @@
     </div>
   </div>
 
-  <script src="../assets/ily-sensei-core.js?v=20261209f"></script>
-  <script src="../assets/ily-sensei-media.js?v=20261209f"></script>
+  <script src="../assets/ily-sensei-core.js?v=20261209g"></script>
+  <script src="../assets/ily-sensei-media.js?v=20261209g"></script>
   <script>
     (function () {
       "use strict";
@@ -3567,6 +3670,7 @@
       var escapeHtml = Core.escapeHtml;
       var clampText = Core.clampText;
       var renderMarkdownSafe = Core.renderMarkdownSafe;
+      var renderIncrementalMarkdown = Core.renderIncrementalMarkdown;
       var buildBoundedHistory = Core.buildBoundedHistory;
       var deriveDeterministicTitle = Core.deriveDeterministicTitle;
       var copyToClipboard = Core.copyToClipboard;
@@ -3614,11 +3718,17 @@
       var thinkingMode = false;
       var searchMode = "auto";
       var isSending = false;
+      var streamingChatId = null;
       var streamingMessageId = null;
       var activeAbortController = null;
+      var activeStreamFlushTimer = null;
+      var activeStreamRaf = null;
+      var activeScrollRaf = null;
       var attachedContext = null;
       var attachedImages = []; // Array of { id, name, dataUrl, viewerDataUrl, thumbUrl, width, height, chars }
       var idbThumbCache = {}; // { [imageId]: thumbUrl }
+      var chatScrollPositions = {}; // { [chatId]: scrollTop }
+      var userScrolledUpDuringStream = false;
       var visibleMessageLimit = INITIAL_MSG_WINDOW;
       var searchQuery = "";
       var furiganaHidden = false;
@@ -3626,7 +3736,7 @@
       var newlyAddedMsgIds = new Set();
       var ensoState = "idle";
       var ensoCompleteTimer = null;
-      var ensoPulseTimer = null;
+      var persistDebounceTimer = null;
 
       var turnstileWidgetId = null;
       var turnstileToken = "";
@@ -3637,6 +3747,7 @@
       // DOM References
       var workspaceEl = document.getElementById("workspace");
       var mainPaneEl = document.getElementById("main-pane");
+      var brandEnsoEl = document.getElementById("brand-enso");
       var ensoStateLabelEl = document.getElementById("enso-state-label");
       var chatListEl = document.getElementById("chat-list");
       var chatCountLabelEl = document.getElementById("chat-count-label");
@@ -3702,14 +3813,17 @@
       };
 
       function setEnsoState(nextState) {
+        if (ensoState === nextState) return;
         if (ensoCompleteTimer) {
           clearTimeout(ensoCompleteTimer);
           ensoCompleteTimer = null;
         }
         ensoState = nextState;
-        document.body.setAttribute("data-enso-state", nextState);
-        mainPaneEl.setAttribute("data-enso-state", nextState);
+        if (brandEnsoEl) brandEnsoEl.setAttribute("data-enso-state", nextState);
+        var heroEnsoEl = document.getElementById("hero-enso-wrap");
+        if (heroEnsoEl) heroEnsoEl.setAttribute("data-enso-state", nextState);
         if (ensoStateLabelEl) {
+          ensoStateLabelEl.setAttribute("data-enso-state", nextState);
           ensoStateLabelEl.textContent = ENSO_LABELS[nextState] || "Siap";
         }
         if (nextState === "completed") {
@@ -3717,15 +3831,6 @@
             if (!isSending) setEnsoState("idle");
           }, 950);
         }
-      }
-
-      function tickEnsoPulse() {
-        if (document.hidden) return;
-        document.body.classList.add("enso-pulse-tick");
-        if (ensoPulseTimer) clearTimeout(ensoPulseTimer);
-        ensoPulseTimer = setTimeout(function () {
-          document.body.classList.remove("enso-pulse-tick");
-        }, 120);
       }
 
       function applyFuriganaState(hidden) {
@@ -3842,8 +3947,23 @@
 
       document.addEventListener("visibilitychange", function () {
         document.body.classList.toggle("is-tab-hidden", document.hidden);
-        mainPaneEl.classList.toggle("is-tab-hidden", document.hidden);
         if (document.hidden && isSending) persistChats();
+      });
+
+      window.addEventListener("pagehide", function () {
+        var hadPendingWork = isSending || persistDebounceTimer !== null;
+        if (persistDebounceTimer) {
+          clearTimeout(persistDebounceTimer);
+          persistDebounceTimer = null;
+        }
+        if (activeStreamFlushTimer) { clearTimeout(activeStreamFlushTimer); activeStreamFlushTimer = null; }
+        if (activeStreamRaf) { cancelAnimationFrame(activeStreamRaf); activeStreamRaf = null; }
+        if (activeScrollRaf) { cancelAnimationFrame(activeScrollRaf); activeScrollRaf = null; }
+        if (activeAbortController) {
+          try { activeAbortController.abort(); } catch (_) {}
+          activeAbortController = null;
+        }
+        if (hadPendingWork) persistChats();
       });
 
       // Alerts & Network
@@ -3910,6 +4030,10 @@
       }
 
       function persistChats() {
+        if (persistDebounceTimer) {
+          clearTimeout(persistDebounceTimer);
+          persistDebounceTimer = null;
+        }
         var trimmed = chats.slice(0, 20).map(function (c) {
           return {
             id: c.id,
@@ -3929,6 +4053,16 @@
                 aborted: !!m.aborted,
                 isError: !!m.isError
               };
+              if (m.finishReason) out.finishReason = m.finishReason;
+              if (m.isIncomplete) out.isIncomplete = true;
+              if (m.incompleteNote) out.incompleteNote = m.incompleteNote;
+              if (m.webSearch && m.webSearch.status) {
+                out.webSearch = {
+                  requestedMode: m.webSearch.requestedMode || "auto",
+                  status: m.webSearch.status,
+                  sources: Array.isArray(m.webSearch.sources) ? m.webSearch.sources : []
+                };
+              }
               if (Array.isArray(m.images) && m.images.length) {
                 out.images = m.images.map(function (img) {
                   return {
@@ -3947,6 +4081,17 @@
         });
         safeSet(LS_CHATS, JSON.stringify(trimmed));
         safeSet(LS_ACTIVE_CHAT, activeChatId);
+      }
+
+      function cacheThumbUrl(id, url) {
+        if (!id || !url) return;
+        idbThumbCache[id] = url;
+        var keys = Object.keys(idbThumbCache);
+        if (keys.length > 60) {
+          for (var i = 0; i < keys.length - 60; i++) {
+            delete idbThumbCache[keys[i]];
+          }
+        }
       }
 
       function persistVocab() {
@@ -4092,7 +4237,6 @@
           item.appendChild(actions);
 
           item.addEventListener("click", function () {
-            if (isSending) return;
             switchChat(chat.id);
             closeMobileSidebar();
           });
@@ -4124,9 +4268,10 @@
       }
 
       function deleteChat(chatId) {
-        if (isSending && chatId === activeChatId && activeAbortController) {
+        if (isSending && chatId === streamingChatId && activeAbortController) {
           activeAbortController.abort();
         }
+        delete chatScrollPositions[chatId];
         chats = chats.filter(function (c) { return c.id !== chatId; });
         if (Media && Media.deleteImagesForChat) {
           Media.deleteImagesForChat(chatId);
@@ -4141,22 +4286,30 @@
         visibleMessageLimit = INITIAL_MSG_WINDOW;
         persistChats();
         syncModeUI(getActiveChat().mode || "umum");
-        renderAll();
+        renderAll(false);
       }
 
       function switchChat(chatId) {
+        if (chatId === activeChatId) return;
         var target = chats.find(function (c) { return c.id === chatId; });
         if (!target) return;
+        chatScrollPositions[activeChatId] = messagesScrollEl.scrollTop;
         newlyAddedMsgIds.clear();
         activeChatId = target.id;
         visibleMessageLimit = INITIAL_MSG_WINDOW;
         safeSet(LS_ACTIVE_CHAT, activeChatId);
         syncModeUI(target.mode || "umum");
-        renderAll();
+        renderAll(false);
+        var savedScroll = chatScrollPositions[activeChatId];
+        if (typeof savedScroll === "number") {
+          messagesScrollEl.scrollTop = savedScroll;
+        } else {
+          scrollMessagesToBottom();
+        }
       }
 
       function startNewChat(modeOverride) {
-        if (isSending) return;
+        chatScrollPositions[activeChatId] = messagesScrollEl.scrollTop;
         newlyAddedMsgIds.clear();
         var mode = MODE_CONFIG[modeOverride] ? modeOverride : currentMode;
         visibleMessageLimit = INITIAL_MSG_WINDOW;
@@ -4166,7 +4319,7 @@
           current.updatedAt = Date.now();
           syncModeUI(mode);
           persistChats();
-          renderAll();
+          renderAll(true);
           promptInputEl.focus();
           return;
         }
@@ -4175,7 +4328,7 @@
         activeChatId = fresh.id;
         syncModeUI(mode);
         persistChats();
-        renderAll();
+        renderAll(true);
         promptInputEl.focus();
       }
 
@@ -4261,7 +4414,159 @@
         Media.openLightbox(resolved, startIndex || 0, triggerEl);
       }
 
-      // Message List Renderer (Progressive Windowing)
+      // Message List Renderer (Progressive Windowing + Non-Destructive Turn Append)
+      function createTurnElement(chat, msg, msgIndex, missingThumbIds) {
+        var turn = document.createElement("article");
+        var isFreshTurn = newlyAddedMsgIds.has(msg.id);
+        turn.className = "turn " + (msg.role === "user" ? "turn-user" : "turn-assistant") + (isFreshTurn ? " is-new-turn" : "");
+        turn.dataset.msgId = msg.id;
+        if (isFreshTurn) {
+          newlyAddedMsgIds.delete(msg.id);
+        }
+
+        if (msg.role === "user") {
+          var roleBar = document.createElement("div");
+          roleBar.className = "turn-role-bar";
+          roleBar.textContent = "Kamu";
+
+          var bubble = document.createElement("div");
+          bubble.className = "user-bubble";
+
+          if (msg.contextLabel) {
+            var chip = document.createElement("div");
+            chip.className = "user-ctx-chip";
+            chip.textContent = "Konteks: " + msg.contextLabel;
+            bubble.appendChild(chip);
+          }
+
+          if (msg.content) {
+            var txt = document.createElement("div");
+            txt.className = "user-text";
+            txt.textContent = msg.content;
+            bubble.appendChild(txt);
+          }
+
+          if (Array.isArray(msg.images) && msg.images.length > 0) {
+            var imgGrid = document.createElement("div");
+            imgGrid.className = "user-image-grid" + (msg.images.length === 1 ? " is-single" : "");
+            msg.images.forEach(function (imgMeta, imgIdx) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "msg-img-btn";
+              btn.setAttribute("aria-label", "Lihat gambar " + (imgIdx + 1) + " dari " + msg.images.length);
+              var imgEl = document.createElement("img");
+              imgEl.alt = imgMeta.name || ("Gambar lampiran " + (imgIdx + 1));
+              imgEl.loading = "lazy";
+              imgEl.dataset.mediaId = imgMeta.id;
+              if (idbThumbCache[imgMeta.id]) {
+                imgEl.src = idbThumbCache[imgMeta.id];
+              } else if (missingThumbIds) {
+                missingThumbIds.push(imgMeta.id);
+              }
+              btn.appendChild(imgEl);
+              if (msg.images.length > 1) {
+                var idxBadge = document.createElement("span");
+                idxBadge.className = "msg-img-index";
+                idxBadge.textContent = String(imgIdx + 1);
+                btn.appendChild(idxBadge);
+              }
+              btn.addEventListener("click", function () {
+                openMessageImagesLightbox(msg.images, imgIdx, btn);
+              });
+              imgGrid.appendChild(btn);
+            });
+            bubble.appendChild(imgGrid);
+          } else if (msg.hadImage) {
+            var imgNote = document.createElement("div");
+            imgNote.className = "user-ctx-chip";
+            imgNote.style.marginTop = "6px";
+            imgNote.textContent = "Lampiran gambar dari sesi sebelumnya";
+            bubble.appendChild(imgNote);
+          }
+
+          turn.appendChild(roleBar);
+          turn.appendChild(bubble);
+        } else {
+          var isStreamingThis = isSending && streamingMessageId === msg.id;
+          var roleBarA = document.createElement("div");
+          roleBarA.className = "turn-role-bar";
+          roleBarA.innerHTML =
+            '<span class="brand-enso" style="width:26px;height:26px;" aria-hidden="true">' +
+            '<span class="enso-aura"></span>' +
+            '<img class="sensei-avatar-sm" style="width:19px;height:19px;" src="../assets/images/creator.webp?v=20261209e" alt="">' +
+            (isStreamingThis
+              ? '<svg class="enso-svg" width="26" height="26" viewBox="0 0 48 48"><g class="enso-ring-anim"><path class="enso-stroke-main" stroke-width="3.8" d="M 35 12 A 15 15 0 1 0 38 28" /></g><g class="enso-ring-inner"><path class="enso-stroke-accent" stroke-width="2.2" d="M 24 7 A 17 17 0 0 1 40 21" /></g></svg>'
+              : '<svg class="enso-svg" width="26" height="26" viewBox="0 0 48 48"><path class="enso-stroke-main" stroke-width="2.5" style="opacity:0.45;" d="M 35 12 A 15 15 0 1 0 38 28" /></svg>') +
+            '</span>' +
+            '<span>Ily Sensei</span>' +
+            (msg.thinkingUsed ? '<span class="chat-mode-tag">Thinking</span>' : "");
+
+          var card = document.createElement("div");
+          card.className = "assistant-card" + (msg.isError ? " is-error" : "");
+
+          if (msg.reasoning && msg.reasoning.trim()) {
+            var details = document.createElement("details");
+            details.className = "reasoning-box";
+            if (isStreamingThis && !msg.content) details.open = true;
+            var summary = document.createElement("summary");
+            summary.innerHTML = "<span>Proses Penalaran</span><span>" + (msg.content ? "Lihat ringkasan" : "Aktif") + "</span>";
+            var rBody = document.createElement("div");
+            rBody.className = "reasoning-body";
+            rBody.textContent = msg.reasoning;
+            details.appendChild(summary);
+            details.appendChild(rBody);
+            card.appendChild(details);
+          }
+
+          var mdDiv = document.createElement("div");
+          mdDiv.className = "md-body";
+          var msgSources = (msg.webSearch && Array.isArray(msg.webSearch.sources)) ? msg.webSearch.sources : null;
+          if (isStreamingThis && !msg.content) {
+            mdDiv.innerHTML = "<p><em>Sedang menyusun jawaban" +
+              (msg.thinkingUsed ? " dan penalaran" : "") + '...</em><span class="stream-cursor" aria-hidden="true"></span></p>';
+          } else {
+            renderIncrementalMarkdown(mdDiv, msg.content || "", isStreamingThis, { sources: msgSources });
+          }
+          card.appendChild(mdDiv);
+
+          var wsWrap = document.createElement("div");
+          wsWrap.className = "ws-container";
+          var wsHtml = Core.buildWebSearchHtml(msg.webSearch);
+          if (wsHtml) wsWrap.innerHTML = wsHtml;
+          card.appendChild(wsWrap);
+
+          if (!isStreamingThis && (msg.isIncomplete || msg.aborted) && !msg.isError) {
+            var incBox = document.createElement("div");
+            incBox.className = "incomplete-notice";
+            incBox.textContent = msg.incompleteNote || (msg.aborted ? "Generasi dihentikan sebelum selesai." : "Jawaban belum selesai.");
+            card.appendChild(incBox);
+          }
+
+          var actionRow = document.createElement("div");
+          actionRow.className = "turn-actions";
+          if (!isStreamingThis) {
+            actionRow.appendChild(buildAssistantActionButtonsHtml(msg, msgIndex, chat));
+          }
+          card.appendChild(actionRow);
+          turn.appendChild(roleBarA);
+          turn.appendChild(card);
+        }
+
+        return turn;
+      }
+
+      function hydrateMissingThumbnails(missingThumbIds) {
+        if (missingThumbIds && missingThumbIds.length && Media && Media.getThumbMap) {
+          Media.getThumbMap(missingThumbIds).then(function (map) {
+            Object.keys(map).forEach(function (id) {
+              cacheThumbUrl(id, map[id]);
+              var el = messagesContainerEl.querySelector('img[data-media-id="' + id + '"]');
+              if (el && map[id]) el.src = map[id];
+            });
+          });
+        }
+      }
+
       function renderMessages() {
         var chat = getActiveChat();
         var isEmpty = !chat || chat.messages.length === 0;
@@ -4273,7 +4578,7 @@
           var empty = document.createElement("div");
           empty.className = "empty-state";
           empty.innerHTML =
-            '<div class="hero-enso-wrap hero-anim-item hero-anim-1" aria-hidden="true">' +
+            '<div class="hero-enso-wrap hero-anim-item hero-anim-1" id="hero-enso-wrap" data-enso-state="' + escapeHtml(ensoState) + '" aria-hidden="true">' +
             '<span class="enso-aura"></span>' +
             '<img class="hero-avatar-center" src="../assets/images/creator.webp?v=20261209e" alt="">' +
             '<svg class="enso-svg" width="76" height="76" viewBox="0 0 64 64">' +
@@ -4338,184 +4643,28 @@
           messagesContainerEl.appendChild(olderBar);
         }
 
+        var frag = document.createDocumentFragment();
         for (var idx = startIdx; idx < totalMsgs; idx++) {
-          (function (msgIndex) {
-            var msg = chat.messages[msgIndex];
-            var turn = document.createElement("article");
-            var isFreshTurn = newlyAddedMsgIds.has(msg.id);
-            turn.className = "turn " + (msg.role === "user" ? "turn-user" : "turn-assistant") + (isFreshTurn ? " is-new-turn" : "");
-            turn.dataset.msgId = msg.id;
-            if (isFreshTurn) {
-              newlyAddedMsgIds.delete(msg.id);
-            }
-
-            if (msg.role === "user") {
-              var roleBar = document.createElement("div");
-              roleBar.className = "turn-role-bar";
-              roleBar.textContent = "Kamu";
-
-              var bubble = document.createElement("div");
-              bubble.className = "user-bubble";
-
-              if (msg.contextLabel) {
-                var chip = document.createElement("div");
-                chip.className = "user-ctx-chip";
-                chip.textContent = "Konteks: " + msg.contextLabel;
-                bubble.appendChild(chip);
-              }
-
-              if (msg.content) {
-                var txt = document.createElement("div");
-                txt.className = "user-text";
-                txt.textContent = msg.content;
-                bubble.appendChild(txt);
-              }
-
-              if (Array.isArray(msg.images) && msg.images.length > 0) {
-                var imgGrid = document.createElement("div");
-                imgGrid.className = "user-image-grid" + (msg.images.length === 1 ? " is-single" : "");
-                msg.images.forEach(function (imgMeta, imgIdx) {
-                  var btn = document.createElement("button");
-                  btn.type = "button";
-                  btn.className = "msg-img-btn";
-                  btn.setAttribute("aria-label", "Lihat gambar " + (imgIdx + 1) + " dari " + msg.images.length);
-                  var imgEl = document.createElement("img");
-                  imgEl.alt = imgMeta.name || ("Gambar lampiran " + (imgIdx + 1));
-                  imgEl.loading = "lazy";
-                  imgEl.dataset.mediaId = imgMeta.id;
-                  if (idbThumbCache[imgMeta.id]) {
-                    imgEl.src = idbThumbCache[imgMeta.id];
-                  } else {
-                    missingThumbIds.push(imgMeta.id);
-                  }
-                  btn.appendChild(imgEl);
-                  if (msg.images.length > 1) {
-                    var idxBadge = document.createElement("span");
-                    idxBadge.className = "msg-img-index";
-                    idxBadge.textContent = String(imgIdx + 1);
-                    btn.appendChild(idxBadge);
-                  }
-                  btn.addEventListener("click", function () {
-                    openMessageImagesLightbox(msg.images, imgIdx, btn);
-                  });
-                  imgGrid.appendChild(btn);
-                });
-                bubble.appendChild(imgGrid);
-              } else if (msg.hadImage) {
-                var imgNote = document.createElement("div");
-                imgNote.className = "user-ctx-chip";
-                imgNote.style.marginTop = "6px";
-                imgNote.textContent = "Lampiran gambar dari sesi sebelumnya";
-                bubble.appendChild(imgNote);
-              }
-
-              turn.appendChild(roleBar);
-              turn.appendChild(bubble);
-            } else {
-              var isStreamingThis = isSending && streamingMessageId === msg.id;
-              var roleBarA = document.createElement("div");
-              roleBarA.className = "turn-role-bar";
-              roleBarA.innerHTML =
-                '<span class="brand-enso" style="width:26px;height:26px;" aria-hidden="true">' +
-                '<span class="enso-aura"></span>' +
-                '<img class="sensei-avatar-sm" style="width:19px;height:19px;" src="../assets/images/creator.webp?v=20261209e" alt="">' +
-                (isStreamingThis
-                  ? '<svg class="enso-svg" width="26" height="26" viewBox="0 0 48 48"><g class="enso-ring-anim"><path class="enso-stroke-main" stroke-width="3.8" d="M 35 12 A 15 15 0 1 0 38 28" /></g><g class="enso-ring-inner"><path class="enso-stroke-accent" stroke-width="2.2" d="M 24 7 A 17 17 0 0 1 40 21" /></g></svg>'
-                  : '<svg class="enso-svg" width="26" height="26" viewBox="0 0 48 48"><path class="enso-stroke-main" stroke-width="2.5" style="opacity:0.45;" d="M 35 12 A 15 15 0 1 0 38 28" /></svg>') +
-                '</span>' +
-                '<span>Ily Sensei</span>' +
-                (msg.thinkingUsed ? '<span class="chat-mode-tag">Thinking</span>' : "");
-
-              var card = document.createElement("div");
-              card.className = "assistant-card" + (msg.isError ? " is-error" : "");
-
-              if (msg.reasoning && msg.reasoning.trim()) {
-                var details = document.createElement("details");
-                details.className = "reasoning-box";
-                if (isStreamingThis && !msg.content) details.open = true;
-                var summary = document.createElement("summary");
-                summary.innerHTML = "<span>Proses Penalaran</span><span>" + (msg.content ? "Lihat ringkasan" : "Aktif") + "</span>";
-                var rBody = document.createElement("div");
-                rBody.className = "reasoning-body";
-                rBody.textContent = msg.reasoning;
-                details.appendChild(summary);
-                details.appendChild(rBody);
-                card.appendChild(details);
-              }
-
-              var mdDiv = document.createElement("div");
-              mdDiv.className = "md-body";
-              var msgSources = (msg.webSearch && Array.isArray(msg.webSearch.sources)) ? msg.webSearch.sources : null;
-              if (isStreamingThis && !msg.content) {
-                mdDiv.innerHTML = "<p><em>Sedang menyusun jawaban" +
-                  (msg.thinkingUsed ? " dan penalaran" : "") + '...</em><span class="stream-cursor" aria-hidden="true"></span></p>';
-              } else {
-                mdDiv.innerHTML = renderMarkdownSafe(msg.content || "", isStreamingThis, { sources: msgSources }) +
-                  (isStreamingThis ? '<span class="stream-cursor" aria-hidden="true"></span>' : "");
-              }
-              card.appendChild(mdDiv);
-
-              var wsWrap = document.createElement("div");
-              wsWrap.className = "ws-container";
-              var wsHtml = Core.buildWebSearchHtml(msg.webSearch);
-              if (wsHtml) wsWrap.innerHTML = wsHtml;
-              card.appendChild(wsWrap);
-
-              if (msg.aborted) {
-                var abortNote = document.createElement("p");
-                abortNote.style.cssText = "margin:8px 0 0;font-size:0.76rem;color:var(--ink-muted);";
-                abortNote.textContent = "Generasi dihentikan sebelum selesai.";
-                card.appendChild(abortNote);
-              }
-
-              var actionRow = document.createElement("div");
-              actionRow.className = "turn-actions";
-
-              var btnsWrap = document.createElement("div");
-              btnsWrap.className = "turn-action-btns";
-
-              var copyBtn = document.createElement("button");
-              copyBtn.type = "button";
-              copyBtn.className = "act-btn";
-              copyBtn.textContent = "Salin";
-              copyBtn.disabled = !msg.content;
-              copyBtn.addEventListener("click", function () {
-                copyToClipboard(msg.content || "", copyBtn, "Tersalin");
-              });
-              btnsWrap.appendChild(copyBtn);
-
-              if (msgIndex === chat.messages.length - 1 || !isSending) {
-                var regenBtn = document.createElement("button");
-                regenBtn.type = "button";
-                regenBtn.className = "act-btn";
-                regenBtn.textContent = "Buat Ulang";
-                regenBtn.disabled = isSending || !turnstileToken;
-                regenBtn.title = !turnstileToken ? "Menunggu verifikasi siap" : "Kirim ulang pertanyaan untuk jawaban baru";
-                regenBtn.addEventListener("click", function () {
-                  regenerateAtAssistantIndex(msgIndex);
-                });
-                btnsWrap.appendChild(regenBtn);
-              }
-
-              actionRow.appendChild(btnsWrap);
-              card.appendChild(actionRow);
-              turn.appendChild(roleBarA);
-              turn.appendChild(card);
-            }
-
-            messagesContainerEl.appendChild(turn);
-          })(idx);
+          frag.appendChild(createTurnElement(chat, chat.messages[idx], idx, missingThumbIds));
         }
+        messagesContainerEl.appendChild(frag);
+        hydrateMissingThumbnails(missingThumbIds);
+      }
 
-        if (missingThumbIds.length && Media && Media.getThumbMap) {
-          Media.getThumbMap(missingThumbIds).then(function (map) {
-            Object.keys(map).forEach(function (id) {
-              idbThumbCache[id] = map[id];
-              var el = messagesContainerEl.querySelector('img[data-media-id="' + id + '"]');
-              if (el && map[id]) el.src = map[id];
-            });
-          });
+      function appendPendingTurnPairToDom(chat, userIndex, assistantMsg) {
+        var userMsg = chat.messages[userIndex];
+        if (!userMsg || !assistantMsg) { renderMessages(); return; }
+        var emptyEl = messagesContainerEl.querySelector(".empty-state");
+        if (emptyEl) {
+          messagesContainerEl.innerHTML = "";
         }
+        mainPaneEl.classList.remove("is-empty-state");
+        var missingThumbIds = [];
+        var frag = document.createDocumentFragment();
+        frag.appendChild(createTurnElement(chat, userMsg, userIndex, missingThumbIds));
+        frag.appendChild(createTurnElement(chat, assistantMsg, userIndex + 1, missingThumbIds));
+        messagesContainerEl.appendChild(frag);
+        hydrateMissingThumbnails(missingThumbIds);
       }
 
       messagesContainerEl.addEventListener("error", function (ev) {
@@ -4585,7 +4734,12 @@
         updateSelectionPopover();
       });
 
-      messagesScrollEl.addEventListener("scroll", hideSelectionPopover, { passive: true });
+      messagesScrollEl.addEventListener("scroll", function () {
+        hideSelectionPopover();
+        if (isSending && activeChatId === streamingChatId) {
+          userScrolledUpDuringStream = !isNearScrollBottom();
+        }
+      }, { passive: true });
 
       jpSelPopoverEl.addEventListener("click", function (ev) {
         var btn = ev.target.closest("[data-sel-act]");
@@ -4618,11 +4772,60 @@
         }
       });
 
-      function scrollMessagesToBottom() {
-        messagesScrollEl.scrollTop = messagesScrollEl.scrollHeight;
+      function buildAssistantActionButtonsHtml(msg, msgIndex, chat) {
+        var btnsWrap = document.createElement("div");
+        btnsWrap.className = "turn-action-btns";
+
+        var copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "act-btn";
+        copyBtn.textContent = "Salin";
+        copyBtn.disabled = !msg.content;
+        copyBtn.addEventListener("click", function () {
+          copyToClipboard(msg.content || "", copyBtn, "Tersalin");
+        });
+        btnsWrap.appendChild(copyBtn);
+
+        if ((msg.isIncomplete || msg.aborted) && !msg.isError && msg.content) {
+          var contBtn = document.createElement("button");
+          contBtn.type = "button";
+          contBtn.className = "act-btn is-continue";
+          contBtn.textContent = "Lanjutkan jawaban";
+          contBtn.disabled = isSending || !turnstileToken;
+          contBtn.title = !turnstileToken ? "Menunggu verifikasi siap" : "Lanjutkan dari bagian terakhir tanpa mengulang";
+          contBtn.addEventListener("click", function () {
+            continueAtAssistantIndex(msgIndex);
+          });
+          btnsWrap.appendChild(contBtn);
+        }
+
+        if (msgIndex === chat.messages.length - 1 || !isSending) {
+          var regenBtn = document.createElement("button");
+          regenBtn.type = "button";
+          regenBtn.className = "act-btn";
+          regenBtn.textContent = "Buat Ulang";
+          regenBtn.disabled = isSending || !turnstileToken;
+          regenBtn.title = !turnstileToken ? "Menunggu verifikasi siap" : "Kirim ulang pertanyaan untuk jawaban baru";
+          regenBtn.addEventListener("click", function () {
+            regenerateAtAssistantIndex(msgIndex);
+          });
+          btnsWrap.appendChild(regenBtn);
+        }
+
+        return btnsWrap;
       }
 
-      function renderAll() {
+      function scheduleScrollBottomDeferred() {
+        if (activeScrollRaf) return;
+        activeScrollRaf = requestAnimationFrame(function () {
+          activeScrollRaf = null;
+          if (!userScrolledUpDuringStream) {
+            messagesScrollEl.scrollTop = messagesScrollEl.scrollHeight;
+          }
+        });
+      }
+
+      function renderAll(shouldScrollBottom) {
         renderChatList();
         renderActiveHeader();
         renderMessages();
@@ -4631,7 +4834,7 @@
         syncThinkingUI();
         syncSearchUI();
         updateSendButtonState();
-        scrollMessagesToBottom();
+        if (shouldScrollBottom !== false) scrollMessagesToBottom();
       }
 
       // Context handoff from books
@@ -4940,10 +5143,28 @@
         }, 250);
       }
 
+      function scrollMessagesToBottom() {
+        messagesScrollEl.scrollTop = messagesScrollEl.scrollHeight;
+      }
+
       // Composer Controls
+      var lastSizedValue = "";
+      var lastComposerHeightPx = 44;
       function autoResizeComposer() {
+        var val = promptInputEl.value || "";
+        if (val === lastSizedValue) return;
+        lastSizedValue = val;
+        if (!val || (val.indexOf("\n") === -1 && val.length < 44)) {
+          if (lastComposerHeightPx !== 44) {
+            lastComposerHeightPx = 44;
+            promptInputEl.style.height = "44px";
+          }
+          return;
+        }
         promptInputEl.style.height = "auto";
-        promptInputEl.style.height = Math.min(190, Math.max(44, promptInputEl.scrollHeight)) + "px";
+        var nextH = Math.min(190, Math.max(44, promptInputEl.scrollHeight));
+        lastComposerHeightPx = nextH;
+        promptInputEl.style.height = nextH + "px";
       }
 
       function updateSendButtonState() {
@@ -4961,7 +5182,7 @@
         }
 
         messagesContainerEl.querySelectorAll(".turn-actions .act-btn").forEach(function (b) {
-          if (b.textContent === "Buat Ulang") {
+          if (b.textContent === "Buat Ulang" || b.textContent === "Lanjutkan jawaban") {
             b.disabled = isSending || !online || !turnstileToken;
           }
         });
@@ -4996,16 +5217,15 @@
         return (messagesScrollEl.scrollHeight - messagesScrollEl.scrollTop - messagesScrollEl.clientHeight) < 120;
       }
 
-      function updateStreamingTurnDom(assistantMsg) {
+      function updateStreamingTurnDom(chatId, assistantMsg) {
+        if (activeChatId !== chatId) return;
         var turnEl = messagesContainerEl.querySelector('.turn[data-msg-id="' + assistantMsg.id + '"]');
         if (!turnEl) return;
         var card = turnEl.querySelector(".assistant-card");
         if (!card) return;
 
-        var nearBottom = isNearScrollBottom();
-        var details = card.querySelector(".reasoning-box");
-
         if (assistantMsg.reasoning && assistantMsg.reasoning.trim()) {
+          var details = card.querySelector(".reasoning-box");
           if (!details) {
             details = document.createElement("details");
             details.className = "reasoning-box";
@@ -5013,20 +5233,28 @@
             details.innerHTML = "<summary><span>Proses Penalaran</span><span>Aktif</span></summary><div class=\"reasoning-body\"></div>";
             card.insertBefore(details, card.firstChild);
           }
-          details.querySelector(".reasoning-body").textContent = assistantMsg.reasoning;
+          var rBodyEl = details.querySelector(".reasoning-body");
+          if (rBodyEl && rBodyEl.textContent !== assistantMsg.reasoning) {
+            rBodyEl.textContent = assistantMsg.reasoning;
+          }
           if (!assistantMsg.content) setEnsoState("thinking");
         }
 
         var mdDiv = card.querySelector(".md-body");
         var msgSources = (assistantMsg.webSearch && Array.isArray(assistantMsg.webSearch.sources)) ? assistantMsg.webSearch.sources : null;
+        var domMutated = false;
         if (mdDiv) {
           if (!assistantMsg.content) {
-            mdDiv.innerHTML = "<p><em>Sedang menyusun jawaban" +
-              (assistantMsg.thinkingUsed ? " dan penalaran" : "") + '...</em><span class="stream-cursor" aria-hidden="true"></span></p>';
+            if (!mdDiv.dataset.placeholderSet) {
+              mdDiv.dataset.placeholderSet = "1";
+              mdDiv.innerHTML = "<p><em>Sedang menyusun jawaban" +
+                (assistantMsg.thinkingUsed ? " dan penalaran" : "") + '...</em><span class="stream-cursor" aria-hidden="true"></span></p>';
+              domMutated = true;
+            }
           } else {
+            if (mdDiv.dataset.placeholderSet) delete mdDiv.dataset.placeholderSet;
             setEnsoState("responding");
-            tickEnsoPulse();
-            mdDiv.innerHTML = renderMarkdownSafe(assistantMsg.content, true, { sources: msgSources }) + '<span class="stream-cursor" aria-hidden="true"></span>';
+            domMutated = renderIncrementalMarkdown(mdDiv, assistantMsg.content, true, { sources: msgSources });
           }
         }
         var wsWrap = card.querySelector(".ws-container");
@@ -5037,65 +5265,180 @@
           if (wsWrap.dataset.wsSig !== wsSig) {
             wsWrap.dataset.wsSig = wsSig;
             wsWrap.innerHTML = Core.buildWebSearchHtml(assistantMsg.webSearch);
+            domMutated = true;
           }
         }
-        if (nearBottom) scrollMessagesToBottom();
+        if (domMutated && !userScrolledUpDuringStream) {
+          scheduleScrollBottomDeferred();
+        }
       }
 
-      async function sendChatRequest(chat, userIndex, assistantMsg, requestPayload) {
+      function finalizeActiveTurnInPlace(chat, assistantMsg) {
+        var turnEl = messagesContainerEl.querySelector('.turn[data-msg-id="' + assistantMsg.id + '"]');
+        if (!turnEl) return false;
+        var card = turnEl.querySelector(".assistant-card");
+        if (!card) return false;
+
+        card.className = "assistant-card" + (assistantMsg.isError ? " is-error" : "");
+        var roleBarEnso = turnEl.querySelector(".turn-role-bar .brand-enso svg");
+        if (roleBarEnso) {
+          roleBarEnso.innerHTML = '<path class="enso-stroke-main" stroke-width="2.5" style="opacity:0.45;" d="M 35 12 A 15 15 0 1 0 38 28" />';
+        }
+
+        var details = card.querySelector(".reasoning-box");
+        if (details) {
+          var sumSpans = details.querySelectorAll("summary span");
+          if (sumSpans[1]) sumSpans[1].textContent = "Lihat ringkasan";
+          var rBodyEl = details.querySelector(".reasoning-body");
+          if (rBodyEl && rBodyEl.textContent !== assistantMsg.reasoning) rBodyEl.textContent = assistantMsg.reasoning;
+        }
+
+        var mdDiv = card.querySelector(".md-body");
+        var msgSources = (assistantMsg.webSearch && Array.isArray(assistantMsg.webSearch.sources)) ? assistantMsg.webSearch.sources : null;
+        if (mdDiv) {
+          delete mdDiv.dataset.placeholderSet;
+          renderIncrementalMarkdown(mdDiv, assistantMsg.content || "", false, { sources: msgSources });
+        }
+
+        var wsWrap = card.querySelector(".ws-container");
+        if (wsWrap) {
+          var wsSig = assistantMsg.webSearch
+            ? String(assistantMsg.webSearch.status || "") + ":" + (msgSources ? msgSources.length : 0)
+            : "";
+          if (wsWrap.dataset.wsSig !== wsSig) {
+            wsWrap.dataset.wsSig = wsSig;
+            wsWrap.innerHTML = Core.buildWebSearchHtml(assistantMsg.webSearch);
+          }
+        }
+
+        var oldInc = card.querySelector(".incomplete-notice");
+        if (oldInc) oldInc.remove();
+        if ((assistantMsg.isIncomplete || assistantMsg.aborted) && !assistantMsg.isError) {
+          var incBox = document.createElement("div");
+          incBox.className = "incomplete-notice";
+          incBox.textContent = assistantMsg.incompleteNote || (assistantMsg.aborted ? "Generasi dihentikan sebelum selesai." : "Jawaban belum selesai.");
+          var actOld = card.querySelector(".turn-actions");
+          card.insertBefore(incBox, actOld || null);
+        }
+
+        var actRow = card.querySelector(".turn-actions");
+        var msgIdx = chat.messages.indexOf(assistantMsg);
+        if (actRow && msgIdx !== -1) {
+          actRow.innerHTML = "";
+          actRow.appendChild(buildAssistantActionButtonsHtml(assistantMsg, msgIdx, chat));
+        }
+        return true;
+      }
+
+      async function sendChatRequest(chat, userIndex, assistantMsg, requestPayload, reqOpts) {
         isSending = true;
+        streamingChatId = chat.id;
         streamingMessageId = assistantMsg.id;
+        userScrolledUpDuringStream = false;
         activeAbortController = new AbortController();
         hideAlert();
         setEnsoState(thinkingMode ? "thinking" : "waiting");
         updateSendButtonState();
-        renderMessages();
-        scrollMessagesToBottom();
+        if (activeChatId === chat.id) {
+          if (reqOpts && reqOpts.appendContinuation) {
+            updateStreamingTurnDom(chat.id, assistantMsg);
+          } else if (reqOpts && reqOpts.appendNewPair) {
+            appendPendingTurnPairToDom(chat, userIndex, assistantMsg);
+            scrollMessagesToBottom();
+          } else {
+            renderMessages();
+            scrollMessagesToBottom();
+          }
+        }
 
-        var rafPending = false;
-        var scheduleRender = function () {
-          if (rafPending) return;
-          rafPending = true;
-          requestAnimationFrame(function () {
-            rafPending = false;
+        var clearPendingRender = function () {
+          if (activeStreamFlushTimer) { clearTimeout(activeStreamFlushTimer); activeStreamFlushTimer = null; }
+          if (activeStreamRaf) { cancelAnimationFrame(activeStreamRaf); activeStreamRaf = null; }
+          if (activeScrollRaf) { cancelAnimationFrame(activeScrollRaf); activeScrollRaf = null; }
+        };
+
+        var lastPaintTs = 0;
+        var flushScheduledRender = function () {
+          activeStreamFlushTimer = null;
+          if (!isSending || streamingMessageId !== assistantMsg.id) return;
+          activeStreamRaf = requestAnimationFrame(function () {
+            activeStreamRaf = null;
             if (!isSending || streamingMessageId !== assistantMsg.id) return;
-            updateStreamingTurnDom(assistantMsg);
+            lastPaintTs = performance.now();
+            updateStreamingTurnDom(chat.id, assistantMsg);
           });
+        };
+
+        // Batch token UI updates at ~85ms cadence independent of chunk frequency
+        var scheduleRender = function () {
+          if (!isSending || streamingMessageId !== assistantMsg.id) return;
+          if (activeStreamFlushTimer || activeStreamRaf) return;
+          var elapsed = performance.now() - lastPaintTs;
+          var waitMs = elapsed >= 85 ? 0 : (85 - elapsed);
+          activeStreamFlushTimer = setTimeout(flushScheduledRender, waitMs);
         };
 
         try {
           await Core.executeChatRequest({
             payload: requestPayload,
             assistantMsg: assistantMsg,
+            appendContinuation: Boolean(reqOpts && reqOpts.appendContinuation),
             signal: activeAbortController.signal,
             onNetworkSent: resetTurnstile,
             onProgress: scheduleRender
           });
-          setEnsoState("completed");
+          setEnsoState(assistantMsg.isIncomplete ? "idle" : "completed");
+          if (assistantMsg.isIncomplete && assistantMsg.incompleteNote) {
+            showAlert(assistantMsg.incompleteNote + " Anda dapat menekan Lanjutkan jawaban.");
+          }
         } catch (err) {
           if (err && err.name === "AbortError") {
             assistantMsg.aborted = true;
-            if (!assistantMsg.content) assistantMsg.content = "_Generasi dihentikan oleh pengguna._";
+            assistantMsg.finishReason = "user";
+            if (assistantMsg.content && assistantMsg.content.trim()) {
+              assistantMsg.isIncomplete = true;
+              assistantMsg.incompleteNote = "Generasi dihentikan sebelum selesai.";
+            } else {
+              assistantMsg.content = "_Generasi dihentikan oleh pengguna._";
+              assistantMsg.isIncomplete = false;
+            }
             setEnsoState("idle");
           } else {
-            assistantMsg.isError = true;
             var msgStr = (err && err.message) ? err.message : "Terjadi kesalahan saat menghubungi Ily Sensei.";
-            assistantMsg.content = "**Gagal memproses permintaan:** " + msgStr;
-            showAlert(msgStr, "danger");
-            setEnsoState("error");
+            if (assistantMsg.content && assistantMsg.content.trim()) {
+              assistantMsg.isIncomplete = true;
+              assistantMsg.finishReason = assistantMsg.finishReason || "network";
+              assistantMsg.incompleteNote = msgStr;
+              showAlert(msgStr + " Sebagian jawaban telah dipertahankan.");
+              setEnsoState("idle");
+            } else {
+              assistantMsg.isError = true;
+              assistantMsg.content = "**Gagal memproses permintaan:** " + msgStr;
+              showAlert(msgStr, "danger");
+              setEnsoState("error");
+            }
             if (!turnstileToken) resetTurnstile();
           }
         } finally {
+          clearPendingRender();
           isSending = false;
+          streamingChatId = null;
           streamingMessageId = null;
           activeAbortController = null;
           chat.updatedAt = Date.now();
           persistChats();
           renderChatList();
-          renderActiveHeader();
-          renderMessages();
+          if (activeChatId === chat.id) {
+            renderActiveHeader();
+            var finalizedInPlace = finalizeActiveTurnInPlace(chat, assistantMsg);
+            if (!finalizedInPlace) {
+              renderMessages();
+            }
+            if (!userScrolledUpDuringStream) {
+              scheduleScrollBottomDeferred();
+            }
+          }
           updateSendButtonState();
-          scrollMessagesToBottom();
         }
       }
 
@@ -5132,7 +5475,7 @@
 
         var msgId = genId("u");
         var storedImagesMeta = pendingImages.map(function (img) {
-          idbThumbCache[img.id] = img.thumbUrl || img.dataUrl;
+          cacheThumbUrl(img.id, img.thumbUrl || img.dataUrl);
           return { id: img.id, name: img.name, width: img.width, height: img.height };
         });
 
@@ -5206,7 +5549,7 @@
         renderAttachedContext();
         persistChats();
 
-        sendChatRequest(chat, userIndex, assistantMsg, payload);
+        sendChatRequest(chat, userIndex, assistantMsg, payload, { appendNewPair: true });
       }
 
       async function regenerateAtAssistantIndex(assistantIndex) {
@@ -5273,6 +5616,44 @@
 
         persistChats();
         sendChatRequest(chat, assistantIndex - 1, freshAssistant, payload);
+      }
+
+      async function continueAtAssistantIndex(assistantIndex) {
+        if (isSending || navigator.onLine === false) return;
+        if (!turnstileToken) {
+          showAlert("Menunggu token keamanan baru sebelum melanjutkan jawaban.", "danger");
+          return;
+        }
+        var chat = getActiveChat();
+        var userMsg = chat && chat.messages[assistantIndex - 1];
+        var assistantMsg = chat && chat.messages[assistantIndex];
+        if (!userMsg || userMsg.role !== "user" || !assistantMsg || assistantMsg.role !== "assistant") return;
+        if (!assistantMsg.content || !assistantMsg.content.trim()) return;
+
+        var tokenToUse = turnstileToken;
+        turnstileToken = "";
+
+        var priorHistory = buildBoundedHistory(chat.messages.slice(0, assistantIndex - 1));
+        priorHistory.push({ role: "user", content: clampText(userMsg.content || "", 1600) });
+        priorHistory.push({ role: "assistant", content: String(assistantMsg.content || "").slice(-2600) });
+
+        assistantMsg.aborted = false;
+        assistantMsg.isIncomplete = false;
+        assistantMsg.incompleteNote = "";
+        assistantMsg.finishReason = "";
+
+        var payload = {
+          question: "Lanjutkan jawaban sebelumnya tepat dari kata atau baris terakhir tanpa mengulang bagian yang sudah ditulis.",
+          context: buildCombinedContext(userMsg.rawContext || ""),
+          history: priorHistory,
+          thinking: thinkingMode,
+          search: "off",
+          stream: true,
+          token: tokenToUse
+        };
+
+        persistChats();
+        sendChatRequest(chat, assistantIndex - 1, assistantMsg, payload, { appendContinuation: true });
       }
 
       // Command Palette (Ctrl+K)

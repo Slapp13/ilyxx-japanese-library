@@ -5,6 +5,12 @@
   var TURNSTILE_SITE_KEY = "0x4AAAAAAGmb3NfnPSSaudfn";
   var TURNSTILE_ACTION = "ai_chat";
   var MODEL_ID = "@cf/google/gemma-4-26b-a4b-it";
+  var KATEX_CSS_URL = "https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css";
+  var KATEX_JS_URL = "https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js";
+  var CONNECT_TIMEOUT_MS = 35000;
+  var STREAM_IDLE_TIMEOUT_MS = 45000;
+  var FINISH_GRACE_MS = 1500;
+  var MAX_KATEX_CACHE = 450;
   var MAX_IMAGES_PER_MESSAGE = 10;
   var MAX_TOTAL_IMAGE_CHARS = 1320000;
   var MAX_CONTEXT_CHARS = 3800;
@@ -481,7 +487,15 @@
       return "\u0000TOK" + idx + "\u0000";
     }
 
-    var work = String(rawLine || "").replace(/\\([\\`*_{}[\]()#+\-.!|>])/g, function (_, ch) {
+    var work = String(rawLine || "");
+
+    // Stabilize incomplete markdown at the very tail during active streaming without discarding readable text
+    if (isStreaming) {
+      work = work.replace(/\[([^\]\n]+)\]\([^)\n]*$/, "$1");
+      work = work.replace(/(\*\*|__|\*)([ \t]*)$/, "$2");
+    }
+
+    work = work.replace(/\\([\\`*_{}[\]()#+\-.!|>$])/g, function (_, ch) {
       return hold(escapeHtml(ch));
     });
 
@@ -493,6 +507,18 @@
       var strayBacktick = work.lastIndexOf("`");
       if (strayBacktick !== -1) {
         work = work.slice(0, strayBacktick) + hold("&#96;") + work.slice(strayBacktick + 1);
+      }
+      var boldMatches = work.match(/\*\*/g);
+      if (boldMatches && boldMatches.length % 2 === 1) {
+        var lastBold = work.lastIndexOf("**");
+        if (lastBold !== -1) {
+          var tailAfterBold = work.slice(lastBold + 2);
+          if (tailAfterBold.trim()) {
+            work = work.slice(0, lastBold) + "**" + tailAfterBold + "**";
+          } else {
+            work = work.slice(0, lastBold);
+          }
+        }
       }
     }
 
@@ -624,12 +650,320 @@
     return null;
   }
 
+  // Lazy-load KaTeX on demand when mathematical syntax appears
+  var katexLoadPromise = null;
+  var katexRenderCache = new Map();
+
+  function containsMathSyntax(text) {
+    var src = String(text || "");
+    if (!src) return false;
+    var stripped = src.replace(/```[\s\S]*?(?:```|$)/g, " ").replace(/`[^`\n]+`/g, " ");
+    return /\$\$|\\\[|\\\(/.test(stripped) || /(?:^|[\s(])\$(?![\s$])[^\n$]+?(?<![\s\\])\$(?![0-9a-zA-Z])/m.test(stripped);
+  }
+
+  function ensureKatexLoaded() {
+    if (typeof window === "undefined" || typeof document === "undefined") return Promise.resolve(null);
+    if (window.katex && typeof window.katex.renderToString === "function") return Promise.resolve(window.katex);
+    if (katexLoadPromise) return katexLoadPromise;
+
+    katexLoadPromise = new Promise(function (resolve) {
+      if (!document.querySelector('link[data-ily-katex-css="1"]')) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = KATEX_CSS_URL;
+        link.setAttribute("data-ily-katex-css", "1");
+        document.head.appendChild(link);
+      }
+
+      var existingScript = document.querySelector('script[data-ily-katex-js="1"]');
+      if (existingScript) {
+        var waitPoll = setInterval(function () {
+          if (window.katex && window.katex.renderToString) {
+            clearInterval(waitPoll);
+            resolve(window.katex);
+          }
+        }, 50);
+        setTimeout(function () {
+          clearInterval(waitPoll);
+          resolve(window.katex || null);
+        }, 7000);
+        return;
+      }
+
+      var sc = document.createElement("script");
+      sc.src = KATEX_JS_URL;
+      sc.async = true;
+      sc.setAttribute("data-ily-katex-js", "1");
+      sc.onload = function () { resolve(window.katex || null); };
+      sc.onerror = function () { resolve(null); };
+      document.head.appendChild(sc);
+    });
+    return katexLoadPromise;
+  }
+
+  function renderTexToHtml(tex, isDisplay) {
+    var cleanTex = String(tex || "").trim();
+    if (!cleanTex) return "";
+    var cacheKey = (isDisplay ? "D:" : "I:") + cleanTex;
+    if (katexRenderCache.has(cacheKey)) {
+      return katexRenderCache.get(cacheKey);
+    }
+
+    if (typeof window !== "undefined" && window.katex && typeof window.katex.renderToString === "function") {
+      try {
+        var katexOut = window.katex.renderToString(cleanTex, {
+          displayMode: !!isDisplay,
+          throwOnError: false,
+          strict: false,
+          trust: false
+        });
+        var wrapped = isDisplay
+          ? '<div class="math-block-wrap"><div class="math-block-inner">' + katexOut + "</div></div>"
+          : '<span class="math-inline-wrap">' + katexOut + "</span>";
+        if (katexRenderCache.size >= MAX_KATEX_CACHE) {
+          var firstKey = katexRenderCache.keys().next().value;
+          if (firstKey !== undefined) katexRenderCache.delete(firstKey);
+        }
+        katexRenderCache.set(cacheKey, wrapped);
+        return wrapped;
+      } catch (_) {}
+    }
+
+    ensureKatexLoaded();
+    if (isDisplay) {
+      return '<div class="math-block-wrap math-pending" data-math-display="1" data-math-tex="' + escapeHtml(cleanTex) + '"><code>' + escapeHtml(cleanTex) + "</code></div>";
+    }
+    return '<span class="math-pending math-inline-wrap" data-math-display="0" data-math-tex="' + escapeHtml(cleanTex) + '"><code>' + escapeHtml(cleanTex) + "</code></span>";
+  }
+
+  function hydrateMathElements(rootEl) {
+    if (!rootEl || typeof window === "undefined" || !window.katex || !window.katex.renderToString) return;
+    var pending = rootEl.querySelectorAll(".math-pending[data-math-tex]");
+    if (!pending || !pending.length) return;
+    pending.forEach(function (el) {
+      var tex = el.getAttribute("data-math-tex") || "";
+      var disp = el.getAttribute("data-math-display") === "1";
+      var rendered = renderTexToHtml(tex, disp);
+      if (rendered && rendered.indexOf("math-pending") === -1) {
+        var tmp = document.createElement("div");
+        tmp.innerHTML = rendered;
+        if (tmp.firstElementChild) {
+          el.replaceWith(tmp.firstElementChild);
+        }
+      }
+    });
+  }
+
+  function isStandaloneLineAt(str, startIdx) {
+    var lineStart = str.lastIndexOf("\n", startIdx - 1) + 1;
+    var before = str.slice(lineStart, startIdx);
+    return /^[ \t]*$/.test(before);
+  }
+
+  function isLikelyCurrencyBody(inner) {
+    var s = String(inner || "").trim();
+    if (!s) return true;
+    return /^(?:\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)(?:\s*(?:usd|idr|eur|jpy|sgd|myr|k|rb|jt|m|b))?$/i.test(s);
+  }
+
+  function extractMathExpressions(raw, isStreaming) {
+    var mathTokens = [];
+    var out = "";
+    var n = raw.length;
+    var i = 0;
+
+    while (i < n) {
+      var ch = raw.charAt(i);
+
+      // Protect inline code spans verbatim so `$` or `\(` inside backticks is never parsed as math
+      if (ch === "`") {
+        var tickRun = 1;
+        while (i + tickRun < n && raw.charAt(i + tickRun) === "`") tickRun++;
+        var closer = raw.indexOf(raw.slice(i, i + tickRun), i + tickRun);
+        var lineBreak = raw.indexOf("\n", i + tickRun);
+        if (closer !== -1 && (lineBreak === -1 || closer < lineBreak)) {
+          out += raw.slice(i, closer + tickRun);
+          i = closer + tickRun;
+          continue;
+        }
+        out += raw.slice(i, i + tickRun);
+        i += tickRun;
+        continue;
+      }
+
+      // Skip already-extracted codeblock or ruby tokens
+      if (ch === "\u0001" || ch === "\u0002") {
+        var endTok = raw.indexOf(ch, i + 1);
+        if (endTok !== -1) {
+          out += raw.slice(i, endTok + 1);
+          i = endTok + 1;
+          continue;
+        }
+      }
+
+      // Escaped dollar \$ stays literal currency/text
+      if (ch === "\\" && i + 1 < n && raw.charAt(i + 1) === "$") {
+        out += "\\$";
+        i += 2;
+        continue;
+      }
+
+      // Block math: $$...$$
+      if (ch === "$" && i + 1 < n && raw.charAt(i + 1) === "$") {
+        var closeD = -1;
+        var searchD = i + 2;
+        while (searchD < n - 1) {
+          if (raw.charAt(searchD) === "\\" && searchD + 1 < n) { searchD += 2; continue; }
+          if (raw.charAt(searchD) === "$" && raw.charAt(searchD + 1) === "$") { closeD = searchD; break; }
+          searchD++;
+        }
+        if (closeD !== -1) {
+          var innerD = raw.slice(i + 2, closeD).trim();
+          var standaloneD = isStandaloneLineAt(raw, i);
+          var idD = mathTokens.length;
+          mathTokens.push({ display: true, tex: innerD, blockLevel: standaloneD });
+          out += standaloneD ? ("\n\u0004DMATH" + idD + "\u0004\n") : ("\u0004IMATH" + idD + "\u0004");
+          i = closeD + 2;
+          continue;
+        }
+        if (isStreaming) {
+          var holdD = mathTokens.length;
+          mathTokens.push({ streamingPending: true });
+          out += "\u0004IMATH" + holdD + "\u0004";
+          i = n;
+          continue;
+        }
+      }
+
+      // Display math: \[...\]
+      if (ch === "\\" && i + 1 < n && raw.charAt(i + 1) === "[") {
+        var closeBr = -1;
+        var sBr = i + 2;
+        while (sBr < n - 1) {
+          if (raw.charAt(sBr) === "\\" && raw.charAt(sBr + 1) === "]") { closeBr = sBr; break; }
+          sBr++;
+        }
+        if (closeBr !== -1) {
+          var innerBr = raw.slice(i + 2, closeBr).trim();
+          var standaloneBr = isStandaloneLineAt(raw, i);
+          var idBr = mathTokens.length;
+          mathTokens.push({ display: true, tex: innerBr, blockLevel: standaloneBr });
+          out += standaloneBr ? ("\n\u0004DMATH" + idBr + "\u0004\n") : ("\u0004IMATH" + idBr + "\u0004");
+          i = closeBr + 2;
+          continue;
+        }
+        if (isStreaming) {
+          var holdBr = mathTokens.length;
+          mathTokens.push({ streamingPending: true });
+          out += "\u0004IMATH" + holdBr + "\u0004";
+          i = n;
+          continue;
+        }
+      }
+
+      // Inline math: \(...\)
+      if (ch === "\\" && i + 1 < n && raw.charAt(i + 1) === "(") {
+        var closePr = -1;
+        var sPr = i + 2;
+        while (sPr < n - 1) {
+          if (raw.charAt(sPr) === "\n") break;
+          if (raw.charAt(sPr) === "\\" && raw.charAt(sPr + 1) === ")") { closePr = sPr; break; }
+          sPr++;
+        }
+        if (closePr !== -1) {
+          var innerPr = raw.slice(i + 2, closePr).trim();
+          if (innerPr) {
+            var idPr = mathTokens.length;
+            mathTokens.push({ display: false, tex: innerPr, blockLevel: false });
+            out += "\u0004IMATH" + idPr + "\u0004";
+            i = closePr + 2;
+            continue;
+          }
+        } else if (isStreaming && raw.indexOf("\n", i + 2) === -1) {
+          var holdPr = mathTokens.length;
+          mathTokens.push({ streamingPending: true });
+          out += "\u0004IMATH" + holdPr + "\u0004";
+          i = n;
+          continue;
+        }
+      }
+
+      // Inline math: $...$ with strict currency guard
+      if (ch === "$") {
+        var prevChar = i > 0 ? raw.charAt(i - 1) : "";
+        var afterOpen = i + 1 < n ? raw.charAt(i + 1) : "";
+        if (!/\d/.test(prevChar) && afterOpen && !/[\s$]/.test(afterOpen)) {
+          var closeI = -1;
+          var sI = i + 1;
+          while (sI < n) {
+            var cI = raw.charAt(sI);
+            if (cI === "\n") break;
+            if (cI === "\\" && sI + 1 < n) { sI += 2; continue; }
+            if (cI === "$") {
+              var beforeClose = raw.charAt(sI - 1);
+              var afterClose = sI + 1 < n ? raw.charAt(sI + 1) : "";
+              if (!/\s/.test(beforeClose) && !/\d/.test(afterClose)) {
+                closeI = sI;
+              }
+              break;
+            }
+            sI++;
+          }
+          if (closeI !== -1) {
+            var innerI = raw.slice(i + 1, closeI);
+            if (!isLikelyCurrencyBody(innerI)) {
+              var idI = mathTokens.length;
+              mathTokens.push({ display: false, tex: innerI.trim(), blockLevel: false });
+              out += "\u0004IMATH" + idI + "\u0004";
+              i = closeI + 1;
+              continue;
+            }
+          }
+        }
+      }
+
+      out += ch;
+      i++;
+    }
+    return { text: out, mathTokens: mathTokens };
+  }
+
+  function restoreMathPlaceholders(html, mathTokens) {
+    if (!mathTokens || !mathTokens.length) return html;
+    return html.replace(/(?:<p>\s*)?\u0004(DMATH|IMATH)(\d+)\u0004(?:\s*<\/p>)?/g, function (full, kind, idxStr) {
+      var tok = mathTokens[Number(idxStr)];
+      if (!tok) return "";
+      if (tok.streamingPending) {
+        return '<span class="math-streaming">Menulis persamaan…</span>';
+      }
+      var rendered = renderTexToHtml(tok.tex, tok.display);
+      if (kind === "DMATH" || (full.indexOf("<p>") !== -1 && tok.blockLevel)) {
+        return rendered;
+      }
+      return rendered;
+    });
+  }
+
   function renderMarkdownBlocks(lines, codeBlocks, rubyTokens, isStreaming, sourceMap) {
     var htmlParts = [];
     var i = 0;
 
     while (i < lines.length) {
       var line = lines[i];
+
+      if (isStreaming && i === lines.length - 1) {
+        if (/^[ \t]{0,3}#{1,6}[ \t]*$/.test(line) || /^[ \t]*\|[\s:\-|]*$/.test(line)) {
+          i++;
+          continue;
+        }
+      }
+
+      var dmMatch = line.match(/^\s*\u0004DMATH(\d+)\u0004\s*$/);
+      if (dmMatch) {
+        htmlParts.push("\u0004DMATH" + dmMatch[1] + "\u0004");
+        i++;
+        continue;
+      }
 
       var cbMatch = line.match(/^\u0001CODEBLOCK_(\d+)\u0001$/);
       if (cbMatch) {
@@ -745,6 +1079,7 @@
               lines[i].trim() &&
               !matchListLine(lines[i]) &&
               !/^\u0001CODEBLOCK_/.test(lines[i]) &&
+              !/^\s*\u0004DMATH\d+\u0004\s*$/.test(lines[i]) &&
               !/^\s{0,3}(#{1,6}\s|>\s?|([-*_])(?:\s*\2){2,}\s*$)/.test(lines[i])
             ) {
               if (/^\s{2,}/.test(lines[i])) {
@@ -783,6 +1118,7 @@
         i < lines.length &&
         lines[i].trim() &&
         !/^\u0001CODEBLOCK_/.test(lines[i]) &&
+        !/^\s*\u0004DMATH\d+\u0004\s*$/.test(lines[i]) &&
         !/^\s{0,3}#{1,6}\s+/.test(lines[i]) &&
         !/^\s*>\s?/.test(lines[i]) &&
         !matchListLine(lines[i]) &&
@@ -848,7 +1184,168 @@
       return "\u0002RUBY_" + idx + "\u0002";
     });
 
-    return renderMarkdownBlocks(withPlaceholders.split("\n"), codeBlocks, rubyTokens, !!isStreaming, sourceMap);
+    var mathExtracted = extractMathExpressions(withPlaceholders, !!isStreaming);
+    var html = renderMarkdownBlocks(mathExtracted.text.split("\n"), codeBlocks, rubyTokens, !!isStreaming, sourceMap);
+    return restoreMathPlaceholders(html, mathExtracted.mathTokens);
+  }
+
+  // Incremental cached streaming renderer: freezes completed top-level blocks and list items cleanly
+  function findSafeCommitBoundary(text) {
+    var s = String(text || "").replace(/\r\n?/g, "\n");
+    if (s.length < 220) return 0;
+
+    var inFence = false;
+    var inDisplayDollar = false;
+    var inDisplayBracket = false;
+    var lastCandidate = 0;
+    var prevCandidate = 0;
+    var lineStart = 0;
+    var idx = 0;
+
+    while (idx <= s.length) {
+      var nl = s.indexOf("\n", idx);
+      var endOfLine = nl === -1 ? s.length : nl;
+      var line = s.slice(lineStart, endOfLine);
+
+      if (/^\s*```/.test(line)) {
+        inFence = !inFence;
+      } else if (!inFence) {
+        var countDD = (line.match(/\$\$/g) || []).length;
+        if (countDD % 2 === 1) inDisplayDollar = !inDisplayDollar;
+        if (line.indexOf("\\[") !== -1 && line.indexOf("\\]") === -1) inDisplayBracket = true;
+        if (line.indexOf("\\]") !== -1) inDisplayBracket = false;
+
+        if (!inDisplayDollar && !inDisplayBracket && nl !== -1) {
+          var nextNl = s.indexOf("\n", nl + 1);
+          var nextLine = nextNl === -1 ? s.slice(nl + 1) : s.slice(nl + 1, nextNl);
+          var isBlankBoundary = line.trim() === "";
+          var isNewTopListItem = !isBlankBoundary && /^([-*+]|\d+\.)\s+\S/.test(nextLine) && /^([-*+]|\d+\.)\s+/.test(line.trimStart() === line ? line : "");
+
+          if (isBlankBoundary || isNewTopListItem) {
+            var soFar = s.slice(0, nl + 1);
+            var lastRubyOpen = soFar.lastIndexOf("<ruby>");
+            var lastRubyClose = soFar.lastIndexOf("</ruby>");
+            if (lastRubyOpen === -1 || lastRubyClose > lastRubyOpen) {
+              prevCandidate = lastCandidate;
+              lastCandidate = nl + 1;
+            }
+          }
+        }
+      }
+
+      if (nl === -1) break;
+      lineStart = nl + 1;
+      idx = nl + 1;
+    }
+
+    return prevCandidate;
+  }
+
+  function buildSourcesSignature(options) {
+    var arr = options && Array.isArray(options.sources) ? options.sources : null;
+    if (!arr || !arr.length) return "";
+    return arr.map(function (s) { return (s.id || "") + "|" + (s.url || ""); }).join(";");
+  }
+
+  function scheduleMathHydrationForEl(mdEl, text) {
+    if (!mdEl || !containsMathSyntax(text)) return;
+    if (window.katex && window.katex.renderToString) {
+      hydrateMathElements(mdEl);
+      return;
+    }
+    if (mdEl._ilyKatexWaiting) return;
+    mdEl._ilyKatexWaiting = true;
+    ensureKatexLoaded().then(function () {
+      mdEl._ilyKatexWaiting = false;
+      if (mdEl.isConnected) hydrateMathElements(mdEl);
+    });
+  }
+
+  function renderIncrementalMarkdown(mdEl, fullText, isStreaming, options) {
+    if (!mdEl) return false;
+    var text = String(fullText || "");
+    var sig = buildSourcesSignature(options);
+    var st = mdEl._ilyStreamState;
+
+    if (!isStreaming) {
+      if (st && st.finalRendered && st.lastText === text && st.lastSig === sig) {
+        return false;
+      }
+      // Preserve already-committed DOM & KaTeX equations at end of stream instead of rebuilding the entire message
+      if (st && !st.finalRendered && st.lastSig === sig && st.committedEl && st.tailEl && text.indexOf(st.committedPrefix || "") === 0) {
+        var finalTail = text.slice(st.committedEnd);
+        st.tailEl.innerHTML = finalTail ? renderMarkdownSafe(finalTail, false, options) : "";
+        st.finalRendered = true;
+        st.lastText = text;
+        scheduleMathHydrationForEl(mdEl, text);
+        return true;
+      }
+      mdEl.innerHTML = renderMarkdownSafe(text, false, options);
+      mdEl._ilyStreamState = {
+        finalRendered: true,
+        lastText: text,
+        lastSig: sig,
+        committedEnd: text.length
+      };
+      scheduleMathHydrationForEl(mdEl, text);
+      return true;
+    }
+
+    if (st && !st.finalRendered && st.lastText === text && st.lastSig === sig) {
+      return false;
+    }
+
+    // Initialize committed + tail containers once
+    if (!st || st.finalRendered || st.lastSig !== sig || text.indexOf(st.committedPrefix || "") !== 0) {
+      mdEl.innerHTML = '<div class="md-committed"></div><div class="md-tail"></div>';
+      st = {
+        finalRendered: false,
+        lastText: "",
+        lastSig: sig,
+        committedEnd: 0,
+        committedPrefix: "",
+        committedEl: mdEl.firstElementChild,
+        tailEl: mdEl.lastElementChild
+      };
+      mdEl._ilyStreamState = st;
+    }
+
+    var safeEnd = findSafeCommitBoundary(text);
+    if (safeEnd > st.committedEnd) {
+      var newlyDoneSlice = text.slice(st.committedEnd, safeEnd);
+      if (newlyDoneSlice.trim()) {
+        var noLeadingBlank = st.committedPrefix && !/\n[ \t]*\n$/.test(st.committedPrefix);
+        var fragWrap = document.createElement("div");
+        fragWrap.innerHTML = renderMarkdownSafe(newlyDoneSlice, false, options);
+
+        // Merge consecutive committed list items cleanly into the preceding committed <ol>/<ul>
+        if (noLeadingBlank && fragWrap.firstElementChild && st.committedEl.lastElementChild) {
+          var firstNew = fragWrap.firstElementChild;
+          var prevLast = st.committedEl.lastElementChild;
+          if ((firstNew.tagName === "OL" || firstNew.tagName === "UL") && prevLast.tagName === firstNew.tagName) {
+            while (firstNew.firstChild) prevLast.appendChild(firstNew.firstChild);
+            fragWrap.removeChild(firstNew);
+          }
+        }
+
+        var frag = document.createDocumentFragment();
+        while (fragWrap.firstChild) {
+          frag.appendChild(fragWrap.firstChild);
+        }
+        if (frag.childNodes.length) st.committedEl.appendChild(frag);
+      }
+      st.committedEnd = safeEnd;
+      st.committedPrefix = text.slice(0, safeEnd);
+    }
+
+    var tailSlice = text.slice(st.committedEnd);
+    st.tailEl.innerHTML = tailSlice
+      ? renderMarkdownSafe(tailSlice, true, options) + '<span class="stream-cursor" aria-hidden="true"></span>'
+      : '<span class="stream-cursor" aria-hidden="true"></span>';
+
+    st.lastText = text;
+    scheduleMathHydrationForEl(mdEl, text);
+    return true;
   }
 
   // Adaptive image compression supporting single & multi-image payloads strictly under total budget
@@ -1000,6 +1497,15 @@
     return clean;
   }
 
+  function normalizeFinishReason(rawReason) {
+    var r = String(rawReason || "").trim().toLowerCase();
+    if (!r) return "";
+    if (r === "max_tokens" || r === "length" || r === "max_output_tokens") return "length";
+    if (r === "stop" || r === "eos" || r === "end_turn") return "stop";
+    if (r === "content_filter" || r === "safety") return "content_filter";
+    return r;
+  }
+
   function extractChunkFields(obj) {
     var answerDelta = "";
     var reasoningDelta = "";
@@ -1008,6 +1514,7 @@
     var model = obj.model || "";
     var usage = obj.usage || null;
     var errorMsg = obj.error || "";
+    var finishReason = "";
 
     if (obj.choices && Array.isArray(obj.choices) && obj.choices[0]) {
       var ch = obj.choices[0];
@@ -1021,6 +1528,16 @@
         if (typeof ch.message.reasoning_content === "string") fullReasoning = ch.message.reasoning_content;
         if (typeof ch.message.reasoning === "string") fullReasoning = ch.message.reasoning;
       }
+      if (ch.finish_reason) {
+        finishReason = normalizeFinishReason(ch.finish_reason);
+      }
+    }
+
+    if (!finishReason && obj.finish_reason) {
+      finishReason = normalizeFinishReason(obj.finish_reason);
+    }
+    if (!finishReason && obj.done === true) {
+      finishReason = "stop";
     }
 
     if (typeof obj.delta === "string") answerDelta += obj.delta;
@@ -1038,6 +1555,7 @@
       reasoningDelta: reasoningDelta,
       fullAnswer: fullAnswer,
       fullReasoning: fullReasoning,
+      finishReason: finishReason,
       model: model,
       usage: usage,
       errorMsg: errorMsg
@@ -1055,23 +1573,117 @@
     return next;
   }
 
+  function mergeContinuationText(baseText, continuationText) {
+    var existing = String(baseText || "");
+    var cont = String(continuationText || "");
+    if (!existing) return cont;
+    if (!cont) return existing;
+
+    // Strip any overlapping repeated suffix up to 140 chars from continuation start
+    var maxCheck = Math.min(140, existing.length, cont.length);
+    var overlap = 0;
+    for (var len = maxCheck; len >= 6; len--) {
+      if (existing.slice(existing.length - len) === cont.slice(0, len)) {
+        overlap = len;
+        break;
+      }
+    }
+    var trimmedCont = cont.slice(overlap);
+    if (!trimmedCont) return existing;
+    return existing + trimmedCont;
+  }
+
   async function executeChatRequest(options) {
     var payload = options.payload;
     var assistantMsg = options.assistantMsg;
-    var signal = options.signal;
+    var parentSignal = options.signal;
     var onNetworkSent = options.onNetworkSent;
     var onProgress = options.onProgress;
+    var appendContinuation = !!options.appendContinuation;
+    var baseContent = appendContinuation ? String(assistantMsg.content || "") : "";
+    var baseReasoning = appendContinuation ? String(assistantMsg.reasoning || "") : "";
+    var contContentBuf = "";
+    var contReasoningBuf = "";
 
-    var response = await fetch(API_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      signal: signal
-    });
+    var connectTimeoutMs = Number(options.connectTimeoutMs || CONNECT_TIMEOUT_MS);
+    var idleTimeoutMs = Number(options.idleTimeoutMs || STREAM_IDLE_TIMEOUT_MS);
+    var reqCtrl = new AbortController();
+    var activeReader = null;
+    var abortedByUser = false;
+    var timeoutKind = "";
+    var connectTimer = null;
+    var idleTimer = null;
+
+    var clearTimers = function () {
+      if (connectTimer) { clearTimeout(connectTimer); connectTimer = null; }
+      if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
+    };
+
+    var abortActiveStream = function () {
+      try { reqCtrl.abort(); } catch (_) {}
+      if (activeReader) {
+        try { activeReader.cancel().catch(function () {}); } catch (_) {}
+      }
+    };
+
+    var onParentAbort = function () {
+      abortedByUser = true;
+      clearTimers();
+      abortActiveStream();
+    };
+
+    if (parentSignal) {
+      if (parentSignal.aborted) {
+        onParentAbort();
+        var earlyAbort = new Error("Aborted");
+        earlyAbort.name = "AbortError";
+        throw earlyAbort;
+      }
+      parentSignal.addEventListener("abort", onParentAbort, { once: true });
+    }
+
+    var armIdleTimer = function (customMs) {
+      if (idleTimer) clearTimeout(idleTimer);
+      idleTimer = setTimeout(function () {
+        timeoutKind = "idle";
+        abortActiveStream();
+      }, customMs || idleTimeoutMs);
+    };
+
+    connectTimer = setTimeout(function () {
+      timeoutKind = "connect";
+      abortActiveStream();
+    }, connectTimeoutMs);
+
+    var response;
+    try {
+      response = await fetch(API_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: reqCtrl.signal
+      });
+    } catch (fetchErr) {
+      clearTimers();
+      if (parentSignal) parentSignal.removeEventListener("abort", onParentAbort);
+      if (abortedByUser) {
+        var userErr = new Error("Aborted");
+        userErr.name = "AbortError";
+        throw userErr;
+      }
+      if (timeoutKind === "connect") {
+        throw new Error("Koneksi ke server melebihi batas waktu. Silakan coba lagi.");
+      }
+      throw new Error("Koneksi jaringan ke server gagal atau terputus.");
+    } finally {
+      if (connectTimer) { clearTimeout(connectTimer); connectTimer = null; }
+    }
 
     if (onNetworkSent) onNetworkSent();
 
     if (!response.ok) {
+      clearTimers();
+      if (parentSignal) parentSignal.removeEventListener("abort", onParentAbort);
       var errText = "";
       var errJson = null;
       try {
@@ -1103,116 +1715,235 @@
     }
 
     var headerMeta = parseWebSearchHeaders(response);
-    assistantMsg.webSearch = {
-      requestedMode: normalizeSearchMode(payload && payload.search),
-      status: headerMeta.status,
-      sources: headerMeta.sources
-    };
-    if (headerMeta.status && onProgress) onProgress();
+    if (!appendContinuation || headerMeta.status) {
+      assistantMsg.webSearch = {
+        requestedMode: normalizeSearchMode(payload && payload.search),
+        status: headerMeta.status || (assistantMsg.webSearch && assistantMsg.webSearch.status) || "",
+        sources: headerMeta.sources.length ? headerMeta.sources : ((assistantMsg.webSearch && assistantMsg.webSearch.sources) || [])
+      };
+      if (headerMeta.status && onProgress) onProgress();
+    }
 
     var ctype = (response.headers.get("content-type") || "").toLowerCase();
-    if (ctype.indexOf("application/json") !== -1 && ctype.indexOf("text/event-stream") === -1) {
-      var json = await response.json();
-      assistantMsg.content = json.answer || "";
-      assistantMsg.reasoning = json.reasoning || "";
-      assistantMsg.model = json.model || MODEL_ID;
-      assistantMsg.usage = json.usage || null;
-      if (json.webSearch) {
-        assistantMsg.webSearch = mergeWebSearchMeta(assistantMsg.webSearch, json.webSearch);
+    var sawDone = false;
+    var finishReason = "";
+
+    var applyContentUpdate = function (ansDelta, ansFull, rsnDelta, rsnFull) {
+      if (appendContinuation) {
+        contReasoningBuf = applyMergedText(contReasoningBuf, rsnDelta, rsnFull);
+        contContentBuf = applyMergedText(contContentBuf, ansDelta, ansFull);
+        assistantMsg.reasoning = mergeContinuationText(baseReasoning, contReasoningBuf);
+        assistantMsg.content = mergeContinuationText(baseContent, contContentBuf);
+      } else {
+        assistantMsg.reasoning = applyMergedText(assistantMsg.reasoning || "", rsnDelta, rsnFull);
+        assistantMsg.content = applyMergedText(assistantMsg.content || "", ansDelta, ansFull);
       }
-      if (onProgress) onProgress();
-    } else if (response.body && response.body.getReader) {
-      var reader = response.body.getReader();
-      var decoder = new TextDecoder("utf-8");
-      var buffer = "";
-      var currentEvent = "";
-      var dataLines = [];
+    };
 
-      var flushSseEvent = function () {
-        if (!dataLines.length) {
-          currentEvent = "";
-          return;
+    try {
+      if (ctype.indexOf("application/json") !== -1 && ctype.indexOf("text/event-stream") === -1) {
+        armIdleTimer(idleTimeoutMs);
+        var json = await response.json();
+        clearTimers();
+        applyContentUpdate("", json.answer || "", "", json.reasoning || "");
+        assistantMsg.model = json.model || MODEL_ID;
+        assistantMsg.usage = json.usage || null;
+        if (json.finish_reason || (json.choices && json.choices[0] && json.choices[0].finish_reason)) {
+          finishReason = normalizeFinishReason(json.finish_reason || json.choices[0].finish_reason);
+        } else {
+          finishReason = "stop";
         }
-        var payloadStr = dataLines.join("\n").trim();
-        dataLines = [];
-        var evtName = currentEvent;
-        currentEvent = "";
+        sawDone = true;
+        if (json.webSearch) {
+          assistantMsg.webSearch = mergeWebSearchMeta(assistantMsg.webSearch, json.webSearch);
+        }
+        if (onProgress) onProgress();
+      } else if (response.body && response.body.getReader) {
+        var reader = response.body.getReader();
+        activeReader = reader;
+        var decoder = new TextDecoder("utf-8");
+        var buffer = "";
+        var currentEvent = "";
+        var dataLines = [];
+        var stopReading = false;
 
-        if (!payloadStr || payloadStr === "[DONE]") return;
+        var flushSseEvent = function () {
+          if (!dataLines.length) {
+            currentEvent = "";
+            return;
+          }
+          var payloadStr = dataLines.join("\n").trim();
+          dataLines = [];
+          var evtName = currentEvent;
+          currentEvent = "";
 
-        var parsed = null;
+          if (!payloadStr) return;
+          if (payloadStr === "[DONE]") {
+            sawDone = true;
+            stopReading = true;
+            return;
+          }
+
+          var parsed = null;
+          try {
+            parsed = JSON.parse(payloadStr);
+          } catch (_) {
+            // Never leak malformed JSON or partial SSE metadata into visible text
+            return;
+          }
+
+          var extracted = extractChunkFields(parsed);
+          if (extracted.errorMsg) {
+            throw new Error(typeof extracted.errorMsg === "string" ? extracted.errorMsg : (extracted.errorMsg.message || "Provider mengembalikan error streaming."));
+          }
+          if (evtName === "reasoning" && typeof parsed.delta === "string") {
+            applyContentUpdate("", "", parsed.delta, "");
+          } else {
+            applyContentUpdate(
+              extracted.answerDelta,
+              extracted.fullAnswer,
+              extracted.reasoningDelta,
+              extracted.fullReasoning
+            );
+          }
+          if (extracted.finishReason) {
+            finishReason = extracted.finishReason;
+            // Shorten wait after valid completion signal so idle sockets never stall UI
+            armIdleTimer(FINISH_GRACE_MS);
+          }
+          if (extracted.model) assistantMsg.model = extracted.model;
+          if (extracted.usage) assistantMsg.usage = extracted.usage;
+          if (onProgress) onProgress();
+        };
+
+        var processBufferLines = function (isFinalFlush) {
+          var pos = 0;
+          while (pos < buffer.length) {
+            var nlIdx = buffer.indexOf("\n", pos);
+            if (nlIdx === -1) {
+              if (!isFinalFlush) break;
+              nlIdx = buffer.length;
+            }
+            var rawLine = buffer.slice(pos, nlIdx).replace(/\r$/, "");
+            pos = nlIdx + 1;
+
+            if (rawLine === "") {
+              flushSseEvent();
+              if (stopReading) break;
+            } else if (rawLine.charAt(0) === ":") {
+              // SSE keepalive/comment line; timer already reset
+            } else if (rawLine.indexOf("event:") === 0) {
+              currentEvent = rawLine.slice(6).trim();
+            } else if (rawLine.indexOf("data:") === 0) {
+              dataLines.push(rawLine.slice(5).trimStart());
+            }
+          }
+          buffer = pos < buffer.length ? buffer.slice(pos) : "";
+        };
+
+        armIdleTimer(idleTimeoutMs);
         try {
-          parsed = JSON.parse(payloadStr);
+          while (!stopReading) {
+            var step = await reader.read();
+            if (step.done) break;
+            armIdleTimer(finishReason ? FINISH_GRACE_MS : idleTimeoutMs);
+            buffer += decoder.decode(step.value, { stream: true });
+            processBufferLines(false);
+          }
+          if (stopReading) {
+            try { reader.cancel().catch(function () {}); } catch (_) {}
+          }
+          buffer += decoder.decode();
+          if (buffer && !stopReading && !abortedByUser && !timeoutKind) {
+            processBufferLines(true);
+          }
+          if (!stopReading && !abortedByUser && !timeoutKind) flushSseEvent();
+        } finally {
+          activeReader = null;
+          try { reader.releaseLock(); } catch (_) {}
+        }
+        if (abortedByUser) {
+          var abortedErr = new Error("Aborted");
+          abortedErr.name = "AbortError";
+          throw abortedErr;
+        }
+        if (timeoutKind === "idle") {
+          var idleErr = new Error("Aliran jawaban melebihi batas waktu tanpa aktivitas baru.");
+          idleErr.name = "TimeoutError";
+          throw idleErr;
+        }
+      } else {
+        armIdleTimer(idleTimeoutMs);
+        var fallbackRaw = await response.text();
+        clearTimers();
+        try {
+          var fbJson = JSON.parse(fallbackRaw);
+          applyContentUpdate("", fbJson.answer || "", "", fbJson.reasoning || "");
+          assistantMsg.model = fbJson.model || MODEL_ID;
+          assistantMsg.usage = fbJson.usage || null;
+          finishReason = normalizeFinishReason(fbJson.finish_reason) || "stop";
+          if (fbJson.webSearch) {
+            assistantMsg.webSearch = mergeWebSearchMeta(assistantMsg.webSearch, fbJson.webSearch);
+          }
         } catch (_) {
-          assistantMsg.content += payloadStr;
+          applyContentUpdate("", fallbackRaw, "", "");
+          finishReason = "stop";
+        }
+        sawDone = true;
+        if (onProgress) onProgress();
+      }
+    } catch (streamErr) {
+      clearTimers();
+      var hasPartial = Boolean((assistantMsg.content || "").trim() || (assistantMsg.reasoning || "").trim());
+      if (abortedByUser) {
+        assistantMsg.aborted = true;
+        assistantMsg.finishReason = "user";
+        assistantMsg.isIncomplete = hasPartial;
+        var cancelErr = new Error("Aborted");
+        cancelErr.name = "AbortError";
+        throw cancelErr;
+      }
+      if (timeoutKind === "idle") {
+        assistantMsg.finishReason = "timeout";
+        assistantMsg.isIncomplete = true;
+        assistantMsg.incompleteNote = "Aliran jawaban melebihi batas waktu tanpa aktivitas baru.";
+        if (hasPartial) {
           if (onProgress) onProgress();
           return;
         }
-
-        var extracted = extractChunkFields(parsed);
-        if (extracted.errorMsg) {
-          throw new Error(extracted.errorMsg);
-        }
-        if (evtName === "reasoning" && typeof parsed.delta === "string") {
-          assistantMsg.reasoning = applyMergedText(assistantMsg.reasoning || "", parsed.delta, "");
-        } else {
-          assistantMsg.reasoning = applyMergedText(
-            assistantMsg.reasoning || "",
-            extracted.reasoningDelta,
-            extracted.fullReasoning
-          );
-          assistantMsg.content = applyMergedText(
-            assistantMsg.content || "",
-            extracted.answerDelta,
-            extracted.fullAnswer
-          );
-        }
-        if (extracted.model) assistantMsg.model = extracted.model;
-        if (extracted.usage) assistantMsg.usage = extracted.usage;
+        throw new Error("Koneksi streaming terhenti terlalu lama. Silakan kirim ulang.");
+      }
+      if (hasPartial) {
+        assistantMsg.finishReason = "network";
+        assistantMsg.isIncomplete = true;
+        assistantMsg.incompleteNote = (streamErr && streamErr.message) ? streamErr.message : "Koneksi terputus saat menerima jawaban.";
         if (onProgress) onProgress();
-      };
-
-      while (true) {
-        var step = await reader.read();
-        if (step.done) break;
-        buffer += decoder.decode(step.value, { stream: true });
-        var lines = buffer.split("\n");
-        buffer = lines.pop();
-
-        for (var k = 0; k < lines.length; k++) {
-          var ln = lines[k].replace(/\r$/, "");
-          if (ln === "") {
-            flushSseEvent();
-          } else if (ln.indexOf("event:") === 0) {
-            currentEvent = ln.slice(6).trim();
-          } else if (ln.indexOf("data:") === 0) {
-            dataLines.push(ln.slice(5).trimStart());
-          }
-        }
+        return;
       }
-      buffer += decoder.decode();
-      if (buffer.trim()) {
-        buffer.split("\n").forEach(function (tail) {
-          var tl = tail.replace(/\r$/, "");
-          if (tl.indexOf("data:") === 0) dataLines.push(tl.slice(5).trimStart());
-        });
-      }
-      flushSseEvent();
+      throw streamErr;
+    } finally {
+      clearTimers();
+      if (parentSignal) parentSignal.removeEventListener("abort", onParentAbort);
+    }
+
+    // Classify terminal completion status honestly
+    var finalReason = finishReason || (sawDone ? "stop" : "");
+    var isSseLike = ctype.indexOf("text/event-stream") !== -1 || (!ctype && Boolean(response.body));
+    if (!finalReason && isSseLike) {
+      finalReason = "stream_incomplete";
+    }
+    assistantMsg.finishReason = finalReason || "stop";
+    if (finalReason === "length" || finalReason === "stream_incomplete") {
+      assistantMsg.isIncomplete = Boolean((assistantMsg.content || "").trim());
+      assistantMsg.incompleteNote = finalReason === "length"
+        ? "Batas panjang respons model tercapai."
+        : "Aliran jawaban berakhir sebelum sinyal selesai diterima.";
+    } else if (finalReason === "content_filter") {
+      assistantMsg.isIncomplete = Boolean((assistantMsg.content || "").trim());
+      assistantMsg.incompleteNote = "Sebagian jawaban dibatasi oleh filter keamanan.";
     } else {
-      var fallbackRaw = await response.text();
-      try {
-        var fbJson = JSON.parse(fallbackRaw);
-        assistantMsg.content = fbJson.answer || "";
-        assistantMsg.reasoning = fbJson.reasoning || "";
-        assistantMsg.model = fbJson.model || MODEL_ID;
-        assistantMsg.usage = fbJson.usage || null;
-        if (fbJson.webSearch) {
-          assistantMsg.webSearch = mergeWebSearchMeta(assistantMsg.webSearch, fbJson.webSearch);
-        }
-      } catch (_) {
-        assistantMsg.content = fallbackRaw;
-      }
-      if (onProgress) onProgress();
+      assistantMsg.isIncomplete = false;
+      assistantMsg.incompleteNote = "";
     }
 
     if (!assistantMsg.content && !assistantMsg.isError) {
@@ -1285,7 +2016,12 @@
     mergeWebSearchMeta: mergeWebSearchMeta,
     getWebStatusInfo: getWebStatusInfo,
     buildWebSearchHtml: buildWebSearchHtml,
+    containsMathSyntax: containsMathSyntax,
+    ensureKatexLoaded: ensureKatexLoaded,
+    hydrateMathElements: hydrateMathElements,
     renderMarkdownSafe: renderMarkdownSafe,
+    renderIncrementalMarkdown: renderIncrementalMarkdown,
+    mergeContinuationText: mergeContinuationText,
     compressImageFile: compressImageFile,
     fitImagesUnderTotalBudget: fitImagesUnderTotalBudget,
     buildBoundedHistory: buildBoundedHistory,

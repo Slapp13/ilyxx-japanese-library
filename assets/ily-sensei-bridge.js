@@ -188,7 +188,9 @@
       "  background: var(--sp-bg); color: var(--sp-ink); font-size: 0.8rem; font-weight: 600; cursor: pointer;",
       "}",
       ".sp-starter-btn:hover { border-color: var(--sp-mori); background: var(--sp-subtle); }",
-      ".sp-turn { display: flex; flex-direction: column; gap: 5px; }",
+      ".sp-turn { display: flex; flex-direction: column; gap: 5px; contain: layout style; }",
+      ".sp-turn:not(:last-child) { content-visibility: auto; contain-intrinsic-size: auto 160px; }",
+      "#sensei-popup-modal .md-committed > *, #sensei-popup-modal .md-tail, #sensei-popup-modal .math-block-wrap { contain: layout style; }",
       ".sp-turn-user { align-items: flex-end; }",
       ".sp-turn-assistant { align-items: flex-start; }",
       ".sp-user-bubble {",
@@ -243,6 +245,14 @@
       "#sensei-popup-modal .md-body th { background: var(--sp-subtle); font-weight: 700; white-space: nowrap; }",
       "#sensei-popup-modal .md-body a { color: var(--sp-mori); text-decoration: underline; }",
       "#sensei-popup-modal .md-body img.md-inline-img { display: block; max-width: min(210px, 100%); max-height: 210px; border-radius: 10px; border: 1px solid var(--sp-border); margin: 6px 0; object-fit: cover; }",
+      "#sensei-popup-modal .md-body .math-block-wrap { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 8px 0; padding: 4px 2px; }",
+      "#sensei-popup-modal .md-body .math-block-inner { min-width: max-content; text-align: center; }",
+      "#sensei-popup-modal .md-body .math-inline-wrap { display: inline; }",
+      "#sensei-popup-modal .md-body .katex, #sensei-popup-modal .md-body .katex * { letter-spacing: normal !important; word-spacing: normal !important; }",
+      "#sensei-popup-modal .md-body .math-streaming { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.76em; color: var(--sp-ink-muted); background: var(--sp-subtle); border: 1px dashed var(--sp-border-strong); border-radius: 4px; padding: 1px 5px; }",
+      ".sp-incomplete-note { margin-top: 8px; padding: 6px 9px; border-radius: 5px; border: 1px solid rgba(245,158,11,0.45); background: rgba(245,158,11,0.14); color: #B45309; font-size: 0.72rem; font-weight: 600; }",
+      "[data-theme='dark'] .sp-incomplete-note { color: #FBBF24; }",
+      ".sp-btn-sm.is-continue { border-color: rgba(21,128,61,0.42); background: var(--sp-mori-soft); color: var(--sp-mori-soft-ink); }",
       "#sensei-popup-modal .ws-cite-group { display: inline-flex; align-items: baseline; gap: 2px; margin: 0 2px; }",
       "#sensei-popup-modal .md-body a.ws-cite { display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 0.68em; font-weight: 700; line-height: 1.1; padding: 2px 5px; margin: 0 2px; border-radius: 4px; vertical-align: 0.14em; text-decoration: none; background: var(--sp-mori-soft); color: var(--sp-mori-soft-ink); border: 1px solid rgba(21,128,61,0.28); letter-spacing: 0; }",
       "#sensei-popup-modal .ws-cite-group a.ws-cite { margin: 0; }",
@@ -431,7 +441,7 @@
           return;
         }
         var sc = document.createElement("script");
-        sc.src = SCRIPT_DIR + "ily-sensei-media.js?v=20261209f";
+        sc.src = SCRIPT_DIR + "ily-sensei-media.js?v=20261209g";
         sc.async = true;
         sc.onload = function () { resolve(window.IlySenseiMedia || null); };
         sc.onerror = function () { resolve(null); };
@@ -534,8 +544,13 @@
       thinkingMode: false,
       searchMode: Core.normalizeSearchMode((Core.safeParseJson(Core.safeGet(LS_UI_PREFS, ""), {}) || {}).searchMode),
       isSending: false,
+      streamingChatId: null,
       streamingMsgId: null,
       abortController: null,
+      streamFlushTimer: null,
+      streamRaf: null,
+      userScrolledUp: false,
+      ensoState: "idle",
       tsLoaded: false,
       tsWidgetId: null,
       tsToken: ""
@@ -567,7 +582,10 @@
     var tsReload = modal.querySelector("#sp-ts-reload");
 
     function setPopupEnso(st) {
-      modal.setAttribute("data-sp-enso", st || "idle");
+      var next = st || "idle";
+      if (state.ensoState === next) return;
+      state.ensoState = next;
+      modal.setAttribute("data-sp-enso", next);
     }
 
     function showErr(msg) {
@@ -637,6 +655,13 @@
       btnSend.hidden = state.isSending;
       btnStop.hidden = !state.isSending;
       if (boxEl) boxEl.classList.toggle("is-generating", state.isSending);
+      if (msgsEl) {
+        msgsEl.querySelectorAll(".sp-actions .sp-btn-sm").forEach(function (b) {
+          if (b.textContent === "Ulangi" || b.textContent === "Lanjutkan jawaban") {
+            b.disabled = state.isSending || !online || !state.tsToken;
+          }
+        });
+      }
     }
 
     function setTsUI(showReload, showBox) {
@@ -962,7 +987,7 @@
           if (isStream && !msg.content) {
             md.innerHTML = '<p><em>Menyusun jawaban…</em><span class="sp-cursor"></span></p>';
           } else {
-            md.innerHTML = Core.renderMarkdownSafe(msg.content || "", isStream, { sources: msgSources }) + (isStream ? '<span class="sp-cursor"></span>' : "");
+            Core.renderIncrementalMarkdown(md, msg.content || "", isStream, { sources: msgSources });
           }
           bodyWrap.appendChild(md);
 
@@ -971,6 +996,13 @@
           var wsHtml = Core.buildWebSearchHtml(msg.webSearch);
           if (wsHtml) wsWrap.innerHTML = wsHtml;
           bodyWrap.appendChild(wsWrap);
+
+          if (!isStream && (msg.isIncomplete || msg.aborted) && !msg.isError) {
+            var incDiv = document.createElement("div");
+            incDiv.className = "sp-incomplete-note";
+            incDiv.textContent = msg.incompleteNote || (msg.aborted ? "Generasi dihentikan sebelum selesai." : "Jawaban belum selesai.");
+            bodyWrap.appendChild(incDiv);
+          }
 
           var act = document.createElement("div");
           act.className = "sp-actions";
@@ -982,12 +1014,22 @@
           cp.addEventListener("click", function () { Core.copyToClipboard(msg.content || "", cp, "Tersalin"); });
           act.appendChild(cp);
 
+          if (!state.isSending && (msg.isIncomplete || msg.aborted) && !msg.isError && msg.content) {
+            var contBtn = document.createElement("button");
+            contBtn.type = "button";
+            contBtn.className = "sp-btn-sm is-continue";
+            contBtn.textContent = "Lanjutkan jawaban";
+            contBtn.disabled = state.isSending || navigator.onLine === false || !state.tsToken;
+            contBtn.addEventListener("click", function () { continuePopup(idx); });
+            act.appendChild(contBtn);
+          }
+
           if (!state.isSending && idx === chat.messages.length - 1) {
             var rg = document.createElement("button");
             rg.type = "button";
             rg.className = "sp-btn-sm";
             rg.textContent = "Ulangi";
-            rg.disabled = !state.tsToken;
+            rg.disabled = state.isSending || navigator.onLine === false || !state.tsToken;
             rg.addEventListener("click", function () { regeneratePopup(idx); });
             act.appendChild(rg);
           }
@@ -1004,6 +1046,8 @@
           Media.getThumbMap(missingIds).then(function (map) {
             Object.keys(map).forEach(function (id) {
               state.idbThumbCache[id] = map[id];
+              var keys = Object.keys(state.idbThumbCache);
+              if (keys.length > 50) delete state.idbThumbCache[keys[0]];
               var el = msgsEl.querySelector('img[data-sp-media-id="' + id + '"]');
               if (el && map[id]) el.src = map[id];
             });
@@ -1012,14 +1056,15 @@
       }
     }
 
-    function updatePopupStreamingDom(assistantMsg) {
+    function updatePopupStreamingDom(chatId, assistantMsg) {
+      if (state.activeChatId !== chatId) return;
       var turn = msgsEl.querySelector('.sp-turn-assistant[data-msg-id="' + assistantMsg.id + '"]');
       if (!turn) {
         renderPopupMessages();
         msgsEl.scrollTop = msgsEl.scrollHeight;
         return;
       }
-      var stick = (msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight) < 90;
+      var stick = !state.userScrolledUp && (msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight) < 90;
       var bodyWrap = turn.querySelector(".sp-assistant-body");
       var md = turn.querySelector(".md-body");
       if (assistantMsg.reasoning && assistantMsg.reasoning.trim() && bodyWrap) {
@@ -1032,13 +1077,22 @@
           bodyWrap.insertBefore(det, md);
         }
         det.querySelector("summary").innerHTML = "<span>Penalaran</span><span>" + assistantMsg.reasoning.length + " kar</span>";
-        det.querySelector(".reasoning-body").textContent = assistantMsg.reasoning;
+        var rbEl = det.querySelector(".reasoning-body");
+        if (rbEl && rbEl.textContent !== assistantMsg.reasoning) rbEl.textContent = assistantMsg.reasoning;
       }
       var msgSources = (assistantMsg.webSearch && Array.isArray(assistantMsg.webSearch.sources)) ? assistantMsg.webSearch.sources : null;
+      var mutated = false;
       if (md) {
-        md.innerHTML = assistantMsg.content
-          ? Core.renderMarkdownSafe(assistantMsg.content, true, { sources: msgSources }) + '<span class="sp-cursor"></span>'
-          : '<p><em>Menyusun jawaban…</em><span class="sp-cursor"></span></p>';
+        if (!assistantMsg.content) {
+          if (!md.dataset.spPlaceholder) {
+            md.dataset.spPlaceholder = "1";
+            md.innerHTML = '<p><em>Menyusun jawaban…</em><span class="sp-cursor"></span></p>';
+            mutated = true;
+          }
+        } else {
+          if (md.dataset.spPlaceholder) delete md.dataset.spPlaceholder;
+          mutated = Core.renderIncrementalMarkdown(md, assistantMsg.content, true, { sources: msgSources });
+        }
       }
       if (bodyWrap) {
         var wsWrap = bodyWrap.querySelector(".ws-container");
@@ -1049,11 +1103,18 @@
           if (wsWrap.dataset.wsSig !== sig) {
             wsWrap.dataset.wsSig = sig;
             wsWrap.innerHTML = Core.buildWebSearchHtml(assistantMsg.webSearch);
+            mutated = true;
           }
         }
       }
-      if (stick) msgsEl.scrollTop = msgsEl.scrollHeight;
+      if (mutated && stick) msgsEl.scrollTop = msgsEl.scrollHeight;
     }
+
+    msgsEl.addEventListener("scroll", function () {
+      if (state.isSending && state.activeChatId === state.streamingChatId) {
+        state.userScrolledUp = (msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight) >= 90;
+      }
+    }, { passive: true });
 
     msgsEl.addEventListener("error", function (ev) {
       var img = ev.target;
@@ -1070,58 +1131,97 @@
       if (code) Core.copyToClipboard(code.textContent || "", btn, "Disalin");
     });
 
-    async function runPopupRequest(chat, assistantMsg, payload) {
+    async function runPopupRequest(chat, assistantMsg, payload, reqOpts) {
       if (state.isSending) return;
       state.isSending = true;
+      state.streamingChatId = chat.id;
       state.streamingMsgId = assistantMsg.id;
+      state.userScrolledUp = false;
       state.abortController = new AbortController();
+      showErr("");
       setPopupEnso(state.thinkingMode ? "thinking" : "waiting");
       updateSendBtn();
       renderPopupMessages();
       msgsEl.scrollTop = msgsEl.scrollHeight;
 
-      var queued = false;
-      var tick = function () {
-        if (queued) return;
-        queued = true;
-        requestAnimationFrame(function () {
-          queued = false;
+      var clearTimers = function () {
+        if (state.streamFlushTimer) { clearTimeout(state.streamFlushTimer); state.streamFlushTimer = null; }
+        if (state.streamRaf) { cancelAnimationFrame(state.streamRaf); state.streamRaf = null; }
+      };
+
+      var lastPaintTs = 0;
+      var flushTick = function () {
+        state.streamFlushTimer = null;
+        if (!state.isSending || state.streamingMsgId !== assistantMsg.id) return;
+        state.streamRaf = requestAnimationFrame(function () {
+          state.streamRaf = null;
           if (!state.isSending || state.streamingMsgId !== assistantMsg.id) return;
+          lastPaintTs = performance.now();
           if (assistantMsg.content) setPopupEnso("responding");
-          updatePopupStreamingDom(assistantMsg);
+          updatePopupStreamingDom(chat.id, assistantMsg);
         });
+      };
+
+      var tick = function () {
+        if (!state.isSending || state.streamingMsgId !== assistantMsg.id) return;
+        if (state.streamFlushTimer || state.streamRaf) return;
+        var elapsed = performance.now() - lastPaintTs;
+        var waitMs = elapsed >= 85 ? 0 : (85 - elapsed);
+        state.streamFlushTimer = setTimeout(flushTick, waitMs);
       };
 
       try {
         await Core.executeChatRequest({
           payload: payload,
           assistantMsg: assistantMsg,
+          appendContinuation: Boolean(reqOpts && reqOpts.appendContinuation),
           signal: state.abortController.signal,
           onNetworkSent: resetTurnstilePopup,
           onProgress: tick
         });
         setPopupEnso("idle");
+        if (assistantMsg.isIncomplete && assistantMsg.incompleteNote) {
+          showErr(assistantMsg.incompleteNote);
+        }
       } catch (err) {
         resetTurnstilePopup();
         if (err && err.name === "AbortError") {
           assistantMsg.aborted = true;
-          if (!assistantMsg.content) assistantMsg.content = "_Dihentikan._";
+          assistantMsg.finishReason = "user";
+          if (assistantMsg.content && assistantMsg.content.trim()) {
+            assistantMsg.isIncomplete = true;
+            assistantMsg.incompleteNote = "Generasi dihentikan sebelum selesai.";
+          } else {
+            assistantMsg.content = "_Dihentikan._";
+            assistantMsg.isIncomplete = false;
+          }
           setPopupEnso("idle");
         } else {
-          assistantMsg.isError = true;
-          assistantMsg.content = (err && err.message) || "Terjadi gangguan jaringan.";
-          showErr(assistantMsg.content);
-          setPopupEnso("error");
+          var errMsg = (err && err.message) || "Terjadi gangguan jaringan.";
+          if (assistantMsg.content && assistantMsg.content.trim()) {
+            assistantMsg.isIncomplete = true;
+            assistantMsg.finishReason = assistantMsg.finishReason || "network";
+            assistantMsg.incompleteNote = errMsg;
+            showErr(errMsg);
+            setPopupEnso("idle");
+          } else {
+            assistantMsg.isError = true;
+            assistantMsg.content = errMsg;
+            showErr(errMsg);
+            setPopupEnso("error");
+          }
         }
       } finally {
+        clearTimers();
         state.isSending = false;
+        state.streamingChatId = null;
         state.streamingMsgId = null;
         state.abortController = null;
         chat.updatedAt = Date.now();
         savePopupChats();
         renderPopupMessages();
         updateSendBtn();
-        msgsEl.scrollTop = msgsEl.scrollHeight;
+        if (!state.userScrolledUp) msgsEl.scrollTop = msgsEl.scrollHeight;
       }
     }
 
@@ -1206,6 +1306,41 @@
       runPopupRequest(chat, aMsg, payload);
     }
 
+    async function continuePopup(idx) {
+      if (state.isSending || !state.tsToken) return;
+      var chat = activeChat();
+      var uMsg = chat && chat.messages[idx - 1];
+      var aMsg = chat && chat.messages[idx];
+      if (!uMsg || uMsg.role !== "user" || !aMsg || aMsg.role !== "assistant") return;
+      if (!aMsg.content || !aMsg.content.trim()) return;
+      var tok = state.tsToken;
+      state.tsToken = "";
+      updateSendBtn();
+
+      var hist = Core.buildBoundedHistory(chat.messages.slice(0, idx - 1));
+      hist.push({ role: "user", content: Core.clampText(uMsg.content || "", 1500) });
+      hist.push({ role: "assistant", content: String(aMsg.content || "").slice(-2400) });
+
+      aMsg.aborted = false;
+      aMsg.isIncomplete = false;
+      aMsg.incompleteNote = "";
+      aMsg.finishReason = "";
+      showErr("");
+
+      var payload = {
+        question: "Lanjutkan jawaban sebelumnya tepat dari kata atau baris terakhir tanpa mengulang bagian yang sudah ditulis.",
+        context: Core.clampText(uMsg.rawContext || "", Core.MAX_CONTEXT_CHARS),
+        history: hist,
+        thinking: state.thinkingMode,
+        search: "off",
+        stream: true,
+        token: tok
+      };
+
+      savePopupChats();
+      runPopupRequest(chat, aMsg, payload, { appendContinuation: true });
+    }
+
     async function regeneratePopup(idx) {
       if (state.isSending || !state.tsToken) return;
       var chat = activeChat();
@@ -1261,7 +1396,50 @@
       runPopupRequest(chat, aMsg, payload);
     }
 
+    async function continuePopup(idx) {
+      if (state.isSending || !state.tsToken) return;
+      var chat = activeChat();
+      var uMsg = chat && chat.messages[idx - 1];
+      var aMsg = chat && chat.messages[idx];
+      if (!uMsg || uMsg.role !== "user" || !aMsg || aMsg.role !== "assistant") return;
+      if (!aMsg.content || !aMsg.content.trim()) return;
+      var tok = state.tsToken;
+      state.tsToken = "";
+      updateSendBtn();
+
+      var hist = Core.buildBoundedHistory(chat.messages.slice(0, idx - 1));
+      hist.push({ role: "user", content: Core.clampText(uMsg.content || "", 1500) });
+      hist.push({ role: "assistant", content: String(aMsg.content || "").slice(-2400) });
+
+      aMsg.aborted = false;
+      aMsg.isIncomplete = false;
+      aMsg.incompleteNote = "";
+      aMsg.finishReason = "";
+      showErr("");
+
+      var payload = {
+        question: "Lanjutkan jawaban sebelumnya tepat dari kata atau baris terakhir tanpa mengulang bagian yang sudah ditulis.",
+        context: Core.clampText(uMsg.rawContext || "", Core.MAX_CONTEXT_CHARS),
+        history: hist,
+        thinking: state.thinkingMode,
+        search: "off",
+        stream: true,
+        token: tok
+      };
+
+      savePopupChats();
+      runPopupRequest(chat, aMsg, payload, { appendContinuation: true });
+    }
+
+    var lastSpVal = "";
     function autoSizeInput() {
+      var val = inputEl.value || "";
+      if (val === lastSpVal) return;
+      lastSpVal = val;
+      if (!val || (val.indexOf("\n") === -1 && val.length < 36)) {
+        inputEl.style.height = "36px";
+        return;
+      }
       inputEl.style.height = "auto";
       inputEl.style.height = Math.min(120, Math.max(36, inputEl.scrollHeight)) + "px";
     }
@@ -1275,6 +1453,17 @@
     });
     btnSend.addEventListener("click", sendPopup);
     btnStop.addEventListener("click", function () { if (state.abortController) state.abortController.abort(); });
+
+    window.addEventListener("pagehide", function () {
+      var wasSending = state.isSending;
+      if (state.streamFlushTimer) { clearTimeout(state.streamFlushTimer); state.streamFlushTimer = null; }
+      if (state.streamRaf) { cancelAnimationFrame(state.streamRaf); state.streamRaf = null; }
+      if (state.abortController) {
+        try { state.abortController.abort(); } catch (_) {}
+        state.abortController = null;
+      }
+      if (wasSending) savePopupChats();
+    });
 
     btnInstant.addEventListener("click", function () {
       state.thinkingMode = false;
