@@ -716,7 +716,7 @@
     }
 
     function cancelPopupVerification() {
-      if (state.isVerifying && !state.isSending) tsGate.cancel();
+      if (state.isVerifying) tsGate.cancel();
     }
 
 
@@ -1114,6 +1114,34 @@
       };
 
       try {
+        // The message is already visible. Verify only before the network request.
+        if (reqOpts && reqOpts.verifyBeforeSend) {
+          var verifySignal = state.abortController.signal;
+          var cancelGate = function () { tsGate.cancel(); };
+          state.isVerifying = true;
+          verifySignal.addEventListener("abort", cancelGate, { once: true });
+          try {
+            if (verifySignal.aborted) throw new DOMException("Dibatalkan", "AbortError");
+            var themeNow = (document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "dark" : "light";
+            if (state.tsTheme && state.tsTheme !== themeNow) tsGate.invalidateWidget();
+            state.tsTheme = themeNow;
+            payload.token = await tsGate.acquire();
+            if (verifySignal.aborted) throw new DOMException("Dibatalkan", "AbortError");
+            if (!payload.token) throw new Error("Verifikasi keamanan gagal. Tekan Ulangi untuk mencoba lagi.");
+          } catch (err) {
+            if (verifySignal.aborted || (err && err.code === "ts_cancelled")) {
+              throw new DOMException("Dibatalkan", "AbortError");
+            }
+            throw err;
+          } finally {
+            state.isVerifying = false;
+            verifySignal.removeEventListener("abort", cancelGate);
+          }
+        }
+        if (reqOpts && reqOpts.mediaReady) {
+          await reqOpts.mediaReady;
+          if (state.abortController.signal.aborted) throw new DOMException("Dibatalkan", "AbortError");
+        }
         await Core.executeChatRequest({
           payload: payload,
           assistantMsg: assistantMsg,
@@ -1176,9 +1204,7 @@
         return;
       }
       showErr("");
-      // Verification runs only now; the typed text and attachments stay untouched until a token is granted
-      var tok = await acquirePopupToken();
-      if (!tok) return;
+      // Capture the message immediately; the request verifies after it is rendered.
 
       var chat = activeChat();
       var effQ = q || "Tolong analisis dan jelaskan isi lampiran gambar ini.";
@@ -1192,14 +1218,14 @@
         state.idbThumbCache[im.id] = im.thumbUrl || im.dataUrl;
         return { id: im.id, name: im.name, width: im.width, height: im.height };
       });
-      if (pendingImgs.length) {
+      var mediaReady = pendingImgs.length ? Promise.resolve().then(async function () {
         var Media = await ensureMediaLoaded();
         if (Media && Media.putImages) {
-          Media.putImages(pendingImgs.map(function (im) {
+          await Media.putImages(pendingImgs.map(function (im) {
             return { id: im.id, chatId: chat.id, msgId: uMsgId, name: im.name, thumbUrl: im.thumbUrl, viewerDataUrl: im.viewerDataUrl || im.dataUrl, dataUrl: im.dataUrl, width: im.width, height: im.height };
           }));
         }
-      }
+      }).catch(function (err) { console.warn("Ily Sensei: image storage failed", err && err.name); }) : null;
 
       var uMsg = {
         id: uMsgId,
@@ -1230,7 +1256,7 @@
         thinking: state.thinkingMode,
         search: state.searchMode,
         stream: true,
-        token: tok
+        token: ""
       };
       if (dataUrls.length === 1) {
         payload.image = dataUrls[0];
@@ -1244,7 +1270,7 @@
       autoSizeInput();
       renderImgBar();
       savePopupChats();
-      runPopupRequest(chat, aMsg, payload);
+      runPopupRequest(chat, aMsg, payload, { verifyBeforeSend: true, mediaReady: mediaReady });
     }
 
     async function continuePopup(idx) {
@@ -1469,7 +1495,7 @@
     });
 
     function openPopup(opts) {
-      loadPopupChats();
+      if (!state.isSending && !state.isVerifying) loadPopupChats();
       if (opts && opts.contextPayload) {
         var cur = activeChat();
         if (cur && cur.messages.length > 0) {

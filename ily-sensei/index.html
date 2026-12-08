@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://ilyxx.dev/ily-sensei/">
   <meta property="og:title" content="Ily Sensei">
   <meta property="og:description" content="Curiosity has no limits. Belajar, bertanya, berkarya, dan menemukan hal baru.">
-  <meta property="og:image" content="https://ilyxx.dev/assets/images/ily-sensei-og.png?v=20261209g">
-  <meta property="og:image:secure_url" content="https://ilyxx.dev/assets/images/ily-sensei-og.png?v=20261209g">
+  <meta property="og:image" content="https://ilyxx.dev/assets/images/ily-sensei-og.png?v=20261209e">
+  <meta property="og:image:secure_url" content="https://ilyxx.dev/assets/images/ily-sensei-og.png?v=20261209e">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ily Sensei">
   <meta name="twitter:description" content="Curiosity has no limits. Belajar, bertanya, berkarya, dan menemukan hal baru.">
-  <meta name="twitter:image" content="https://ilyxx.dev/assets/images/ily-sensei-og.png?v=20261209g">
+  <meta name="twitter:image" content="https://ilyxx.dev/assets/images/ily-sensei-og.png?v=20261209e">
   <meta name="theme-color" content="#FAF8F5">
   <script>
     (function () {
@@ -3637,8 +3637,8 @@
     </div>
   </div>
 
-  <script src="../assets/ily-sensei-core.js?v=20261209l"></script>
-  <script src="../assets/ily-sensei-media.js?v=20261209l"></script>
+  <script src="../assets/ily-sensei-core.js?v=20261209m"></script>
+  <script src="../assets/ily-sensei-media.js?v=20261209m"></script>
   <script>
     (function () {
       "use strict";
@@ -5300,6 +5300,27 @@
         };
 
         try {
+          // The message is already visible. Verify only before the network request.
+          if (reqOpts && reqOpts.verifyBeforeSend) {
+            var verifySignal = activeAbortController.signal;
+            var cancelGate = function () { turnstileGate.cancel(); };
+            isVerifying = true;
+            verifySignal.addEventListener("abort", cancelGate, { once: true });
+            try {
+              if (verifySignal.aborted) throw new DOMException("Dibatalkan", "AbortError");
+              requestPayload.token = await turnstileGate.acquire();
+              if (verifySignal.aborted) throw new DOMException("Dibatalkan", "AbortError");
+              if (!requestPayload.token) throw new Error("Verifikasi keamanan gagal. Tekan Buat Ulang untuk mencoba lagi.");
+            } catch (err) {
+              if (verifySignal.aborted || (err && err.code === "ts_cancelled")) {
+                throw new DOMException("Dibatalkan", "AbortError");
+              }
+              throw err;
+            } finally {
+              isVerifying = false;
+              verifySignal.removeEventListener("abort", cancelGate);
+            }
+          }
           await Core.executeChatRequest({
             payload: requestPayload,
             assistantMsg: assistantMsg,
@@ -5376,9 +5397,7 @@
         var pendingImages = attachedImages.slice();
         if (!text && !pendingImages.length) return;
 
-        // Verification runs only now; text, images and context stay untouched until a token is granted
-        var tokenToUse = await acquireTurnstileToken();
-        if (!tokenToUse) return;
+        // Capture the message immediately; the request verifies after it is rendered.
 
         var effectiveQuestion = text || ("Tolong analisis dan jelaskan isi " + (pendingImages.length > 1 ? pendingImages.length + " gambar " : "") + "pada lampiran ini.");
         var chat = getActiveChat();
@@ -5446,7 +5465,7 @@
           thinking: thinkingMode,
           search: searchMode,
           stream: true,
-          token: tokenToUse
+          token: ""
         };
         if (dataUrls.length === 1) {
           payload.image = dataUrls[0];
@@ -5463,7 +5482,7 @@
         renderAttachedContext();
         persistChats();
 
-        sendChatRequest(chat, userIndex, assistantMsg, payload, { appendNewPair: true });
+        sendChatRequest(chat, userIndex, assistantMsg, payload, { appendNewPair: true, verifyBeforeSend: true });
       }
 
       async function regenerateAtAssistantIndex(assistantIndex) {
