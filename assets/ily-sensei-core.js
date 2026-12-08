@@ -5,7 +5,8 @@
   var TURNSTILE_SITE_KEY = "0x4AAAAAAGmb3NfnPSSaudfn";
   var TURNSTILE_ACTION = "ai_chat";
   var MODEL_ID = "@cf/google/gemma-4-26b-a4b-it";
-  var MAX_IMAGE_DATA_URL_CHARS = 1320000;
+  var MAX_IMAGES_PER_MESSAGE = 10;
+  var MAX_TOTAL_IMAGE_CHARS = 1320000;
   var MAX_CONTEXT_CHARS = 3800;
   var MAX_HISTORY_MESSAGES = 10;
   var MAX_HISTORY_TOTAL_CHARS = 10500;
@@ -15,22 +16,26 @@
     CHATS: "ily_sensei_chats_v1",
     ACTIVE_CHAT: "ily_sensei_active_chat_v1",
     PENDING_CONTEXT: "ily_sensei_pending_context_v1",
-    UI_PREFS: "ily_sensei_ui_prefs_v1"
+    UI_PREFS: "ily_sensei_ui_prefs_v1",
+    SAVED_VOCAB: "ily_sensei_saved_vocab_v1"
   };
 
+  // Concise system-level Humanizer guidance appended only when mode/context benefits (no extra API call)
+  var HUMANIZER_NOTE = "Gaya tulisan: jawab alami, lugas, langsung ke inti tanpa basa-basi pembuka/penutup klise atau pujian berlebihan. Hindari tanda pisah panjang (--, em dash, en dash) pada kalimat biasa; gunakan koma, titik, titik dua, atau tanda kurung secara wajar. Tetap gunakan pemformatan Markdown bila memperjelas struktur.";
+
   var MODE_CONFIG = {
-    umum: { label: "Umum & JLPT", ctx: "" },
+    umum: { label: "Umum & JLPT", ctx: HUMANIZER_NOTE },
     sakubun: {
       label: "Koreksi Sakubun",
-      ctx: "Mode Tutor: Koreksi Sakubun. Periksa tata bahasa, partikel, kosakata, dan kealamian kalimat Jepang pengguna. Beri: (1) Versi koreksi natural, (2) Poin kesalahan singkat, (3) Variasi tingkat kesopanan bila relevan. Jawab ringkas dalam bahasa Indonesia."
+      ctx: "Mode Koreksi Sakubun: periksa tata bahasa, partikel, kosakata, dan kealamian kalimat Jepang. Beri versi koreksi natural dan poin perbaikan singkat dalam bahasa Indonesia. " + HUMANIZER_NOTE
     },
     kaiwa: {
       label: "Latihan Kaiwa",
-      ctx: "Mode Tutor: Latihan Kaiwa (Percakapan N3). Balas dalam bahasa Jepang alami (sertai bacaan hiragana seperlunya), beri koreksi singkat jika kalimat pengguna kurang alami, lalu ajukan satu pertanyaan lanjutan singkat."
+      ctx: "Mode Latihan Kaiwa (level N3): balas dengan bahasa Jepang alami disertai koreksi singkat bila ada yang kurang natural, lalu ajukan satu pertanyaan lanjutan singkat. " + HUMANIZER_NOTE
     },
     kanji: {
       label: "Kanji & Nuansa",
-      ctx: "Mode Tutor: Bedah Kanji & Nuansa N3. Jelaskan bacaan on'yomi/kun'yomi relevan, komponen/makna inti, perbedaan dengan sinonim, dan contoh kalimat ringkas."
+      ctx: "Mode Kanji & Nuansa N3: jelaskan bacaan relevan, makna inti, pembeda dengan sinonim, dan contoh kalimat ringkas. " + HUMANIZER_NOTE
     }
   };
 
@@ -76,7 +81,7 @@
   function clampText(text, maxChars) {
     var str = String(text || "").trim();
     if (str.length <= maxChars) return str;
-    return str.slice(0, maxChars - 16).trimEnd() + "\n[…dipotong]";
+    return str.slice(0, maxChars - 14).trimEnd() + "\n[...dipotong]";
   }
 
   function sanitizeUrl(url) {
@@ -212,6 +217,14 @@
       if (!safe) return escapeHtml("<" + url + ">");
       var esc = escapeHtml(safe);
       return hold('<a href="' + esc + '" target="_blank" rel="noopener noreferrer">' + esc + "</a>");
+    });
+
+    work = work.replace(/!\[([^\]\n]*)\]\(([^)\n]+)\)/g, function (_, altText, hrefPart) {
+      var hrefToken = hrefPart.trim().split(/\s+/)[0];
+      var safe = sanitizeUrl(hrefToken);
+      var altClean = escapeHtml(String(altText || "Gambar"));
+      if (!safe) return altClean;
+      return hold('<img class="md-inline-img" src="' + escapeHtml(safe) + '" alt="' + altClean + '" loading="lazy">');
     });
 
     work = work.replace(/\[([^\]]+)\]\(([^)\n]+)\)/g, function (_, label, hrefPart) {
@@ -531,78 +544,136 @@
     return renderMarkdownBlocks(withPlaceholders.split("\n"), codeBlocks, rubyTokens, !!isStreaming);
   }
 
-  function compressImageFile(file) {
+  // Adaptive image compression supporting single & multi-image payloads strictly under total budget
+  function encodeCompressedVariant(img, maxDim, quality) {
+    var origW = img.naturalWidth || img.width || 1000;
+    var origH = img.naturalHeight || img.height || 1000;
+    var scale = Math.min(1, maxDim / Math.max(origW, origH));
+    var outW = Math.max(1, Math.round(origW * scale));
+    var outH = Math.max(1, Math.round(origH * scale));
+    var canvas = document.createElement("canvas");
+    canvas.width = outW;
+    canvas.height = outH;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, outW, outH);
+    ctx.drawImage(img, 0, 0, outW, outH);
+    var dataUrl = canvas.toDataURL("image/jpeg", quality);
+    return { dataUrl: dataUrl, width: outW, height: outH };
+  }
+
+  function compressImageFile(file, targetBudgetChars) {
+    var budget = Math.max(90000, Number(targetBudgetChars || MAX_TOTAL_IMAGE_CHARS));
     return new Promise(function (resolve, reject) {
       if (!file || !/^image\//i.test(file.type || "")) {
-        reject(new Error("File harus berupa gambar (PNG, JPG, WebP, dll)."));
+        reject(new Error("File harus berupa gambar (PNG, JPG, WebP, atau GIF)."));
         return;
       }
-      var reader = new FileReader();
-      reader.onerror = function () { reject(new Error("Gagal membaca file gambar.")); };
-      reader.onload = function () {
-        var img = new Image();
-        img.onerror = function () { reject(new Error("Format gambar tidak didukung oleh browser.")); };
-        img.onload = function () {
+      var objUrl = URL.createObjectURL(file);
+      var img = new Image();
+      img.onerror = function () {
+        URL.revokeObjectURL(objUrl);
+        reject(new Error("Format gambar tidak didukung oleh browser."));
+      };
+      img.onload = function () {
+        try {
           var origW = img.naturalWidth || img.width || 1000;
           var origH = img.naturalHeight || img.height || 1000;
-          var maxDims = [1600, 1280, 1024, 800, 640];
-          var qualities = [0.84, 0.72, 0.58, 0.45, 0.34];
-          var chosenDataUrl = "";
-          var outW = origW;
-          var outH = origH;
+          var maxDims = [1600, 1280, 1024, 800, 640, 480];
+          var qualities = [0.85, 0.74, 0.62, 0.5, 0.38];
+          var chosen = null;
 
-          var canvas = document.createElement("canvas");
-          var ctx = canvas.getContext("2d");
+          // Keep a high-resolution local copy (<= 2048px) for interactive lightbox zoom & download
+          var viewerCopy = encodeCompressedVariant(img, 2048, 0.9);
 
           outer:
           for (var d = 0; d < maxDims.length; d++) {
-            var maxSide = maxDims[d];
-            var scale = Math.min(1, maxSide / Math.max(origW, origH));
-            outW = Math.max(1, Math.round(origW * scale));
-            outH = Math.max(1, Math.round(origH * scale));
-            canvas.width = outW;
-            canvas.height = outH;
-            ctx.fillStyle = "#FFFFFF";
-            ctx.fillRect(0, 0, outW, outH);
-            ctx.drawImage(img, 0, 0, outW, outH);
-
             for (var q = 0; q < qualities.length; q++) {
-              var attempt = canvas.toDataURL("image/jpeg", qualities[q]);
-              if (attempt.length <= MAX_IMAGE_DATA_URL_CHARS) {
-                chosenDataUrl = attempt;
+              var attempt = encodeCompressedVariant(img, maxDims[d], qualities[q]);
+              if (attempt.dataUrl.length <= budget) {
+                chosen = attempt;
                 break outer;
               }
             }
           }
 
-          if (!chosenDataUrl || chosenDataUrl.length > MAX_IMAGE_DATA_URL_CHARS) {
-            reject(new Error("Ukuran gambar terlalu besar setelah kompresi (> 1,4 juta karakter). Pilih gambar lain."));
+          if (!chosen || chosen.dataUrl.length > budget) {
+            reject(new Error("Ukuran gambar melebihi batas kompresi yang diizinkan server."));
             return;
           }
 
-          var tScale = Math.min(1, 240 / Math.max(origW, origH));
-          var tW = Math.max(1, Math.round(origW * tScale));
-          var tH = Math.max(1, Math.round(origH * tScale));
-          canvas.width = tW;
-          canvas.height = tH;
-          ctx.fillStyle = "#FFFFFF";
-          ctx.fillRect(0, 0, tW, tH);
-          ctx.drawImage(img, 0, 0, tW, tH);
-          var thumbUrl = canvas.toDataURL("image/jpeg", 0.65);
-
+          var thumb = encodeCompressedVariant(img, 240, 0.68);
           resolve({
-            name: file.name || "gambar-soal.jpg",
-            dataUrl: chosenDataUrl,
-            thumbUrl: thumbUrl,
-            width: outW,
-            height: outH,
-            chars: chosenDataUrl.length
+            id: genId("img"),
+            name: file.name || "gambar.jpg",
+            dataUrl: chosen.dataUrl,
+            viewerDataUrl: viewerCopy.dataUrl.length <= 2400000 ? viewerCopy.dataUrl : chosen.dataUrl,
+            thumbUrl: thumb.dataUrl,
+            width: chosen.width,
+            height: chosen.height,
+            chars: chosen.dataUrl.length
+          });
+        } finally {
+          URL.revokeObjectURL(objUrl);
+        }
+      };
+      img.src = objUrl;
+    });
+  }
+
+  // Re-balance array of attached images so combined chars always stay under MAX_TOTAL_IMAGE_CHARS
+  async function fitImagesUnderTotalBudget(imagesList, maxTotalChars) {
+    var cap = Number(maxTotalChars || MAX_TOTAL_IMAGE_CHARS);
+    var total = imagesList.reduce(function (sum, item) {
+      return sum + (item && item.dataUrl ? item.dataUrl.length : 0);
+    }, 0);
+    if (total <= cap) return imagesList;
+
+    var perBudget = Math.max(95000, Math.floor((cap - 15000) / Math.max(1, imagesList.length)));
+    var resized = [];
+    for (var i = 0; i < imagesList.length; i++) {
+      var item = imagesList[i];
+      if (!item || !item.dataUrl || item.dataUrl.length <= perBudget) {
+        resized.push(item);
+        continue;
+      }
+      var res = await new Promise(function (resolve, reject) {
+        var img = new Image();
+        img.onerror = function () { reject(new Error("Gagal mengoptimalkan salah satu gambar.")); };
+        img.onload = function () {
+          var maxDims = [1280, 1024, 800, 640, 480, 360];
+          var qualities = [0.76, 0.62, 0.5, 0.38, 0.3];
+          var picked = null;
+          outer:
+          for (var d = 0; d < maxDims.length; d++) {
+            for (var q = 0; q < qualities.length; q++) {
+              var a = encodeCompressedVariant(img, maxDims[d], qualities[q]);
+              if (a.dataUrl.length <= perBudget) {
+                picked = a;
+                break outer;
+              }
+            }
+          }
+          if (!picked) {
+            reject(new Error("Total ukuran " + imagesList.length + " gambar melebihi batas kirim server."));
+            return;
+          }
+          resolve({
+            id: item.id,
+            name: item.name,
+            dataUrl: picked.dataUrl,
+            viewerDataUrl: item.viewerDataUrl || item.dataUrl,
+            thumbUrl: item.thumbUrl,
+            width: picked.width,
+            height: picked.height,
+            chars: picked.dataUrl.length
           });
         };
-        img.src = String(reader.result || "");
-      };
-      reader.readAsDataURL(file);
-    });
+        img.src = item.viewerDataUrl || item.dataUrl;
+      });
+      resized.push(res);
+    }
+    return resized;
   }
 
   function buildBoundedHistory(messagesSlice) {
@@ -718,7 +789,7 @@
       }
 
       if (response.status === 413) {
-        throw new Error("Ukuran permintaan terlalu besar. Kurangi lampiran gambar atau mulai chat baru.");
+        throw new Error("Ukuran permintaan terlalu besar. Kurangi jumlah lampiran gambar atau mulai percakapan baru.");
       }
 
       throw new Error("Server merespons error (" + response.status + "): " + rawMsg);
@@ -832,7 +903,7 @@
     var raw = String(question || "").replace(/\s+/g, " ").trim();
     if (!raw && fallbackCtxTitle) raw = fallbackCtxTitle;
     if (!raw) return "Percakapan Baru";
-    return raw.length > 44 ? raw.slice(0, 42).trimEnd() + "…" : raw;
+    return raw.length > 44 ? raw.slice(0, 42).trimEnd() + "..." : raw;
   }
 
   function copyToClipboard(text, btn, doneLabel) {
@@ -841,7 +912,11 @@
     var finish = function () {
       if (!btn) return;
       btn.textContent = doneLabel || "Tersalin";
-      setTimeout(function () { btn.textContent = prev; }, 1400);
+      btn.classList.add("is-copied");
+      setTimeout(function () {
+        btn.textContent = prev;
+        btn.classList.remove("is-copied");
+      }, 1400);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(finish).catch(function () {
@@ -860,17 +935,36 @@
     }
   }
 
+  function computeAdaptiveMotionMode(pref) {
+    if (pref === "lite") return "lite";
+    if (pref === "full") return "full";
+    try {
+      if (global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return "lite";
+      }
+      var mem = navigator.deviceMemory;
+      var cores = navigator.hardwareConcurrency;
+      if ((typeof mem === "number" && mem <= 4) || (typeof cores === "number" && cores <= 4)) {
+        return "lite";
+      }
+    } catch (_) {}
+    return "full";
+  }
+
   global.IlySenseiCore = {
     API_ENDPOINT: API_ENDPOINT,
     TURNSTILE_SITE_KEY: TURNSTILE_SITE_KEY,
     TURNSTILE_ACTION: TURNSTILE_ACTION,
     MODEL_ID: MODEL_ID,
-    MAX_IMAGE_DATA_URL_CHARS: MAX_IMAGE_DATA_URL_CHARS,
+    MAX_IMAGES_PER_MESSAGE: MAX_IMAGES_PER_MESSAGE,
+    MAX_IMAGE_DATA_URL_CHARS: MAX_TOTAL_IMAGE_CHARS,
+    MAX_TOTAL_IMAGE_CHARS: MAX_TOTAL_IMAGE_CHARS,
     MAX_CONTEXT_CHARS: MAX_CONTEXT_CHARS,
     MAX_HISTORY_MESSAGES: MAX_HISTORY_MESSAGES,
     MAX_HISTORY_TOTAL_CHARS: MAX_HISTORY_TOTAL_CHARS,
     LS_KEYS: LS_KEYS,
     MODE_CONFIG: MODE_CONFIG,
+    HUMANIZER_NOTE: HUMANIZER_NOTE,
     safeGet: safeGet,
     safeSet: safeSet,
     safeParseJson: safeParseJson,
@@ -880,9 +974,11 @@
     sanitizeUrl: sanitizeUrl,
     renderMarkdownSafe: renderMarkdownSafe,
     compressImageFile: compressImageFile,
+    fitImagesUnderTotalBudget: fitImagesUnderTotalBudget,
     buildBoundedHistory: buildBoundedHistory,
     executeChatRequest: executeChatRequest,
     deriveDeterministicTitle: deriveDeterministicTitle,
-    copyToClipboard: copyToClipboard
+    copyToClipboard: copyToClipboard,
+    computeAdaptiveMotionMode: computeAdaptiveMotionMode
   };
 })(window);

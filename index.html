@@ -438,6 +438,7 @@
     }
     .btn-sensei:hover {
       border-color: var(--mori);
+      box-shadow: 0 0 0 1px rgba(21, 128, 61, 0.25), 0 0 18px -4px rgba(8, 145, 178, 0.22);
       transform: translateY(-1px);
     }
     .sensei-spotlight {
@@ -451,7 +452,7 @@
       grid-template-columns: 1.35fr 1fr;
       gap: 20px;
       align-items: center;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-sm), 0 0 26px -14px rgba(21, 128, 61, 0.16);
     }
     .sensei-spotlight-kicker {
       display: inline-flex;
@@ -509,11 +510,12 @@
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color var(--t-fast), color var(--t-fast);
+      transition: border-color var(--t-fast), color var(--t-fast), box-shadow var(--t-fast);
     }
     .sensei-cap-pill:hover {
       border-color: var(--mori);
       color: var(--mori);
+      box-shadow: 0 0 0 1px rgba(21, 128, 61, 0.22), 0 0 14px -4px rgba(8, 145, 178, 0.2);
     }
     .sensei-spotlight-right {
       display: flex;
@@ -1069,7 +1071,7 @@
       <a href="#library" class="nav-item">Library (Koleksi Buku)</a>
       <a href="nihongo-no-mori/" class="nav-item" data-book-link="nihongo-no-mori/">Buku 1: Nihongo no Mori N3</a>
       <a href="n3-tango/" class="nav-item" data-book-link="n3-tango/">Buku 2: N3 Tango 2000 Bahasa Indonesia</a>
-      <a href="ily-sensei/" class="nav-item" data-book-link="ily-sensei/">Tutor AI: Ily Sensei (N3–N1)</a>
+      <a href="ily-sensei/" class="nav-item" data-book-link="ily-sensei/">Tutor AI: Ily Sensei (N3 ke N1)</a>
       <a href="#fitur" class="nav-item">Fitur Pembelajaran</a>
     </nav>
   </header>
@@ -1099,7 +1101,7 @@
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
             </a>
             <button type="button" class="btn-sensei" data-open-sensei-popup="1">
-              <span class="sensei-monogram" style="width:22px;height:22px;font-size:0.75rem;" aria-hidden="true">伊</span>
+              <img src="assets/images/creator.webp?v=20261209c" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;border:1px solid rgba(21,128,61,0.35);" aria-hidden="true">
               <span>Popup Ily Sensei (AI)</span>
             </button>
             <a href="nihongo-no-mori/" class="btn-outline" data-book-link="nihongo-no-mori/">Buka Nihongo no Mori</a>
@@ -1151,8 +1153,8 @@
         <div>
           <div class="sensei-spotlight-kicker">FITUR UNGGULAN &middot; TUTOR AI BAHASA JEPANG</div>
           <h2 id="ai-spotlight-heading" class="sensei-spotlight-title">
-            <span class="sensei-monogram" aria-hidden="true">伊</span>
-            <span>Ily Sensei &mdash; Asisten Belajar JLPT N3&ndash;N1</span>
+            <img src="assets/images/creator.webp?v=20261209c" alt="Ily Sensei" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:1.5px solid var(--mori);">
+            <span>Ily Sensei, Asisten Belajar JLPT N3 hingga N1</span>
           </h2>
           <p class="sensei-spotlight-desc">
             Tanyakan pola tata bahasa, bedah kanji dan kosakata, koreksi karangan (<em>sakubun</em>), latihan percakapan (<em>kaiwa</em>), atau kirim foto soal. Tersedia tombol <strong>Tanya Sensei</strong> di setiap kartu materi buku maupun pop-up cepat di setiap halaman.
@@ -1478,7 +1480,7 @@
       }
     })();
   </script>
-  <script defer src="assets/ily-sensei-core.js"></script>
-  <script defer src="assets/ily-sensei-bridge.js" data-sensei-base="ily-sensei/"></script>
+  <script defer src="assets/ily-sensei-core.js?v=20261209c"></script>
+  <script defer src="assets/ily-sensei-bridge.js?v=20261209c" data-sensei-base="ily-sensei/"></script>
 </body>
 </html>

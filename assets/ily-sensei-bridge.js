@@ -8,6 +8,8 @@
 
   var scriptEl = document.currentScript;
   var baseAttr = (scriptEl && scriptEl.getAttribute("data-sensei-base")) || "../ily-sensei/";
+  var SCRIPT_DIR = (scriptEl && scriptEl.src) ? scriptEl.src.replace(/[^/?#]+(?:[?#].*)?$/, "") : "../assets/";
+  var AVATAR_URL = SCRIPT_DIR + "images/creator.webp?v=20261209c";
   var SENSEI_URL = window.location.protocol === "file:"
     ? (baseAttr.endsWith("/") ? baseAttr + "index.html" : baseAttr)
     : baseAttr;
@@ -34,6 +36,8 @@
       "  --sp-mori-hover: #166534;",
       "  --sp-mori-soft: #DCFCE7;",
       "  --sp-mori-soft-ink: #14532D;",
+      "  --sp-cyan: #0891B2;",
+      "  --sp-glow: 0 0 0 1px rgba(21,128,61,0.34), 0 0 18px -4px rgba(8,145,178,0.22);",
       "  --sp-danger: #B91C1C;",
       "  --sp-danger-soft: #FEE2E2;",
       "  --sp-danger-border: #EF4444;",
@@ -57,6 +61,7 @@
       "  --sp-ink: #F3F4F6; --sp-ink-sec: #CBD5E1; --sp-ink-muted: #94A3B8;",
       "  --sp-border: #262B37; --sp-border-strong: #383F50;",
       "  --sp-mori: #22C55E; --sp-mori-hover: #16A34A; --sp-mori-soft: rgba(34, 197, 94, 0.16); --sp-mori-soft-ink: #86EFAC;",
+      "  --sp-cyan: #2DD4BF; --sp-glow: 0 0 0 1px rgba(45,212,191,0.32), 0 0 22px -4px rgba(34,197,94,0.24);",
       "  --sp-danger: #F87171; --sp-danger-soft: rgba(239, 68, 68, 0.16); --sp-danger-border: rgba(248, 113, 113, 0.45);",
       "  --sp-code-bg: #12151C; --sp-code-border: #2B3140;",
       "  --sp-hl-kw: #F472B6; --sp-hl-str: #86EFAC; --sp-hl-num: #FBBF24; --sp-hl-cmt: #94A3B8; --sp-hl-fn: #93C5FD; --sp-hl-tag: #FDA4AF; --sp-hl-attr: #5EEAD4;",
@@ -97,15 +102,16 @@
       "  font-size: 0.84rem; font-weight: 700; cursor: pointer;",
       "  transition: transform 0.16s ease, border-color 0.16s ease, bottom 0.2s ease;",
       "}",
-      "#sensei-fab:hover { border-color: var(--sp-mori); transform: translateY(-2px); }",
+      "#sensei-fab:hover { border-color: var(--sp-mori); box-shadow: var(--sp-shadow), var(--sp-glow); transform: translateY(-2px); }",
       "#sensei-fab.has-backtop-visible { bottom: 74px; }",
       "#sensei-fab[hidden] { display: none !important; }",
       ".sensei-fab-badge {",
-      "  width: 24px; height: 24px; border-radius: 6px;",
+      "  width: 24px; height: 24px; border-radius: 50%; overflow: hidden;",
       "  background: var(--sp-mori); color: #FFFFFF;",
-      "  display: inline-flex; align-items: center; justify-content: center;",
-      "  font-family: 'Noto Sans JP', sans-serif; font-size: 0.78rem; font-weight: 700;",
+      "  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;",
       "}",
+      ".sensei-fab-badge img, .sp-avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }",
+      ".sp-role-avatar { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(21,128,61,0.35); flex-shrink: 0; }",
       /* Pop-up Overlay & Drawer */
       "#sensei-popup-backdrop {",
       "  position: fixed; inset: 0; z-index: 89; background: rgba(15, 23, 42, 0.28);",
@@ -128,10 +134,18 @@
       "}",
       ".sp-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }",
       ".sp-monogram {",
-      "  width: 26px; height: 26px; border-radius: 6px; background: var(--sp-ink); color: var(--sp-bg);",
-      "  display: inline-flex; align-items: center; justify-content: center;",
-      "  font-family: 'Noto Sans JP', sans-serif; font-size: 0.8rem; font-weight: 700; flex-shrink: 0;",
+      "  position: relative; width: 28px; height: 28px; border-radius: 999px; background: var(--sp-bg); border: 1px solid var(--sp-border);",
+      "  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;",
       "}",
+      ".sp-monogram img { position: absolute; width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }",
+      ".sp-monogram svg { position: relative; z-index: 2; }",
+      ".sp-enso-main { fill: none; stroke: var(--sp-mori); stroke-linecap: round; }",
+      ".sp-enso-acc { fill: none; stroke: var(--sp-cyan); stroke-linecap: round; opacity: 0.7; }",
+      "@keyframes spEnsoSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }",
+      "@keyframes spEnsoPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }",
+      "#sensei-popup-modal[data-sp-enso='waiting'] .sp-enso-ring { transform-origin: center; animation: spEnsoPulse 1.3s ease-in-out infinite; }",
+      "#sensei-popup-modal[data-sp-enso='thinking'] .sp-enso-ring { transform-origin: center; animation: spEnsoSpin 2.8s linear infinite; }",
+      "#sensei-popup-modal[data-sp-enso='error'] .sp-enso-main { stroke: var(--sp-danger); }",
       ".sp-title { font-size: 0.9rem; font-weight: 800; letter-spacing: -0.01em; }",
       ".sp-head-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }",
       ".sp-btn-sm {",
@@ -222,6 +236,7 @@
       "#sensei-popup-modal .md-body th, #sensei-popup-modal .md-body td { padding: 6px 8px; border-bottom: 1px solid var(--sp-border); }",
       "#sensei-popup-modal .md-body th { background: var(--sp-subtle); font-weight: 700; white-space: nowrap; }",
       "#sensei-popup-modal .md-body a { color: var(--sp-mori); text-decoration: underline; }",
+      "#sensei-popup-modal .md-body img.md-inline-img { display: block; max-width: min(210px, 100%); max-height: 210px; border-radius: 10px; border: 1px solid var(--sp-border); margin: 6px 0; object-fit: cover; }",
       ".sp-actions { display: flex; align-items: center; gap: 6px; margin-top: 6px; }",
       ".sp-cursor { display: inline-block; width: 6px; height: 1em; background: var(--sp-mori); vertical-align: text-bottom; margin-left: 2px; opacity: 0.75; }",
       /* Composer inside popup */
@@ -235,11 +250,24 @@
       ".sp-ctx-chips { display: flex; flex-wrap: wrap; gap: 4px; }",
       ".sp-ctx-chip { padding: 2px 7px; border-radius: 4px; border: 1px solid rgba(21,128,61,0.35); background: var(--sp-surface); color: var(--sp-ink); font-size: 0.71rem; font-weight: 600; cursor: pointer; }",
       ".sp-ctx-chip:hover { border-color: var(--sp-mori); color: var(--sp-mori); }",
-      ".sp-img-bar { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border: 1px solid var(--sp-border); background: var(--sp-bg); border-radius: 6px; font-size: 0.75rem; }",
-      ".sp-img-bar[hidden] { display: none !important; }",
-      ".sp-img-bar img { width: 36px; height: 36px; border-radius: 4px; object-fit: cover; }",
-      ".sp-box { border: 1px solid var(--sp-border-strong); border-radius: 8px; background: var(--sp-bg); padding: 7px 9px; display: flex; flex-direction: column; gap: 6px; }",
-      ".sp-box:focus-within { border-color: var(--sp-mori); }",
+      ".sp-img-strip { display: flex; flex-direction: column; gap: 5px; padding: 6px 8px; border: 1px solid var(--sp-border); background: var(--sp-bg); border-radius: 8px; font-size: 0.73rem; }",
+      ".sp-img-strip[hidden] { display: none !important; }",
+      ".sp-img-strip-head { display: flex; align-items: center; justify-content: space-between; color: var(--sp-ink-muted); }",
+      ".sp-img-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }",
+      ".sp-thumb-box { position: relative; width: 46px; height: 46px; border-radius: 6px; overflow: hidden; border: 1px solid var(--sp-border-strong); flex: 0 0 auto; }",
+      ".sp-thumb-open { padding: 0; border: none; width: 100%; height: 100%; cursor: zoom-in; display: block; background: transparent; }",
+      ".sp-thumb-open img { width: 100%; height: 100%; object-fit: cover; display: block; }",
+      ".sp-thumb-rm { position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; border-radius: 50%; border: none; background: rgba(15,23,42,0.78); color: #fff; font-size: 0.68rem; font-weight: 700; cursor: pointer; line-height: 1; padding: 0; }",
+      ".sp-msg-imgs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }",
+      ".sp-msg-img-btn { position: relative; width: 72px; height: 58px; padding: 0; border: 1px solid var(--sp-border); border-radius: 6px; overflow: hidden; cursor: zoom-in; background: var(--sp-subtle); }",
+      ".sp-msg-img-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }",
+      ".sp-box { position: relative; border: 1px solid var(--sp-border-strong); border-radius: 10px; background: var(--sp-bg); padding: 7px 9px; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.16s, box-shadow 0.18s; }",
+      ".sp-box::before { content: ''; position: absolute; inset: -1.5px; border-radius: 11px; padding: 1.5px; background: linear-gradient(95deg, transparent 15%, var(--sp-mori) 42%, var(--sp-cyan) 58%, transparent 85%); background-size: 240% 100%; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; opacity: 0; transition: opacity 0.2s; }",
+      "@keyframes spBorderBeam { 0% { background-position: 100% 0%; } 100% { background-position: -140% 0%; } }",
+      ".sp-box:focus-within { border-color: var(--sp-mori); box-shadow: var(--sp-glow); }",
+      ".sp-box.is-generating::before { opacity: 1; animation: spBorderBeam 2s linear infinite; }",
+      ".sp-box.is-generating { border-color: var(--sp-cyan); box-shadow: var(--sp-glow); }",
+      ".sp-box.is-dragover { border-color: var(--sp-cyan); background: var(--sp-mori-soft); }",
       ".sp-input { width: 100%; border: none; background: transparent; color: var(--sp-ink); font-family: inherit; font-size: 0.88rem; line-height: 1.45; resize: none; min-height: 36px; max-height: 120px; outline: none; }",
       ".sp-ts-wrap { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.16s ease, opacity 0.16s ease; }",
       ".sp-ts-wrap.is-visible { max-height: 130px; opacity: 1; padding-top: 4px; }",
@@ -306,7 +334,7 @@
       payload.returnUrl = window.location.href;
       payload.createdAt = Date.now();
       localStorage.setItem(LS_PENDING_CONTEXT, JSON.stringify(payload));
-    } catch (_) {}
+    } catch (_) { }
   }
 
   // ==================== GLOBAL POP-UP WIDGET ====================
@@ -320,7 +348,7 @@
     fab.id = "sensei-fab";
     fab.className = "no-print";
     fab.setAttribute("aria-label", "Buka pop-up Tutor AI Ily Sensei");
-    fab.innerHTML = '<span class="sensei-fab-badge" aria-hidden="true">伊</span><span>Tanya Ily Sensei</span>';
+    fab.innerHTML = '<span class="sensei-fab-badge" aria-hidden="true"><img src="' + AVATAR_URL + '" alt=""></span><span>Tanya Ily Sensei</span>';
 
     var backdrop = document.createElement("div");
     backdrop.id = "sensei-popup-backdrop";
@@ -335,50 +363,85 @@
     modal.setAttribute("aria-label", "Pop-up Tutor AI Ily Sensei");
     modal.hidden = true;
 
+    var mediaLoadingPromise = null;
+    function ensureMediaLoaded() {
+      if (window.IlySenseiMedia) return Promise.resolve(window.IlySenseiMedia);
+      if (mediaLoadingPromise) return mediaLoadingPromise;
+      mediaLoadingPromise = new Promise(function (resolve) {
+        var existing = document.querySelector('script[src*="ily-sensei-media.js"]');
+        if (existing) {
+          var wait = setInterval(function () {
+            if (window.IlySenseiMedia) { clearInterval(wait); resolve(window.IlySenseiMedia); }
+          }, 40);
+          setTimeout(function () { clearInterval(wait); resolve(window.IlySenseiMedia || null); }, 3000);
+          return;
+        }
+        var sc = document.createElement("script");
+        sc.src = SCRIPT_DIR + "ily-sensei-media.js?v=20261209c";
+        sc.async = true;
+        sc.onload = function () { resolve(window.IlySenseiMedia || null); };
+        sc.onerror = function () { resolve(null); };
+        document.head.appendChild(sc);
+      });
+      return mediaLoadingPromise;
+    }
+
     modal.innerHTML =
       '<div class="sp-head">' +
         '<div class="sp-head-left">' +
-          '<span class="sp-monogram" aria-hidden="true">伊</span>' +
+          '<span class="sp-monogram" aria-hidden="true">' +
+            '<img src="' + AVATAR_URL + '" alt="">' +
+            '<svg width="26" height="26" viewBox="0 0 48 48">' +
+              '<g class="sp-enso-ring">' +
+                '<path class="sp-enso-main" stroke-width="3.8" d="M 35 12 A 15 15 0 1 0 38 28" />' +
+                '<path class="sp-enso-acc" stroke-width="2" d="M 24 8 A 16 16 0 0 1 39 20" />' +
+              '</g>' +
+            '</svg>' +
+          '</span>' +
           '<span class="sp-title">Ily Sensei</span>' +
         "</div>" +
         '<div class="sp-head-actions">' +
           '<button type="button" class="sp-btn-sm" id="sp-new-chat" title="Mulai percakapan baru">+ Baru</button>' +
           '<a href="' + SENSEI_URL + '" class="sp-btn-sm" id="sp-fullpage-link" title="Lanjutkan di halaman chat penuh">Layar Penuh &#8599;</a>' +
-          '<button type="button" class="sp-btn-icon" id="sp-close-btn" aria-label="Tutup pop-up">&times;</button>' +
+          '<button type="button" class="sp-btn-icon" id="sp-close-btn" aria-label="Tutup popup">&times;</button>' +
         "</div>" +
+      "</div>" +
+      '<div class="sp-head-actions">' +
+      '<button type="button" class="sp-btn-sm" id="sp-new-chat" title="Mulai percakapan baru">+ Baru</button>' +
+      '<a href="' + SENSEI_URL + '" class="sp-btn-sm" id="sp-fullpage-link" title="Lanjutkan di halaman chat penuh">Layar Penuh &#8599;</a>' +
+      '<button type="button" class="sp-btn-icon" id="sp-close-btn" aria-label="Tutup popup">&times;</button>' +
+      "</div>" +
       "</div>" +
       '<div class="sp-alert" id="sp-alert" hidden role="alert"><span id="sp-alert-text"></span><button type="button" id="sp-alert-close" style="background:none;border:none;color:inherit;font-weight:700;cursor:pointer;">&times;</button></div>' +
       '<div class="sp-messages" id="sp-messages"></div>' +
       '<div class="sp-composer-wrap">' +
-        '<div class="sp-ctx-banner" id="sp-ctx-banner" hidden>' +
-          '<div class="sp-ctx-head"><span id="sp-ctx-title">Konteks</span><button type="button" id="sp-ctx-clear" style="background:none;border:none;color:inherit;font-weight:700;cursor:pointer;" aria-label="Hapus konteks">&times;</button></div>' +
-          '<div class="sp-ctx-chips" id="sp-ctx-chips"></div>' +
-        "</div>" +
-        '<div class="sp-img-bar" id="sp-img-bar" hidden>' +
-          '<img id="sp-img-thumb" alt="Pratinjau lampiran">' +
-          '<span id="sp-img-meta" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>' +
-          '<button type="button" id="sp-img-clear" style="background:none;border:none;color:var(--sp-danger);font-weight:700;cursor:pointer;" aria-label="Hapus gambar">&times;</button>' +
-        "</div>" +
-        '<div class="sp-box">' +
-          '<textarea id="sp-input" class="sp-input" rows="2" placeholder="Tanya grammar N3, kanji, sakubun, atau kaiwa…"></textarea>' +
-          '<div class="sp-ts-wrap" id="sp-ts-wrap"><div id="sp-ts-widget"></div></div>' +
-          '<div class="sp-toolbar">' +
-            '<div class="sp-toolbar-l">' +
-              '<div class="sp-mode-group">' +
-                '<button type="button" class="sp-mode-btn is-active" id="sp-mode-instant">Instant</button>' +
-                '<button type="button" class="sp-mode-btn" id="sp-mode-thinking">Thinking</button>' +
-              "</div>" +
-              '<input type="file" id="sp-img-file" accept="image/*" hidden>' +
-              '<button type="button" class="sp-btn-sm" id="sp-img-btn" title="Unggah foto soal">Foto</button>' +
-            "</div>" +
-            '<div class="sp-toolbar-r">' +
-              '<span class="sp-ts-pill" id="sp-ts-pill"><span class="sp-ts-dot"></span><span id="sp-ts-text">Siap</span></span>' +
-              '<button type="button" class="sp-btn-sm" id="sp-ts-reload" hidden>Muat Ulang</button>' +
-              '<button type="button" class="sp-send-btn" id="sp-send" disabled>Kirim</button>' +
-              '<button type="button" class="sp-stop-btn" id="sp-stop" hidden>Hentikan</button>' +
-            "</div>" +
-          "</div>" +
-        "</div>" +
+      '<div class="sp-ctx-banner" id="sp-ctx-banner" hidden>' +
+      '<div class="sp-ctx-head"><span id="sp-ctx-title">Konteks</span><button type="button" id="sp-ctx-clear" style="background:none;border:none;color:inherit;font-weight:700;cursor:pointer;" aria-label="Hapus konteks">&times;</button></div>' +
+      '<div class="sp-ctx-chips" id="sp-ctx-chips"></div>' +
+      "</div>" +
+      '<div class="sp-img-strip" id="sp-img-bar" hidden>' +
+      '<div class="sp-img-strip-head"><span id="sp-img-meta">0 / 10 gambar</span><button type="button" id="sp-img-clear" style="background:none;border:none;color:var(--sp-danger);font-weight:700;cursor:pointer;font-size:0.71rem;">Hapus Semua</button></div>' +
+      '<div class="sp-img-scroll" id="sp-img-scroll"></div>' +
+      "</div>" +
+      '<div class="sp-box" id="sp-box">' +
+      '<textarea id="sp-input" class="sp-input" rows="2" placeholder="Tanya grammar N3, kanji, sakubun, atau unggah hingga 10 foto..."></textarea>' +
+      '<div class="sp-ts-wrap" id="sp-ts-wrap"><div id="sp-ts-widget"></div></div>' +
+      '<div class="sp-toolbar">' +
+      '<div class="sp-toolbar-l">' +
+      '<div class="sp-mode-group">' +
+      '<button type="button" class="sp-mode-btn is-active" id="sp-mode-instant">Instant</button>' +
+      '<button type="button" class="sp-mode-btn" id="sp-mode-thinking">Thinking</button>' +
+      "</div>" +
+      '<input type="file" id="sp-img-file" accept="image/*" multiple hidden>' +
+      '<button type="button" class="sp-btn-sm" id="sp-img-btn" title="Unggah hingga 10 foto soal">Foto</button>' +
+      "</div>" +
+      '<div class="sp-toolbar-r">' +
+      '<button type="button" class="sp-btn-sm" id="sp-ts-reload" hidden>Muat Ulang Verifikasi</button>' +
+      '<button type="button" class="sp-send-btn" id="sp-send" disabled>Kirim</button>' +
+      '<button type="button" class="sp-stop-btn" id="sp-stop" hidden>Hentikan</button>' +
+      "</div>" +
+      "</div>" +
+      "</div>" +
       "</div>";
 
     document.body.appendChild(backdrop);
@@ -407,7 +470,8 @@
       chats: [],
       activeChatId: null,
       attachedContext: null,
-      attachedImage: null,
+      attachedImages: [],
+      idbThumbCache: {},
       thinkingMode: false,
       isSending: false,
       streamingMsgId: null,
@@ -418,6 +482,7 @@
     };
 
     var msgsEl = modal.querySelector("#sp-messages");
+    var boxEl = modal.querySelector("#sp-box");
     var inputEl = modal.querySelector("#sp-input");
     var btnSend = modal.querySelector("#sp-send");
     var btnStop = modal.querySelector("#sp-stop");
@@ -429,14 +494,17 @@
     var ctxTitle = modal.querySelector("#sp-ctx-title");
     var ctxChips = modal.querySelector("#sp-ctx-chips");
     var imgBar = modal.querySelector("#sp-img-bar");
-    var imgThumb = modal.querySelector("#sp-img-thumb");
+    var imgScroll = modal.querySelector("#sp-img-scroll");
     var imgMeta = modal.querySelector("#sp-img-meta");
     var imgFile = modal.querySelector("#sp-img-file");
+    var imgBtn = modal.querySelector("#sp-img-btn");
     var tsWrap = modal.querySelector("#sp-ts-wrap");
     var tsWidget = modal.querySelector("#sp-ts-widget");
-    var tsPill = modal.querySelector("#sp-ts-pill");
-    var tsText = modal.querySelector("#sp-ts-text");
     var tsReload = modal.querySelector("#sp-ts-reload");
+
+    function setPopupEnso(st) {
+      modal.setAttribute("data-sp-enso", st || "idle");
+    }
 
     function showErr(msg) {
       if (!msg) { alertEl.hidden = true; return; }
@@ -470,25 +538,22 @@
 
     function updateSendBtn() {
       var online = typeof navigator.onLine === "boolean" ? navigator.onLine : true;
-      var readyContent = Boolean(inputEl.value.trim() || state.attachedImage);
+      var readyContent = Boolean(inputEl.value.trim() || state.attachedImages.length > 0);
       btnSend.disabled = state.isSending || !online || !readyContent || !state.tsToken;
       btnSend.hidden = state.isSending;
       btnStop.hidden = !state.isSending;
+      if (boxEl) boxEl.classList.toggle("is-generating", state.isSending);
     }
 
-    function setTsUI(text, kind, showBox) {
-      tsText.textContent = text;
-      tsPill.classList.remove("is-ready", "is-error");
-      if (kind === "ready") tsPill.classList.add("is-ready");
-      if (kind === "error") tsPill.classList.add("is-error");
-      tsReload.hidden = kind !== "error";
+    function setTsUI(showReload, showBox) {
+      tsReload.hidden = !showReload;
       if (typeof showBox === "boolean") tsWrap.classList.toggle("is-visible", showBox);
     }
 
     function renderTurnstilePopup(forceRe) {
       if (!window.turnstile) return;
       if (forceRe && state.tsWidgetId !== null) {
-        try { window.turnstile.remove(state.tsWidgetId); } catch (_) {}
+        try { window.turnstile.remove(state.tsWidgetId); } catch (_) { }
         state.tsWidgetId = null;
       }
       if (state.tsWidgetId !== null) {
@@ -496,7 +561,7 @@
         return;
       }
       state.tsToken = "";
-      setTsUI("Verifikasi…", "", false);
+      setTsUI(false, false);
       var t = document.documentElement.getAttribute("data-theme") || "light";
       var tsTheme = t === "dark" ? "dark" : "light";
       try {
@@ -509,36 +574,36 @@
           size: "flexible",
           callback: function (tok) {
             state.tsToken = String(tok || "");
-            setTsUI("Verifikasi siap", "ready", false);
+            setTsUI(false, false);
             updateSendBtn();
           },
           "before-interactive-callback": function () {
-            setTsUI("Perlu verifikasi", "", true);
+            setTsUI(true, true);
           },
           "after-interactive-callback": function () {
             tsWrap.classList.remove("is-visible");
           },
           "expired-callback": function () {
             state.tsToken = "";
-            setTsUI("Kedaluwarsa", "error", true);
+            setTsUI(true, true);
             updateSendBtn();
           },
           "error-callback": function () {
             state.tsToken = "";
-            setTsUI("Gagal", "error", true);
+            setTsUI(true, true);
             updateSendBtn();
           }
         });
       } catch (_) {
-        setTsUI("Error Turnstile", "error", true);
+        setTsUI(true, false);
       }
     }
 
     function resetTurnstilePopup() {
       state.tsToken = "";
       updateSendBtn();
+      setTsUI(false, false);
       if (window.turnstile && state.tsWidgetId !== null) {
-        setTsUI("Token baru…", "", false);
         try { window.turnstile.reset(state.tsWidgetId); } catch (_) { renderTurnstilePopup(true); }
       }
     }
@@ -548,7 +613,6 @@
         renderTurnstilePopup(false);
         return;
       }
-      setTsUI("Memuat…", "", false);
       if (!state.tsLoaded) {
         state.tsLoaded = true;
         if (!document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]')) {
@@ -567,7 +631,7 @@
           renderTurnstilePopup(false);
         } else if (tries > 50) {
           clearInterval(poll);
-          setTsUI("Turnstile offline", "error", false);
+          setTsUI(true, false);
         }
       }, 200);
     }
@@ -602,11 +666,79 @@
       renderContextBar();
     });
 
+    async function openPopupImagesLightbox(itemsMeta, idx, triggerEl) {
+      var Media = await ensureMediaLoaded();
+      if (!Media || !itemsMeta || !itemsMeta.length) return;
+      var resolved = await Promise.all(itemsMeta.map(async function (m) {
+        if (m.dataUrl || m.viewerDataUrl) {
+          return { id: m.id, name: m.name, thumbUrl: m.thumbUrl, viewerDataUrl: m.viewerDataUrl || m.dataUrl, dataUrl: m.dataUrl };
+        }
+        var rec = await Media.getImage(m.id);
+        return rec || { id: m.id, name: m.name, thumbUrl: state.idbThumbCache[m.id] || "" };
+      }));
+      Media.openLightbox(resolved, idx || 0, triggerEl);
+    }
+
     function renderImgBar() {
-      if (!state.attachedImage) { imgBar.hidden = true; return; }
-      imgThumb.src = state.attachedImage.thumbUrl || state.attachedImage.dataUrl;
-      imgMeta.textContent = state.attachedImage.name + " (" + state.attachedImage.chars.toLocaleString("id-ID") + " kar)";
+      var maxImgs = Core.MAX_IMAGES_PER_MESSAGE || 10;
+      if (!state.attachedImages.length) {
+        imgBar.hidden = true;
+        imgScroll.innerHTML = "";
+        imgBtn.textContent = "Foto";
+        return;
+      }
+      imgMeta.textContent = state.attachedImages.length + " / " + maxImgs + " gambar";
+      imgBtn.textContent = "Foto (" + state.attachedImages.length + "/" + maxImgs + ")";
+      imgScroll.innerHTML = "";
+      state.attachedImages.forEach(function (item, idx) {
+        var box = document.createElement("div");
+        box.className = "sp-thumb-box";
+        var openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.className = "sp-thumb-open";
+        openBtn.innerHTML = '<img src="' + (item.thumbUrl || item.dataUrl) + '" alt="' + Core.escapeHtml(item.name) + '">';
+        openBtn.addEventListener("click", function () { openPopupImagesLightbox(state.attachedImages, idx, openBtn); });
+        var rmBtn = document.createElement("button");
+        rmBtn.type = "button";
+        rmBtn.className = "sp-thumb-rm";
+        rmBtn.textContent = "×";
+        rmBtn.addEventListener("click", function () {
+          state.attachedImages.splice(idx, 1);
+          renderImgBar();
+          updateSendBtn();
+        });
+        box.appendChild(openBtn);
+        box.appendChild(rmBtn);
+        imgScroll.appendChild(box);
+      });
       imgBar.hidden = false;
+    }
+
+    async function handlePopupIncomingFiles(fileList) {
+      var maxImgs = Core.MAX_IMAGES_PER_MESSAGE || 10;
+      var files = Array.prototype.slice.call(fileList || []).filter(function (f) {
+        return f && /^image\//i.test(f.type || "");
+      });
+      if (!files.length) return;
+      var avail = maxImgs - state.attachedImages.length;
+      if (avail <= 0) {
+        showErr("Maksimal " + maxImgs + " gambar per pesan.");
+        return;
+      }
+      var pick = files.slice(0, avail);
+      try {
+        var perBudget = Math.max(105000, Math.floor((Core.MAX_TOTAL_IMAGE_CHARS - 20000) / Math.max(1, state.attachedImages.length + pick.length)));
+        var resArr = [];
+        for (var i = 0; i < pick.length; i++) {
+          resArr.push(await Core.compressImageFile(pick[i], perBudget));
+        }
+        state.attachedImages = await Core.fitImagesUnderTotalBudget(state.attachedImages.concat(resArr), Core.MAX_TOTAL_IMAGE_CHARS);
+        showErr("");
+        renderImgBar();
+        updateSendBtn();
+      } catch (e) {
+        showErr(e.message || "Gagal memproses gambar.");
+      }
     }
 
     modal.querySelector("#sp-img-btn").addEventListener("click", function () {
@@ -614,39 +746,37 @@
       imgFile.click();
     });
     imgFile.addEventListener("change", function () {
-      if (imgFile.files && imgFile.files[0]) {
-        Core.compressImageFile(imgFile.files[0]).then(function (res) {
-          state.attachedImage = res;
-          showErr("");
-          renderImgBar();
-          updateSendBtn();
-        }).catch(function (e) { showErr(e.message); });
-      }
+      if (imgFile.files && imgFile.files.length) handlePopupIncomingFiles(imgFile.files);
     });
     modal.querySelector("#sp-img-clear").addEventListener("click", function () {
-      state.attachedImage = null;
+      state.attachedImages = [];
       renderImgBar();
       updateSendBtn();
     });
     inputEl.addEventListener("paste", function (ev) {
       var items = ev.clipboardData && ev.clipboardData.items;
       if (!items) return;
+      var pasted = [];
       for (var i = 0; i < items.length; i++) {
         if (items[i].type && items[i].type.indexOf("image/") === 0) {
           var f = items[i].getAsFile();
-          if (f) {
-            ev.preventDefault();
-            Core.compressImageFile(f).then(function (res) {
-              state.attachedImage = res;
-              showErr("");
-              renderImgBar();
-              updateSendBtn();
-            }).catch(function (e) { showErr(e.message); });
-            return;
-          }
+          if (f) pasted.push(f);
         }
       }
+      if (pasted.length) {
+        ev.preventDefault();
+        handlePopupIncomingFiles(pasted);
+      }
     });
+    if (boxEl) {
+      boxEl.addEventListener("dragover", function (ev) { ev.preventDefault(); boxEl.classList.add("is-dragover"); });
+      boxEl.addEventListener("dragleave", function () { boxEl.classList.remove("is-dragover"); });
+      boxEl.addEventListener("drop", function (ev) {
+        ev.preventDefault();
+        boxEl.classList.remove("is-dragover");
+        if (ev.dataTransfer && ev.dataTransfer.files) handlePopupIncomingFiles(ev.dataTransfer.files);
+      });
+    }
 
     function renderPopupMessages() {
       var chat = activeChat();
@@ -655,11 +785,11 @@
         var empty = document.createElement("div");
         empty.className = "sp-empty";
         empty.innerHTML =
-          "<h4>Pop-up Tutor Ily Sensei</h4>" +
+          "<h4>Tutor Cepat Ily Sensei</h4>" +
           "<p>Tanya grammar, bedah kanji, koreksi sakubun, atau klik tombol <strong>Tanya Sensei</strong> di materi buku.</p>" +
           '<div class="sp-starter-list">' +
-            '<button type="button" class="sp-starter-btn" data-sp-q="Jelaskan perbedaan ～せい dan ～おかげ secara singkat.">Jelaskan perbedaan ～せい dan ～おかげ</button>' +
-            '<button type="button" class="sp-starter-btn" data-sp-q="Tolong koreksi kalimat sakubun saya: 日本の料理はとてもおいしいと思います。">Koreksi sakubun bahasa Jepang</button>' +
+          '<button type="button" class="sp-starter-btn" data-sp-q="Jelaskan perbedaan ～せい dan ～おかげ secara singkat.">Jelaskan perbedaan ～せい dan ～おかげ</button>' +
+          '<button type="button" class="sp-starter-btn" data-sp-q="Tolong koreksi kalimat sakubun saya: 日本の料理はとてもおいしいと思います。">Koreksi sakubun bahasa Jepang</button>' +
           "</div>";
         empty.querySelectorAll("[data-sp-q]").forEach(function (b) {
           b.addEventListener("click", function () {
@@ -673,6 +803,7 @@
         return;
       }
 
+      var missingIds = [];
       chat.messages.forEach(function (msg, idx) {
         var turn = document.createElement("div");
         turn.className = "sp-turn " + (msg.role === "user" ? "sp-turn-user" : "sp-turn-assistant");
@@ -689,12 +820,30 @@
             ub.appendChild(document.createElement("br"));
           }
           ub.appendChild(document.createTextNode(msg.content || ""));
+          if (Array.isArray(msg.images) && msg.images.length) {
+            var grid = document.createElement("div");
+            grid.className = "sp-msg-imgs";
+            msg.images.forEach(function (imgMetaItem, imgIdx) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "sp-msg-img-btn";
+              var imEl = document.createElement("img");
+              imEl.alt = imgMetaItem.name || ("Gambar " + (imgIdx + 1));
+              imEl.dataset.spMediaId = imgMetaItem.id;
+              if (state.idbThumbCache[imgMetaItem.id]) imEl.src = state.idbThumbCache[imgMetaItem.id];
+              else missingIds.push(imgMetaItem.id);
+              btn.appendChild(imEl);
+              btn.addEventListener("click", function () { openPopupImagesLightbox(msg.images, imgIdx, btn); });
+              grid.appendChild(btn);
+            });
+            ub.appendChild(grid);
+          }
           turn.appendChild(ub);
         } else {
           var isStream = state.isSending && state.streamingMsgId === msg.id;
           var rl = document.createElement("div");
           rl.className = "sp-role";
-          rl.innerHTML = '<span class="sp-role-jp">先生</span><span>Ily Sensei</span>';
+          rl.innerHTML = '<img class="sp-role-avatar" src="' + AVATAR_URL + '" alt="" aria-hidden="true"><span>Ily Sensei</span>';
           var bodyWrap = document.createElement("div");
           bodyWrap.className = "sp-assistant-body" + (msg.isError ? " is-error" : "");
 
@@ -747,6 +896,18 @@
         }
         msgsEl.appendChild(turn);
       });
+      if (missingIds.length) {
+        ensureMediaLoaded().then(function (Media) {
+          if (!Media) return;
+          Media.getThumbMap(missingIds).then(function (map) {
+            Object.keys(map).forEach(function (id) {
+              state.idbThumbCache[id] = map[id];
+              var el = msgsEl.querySelector('img[data-sp-media-id="' + id + '"]');
+              if (el && map[id]) el.src = map[id];
+            });
+          });
+        });
+      }
     }
 
     function updatePopupStreamingDom(assistantMsg) {
@@ -791,6 +952,7 @@
       state.isSending = true;
       state.streamingMsgId = assistantMsg.id;
       state.abortController = new AbortController();
+      setPopupEnso(state.thinkingMode ? "thinking" : "waiting");
       updateSendBtn();
       renderPopupMessages();
       msgsEl.scrollTop = msgsEl.scrollHeight;
@@ -802,6 +964,7 @@
         requestAnimationFrame(function () {
           queued = false;
           if (!state.isSending || state.streamingMsgId !== assistantMsg.id) return;
+          if (assistantMsg.content) setPopupEnso("responding");
           updatePopupStreamingDom(assistantMsg);
         });
       };
@@ -814,15 +977,18 @@
           onNetworkSent: resetTurnstilePopup,
           onProgress: tick
         });
+        setPopupEnso("idle");
       } catch (err) {
         resetTurnstilePopup();
         if (err && err.name === "AbortError") {
           assistantMsg.aborted = true;
           if (!assistantMsg.content) assistantMsg.content = "_Dihentikan._";
+          setPopupEnso("idle");
         } else {
           assistantMsg.isError = true;
           assistantMsg.content = (err && err.message) || "Terjadi gangguan jaringan.";
           showErr(assistantMsg.content);
+          setPopupEnso("error");
         }
       } finally {
         state.isSending = false;
@@ -836,10 +1002,11 @@
       }
     }
 
-    function sendPopup() {
+    async function sendPopup() {
       if (state.isSending || !state.tsToken) return;
       var q = inputEl.value.trim();
-      if (!q && !state.attachedImage) return;
+      var pendingImgs = state.attachedImages.slice();
+      if (!q && !pendingImgs.length) return;
       if (typeof navigator.onLine === "boolean" && !navigator.onLine) {
         showErr("Anda sedang offline.");
         return;
@@ -856,22 +1023,33 @@
       if (modeCfg && modeCfg.ctx) ctxParts.push(modeCfg.ctx);
       if (state.attachedContext && state.attachedContext.context) ctxParts.push(state.attachedContext.context);
 
+      var uMsgId = Core.genId("u");
+      var imgMetas = pendingImgs.map(function (im) {
+        state.idbThumbCache[im.id] = im.thumbUrl || im.dataUrl;
+        return { id: im.id, name: im.name, width: im.width, height: im.height };
+      });
+      if (pendingImgs.length) {
+        var Media = await ensureMediaLoaded();
+        if (Media && Media.putImages) {
+          Media.putImages(pendingImgs.map(function (im) {
+            return { id: im.id, chatId: chat.id, msgId: uMsgId, name: im.name, thumbUrl: im.thumbUrl, viewerDataUrl: im.viewerDataUrl || im.dataUrl, dataUrl: im.dataUrl, width: im.width, height: im.height };
+          }));
+        }
+      }
+
       var uMsg = {
-        id: Core.genId("u"),
+        id: uMsgId,
         role: "user",
         content: effQ,
         contextLabel: state.attachedContext ? state.attachedContext.title : "",
         rawContext: state.attachedContext ? state.attachedContext.context : "",
-        imageThumb: state.attachedImage ? state.attachedImage.thumbUrl : "",
-        hadImage: !!state.attachedImage
+        images: imgMetas
       };
       var aMsg = {
         id: Core.genId("a"),
         role: "assistant",
         content: "",
         reasoning: "",
-        model: "",
-        usage: null,
         thinkingUsed: state.thinkingMode
       };
       if (!chat.messages.length && !chat.customTitle) {
@@ -880,6 +1058,7 @@
       var hist = Core.buildBoundedHistory(chat.messages);
       chat.messages.push(uMsg, aMsg);
 
+      var dataUrls = pendingImgs.map(function (im) { return im.dataUrl; }).filter(Boolean);
       var payload = {
         question: effQ,
         context: Core.clampText(ctxParts.join("\n\n"), Core.MAX_CONTEXT_CHARS),
@@ -888,17 +1067,22 @@
         stream: true,
         token: tok
       };
-      if (state.attachedImage && state.attachedImage.dataUrl) payload.image = state.attachedImage.dataUrl;
+      if (dataUrls.length === 1) {
+        payload.image = dataUrls[0];
+        payload.images = dataUrls;
+      } else if (dataUrls.length > 1) {
+        payload.images = dataUrls;
+      }
 
       inputEl.value = "";
-      state.attachedImage = null;
+      state.attachedImages = [];
       autoSizeInput();
       renderImgBar();
       savePopupChats();
       runPopupRequest(chat, aMsg, payload);
     }
 
-    function regeneratePopup(idx) {
+    async function regeneratePopup(idx) {
       if (state.isSending || !state.tsToken) return;
       var chat = activeChat();
       var uMsg = chat && chat.messages[idx - 1];
@@ -910,15 +1094,46 @@
       var aMsg = { id: Core.genId("a"), role: "assistant", content: "", reasoning: "", thinkingUsed: state.thinkingMode };
       var hist = Core.buildBoundedHistory(chat.messages.slice(0, idx - 1));
       chat.messages.push(aMsg);
-      savePopupChats();
-      runPopupRequest(chat, aMsg, {
+
+      var payload = {
         question: uMsg.content,
         context: Core.clampText(uMsg.rawContext || "", Core.MAX_CONTEXT_CHARS),
         history: hist,
         thinking: state.thinkingMode,
         stream: true,
         token: tok
-      });
+      };
+
+      if (Array.isArray(uMsg.images) && uMsg.images.length) {
+        var Media = await ensureMediaLoaded();
+        if (Media && Media.getImage) {
+          var loaded = [];
+          for (var i = 0; i < uMsg.images.length; i++) {
+            var rec = await Media.getImage(uMsg.images[i].id);
+            if (rec) {
+              var srcUrl = rec.fallbackUrl;
+              if (!srcUrl && rec.blob) {
+                srcUrl = await new Promise(function (res) {
+                  var r = new FileReader();
+                  r.onload = function () { res(String(r.result || "")); };
+                  r.onerror = function () { res(""); };
+                  r.readAsDataURL(rec.blob);
+                });
+              }
+              if (srcUrl) loaded.push(srcUrl);
+            }
+          }
+          if (loaded.length === 1) {
+            payload.image = loaded[0];
+            payload.images = loaded;
+          } else if (loaded.length > 1) {
+            payload.images = loaded;
+          }
+        }
+      }
+
+      savePopupChats();
+      runPopupRequest(chat, aMsg, payload);
     }
 
     function autoSizeInput() {
@@ -989,6 +1204,7 @@
       renderImgBar();
       renderPopupMessages();
       autoSizeInput();
+      ensureMediaLoaded();
       ensureTurnstileLoaded();
       updateSendBtn();
       setTimeout(function () { inputEl.focus(); }, 30);
@@ -1050,7 +1266,7 @@
         var noteText = cleanRubyText(card.querySelector(".grammar-note"));
         var fullCtx = [
           "Buku: Nihongo no Mori N3 (Tata Bahasa)",
-          "Pola " + num.trim() + ": " + pattern + (shortId ? " — " + shortId : ""),
+          "Pola " + num.trim() + ": " + pattern + (shortId ? " · " + shortId : ""),
           metaText ? "Detail:\n" + metaText : "",
           exText ? "Contoh Kalimat:\n" + exText : "",
           noteText ? "Catatan:\n" + noteText : ""
@@ -1207,7 +1423,7 @@
     return {
       sourceBook: "tango",
       mode: "kanji",
-      title: "#" + id + " " + word + (meaning ? " — " + clamp(meaning, 28) : ""),
+      title: "#" + id + " " + word + (meaning ? " · " + clamp(meaning, 28) : ""),
       context: clamp(fullCtx, 3600),
       suggestedQuestion: "Jelaskan nuansa penggunaan kata " + word + (reading ? " (" + reading + ")" : "") + ", kolokasi alaminya, dan bedanya dengan sinonim yang mirip.",
       quickPrompts: [
