@@ -407,6 +407,7 @@
           outJ += '<span class="hl-num">' + escapeHtml(mJ[0]) + "</span>";
         }
         lastJ = jsonRe.lastIndex;
+        if (jsonRe.lastIndex === mJ.index) jsonRe.lastIndex++;
       }
       return outJ + escapeHtml(raw.slice(lastJ));
     }
@@ -424,6 +425,7 @@
         else if (mH[4] && mH[5]) outH += escapeHtml(mH[4]) + '<span class="hl-str">' + escapeHtml(mH[5]) + "</span>";
         else if (mH[6]) outH += '<span class="hl-tag">' + escapeHtml(mH[6]) + "</span>";
         lastH = htmlRe.lastIndex;
+        if (htmlRe.lastIndex === mH.index) htmlRe.lastIndex++;
       }
       return outH + escapeHtml(raw.slice(lastH));
     }
@@ -457,6 +459,7 @@
         outG += '<span class="hl-num">' + escapeHtml(mG[0]) + "</span>";
       }
       lastG = tokenRe.lastIndex;
+      if (tokenRe.lastIndex === mG.index) tokenRe.lastIndex++;
     }
     return outG + escapeHtml(raw.slice(lastG));
   }
@@ -480,7 +483,8 @@
     return "<ruby>" + escaped + "</ruby>";
   }
 
-  function renderInlineMarkdown(rawLine, rubyTokens, isStreaming, sourceMap) {
+  function renderInlineMarkdown(rawLine, rubyTokens, isStreaming, sourceMap, depth) {
+    var inlineDepth = depth || 0;
     var tokens = [];
     function hold(html) {
       var idx = tokens.length;
@@ -541,7 +545,9 @@
     work = work.replace(/\[([^\]]+)\]\(([^)\n]+)\)/g, function (_, label, hrefPart) {
       var hrefToken = hrefPart.trim().split(/\s+/)[0];
       var safe = sanitizeUrl(hrefToken);
-      var renderedLabel = renderInlineMarkdown(label, rubyTokens, false, null);
+      var renderedLabel = inlineDepth < 4
+        ? renderInlineMarkdown(label, rubyTokens, false, null, inlineDepth + 1)
+        : escapeHtml(label);
       if (!safe) return renderedLabel + " (" + escapeHtml(hrefPart) + ")";
       return hold('<a href="' + escapeHtml(safe) + '" target="_blank" rel="noopener noreferrer">' + renderedLabel + "</a>");
     });
@@ -774,6 +780,7 @@
     var i = 0;
 
     while (i < n) {
+      var iterStartI = i;
       var ch = raw.charAt(i);
 
       // Protect inline code spans verbatim so `$` or `\(` inside backticks is never parsed as math
@@ -924,7 +931,7 @@
       }
 
       out += ch;
-      i++;
+      i = i <= iterStartI ? iterStartI + 1 : i + 1;
     }
     return { text: out, mathTokens: mathTokens };
   }
@@ -945,18 +952,28 @@
     });
   }
 
-  function renderMarkdownBlocks(lines, codeBlocks, rubyTokens, isStreaming, sourceMap) {
+  function renderMarkdownBlocks(lines, codeBlocks, rubyTokens, isStreaming, sourceMap, depth) {
     var htmlParts = [];
+    var blockDepth = depth || 0;
     var i = 0;
+    var loopGuard = 0;
+    var maxLoopGuard = ((lines ? lines.length : 0) * 4) + 64;
 
     while (i < lines.length) {
+      if (++loopGuard > maxLoopGuard) {
+        while (i < lines.length) {
+          if (lines[i]) htmlParts.push("<p>" + escapeHtml(lines[i]) + "</p>");
+          i++;
+        }
+        break;
+      }
+
+      var iterStart = i;
       var line = lines[i];
 
-      if (isStreaming && i === lines.length - 1) {
-        if (/^[ \t]{0,3}#{1,6}[ \t]*$/.test(line) || /^[ \t]*\|[\s:\-|]*$/.test(line)) {
-          i++;
-          continue;
-        }
+      if (isStreaming && i === lines.length - 1 && /^[ \t]*\|[\s:\-|]*$/.test(line)) {
+        i++;
+        continue;
       }
 
       var dmMatch = line.match(/^\s*\u0004DMATH(\d+)\u0004\s*$/);
@@ -972,10 +989,10 @@
         htmlParts.push(
           '<div class="md-code-wrap">' +
             '<div class="md-code-head">' +
-              "<span>" + escapeHtml(cb.lang || "teks") + "</span>" +
+              "<span>" + escapeHtml((cb && cb.lang) || "teks") + "</span>" +
               '<button type="button" class="md-code-copy" data-copy-code="1">Salin kode</button>' +
             "</div>" +
-            "<pre><code>" + highlightCodeSafe(cb.code, cb.lang) + "</code></pre>" +
+            "<pre><code>" + highlightCodeSafe(cb ? cb.code : "", cb ? cb.lang : "") + "</code></pre>" +
           "</div>"
         );
         i++;
@@ -993,17 +1010,22 @@
         continue;
       }
 
-        var hMatch = line.match(/^\s{0,3}(#{1,6})\s+(.+?)\s*#*$/);
+      var hMatch = line.match(/^\s{0,3}(#{1,6})(?:[ \t]+(.*))?$/);
       if (hMatch) {
         var level = hMatch[1].length;
-        htmlParts.push("<h" + level + ">" + renderInlineMarkdown(hMatch[2].trim(), rubyTokens, isStreaming, sourceMap) + "</h" + level + ">");
+        var headingBody = (hMatch[2] || "").replace(/(?:^|[ \t]+)#+[ \t]*$/, "").trim();
+        if (headingBody) {
+          htmlParts.push("<h" + level + ">" + renderInlineMarkdown(headingBody, rubyTokens, isStreaming, sourceMap, 0) + "</h" + level + ">");
+        } else if (!(isStreaming && i === lines.length - 1)) {
+          htmlParts.push("<p>" + escapeHtml(line) + "</p>");
+        }
         i++;
         continue;
       }
 
-      if (i + 1 < lines.length && /^\s{0,3}(=+|-+)\s*$/.test(lines[i + 1]) && !/^\s*([-*+>]|#{1,6}|\d+\.)\s/.test(line)) {
+      if (i + 1 < lines.length && /^\s{0,3}(=+|-+)\s*$/.test(lines[i + 1]) && !/^\s*([-*+>]|#{1,6}(?:[ \t]|$)|\d+\.)/.test(line)) {
         var sLevel = lines[i + 1].trim().charAt(0) === "=" ? 1 : 2;
-        htmlParts.push("<h" + sLevel + ">" + renderInlineMarkdown(line.trim(), rubyTokens, isStreaming, sourceMap) + "</h" + sLevel + ">");
+        htmlParts.push("<h" + sLevel + ">" + renderInlineMarkdown(line.trim(), rubyTokens, isStreaming, sourceMap, 0) + "</h" + sLevel + ">");
         i += 2;
         continue;
       }
@@ -1014,7 +1036,10 @@
           bqInner.push(lines[i].replace(/^\s*>\s?/, ""));
           i++;
         }
-        htmlParts.push("<blockquote>" + renderMarkdownBlocks(bqInner, codeBlocks, rubyTokens, isStreaming, sourceMap) + "</blockquote>");
+        var bqRendered = blockDepth < 16
+          ? renderMarkdownBlocks(bqInner, codeBlocks, rubyTokens, isStreaming, sourceMap, blockDepth + 1)
+          : bqInner.map(function (bl) { return bl ? "<p>" + escapeHtml(bl) + "</p>" : ""; }).join("");
+        htmlParts.push("<blockquote>" + bqRendered + "</blockquote>");
         continue;
       }
 
@@ -1030,13 +1055,13 @@
         var tHtml = '<div class="md-table-wrap"><table><thead><tr>' +
           headers.map(function (h, idx) {
             var al = aligns[idx] || "left";
-            return '<th style="text-align:' + al + '">' + renderInlineMarkdown(h, rubyTokens, isStreaming, sourceMap) + "</th>";
+            return '<th style="text-align:' + al + '">' + renderInlineMarkdown(h, rubyTokens, isStreaming, sourceMap, 0) + "</th>";
           }).join("") +
           "</tr></thead><tbody>" +
           rows.map(function (r) {
             return "<tr>" + headers.map(function (_, idx) {
               var al = aligns[idx] || "left";
-              return '<td style="text-align:' + al + '">' + renderInlineMarkdown(r[idx] || "", rubyTokens, isStreaming, sourceMap) + "</td>";
+              return '<td style="text-align:' + al + '">' + renderInlineMarkdown(r[idx] || "", rubyTokens, isStreaming, sourceMap, 0) + "</td>";
             }).join("") + "</tr>";
           }).join("") +
           "</tbody></table></div>";
@@ -1046,25 +1071,35 @@
 
       var firstList = matchListLine(line);
       if (firstList) {
-        var parseListAt = function (minIndent) {
+        var parseListAt = function (minIndent, listDepth) {
           var startItem = matchListLine(lines[i]);
+          if (!startItem) return "";
+          if (listDepth > 24) {
+            var flatItem = renderInlineMarkdown(startItem.content, rubyTokens, isStreaming, sourceMap, 0);
+            i++;
+            return "<ul><li>" + flatItem + "</li></ul>";
+          }
           var tag = startItem.ordered ? "ol" : "ul";
           var startAttr = (startItem.ordered && startItem.start !== 1) ? ' start="' + startItem.start + '"' : "";
           var baseIndent = startItem.indent;
           var liHtml = [];
 
           while (i < lines.length) {
+            var listIterStart = i;
             var lm = matchListLine(lines[i]);
             if (!lm || lm.indent < minIndent || lm.indent < baseIndent || (lm.indent === baseIndent && lm.ordered !== startItem.ordered)) {
               break;
             }
             if (lm.indent > baseIndent) {
-              if (liHtml.length > 0) {
-                var nestedHtml = parseListAt(lm.indent);
-                liHtml[liHtml.length - 1] = liHtml[liHtml.length - 1].replace(/<\/li>$/, nestedHtml + "</li>");
-              } else {
-                liHtml.push("<li>" + parseListAt(lm.indent) + "</li>");
+              var nestedHtml = parseListAt(lm.indent, listDepth + 1);
+              if (nestedHtml) {
+                if (liHtml.length > 0) {
+                  liHtml[liHtml.length - 1] = liHtml[liHtml.length - 1].replace(/<\/li>$/, nestedHtml + "</li>");
+                } else {
+                  liHtml.push("<li>" + nestedHtml + "</li>");
+                }
               }
+              if (i <= listIterStart) i = listIterStart + 1;
               continue;
             }
 
@@ -1081,7 +1116,7 @@
               !matchListLine(lines[i]) &&
               !/^\u0001CODEBLOCK_/.test(lines[i]) &&
               !/^\s*\u0004DMATH\d+\u0004\s*$/.test(lines[i]) &&
-              !/^\s{0,3}(#{1,6}\s|>\s?|([-*_])(?:\s*\2){2,}\s*$)/.test(lines[i])
+              !/^\s{0,3}(#{1,6}(?:[ \t]|$)|>\s?|([-*_])(?:\s*\2){2,}\s*$)/.test(lines[i])
             ) {
               if (/^\s{2,}/.test(lines[i])) {
                 itemText += "\n" + lines[i].trim();
@@ -1092,7 +1127,7 @@
             }
 
             var itemRendered = itemText.split("\n").map(function (seg) {
-              return renderInlineMarkdown(seg, rubyTokens, isStreaming, sourceMap);
+              return renderInlineMarkdown(seg, rubyTokens, isStreaming, sourceMap, 0);
             }).join("<br>");
 
             if (isTask) {
@@ -1105,12 +1140,18 @@
             } else {
               liHtml.push("<li>" + itemRendered + "</li>");
             }
+            if (i <= listIterStart) i = listIterStart + 1;
           }
 
           return "<" + tag + startAttr + ">" + liHtml.join("") + "</" + tag + ">";
         };
 
-        htmlParts.push(parseListAt(firstList.indent));
+        var parsedListHtml = parseListAt(firstList.indent, 0);
+        if (parsedListHtml) htmlParts.push(parsedListHtml);
+        if (i <= iterStart) {
+          htmlParts.push("<p>" + escapeHtml(lines[iterStart]) + "</p>");
+          i = iterStart + 1;
+        }
         continue;
       }
 
@@ -1120,22 +1161,28 @@
         lines[i].trim() &&
         !/^\u0001CODEBLOCK_/.test(lines[i]) &&
         !/^\s*\u0004DMATH\d+\u0004\s*$/.test(lines[i]) &&
-        !/^\s{0,3}#{1,6}\s+/.test(lines[i]) &&
+        !/^\s{0,3}#{1,6}(?:[ \t]|$)/.test(lines[i]) &&
         !/^\s*>\s?/.test(lines[i]) &&
         !matchListLine(lines[i]) &&
         !/^\s{0,3}([-*_])(?:\s*\1){2,}\s*$/.test(lines[i])
       ) {
-        if (line !== lines[i] && lines[i].indexOf("|") !== -1 && i + 1 < lines.length && isTableSeparatorLine(lines[i + 1])) {
+        if (pLines.length > 0 && lines[i].indexOf("|") !== -1 && i + 1 < lines.length && isTableSeparatorLine(lines[i + 1])) {
           break;
         }
-        if (i + 1 < lines.length && /^\s{0,3}(=+|-+)\s*$/.test(lines[i + 1]) && lines[i] === line) {
+        if (pLines.length > 0 && i + 1 < lines.length && /^\s{0,3}(=+|-+)\s*$/.test(lines[i + 1])) {
           break;
         }
-        pLines.push(renderInlineMarkdown(lines[i], rubyTokens, isStreaming, sourceMap));
+        pLines.push(renderInlineMarkdown(lines[i], rubyTokens, isStreaming, sourceMap, 0));
         i++;
       }
       if (pLines.length) {
         htmlParts.push("<p>" + pLines.join("<br>") + "</p>");
+      }
+
+      // Defensive progress guard: if no branch consumed lines[iterStart], render escaped plain text and advance cursor
+      if (i <= iterStart) {
+        htmlParts.push("<p>" + escapeHtml(lines[iterStart]) + "</p>");
+        i = iterStart + 1;
       }
     }
 
