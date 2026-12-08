@@ -207,18 +207,23 @@
       ".sp-assistant-body.is-error {",
       "  background: var(--sp-danger-soft); border: 1px solid var(--sp-danger-border); border-radius: 8px; padding: 10px 12px;",
       "}",
-      "#sensei-popup-modal .reasoning-box {",
-      "  margin-bottom: 8px; border: 1px solid var(--sp-border); background: var(--sp-surface); border-radius: 6px; overflow: hidden;",
-      "}",
-      "#sensei-popup-modal .reasoning-box summary {",
-      "  padding: 6px 10px; font-size: 0.74rem; font-weight: 700; color: var(--sp-ink-sec);",
-      "  cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;",
-      "}",
-      "#sensei-popup-modal .reasoning-box summary::-webkit-details-marker { display: none; }",
-      "#sensei-popup-modal .reasoning-body {",
-      "  padding: 9px 11px; border-top: 1px solid var(--sp-border); font-size: 0.83rem; font-weight: 400; line-height: 1.68; letter-spacing: 0.008em;",
-      "  color: var(--sp-ink-sec); white-space: pre-wrap; word-break: break-word; max-height: 180px; overflow-y: auto;",
-      "}",
+      "#sensei-popup-modal .think-panel { margin: 0 0 8px; }",
+      "#sensei-popup-modal .think-head { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 3px 9px 3px 7px; border: 0; border-radius: 999px; background: transparent; color: var(--sp-ink-muted); font: inherit; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; transition: background 0.18s ease, color 0.18s ease; }",
+      "#sensei-popup-modal .think-head:hover, #sensei-popup-modal .think-head:focus-visible { background: var(--sp-subtle); color: var(--sp-ink-sec); }",
+      "#sensei-popup-modal .think-icon { display: inline-flex; color: var(--sp-mori); }",
+      "#sensei-popup-modal .think-time { font-weight: 500; opacity: 0.85; font-variant-numeric: tabular-nums; }",
+      "#sensei-popup-modal .think-time:empty { display: none; }",
+      "#sensei-popup-modal .think-chev { flex-shrink: 0; transition: transform 0.26s cubic-bezier(0.2, 0.7, 0.2, 1); }",
+      "#sensei-popup-modal .think-panel.is-open .think-chev { transform: rotate(180deg); }",
+      "#sensei-popup-modal .think-panel[data-state='thinking'] .think-head { color: var(--sp-mori); background-image: linear-gradient(100deg, transparent 20%, rgba(21,128,61,0.16) 50%, transparent 80%); background-size: 220% 100%; animation: spThinkShimmer 2.4s linear infinite; }",
+      "#sensei-popup-modal .think-panel[data-state='thinking'] .think-icon { animation: spThinkBreathe 1.8s ease-in-out infinite; }",
+      "@keyframes spThinkShimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }",
+      "@keyframes spThinkBreathe { 0%, 100% { opacity: 0.55; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.08); } }",
+      "#sensei-popup-modal .think-body-wrap { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.28s; }",
+      "#sensei-popup-modal .think-panel.is-open .think-body-wrap { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s; }",
+      "#sensei-popup-modal .think-body-clip { min-height: 0; overflow: hidden; }",
+      "#sensei-popup-modal .think-body { margin: 5px 0 2px 9px; padding: 2px 0 2px 10px; border-left: 2px solid var(--sp-border-strong); font-size: 0.8rem; font-weight: 400; line-height: 1.66; letter-spacing: 0.008em; color: var(--sp-ink-sec); white-space: pre-wrap; word-break: break-word; max-height: 170px; overflow-y: auto; overscroll-behavior: contain; }",
+      "@media (prefers-reduced-motion: reduce) { #sensei-popup-modal .think-head, #sensei-popup-modal .think-icon, #sensei-popup-modal .think-body-wrap, #sensei-popup-modal .think-chev { animation: none !important; transition: none !important; } }",
       /* Markdown inside popup inherits polished GFM + open typography */
       "#sensei-popup-modal .md-body { font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif; font-size: 0.935rem; font-weight: 400; line-height: 1.75; letter-spacing: 0.011em; word-spacing: 0.02em; color: var(--sp-ink); word-break: break-word; }",
       "#sensei-popup-modal .md-body > :first-child { margin-top: 0; } #sensei-popup-modal .md-body > :last-child { margin-bottom: 0; }",
@@ -339,10 +344,6 @@
       ".sp-search-opt.is-selected { background: var(--sp-mori-soft); border-color: rgba(21,128,61,0.32); color: var(--sp-mori-soft-ink); }",
       ".sp-search-opt strong { font-size: 0.74rem; }",
       ".sp-search-opt span { font-size: 0.67rem; opacity: 0.85; line-height: 1.35; }",
-      ".sp-search-ctx-opt { width: 100%; margin-top: 2px; padding: 6px 7px; border-top: 1px solid var(--sp-border); border-right: none; border-bottom: none; border-left: none; background: transparent; color: var(--sp-ink); font-size: 0.68rem; line-height: 1.35; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer; border-radius: 5px; }",
-      ".sp-search-ctx-opt:hover { background: var(--sp-subtle); }",
-      ".sp-search-ctx-pill { flex-shrink: 0; padding: 1px 6px; border-radius: 999px; font-size: 0.63rem; font-weight: 700; border: 1px solid var(--sp-border-strong); color: var(--sp-ink-muted); }",
-      ".sp-search-ctx-opt[aria-checked=\"true\"] .sp-search-ctx-pill { background: var(--sp-mori-soft); border-color: rgba(21,128,61,0.45); color: var(--sp-mori-soft-ink); }",
       ".sp-search-privacy { margin-top: 2px; padding: 6px 7px 2px; border-top: 1px solid var(--sp-border); font-size: 0.66rem; line-height: 1.4; color: var(--sp-ink-muted); }",
       ".sp-ts-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; color: var(--sp-ink-muted); display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border: 1px solid var(--sp-border); border-radius: 4px; background: var(--sp-surface); }",
       ".sp-ts-pill.is-ready { color: var(--sp-mori); border-color: rgba(21,128,61,0.3); }",
@@ -503,8 +504,7 @@
       '<button type="button" class="sp-search-opt is-selected" data-sp-set-search="auto" role="menuitemradio" aria-checked="true"><strong>Auto Search (Default)</strong><span>Mencari otomatis di web saat info terkini diperlukan.</span></button>' +
       '<button type="button" class="sp-search-opt" data-sp-set-search="on" role="menuitemradio" aria-checked="false"><strong>Search On</strong><span>Selalu mengaktifkan pencarian web untuk teks terbaru.</span></button>' +
       '<button type="button" class="sp-search-opt" data-sp-set-search="off" role="menuitemradio" aria-checked="false"><strong>Search Off</strong><span>Menjawab langsung tanpa mengirim kueri web.</span></button>' +
-      '<button type="button" class="sp-search-ctx-opt" id="sp-search-ctx-btn" role="menuitemcheckbox" aria-checked="true"><span>Sertakan topik pesan sebelumnya</span><span class="sp-search-ctx-pill" id="sp-search-ctx-pill">Aktif</span></button>' +
-      '<div class="sp-search-privacy">Saat pencarian aktif, pertanyaan terbaru serta topik singkat yang relevan dari pesan sebelumnya dapat disertakan dalam kueri pencarian eksternal. Riwayat penuh, gambar &amp; kredensial tidak pernah dikirim.</div>' +
+      '<div class="sp-search-privacy">Saat pencarian aktif, pertanyaan terbaru dan konteks relevan dari pesan sebelumnya dapat disertakan dalam kueri pencarian eksternal. Riwayat penuh, gambar &amp; kredensial tidak pernah dikirim.</div>' +
       "</div></div>" +
       '<input type="file" id="sp-img-file" accept="image/*" multiple hidden>' +
       '<button type="button" class="sp-btn-sm" id="sp-img-btn" title="Unggah hingga 10 gambar">Gambar</button>' +
@@ -548,7 +548,7 @@
       idbThumbCache: {},
       thinkingMode: false,
       searchMode: Core.normalizeSearchMode((Core.safeParseJson(Core.safeGet(LS_UI_PREFS, ""), {}) || {}).searchMode),
-      searchUseContext: ((Core.safeParseJson(Core.safeGet(LS_UI_PREFS, ""), {}) || {}).searchUseContext) !== false,
+      thinkOpen: {},
       isSending: false,
       streamingChatId: null,
       streamingMsgId: null,
@@ -618,14 +618,6 @@
           opt.classList.toggle("is-selected", on);
           opt.setAttribute("aria-checked", String(on));
         });
-        var spCtxBtn = searchMenuEl.querySelector("#sp-search-ctx-btn");
-        var spCtxPill = searchMenuEl.querySelector("#sp-search-ctx-pill");
-        var useCtx = state.searchUseContext !== false;
-        if (spCtxBtn) {
-          spCtxBtn.setAttribute("aria-checked", String(useCtx));
-          spCtxBtn.hidden = !active;
-        }
-        if (spCtxPill) spCtxPill.textContent = useCtx ? "Aktif" : "Nonaktif";
       }
     }
 
@@ -637,21 +629,18 @@
       syncPopupSearchUI();
     }
 
-    function setPopupSearchUseContext(nextVal) {
-      state.searchUseContext = nextVal !== false;
-      var prefs = Core.safeParseJson(Core.safeGet(LS_UI_PREFS, ""), {}) || {};
-      prefs.searchUseContext = state.searchUseContext;
-      Core.safeSet(LS_UI_PREFS, JSON.stringify(prefs));
-      syncPopupSearchUI();
-    }
-
     function loadPopupChats() {
       var prefs = Core.safeParseJson(Core.safeGet(LS_UI_PREFS, ""), {}) || {};
       state.searchMode = Core.normalizeSearchMode(prefs.searchMode);
-      state.searchUseContext = prefs.searchUseContext !== false;
+      if ("searchUseContext" in prefs) {
+        // Obsolete preference: contextual search is always on whenever web search is enabled
+        delete prefs.searchUseContext;
+        Core.safeSet(LS_UI_PREFS, JSON.stringify(prefs));
+      }
       syncPopupSearchUI();
       var loaded = Core.safeParseJson(Core.safeGet(LS_CHATS, "[]"), []);
       state.chats = Array.isArray(loaded) ? loaded.filter(function (c) { return c && c.id && Array.isArray(c.messages); }) : [];
+      state.chats.forEach(function (c) { c.mode = "umum"; });
       if (!state.chats.length) {
         var c = { id: Core.genId("chat"), title: "Percakapan Baru", mode: "umum", updatedAt: Date.now(), messages: [] };
         state.chats = [c];
@@ -990,19 +979,7 @@
           var bodyWrap = document.createElement("div");
           bodyWrap.className = "sp-assistant-body" + (msg.isError ? " is-error" : "");
 
-          if (msg.reasoning && msg.reasoning.trim()) {
-            var det = document.createElement("details");
-            det.className = "reasoning-box";
-            if (isStream && !msg.content) det.open = true;
-            var sum = document.createElement("summary");
-            sum.innerHTML = "<span>Penalaran</span><span>" + msg.reasoning.length + " kar</span>";
-            var rb = document.createElement("div");
-            rb.className = "reasoning-body";
-            rb.textContent = msg.reasoning;
-            det.appendChild(sum);
-            det.appendChild(rb);
-            bodyWrap.appendChild(det);
-          }
+          Core.syncThinkPanel(bodyWrap, null, msg, isStream, state.thinkOpen);
 
           var md = document.createElement("div");
           md.className = "md-body";
@@ -1090,18 +1067,8 @@
       var stick = !state.userScrolledUp && (msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight) < 90;
       var bodyWrap = turn.querySelector(".sp-assistant-body");
       var md = turn.querySelector(".md-body");
-      if (assistantMsg.reasoning && assistantMsg.reasoning.trim() && bodyWrap) {
-        var det = bodyWrap.querySelector(".reasoning-box");
-        if (!det) {
-          det = document.createElement("details");
-          det.className = "reasoning-box";
-          if (!assistantMsg.content) det.open = true;
-          det.innerHTML = '<summary></summary><div class="reasoning-body"></div>';
-          bodyWrap.insertBefore(det, md);
-        }
-        det.querySelector("summary").innerHTML = "<span>Penalaran</span><span>" + assistantMsg.reasoning.length + " kar</span>";
-        var rbEl = det.querySelector(".reasoning-body");
-        if (rbEl && rbEl.textContent !== assistantMsg.reasoning) rbEl.textContent = assistantMsg.reasoning;
+      if (bodyWrap && ((assistantMsg.reasoning && assistantMsg.reasoning.trim()) || (assistantMsg.thinkingUsed && !assistantMsg.content))) {
+        Core.syncThinkPanel(bodyWrap, md, assistantMsg, true, state.thinkOpen);
       }
       var msgSources = (assistantMsg.webSearch && Array.isArray(assistantMsg.webSearch.sources)) ? assistantMsg.webSearch.sources : null;
       var mutated = false;
@@ -1264,7 +1231,7 @@
 
       var chat = activeChat();
       var effQ = q || "Tolong analisis dan jelaskan isi lampiran gambar ini.";
-      var modeCfg = Core.MODE_CONFIG[chat.mode || "umum"];
+      var modeCfg = Core.MODE_CONFIG.umum;
       var ctxParts = [];
       if (modeCfg && modeCfg.ctx) ctxParts.push(modeCfg.ctx);
       if (state.attachedContext && state.attachedContext.context) ctxParts.push(state.attachedContext.context);
@@ -1311,7 +1278,6 @@
         history: hist,
         thinking: state.thinkingMode,
         search: state.searchMode,
-        searchUseContext: state.searchUseContext !== false,
         stream: true,
         token: tok
       };
@@ -1361,7 +1327,6 @@
         history: hist,
         thinking: state.thinkingMode,
         search: "off",
-        searchUseContext: state.searchUseContext !== false,
         stream: true,
         token: tok
       };
@@ -1389,7 +1354,6 @@
         history: hist,
         thinking: state.thinkingMode,
         search: state.searchMode,
-        searchUseContext: state.searchUseContext !== false,
         stream: true,
         token: tok
       };
@@ -1457,7 +1421,6 @@
         history: hist,
         thinking: state.thinkingMode,
         search: "off",
-        searchUseContext: state.searchUseContext !== false,
         stream: true,
         token: tok
       };
@@ -1525,12 +1488,6 @@
           btnSearch.setAttribute("aria-expanded", "false");
         });
       });
-      var spCtxToggleBtn = searchMenuEl.querySelector("#sp-search-ctx-btn");
-      if (spCtxToggleBtn) {
-        spCtxToggleBtn.addEventListener("click", function () {
-          setPopupSearchUseContext(!(state.searchUseContext !== false));
-        });
-      }
       modal.addEventListener("click", function (ev) {
         if (!searchMenuEl.hidden && searchWrapEl && !searchWrapEl.contains(ev.target)) {
           searchMenuEl.hidden = true;
@@ -1548,6 +1505,7 @@
       state.attachedContext = null;
       state.chats.unshift(fresh);
       state.activeChatId = fresh.id;
+      state.thinkOpen = {};
       renderImgBar();
       savePopupChats();
       renderPopupMessages();

@@ -930,37 +930,6 @@
       color: var(--danger);
     }
 
-    .preset-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .preset-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink-secondary);
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .preset-btn:hover {
-      border-color: var(--mori);
-      color: var(--ink);
-      box-shadow: var(--glow-soft);
-    }
-
-    .preset-btn.is-active {
-      border-color: var(--mori);
-      background: var(--mori-soft);
-      color: var(--mori-soft-ink);
-      box-shadow: var(--glow-soft);
-    }
-
     /* Alert Strip */
     .alert-strip {
       position: relative;
@@ -1516,47 +1485,112 @@
       padding: 12px 15px;
     }
 
-    .reasoning-box {
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: var(--radius-md);
-      overflow: hidden;
+    /* Collapsible Thinking panel (body is rendered lazily only while expanded) */
+    .think-panel {
+      margin: 0 0 10px;
     }
 
-    .reasoning-box summary {
-      padding: 8px 12px;
-      font-size: 0.79rem;
-      font-weight: 700;
-      color: var(--ink-secondary);
-      cursor: pointer;
-      background: var(--surface-subtle);
-      list-style: none;
-      display: flex;
+    .think-head {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 7px;
+      max-width: 100%;
+      padding: 4px 10px 4px 8px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-muted);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
     }
 
-    .reasoning-box summary::-webkit-details-marker {
+    .think-head:hover,
+    .think-head:focus-visible {
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+    }
+
+    .think-icon {
+      display: inline-flex;
+      color: var(--mori);
+    }
+
+    .think-time {
+      font-weight: 500;
+      opacity: 0.85;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .think-time:empty {
       display: none;
     }
 
-    .reasoning-body {
-      padding: 11px 14px;
-      font-size: 0.86rem;
+    .think-chev {
+      flex-shrink: 0;
+      transition: transform 0.26s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .think-panel.is-open .think-chev {
+      transform: rotate(180deg);
+    }
+
+    .think-panel[data-state="thinking"] .think-head {
+      color: var(--mori);
+      background-image: linear-gradient(100deg, transparent 20%, var(--glow-emerald) 50%, transparent 80%);
+      background-size: 220% 100%;
+      animation: thinkShimmer 2.4s linear infinite;
+    }
+
+    .think-panel[data-state="thinking"] .think-icon {
+      animation: thinkBreathe 1.8s ease-in-out infinite;
+    }
+
+    @keyframes thinkShimmer {
+      from { background-position: 120% 0; }
+      to { background-position: -120% 0; }
+    }
+
+    @keyframes thinkBreathe {
+      0%, 100% { opacity: 0.55; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .think-body-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition: grid-template-rows 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.28s;
+    }
+
+    .think-panel.is-open .think-body-wrap {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition: grid-template-rows 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
+    }
+
+    .think-body-clip {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .think-body {
+      margin: 6px 0 2px 10px;
+      padding: 2px 0 2px 12px;
+      border-left: 2px solid var(--border-strong);
+      font-size: 0.84rem;
       font-weight: 400;
-      line-height: 1.72;
+      line-height: 1.7;
       letter-spacing: 0.008em;
       color: var(--ink-secondary);
       white-space: pre-wrap;
       word-break: break-word;
-      border-top: 1px solid var(--border);
-      max-height: 300px;
+      max-height: 260px;
       overflow-y: auto;
-    }
-
-    .reasoning-box[open] .reasoning-body {
-      animation: turnEnterUp 0.22s ease both;
+      overscroll-behavior: contain;
     }
 
     /* KaTeX Math Rendering & Responsive Equations */
@@ -2773,49 +2807,6 @@
       letter-spacing: 0;
     }
 
-    .search-ctx-opt {
-      width: 100%;
-      margin-top: 4px;
-      padding: 6px 8px;
-      border-top: 1px solid var(--border);
-      border-right: none;
-      border-bottom: none;
-      border-left: none;
-      background: transparent;
-      color: var(--ink-2);
-      font-family: inherit;
-      font-size: 0.72rem;
-      line-height: 1.4;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      border-radius: 7px;
-      transition: background 0.14s ease;
-    }
-
-    .search-ctx-opt:hover {
-      background: var(--bg-soft);
-    }
-
-    .search-ctx-pill {
-      flex-shrink: 0;
-      padding: 2px 7px;
-      border-radius: var(--radius-pill);
-      font-size: 0.66rem;
-      font-weight: 700;
-      border: 1px solid var(--border-strong);
-      color: var(--ink-muted);
-    }
-
-    .search-ctx-opt[aria-checked="true"] .search-ctx-pill {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
     .turnstile-retry-chip {
       border: 1px solid var(--warn-border);
       background: var(--warn-soft);
@@ -3160,22 +3151,6 @@
         max-width: calc(100% - 92px);
       }
 
-      .preset-pills {
-        width: 100%;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        scrollbar-width: none;
-      }
-
-      .preset-pills::-webkit-scrollbar {
-        display: none;
-      }
-
-      .preset-btn {
-        flex: 0 0 auto;
-        white-space: nowrap;
-      }
-
       #prompt-input,
       .chat-rename-input,
       .cmd-input {
@@ -3284,6 +3259,10 @@
       .turn.is-new-turn,
       .composer-thumb-item,
       .stream-cursor,
+      .think-panel .think-head,
+      .think-panel .think-icon,
+      .think-body-wrap,
+      .think-chev,
       .dialog-backdrop,
       .dialog-card,
       ::view-transition-new(root) {
@@ -3459,14 +3438,6 @@
           <h1 class="subbar-title" id="active-chat-title">Percakapan Baru</h1>
           <span class="subbar-state-pill" id="enso-state-label">Siap</span>
         </div>
-
-        <div class="preset-pills" role="group" aria-label="Mode Percakapan">
-          <button type="button" class="preset-btn is-active" data-mode="umum">Umum</button>
-          <button type="button" class="preset-btn" data-mode="coding">Coding &amp; Teknis</button>
-          <button type="button" class="preset-btn" data-mode="sakubun">Sakubun</button>
-          <button type="button" class="preset-btn" data-mode="kaiwa">Kaiwa</button>
-          <button type="button" class="preset-btn" data-mode="kanji">Bahasa Jepang</button>
-        </div>
       </div>
 
       <div class="alert-strip" id="global-alert" hidden role="alert">
@@ -3562,13 +3533,8 @@
                       </span>
                       <span class="search-opt-check" aria-hidden="true">&#10003;</span>
                     </button>
-                    <button type="button" class="search-ctx-opt" id="btn-search-ctx-toggle" role="menuitemcheckbox"
-                      aria-checked="true">
-                      <span>Sertakan topik pesan sebelumnya pada kueri pencarian</span>
-                      <span class="search-ctx-pill" id="search-ctx-pill-state">Aktif</span>
-                    </button>
                     <div class="search-privacy-foot">
-                      Saat pencarian web aktif, pertanyaan terbaru serta topik singkat yang relevan dari pesan sebelumnya dapat disertakan dalam kueri ke layanan pencarian eksternal. Riwayat penuh, gambar lampiran, dan kredensial tidak pernah dikirim.
+                      Saat pencarian web aktif, pertanyaan terbaru dan konteks relevan dari pesan sebelumnya dapat disertakan dalam kueri ke layanan pencarian eksternal. Riwayat penuh, gambar lampiran, dan kredensial tidak pernah dikirim.
                     </div>
                   </div>
                 </div>
@@ -3659,15 +3625,11 @@
       <div class="settings-body" id="settings-tab-prefs">
         <div class="setting-block">
           <div class="setting-label">Pencarian Web Otomatis &amp; Privasi</div>
-          <p class="setting-desc">Dalam mode <strong>Auto Search</strong>, Ily Sensei otomatis mencari informasi terkini saat pertanyaan membutuhkannya. Pertanyaan terbaru serta topik singkat yang relevan dari pesan sebelumnya dapat disertakan dalam kueri eksternal agar pertanyaan lanjutan tetap akurat. Riwayat percakapan penuh, gambar lampiran, dan kredensial Anda tidak pernah dikirim ke mesin pencari.</p>
+          <p class="setting-desc">Dalam mode <strong>Auto Search</strong>, Ily Sensei otomatis mencari informasi terkini saat pertanyaan membutuhkannya. Pertanyaan terbaru dan konteks relevan dari pesan sebelumnya dapat disertakan dalam kueri eksternal agar pertanyaan lanjutan tetap akurat. Riwayat percakapan penuh, gambar lampiran, dan kredensial Anda tidak pernah dikirim ke mesin pencari.</p>
           <div class="seg-group" role="group" aria-label="Preferensi Pencarian Web">
             <button type="button" class="seg-btn is-active" data-pref-search="auto" aria-pressed="true">Auto Search</button>
             <button type="button" class="seg-btn" data-pref-search="on" aria-pressed="false">Search On</button>
             <button type="button" class="seg-btn" data-pref-search="off" aria-pressed="false">Search Off</button>
-          </div>
-          <div class="seg-group" role="group" aria-label="Konteks Topik Pencarian" style="margin-top:8px;">
-            <button type="button" class="seg-btn is-active" id="pref-search-ctx-on" data-pref-search-ctx="on" aria-pressed="true">Sertakan Topik Sebelumnya (Default)</button>
-            <button type="button" class="seg-btn" id="pref-search-ctx-off" data-pref-search-ctx="off" aria-pressed="false">Tanpa Topik Sebelumnya</button>
           </div>
         </div>
 
@@ -3689,8 +3651,8 @@
     </div>
   </div>
 
-  <script src="../assets/ily-sensei-core.js?v=20261209i"></script>
-  <script src="../assets/ily-sensei-media.js?v=20261209i"></script>
+  <script src="../assets/ily-sensei-core.js?v=20261209j"></script>
+  <script src="../assets/ily-sensei-media.js?v=20261209j"></script>
   <script>
     (function () {
       "use strict";
@@ -3771,7 +3733,7 @@
       var currentMode = "umum";
       var thinkingMode = false;
       var searchMode = "auto";
-      var searchUseContext = true;
+      var thinkOpen = {};
       var isSending = false;
       var streamingChatId = null;
       var streamingMessageId = null;
@@ -3906,7 +3868,7 @@
         var prefs = safeParseJson(safeGet(LS_UI_PREFS, ""), {});
         prefs.thinkingMode = thinkingMode;
         prefs.searchMode = searchMode;
-        prefs.searchUseContext = searchUseContext !== false;
+        delete prefs.searchUseContext;
         if ("motionPref" in prefs) delete prefs.motionPref;
         prefs.furiganaHidden = furiganaHidden;
         prefs.sidebarCollapsed = workspaceEl.classList.contains("is-sidebar-collapsed");
@@ -4058,7 +4020,11 @@
         var prefs = safeParseJson(safeGet(LS_UI_PREFS, ""), {});
         thinkingMode = !!prefs.thinkingMode;
         searchMode = normalizeSearchMode(prefs.searchMode);
-        searchUseContext = prefs.searchUseContext !== false;
+        if ("searchUseContext" in prefs) {
+          // Obsolete preference: contextual search is always on whenever web search is enabled
+          delete prefs.searchUseContext;
+          safeSet(LS_UI_PREFS, JSON.stringify(prefs));
+        }
         furiganaHidden = !!prefs.furiganaHidden;
         if ("motionPref" in prefs) {
           delete prefs.motionPref;
@@ -4071,6 +4037,7 @@
         var loaded = safeParseJson(safeGet(LS_CHATS, ""), []);
         if (Array.isArray(loaded) && loaded.length > 0) {
           chats = loaded.filter(function (c) { return c && c.id && Array.isArray(c.messages); });
+          chats.forEach(function (c) { c.mode = "umum"; });
         }
         if (chats.length === 0) {
           chats = [createEmptyChatObj("umum")];
@@ -4096,7 +4063,7 @@
             id: c.id,
             title: c.title,
             customTitle: !!c.customTitle,
-            mode: c.mode || "umum",
+            mode: "umum",
             updatedAt: c.updatedAt || Date.now(),
             messages: c.messages.map(function (m) {
               var out = {
@@ -4111,6 +4078,7 @@
                 isError: !!m.isError
               };
               if (m.finishReason) out.finishReason = m.finishReason;
+              if (typeof m.reasoningMs === "number") out.reasoningMs = m.reasoningMs;
               if (m.isIncomplete) out.isIncomplete = true;
               if (m.incompleteNote) out.incompleteNote = m.incompleteNote;
               if (m.webSearch && m.webSearch.status) {
@@ -4165,7 +4133,7 @@
           id: genId("chat"),
           title: "Percakapan Baru",
           customTitle: false,
-          mode: MODE_CONFIG[mode] ? mode : "umum",
+          mode: "umum",
           updatedAt: Date.now(),
           messages: []
         };
@@ -4250,12 +4218,8 @@
 
             var metaDiv = document.createElement("div");
             metaDiv.className = "chat-item-meta";
-            var modeTag = document.createElement("span");
-            modeTag.className = "chat-mode-tag";
-            modeTag.textContent = (MODE_CONFIG[chat.mode] ? MODE_CONFIG[chat.mode].label : "Umum").split(" ")[0];
             var timeSpan = document.createElement("span");
             timeSpan.textContent = formatTimeShort(chat.updatedAt) + " · " + chat.messages.length + " pesan";
-            metaDiv.appendChild(modeTag);
             metaDiv.appendChild(timeSpan);
 
             main.appendChild(titleDiv);
@@ -4352,6 +4316,7 @@
         if (!target) return;
         chatScrollPositions[activeChatId] = messagesScrollEl.scrollTop;
         newlyAddedMsgIds.clear();
+        thinkOpen = {};
         activeChatId = target.id;
         visibleMessageLimit = INITIAL_MSG_WINDOW;
         safeSet(LS_ACTIVE_CHAT, activeChatId);
@@ -4368,7 +4333,8 @@
       function startNewChat(modeOverride) {
         chatScrollPositions[activeChatId] = messagesScrollEl.scrollTop;
         newlyAddedMsgIds.clear();
-        var mode = MODE_CONFIG[modeOverride] ? modeOverride : currentMode;
+        thinkOpen = {};
+        var mode = "umum";
         visibleMessageLimit = INITIAL_MSG_WINDOW;
         var current = getActiveChat();
         if (current && current.messages.length === 0) {
@@ -4398,15 +4364,11 @@
         activeChatTitleEl.textContent = chat ? chat.title : "Percakapan Baru";
       }
 
-      function syncModeUI(mode) {
-        currentMode = MODE_CONFIG[mode] ? mode : "umum";
+      function syncModeUI() {
+        // General-purpose assistant: one permanent default (legacy categories are migrated away)
+        currentMode = "umum";
         var chat = getActiveChat();
-        if (chat) chat.mode = currentMode;
-        document.querySelectorAll(".preset-btn[data-mode]").forEach(function (btn) {
-          var on = btn.getAttribute("data-mode") === currentMode;
-          btn.classList.toggle("is-active", on);
-          btn.setAttribute("aria-pressed", String(on));
-        });
+        if (chat) chat.mode = "umum";
       }
 
       function syncThinkingUI() {
@@ -4446,28 +4408,6 @@
           btn.classList.toggle("is-active", on);
           btn.setAttribute("aria-pressed", String(on));
         });
-        var useCtx = searchUseContext !== false;
-        var ctxToggleBtn = document.getElementById("btn-search-ctx-toggle");
-        var ctxPillEl = document.getElementById("search-ctx-pill-state");
-        if (ctxToggleBtn) {
-          ctxToggleBtn.setAttribute("aria-checked", String(useCtx));
-          ctxToggleBtn.hidden = !isActive;
-        }
-        if (ctxPillEl) {
-          ctxPillEl.textContent = useCtx ? "Aktif" : "Nonaktif";
-        }
-        document.querySelectorAll("[data-pref-search-ctx]").forEach(function (btn) {
-          var want = btn.getAttribute("data-pref-search-ctx") !== "off";
-          var on = (want === useCtx);
-          btn.classList.toggle("is-active", on);
-          btn.setAttribute("aria-pressed", String(on));
-        });
-      }
-
-      function setSearchUseContext(nextVal) {
-        searchUseContext = nextVal !== false;
-        savePrefs();
-        syncSearchUI();
       }
 
       function setSearchModeValue(nextMode) {
@@ -4587,19 +4527,7 @@
           var card = document.createElement("div");
           card.className = "assistant-card" + (msg.isError ? " is-error" : "");
 
-          if (msg.reasoning && msg.reasoning.trim()) {
-            var details = document.createElement("details");
-            details.className = "reasoning-box";
-            if (isStreamingThis && !msg.content) details.open = true;
-            var summary = document.createElement("summary");
-            summary.innerHTML = "<span>Proses Penalaran</span><span>" + (msg.content ? "Lihat ringkasan" : "Aktif") + "</span>";
-            var rBody = document.createElement("div");
-            rBody.className = "reasoning-body";
-            rBody.textContent = msg.reasoning;
-            details.appendChild(summary);
-            details.appendChild(rBody);
-            card.appendChild(details);
-          }
+          Core.syncThinkPanel(card, null, msg, isStreamingThis, thinkOpen);
 
           var mdDiv = document.createElement("div");
           mdDiv.className = "md-body";
@@ -4693,8 +4621,6 @@
               card.style.setProperty("--spot-y", Math.round(ev.clientY - rect.top) + "px");
             });
             card.addEventListener("click", function () {
-              syncModeUI(sp.mode);
-              persistChats();
               promptInputEl.value = sp.text;
               autoResizeComposer();
               updateSendButtonState();
@@ -5290,7 +5216,7 @@
 
       function buildCombinedContext(ctxTextOverride) {
         var parts = [];
-        var modeObj = MODE_CONFIG[currentMode];
+        var modeObj = MODE_CONFIG.umum;
         if (modeObj && modeObj.ctx) parts.push(modeObj.ctx);
         if (ctxTextOverride) parts.push("Materi referensi buku ilyxx.dev:\n" + ctxTextOverride);
         return clampText(parts.join("\n\n"), MAX_CONTEXT_CHARS);
@@ -5308,19 +5234,10 @@
         if (!card) return;
 
         if (assistantMsg.reasoning && assistantMsg.reasoning.trim()) {
-          var details = card.querySelector(".reasoning-box");
-          if (!details) {
-            details = document.createElement("details");
-            details.className = "reasoning-box";
-            details.open = !assistantMsg.content;
-            details.innerHTML = "<summary><span>Proses Penalaran</span><span>Aktif</span></summary><div class=\"reasoning-body\"></div>";
-            card.insertBefore(details, card.firstChild);
-          }
-          var rBodyEl = details.querySelector(".reasoning-body");
-          if (rBodyEl && rBodyEl.textContent !== assistantMsg.reasoning) {
-            rBodyEl.textContent = assistantMsg.reasoning;
-          }
+          Core.syncThinkPanel(card, null, assistantMsg, true, thinkOpen);
           if (!assistantMsg.content) setEnsoState("thinking");
+        } else if (assistantMsg.thinkingUsed && !assistantMsg.content) {
+          Core.syncThinkPanel(card, null, assistantMsg, true, thinkOpen);
         }
 
         var mdDiv = card.querySelector(".md-body");
@@ -5368,13 +5285,7 @@
           roleBarEnso.innerHTML = '<path class="enso-stroke-main" stroke-width="2.5" style="opacity:0.45;" d="M 35 12 A 15 15 0 1 0 38 28" />';
         }
 
-        var details = card.querySelector(".reasoning-box");
-        if (details) {
-          var sumSpans = details.querySelectorAll("summary span");
-          if (sumSpans[1]) sumSpans[1].textContent = "Lihat ringkasan";
-          var rBodyEl = details.querySelector(".reasoning-body");
-          if (rBodyEl && rBodyEl.textContent !== assistantMsg.reasoning) rBodyEl.textContent = assistantMsg.reasoning;
-        }
+        Core.syncThinkPanel(card, card.querySelector(".md-body"), assistantMsg, false, thinkOpen);
 
         var mdDiv = card.querySelector(".md-body");
         var msgSources = (assistantMsg.webSearch && Array.isArray(assistantMsg.webSearch.sources)) ? assistantMsg.webSearch.sources : null;
@@ -5614,7 +5525,6 @@
           history: historyPayload,
           thinking: thinkingMode,
           search: searchMode,
-          searchUseContext: searchUseContext !== false,
           stream: true,
           token: tokenToUse
         };
@@ -5668,7 +5578,6 @@
           history: historyPayload,
           thinking: thinkingMode,
           search: searchMode,
-          searchUseContext: searchUseContext !== false,
           stream: true,
           token: tokenToUse
         };
@@ -5735,7 +5644,6 @@
           history: priorHistory,
           thinking: thinkingMode,
           search: "off",
-          searchUseContext: searchUseContext !== false,
           stream: true,
           token: tokenToUse
         };
@@ -5754,11 +5662,6 @@
           { group: "Pencarian Web", title: "Pencarian Web: Selalu Aktif (Search On)", sub: searchMode === "on" ? "Aktif" : "Pilih", run: function () { setSearchModeValue("on"); } },
           { group: "Pencarian Web", title: "Pencarian Web: Nonaktif (Search Off)", sub: searchMode === "off" ? "Aktif" : "Privat", run: function () { setSearchModeValue("off"); } },
           { group: "Aksi Cepat", title: furiganaHidden ? "Tampilkan Furigana" : "Sembunyikan Furigana", sub: "Bacaan Kanji", run: function () { applyFuriganaState(!furiganaHidden); } },
-          { group: "Mode Percakapan", title: "Mode: Umum (Serbaguna)", sub: "Default", run: function () { syncModeUI("umum"); persistChats(); } },
-          { group: "Mode Percakapan", title: "Mode: Coding & Teknis", sub: "Preset", run: function () { syncModeUI("coding"); persistChats(); } },
-          { group: "Mode Percakapan", title: "Mode: Sakubun (Menulis Jepang)", sub: "Khusus", run: function () { syncModeUI("sakubun"); persistChats(); } },
-          { group: "Mode Percakapan", title: "Mode: Kaiwa (Percakapan Jepang)", sub: "Khusus", run: function () { syncModeUI("kaiwa"); persistChats(); } },
-          { group: "Mode Percakapan", title: "Mode: Bahasa Jepang (JLPT)", sub: "Khusus", run: function () { syncModeUI("kanji"); persistChats(); } },
           { group: "Tampilan", title: "Tema: Light", sub: "Terang", run: function () { applyThemeWithReveal("light", btnCmdPaletteEl); } },
           { group: "Tampilan", title: "Tema: Paper (Washi)", sub: "Hangat", run: function () { applyThemeWithReveal("paper", btnCmdPaletteEl); } },
           { group: "Tampilan", title: "Tema: Dark", sub: "Gelap", run: function () { applyThemeWithReveal("dark", btnCmdPaletteEl); } },
@@ -5938,12 +5841,6 @@
         });
       });
 
-      document.querySelectorAll("[data-pref-search-ctx]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          setSearchUseContext(btn.getAttribute("data-pref-search-ctx") !== "off");
-        });
-      });
-
       document.getElementById("btn-clear-media-only").addEventListener("click", async function () {
         if (Media && Media.clearAllImages) await Media.clearAllImages();
         idbThumbCache = {};
@@ -5991,14 +5888,6 @@
         applyFuriganaState(!furiganaHidden);
       });
 
-      document.querySelectorAll(".preset-btn[data-mode]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          syncModeUI(btn.getAttribute("data-mode"));
-          persistChats();
-          renderChatList();
-        });
-      });
-
       btnModeInstantEl.addEventListener("click", function () {
         thinkingMode = false;
         savePrefs();
@@ -6022,12 +5911,6 @@
             setSearchMenuOpen(false);
           });
         });
-        var searchCtxToggleBtn = document.getElementById("btn-search-ctx-toggle");
-        if (searchCtxToggleBtn) {
-          searchCtxToggleBtn.addEventListener("click", function () {
-            setSearchUseContext(!(searchUseContext !== false));
-          });
-        }
         document.addEventListener("click", function (ev) {
           if (!searchMenuEl.hidden && searchControlWrapEl && !searchControlWrapEl.contains(ev.target)) {
             setSearchMenuOpen(false);

@@ -97,24 +97,9 @@
     return (m === "on" || m === "off" || m === "auto") ? m : "auto";
   }
 
+  // General-purpose assistant: a single permanent default. Legacy category keys are ignored on load.
   var MODE_CONFIG = {
-    umum: { label: "Umum", ctx: HUMANIZER_NOTE },
-    coding: {
-      label: "Coding & Teknis",
-      ctx: "Mode Coding & Teknis: bantu menulis kode bersih, debugging, arsitektur perangkat lunak, logika, dan matematika langkah demi langkah secara akurat. " + HUMANIZER_NOTE
-    },
-    sakubun: {
-      label: "Koreksi Sakubun",
-      ctx: "Mode Koreksi Sakubun: periksa tata bahasa, partikel, kosakata, dan kealamian kalimat Jepang. Beri versi koreksi natural dan poin perbaikan singkat dalam bahasa Indonesia. " + HUMANIZER_NOTE
-    },
-    kaiwa: {
-      label: "Latihan Kaiwa",
-      ctx: "Mode Latihan Kaiwa (bahasa Jepang): balas dengan bahasa Jepang alami disertai koreksi singkat bila ada yang kurang natural, lalu ajukan satu pertanyaan lanjutan singkat. " + HUMANIZER_NOTE
-    },
-    kanji: {
-      label: "Bahasa Jepang",
-      ctx: "Mode Bahasa Jepang (JLPT N5 hingga N1): jelaskan tata bahasa, kanji, bacaan relevan, makna inti, pembeda sinonim, dan contoh kalimat ringkas sesuai kebutuhan pengguna. " + HUMANIZER_NOTE
-    }
+    umum: { label: "Umum", ctx: HUMANIZER_NOTE }
   };
 
   function safeGet(key, fallback) {
@@ -1528,6 +1513,123 @@
     return resized;
   }
 
+  // ---- Collapsible Thinking panel (lazy body, no Markdown parsing, no fake timing) ----
+  var THINK_ICON_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>';
+  var THINK_CHEV_SVG = '<svg class="think-chev" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
+  function stampReasoningTime(msg, force) {
+    if (!msg || !msg._rStart || typeof msg.reasoningMs === "number") return;
+    if (force || (msg.content && String(msg.content).length > 0)) {
+      msg.reasoningMs = Math.max(0, Date.now() - msg._rStart);
+    }
+  }
+
+  function formatThinkDuration(ms) {
+    if (typeof ms !== "number" || !isFinite(ms) || ms < 0) return "";
+    var s = ms / 1000;
+    if (s < 10) return s.toFixed(1).replace(".", ",") + " dtk";
+    if (s < 60) return Math.round(s) + " dtk";
+    var m = Math.floor(s / 60);
+    var r = Math.round(s - m * 60);
+    return m + " mnt" + (r ? " " + r + " dtk" : "");
+  }
+
+  function shouldShowThinkPanel(msg, isStreaming) {
+    if (!msg) return false;
+    if (msg.reasoning && String(msg.reasoning).trim()) return true;
+    return Boolean(isStreaming && msg.thinkingUsed && !msg.content);
+  }
+
+  function renderThinkBody(panel) {
+    if (!panel || !panel.classList.contains("is-open")) return;
+    var body = panel.querySelector(".think-body");
+    var msg = panel._ilyMsg;
+    if (!body || !msg) return;
+    var txt = String(msg.reasoning || "");
+    if (panel._bodyLen === txt.length && panel._bodyOpenRendered) return;
+    var stick = !panel._bodyOpenRendered || (body.scrollHeight - body.scrollTop - body.clientHeight) < 24;
+    body.textContent = txt || (panel.getAttribute("data-state") === "thinking" ? "Menunggu ringkasan penalaran..." : "Ringkasan penalaran tidak tersedia.");
+    panel._bodyLen = txt.length;
+    panel._bodyOpenRendered = true;
+    if (stick) body.scrollTop = body.scrollHeight;
+  }
+
+  function setThinkPanelOpen(panel, open, silent) {
+    var head = panel.querySelector(".think-head");
+    panel.classList.toggle("is-open", open);
+    if (head) head.setAttribute("aria-expanded", String(open));
+    var wrap = panel.querySelector(".think-body-wrap");
+    if (wrap) wrap.setAttribute("aria-hidden", String(!open));
+    var map = panel._openMap;
+    var msg = panel._ilyMsg;
+    if (!silent && map && msg && msg.id) {
+      if (open) map[msg.id] = true; else delete map[msg.id];
+    }
+    if (panel._closeTimer) { clearTimeout(panel._closeTimer); panel._closeTimer = null; }
+    if (open) {
+      renderThinkBody(panel);
+    } else {
+      // Free hidden reasoning text from the DOM once the collapse animation has finished
+      panel._closeTimer = setTimeout(function () {
+        panel._closeTimer = null;
+        if (!panel.classList.contains("is-open")) {
+          var b = panel.querySelector(".think-body");
+          if (b) b.textContent = "";
+          panel._bodyLen = -1;
+          panel._bodyOpenRendered = false;
+        }
+      }, 320);
+    }
+  }
+
+  function createThinkPanel(msg, openMap) {
+    var el = document.createElement("div");
+    el.className = "think-panel";
+    el.innerHTML =
+      '<button type="button" class="think-head" aria-expanded="false">' +
+        '<span class="think-icon">' + THINK_ICON_SVG + "</span>" +
+        '<span class="think-label"></span>' +
+        '<span class="think-time"></span>' +
+        THINK_CHEV_SVG +
+      "</button>" +
+      '<div class="think-body-wrap" aria-hidden="true"><div class="think-body-clip"><div class="think-body"></div></div></div>';
+    el._ilyMsg = msg;
+    el._openMap = openMap || null;
+    el._bodyLen = -1;
+    el.querySelector(".think-head").addEventListener("click", function () {
+      setThinkPanelOpen(el, !el.classList.contains("is-open"), false);
+    });
+    if (openMap && msg && msg.id && openMap[msg.id]) setThinkPanelOpen(el, true, true);
+    return el;
+  }
+
+  // Creates/updates/removes the panel inside host. Never changes the open state by itself.
+  function syncThinkPanel(host, beforeEl, msg, isStreaming, openMap) {
+    if (!host) return null;
+    var panel = host.querySelector(".think-panel");
+    if (!shouldShowThinkPanel(msg, isStreaming)) {
+      if (panel) panel.remove();
+      return null;
+    }
+    if (!panel) {
+      panel = createThinkPanel(msg, openMap);
+      host.insertBefore(panel, (beforeEl && beforeEl.parentNode === host) ? beforeEl : host.firstChild);
+    }
+    panel._ilyMsg = msg;
+    var thinking = Boolean(isStreaming && !msg.content);
+    var state = thinking ? "thinking" : "done";
+    var dur = thinking ? "" : formatThinkDuration(msg.reasoningMs);
+    var sig = state + "|" + dur;
+    if (panel._sig !== sig) {
+      panel._sig = sig;
+      panel.setAttribute("data-state", state);
+      panel.querySelector(".think-label").textContent = thinking ? "Sedang berpikir..." : "Selesai berpikir";
+      panel.querySelector(".think-time").textContent = dur ? "\u00B7 " + dur : "";
+    }
+    renderThinkBody(panel);
+    return panel;
+  }
+
   function buildBoundedHistory(messagesSlice, opts) {
     var clean = [];
     var total = 0;
@@ -1794,6 +1896,11 @@
         assistantMsg.reasoning = applyMergedText(assistantMsg.reasoning || "", rsnDelta, rsnFull);
         assistantMsg.content = applyMergedText(assistantMsg.content || "", ansDelta, ansFull);
       }
+      // Real reasoning clock: first reasoning token until first answer token (measured, never simulated)
+      if (!appendContinuation) {
+        if (assistantMsg.reasoning && !assistantMsg._rStart) assistantMsg._rStart = Date.now();
+        stampReasoningTime(assistantMsg, false);
+      }
     };
 
     try {
@@ -1979,6 +2086,7 @@
       throw streamErr;
     } finally {
       clearTimers();
+      stampReasoningTime(assistantMsg, true);
       if (parentSignal) parentSignal.removeEventListener("abort", onParentAbort);
     }
 
@@ -2057,6 +2165,8 @@
     MAX_HISTORY_TOTAL_CHARS: MAX_HISTORY_TOTAL_CHARS,
     LS_KEYS: LS_KEYS,
     MODE_CONFIG: MODE_CONFIG,
+    syncThinkPanel: syncThinkPanel,
+    formatThinkDuration: formatThinkDuration,
     HUMANIZER_NOTE: HUMANIZER_NOTE,
     SEARCH_MODE_META: SEARCH_MODE_META,
     normalizeSearchMode: normalizeSearchMode,
