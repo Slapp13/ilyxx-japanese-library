@@ -422,6 +422,116 @@
       border-color: var(--ink);
       background: var(--surface-subtle);
     }
+    .btn-sensei {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      background: var(--mori-soft);
+      color: var(--mori-soft-ink);
+      border: 1px solid rgba(21, 128, 61, 0.38);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: border-color var(--t-fast), background-color var(--t-fast), transform var(--t-fast);
+    }
+    .btn-sensei:hover {
+      border-color: var(--mori);
+      transform: translateY(-1px);
+    }
+    .sensei-spotlight {
+      margin-bottom: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--mori);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .sensei-spotlight-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mori);
+      margin-bottom: 6px;
+    }
+    .sensei-spotlight-title {
+      margin: 0 0 6px;
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .sensei-monogram {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-jp);
+      font-size: 0.88rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .sensei-spotlight-desc {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+    .sensei-caps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .sensei-cap-pill {
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color var(--t-fast), color var(--t-fast);
+    }
+    .sensei-cap-pill:hover {
+      border-color: var(--mori);
+      color: var(--mori);
+    }
+    .sensei-spotlight-right {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .sensei-spotlight-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .sensei-spotlight-actions > * {
+      flex: 1 1 200px;
+      justify-content: center;
+      white-space: nowrap;
+      text-align: center;
+    }
 
     .hero-notice {
       margin: 0;
@@ -887,6 +997,7 @@
       .stamp-top { border-bottom: none; padding-bottom: 0; }
       .stamp-stats { margin-top: 0; flex: 1; }
       .library-grid { grid-template-columns: 1fr; }
+      .sensei-spotlight { grid-template-columns: 1fr; padding: 18px; gap: 16px; }
       .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
@@ -987,9 +1098,12 @@
               <span>Jelajahi Buku</span>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
             </a>
+            <button type="button" class="btn-sensei" data-open-sensei-popup="1">
+              <span class="sensei-monogram" style="width:22px;height:22px;font-size:0.75rem;" aria-hidden="true">伊</span>
+              <span>Popup Ily Sensei (AI)</span>
+            </button>
             <a href="nihongo-no-mori/" class="btn-outline" data-book-link="nihongo-no-mori/">Buka Nihongo no Mori</a>
             <a href="n3-tango/" class="btn-outline" data-book-link="n3-tango/">Buka N3 Tango 2000</a>
-            <a href="ily-sensei/" class="btn-outline" data-book-link="ily-sensei/">Tanya Ily Sensei (AI)</a>
           </div>
 
           <div class="hero-notice">
@@ -1017,6 +1131,7 @@
             <div class="stamp-stat-row"><span>Kosakata N3</span><strong>3.550+</strong></div>
             <div class="stamp-stat-row"><span>Pola Grammar</span><strong>110 Pola</strong></div>
             <div class="stamp-stat-row"><span>Simulasi &amp; Soal</span><strong>381+ Soal</strong></div>
+            <div class="stamp-stat-row"><span>Tutor AI</span><strong>Ily Sensei</strong></div>
           </div>
         </aside>
       </div>
@@ -1029,6 +1144,38 @@
           <div class="section-kicker">Koleksi Perpustakaan</div>
           <h2 id="library-heading" class="section-title">Pilih Buku Pembelajaran</h2>
           <p class="section-sub">Kedua buku telah diterjemahkan lengkap ke Bahasa Indonesia dan dilengkapi fitur latihan mandiri.</p>
+        </div>
+      </div>
+
+      <div class="sensei-spotlight" id="ai-tutor" aria-labelledby="ai-spotlight-heading">
+        <div>
+          <div class="sensei-spotlight-kicker">FITUR UNGGULAN &middot; TUTOR AI BAHASA JEPANG</div>
+          <h2 id="ai-spotlight-heading" class="sensei-spotlight-title">
+            <span class="sensei-monogram" aria-hidden="true">伊</span>
+            <span>Ily Sensei &mdash; Asisten Belajar JLPT N3&ndash;N1</span>
+          </h2>
+          <p class="sensei-spotlight-desc">
+            Tanyakan pola tata bahasa, bedah kanji dan kosakata, koreksi karangan (<em>sakubun</em>), latihan percakapan (<em>kaiwa</em>), atau kirim foto soal. Tersedia tombol <strong>Tanya Sensei</strong> di setiap kartu materi buku maupun pop-up cepat di setiap halaman.
+          </p>
+          <div class="sensei-caps" aria-label="Contoh topik cepat Ily Sensei">
+            <button type="button" class="sensei-cap-pill" data-sensei-popup-prompt="Apa perbedaan nuansa ～せい dengan ～おかげ dalam JLPT N3? Beri 2 contoh ringkas.">Beda ～せい vs ～おかげ</button>
+            <button type="button" class="sensei-cap-pill" data-sensei-popup-prompt="Tolong koreksi sakubun saya agar lebih alami: 昨日友達と日本料理を食べに行きました。">Koreksi Sakubun</button>
+            <button type="button" class="sensei-cap-pill" data-sensei-popup-prompt="Ayo latihan kaiwa singkat situasi menanyakan arah stasiun dalam level JLPT N3.">Latihan Kaiwa</button>
+            <button type="button" class="sensei-cap-pill" data-sensei-popup-prompt="Jelaskan perbedaan bacaan dan penggunaan kanji 合わせる, まとめる, dan そろえる.">Bedah Kanji &amp; Nuansa</button>
+          </div>
+        </div>
+        <div class="sensei-spotlight-right">
+          <div class="sensei-spotlight-actions">
+            <button type="button" class="btn-book btn-book-mori" data-open-sensei-popup="1">
+              <span>Buka Pop-up AI Cepat</span>
+            </button>
+            <a href="ily-sensei/" class="btn-outline" data-book-link="ily-sensei/" style="justify-content:center;">
+              <span>Halaman Chat Penuh &rarr;</span>
+            </a>
+          </div>
+          <div style="font-size:0.78rem;color:var(--ink-muted);line-height:1.45;">
+            Mendukung mode <strong>Instant &amp; Thinking</strong>, streaming real-time, unggah foto soal, dan riwayat tersimpan lokal.
+          </div>
         </div>
       </div>
 
@@ -1196,6 +1343,14 @@
 
         <div class="feature-card">
           <div class="feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 class="feature-title">Tutor AI Ily Sensei (Popup &amp; Penuh)</h3>
+          <p class="feature-desc">Buka pop-up Ily Sensei di halaman mana saja atau klik Tanya Sensei di materi buku untuk membahas grammar, kanji, sakubun, kaiwa, dan foto soal.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
           <h3 class="feature-title">Gratis Tanpa Iklan</h3>
@@ -1323,5 +1478,7 @@
       }
     })();
   </script>
+  <script defer src="assets/ily-sensei-core.js"></script>
+  <script defer src="assets/ily-sensei-bridge.js" data-sensei-base="ily-sensei/"></script>
 </body>
 </html>

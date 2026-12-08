@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="light">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ily Sensei — Tutor AI Bahasa Jepang N3 · ilyxx.dev</title>
-  <meta name="description" content="Tutor AI bahasa Jepang Ily Sensei untuk tata bahasa JLPT N3, bedah kanji, kosakata, koreksi sakubun, latihan kaiwa, dan analisis foto soal.">
+  <meta name="description"
+    content="Tutor AI bahasa Jepang Ily Sensei untuk tata bahasa JLPT N3, bedah kanji, kosakata, koreksi sakubun, latihan kaiwa, dan analisis foto soal.">
   <meta name="theme-color" content="#FAF8F5">
   <script>
     (function () {
@@ -14,13 +16,16 @@
         if (t === "light" || t === "paper" || t === "dark") {
           document.documentElement.setAttribute("data-theme", t);
         }
-      } catch (_) {}
+      } catch (_) { }
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="../assets/ily-sensei-core.js"></script>
   <style>
     :root,
     [data-theme="light"] {
@@ -52,6 +57,14 @@
 
       --code-bg: #F3F0EA;
       --code-border: #DFDBD0;
+
+      --hl-kw: #9D174D;
+      --hl-str: #166534;
+      --hl-num: #B45309;
+      --hl-cmt: #71717A;
+      --hl-fn: #1D4ED8;
+      --hl-tag: #BE185D;
+      --hl-attr: #0F766E;
 
       --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-jp: "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif;
@@ -95,6 +108,14 @@
       --code-bg: #EFE7D6;
       --code-border: #D5C8B0;
 
+      --hl-kw: #831843;
+      --hl-str: #14532D;
+      --hl-num: #92400E;
+      --hl-cmt: #706658;
+      --hl-fn: #1E40AF;
+      --hl-tag: #9D174D;
+      --hl-attr: #115E59;
+
       --nav-bg: rgba(243, 237, 224, 0.94);
     }
 
@@ -127,6 +148,14 @@
 
       --code-bg: #12151C;
       --code-border: #2B3140;
+
+      --hl-kw: #F472B6;
+      --hl-str: #86EFAC;
+      --hl-num: #FBBF24;
+      --hl-cmt: #94A3B8;
+      --hl-fn: #93C5FD;
+      --hl-tag: #FDA4AF;
+      --hl-attr: #5EEAD4;
 
       --nav-bg: rgba(14, 16, 20, 0.92);
       --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
@@ -670,7 +699,7 @@
     /* Alerts & State Banners */
     .alert-strip {
       margin: 10px auto 0;
-      width: min(820px, calc(100% - 28px));
+      width: min(780px, calc(100% - 28px));
       padding: 9px 12px;
       border-radius: var(--radius-md);
       border: 1px solid var(--warn-border);
@@ -712,11 +741,11 @@
     }
 
     .messages-inner {
-      width: min(820px, 100%);
+      width: min(780px, 100%);
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 22px;
     }
 
     /* Empty State */
@@ -870,28 +899,30 @@
 
     .assistant-card {
       width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 2px 0 4px;
+      box-shadow: none;
     }
 
     .assistant-card.is-error {
-      border-color: var(--danger-border);
+      border: 1px solid var(--danger-border);
+      border-radius: var(--radius-md);
       background: var(--danger-soft);
+      padding: 12px 14px;
     }
 
     .reasoning-box {
       margin-bottom: 12px;
       border: 1px solid var(--border);
-      background: var(--bg);
-      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border-radius: var(--radius-md);
       overflow: hidden;
     }
 
     .reasoning-box summary {
-      padding: 7px 11px;
+      padding: 8px 12px;
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--ink-secondary);
@@ -909,9 +940,10 @@
     }
 
     .reasoning-body {
-      padding: 10px 12px;
+      padding: 10px 13px;
       border-top: 1px solid var(--border);
       font-size: 0.84rem;
+      line-height: 1.65;
       color: var(--ink-secondary);
       white-space: pre-wrap;
       word-break: break-word;
@@ -919,62 +951,123 @@
       overflow-y: auto;
     }
 
-    /* Markdown Typography */
+    /* Markdown Typography (GFM + Japanese + Syntax Highlight) */
     .md-body {
-      font-size: 0.95rem;
-      line-height: 1.72;
+      font-size: 0.985rem;
+      line-height: 1.76;
       color: var(--ink);
       word-break: break-word;
+      font-kerning: normal;
     }
 
-    .md-body > :first-child {
+    .md-body> :first-child {
       margin-top: 0;
     }
 
-    .md-body > :last-child {
+    .md-body> :last-child {
       margin-bottom: 0;
     }
 
     .md-body h1,
     .md-body h2,
     .md-body h3,
-    .md-body h4 {
-      margin: 16px 0 8px;
-      line-height: 1.35;
+    .md-body h4,
+    .md-body h5,
+    .md-body h6 {
+      margin: 20px 0 8px;
+      line-height: 1.34;
       font-weight: 750;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
+      color: var(--ink);
     }
 
-    .md-body h1 { font-size: 1.18rem; }
-    .md-body h2 { font-size: 1.07rem; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
-    .md-body h3 { font-size: 0.98rem; }
+    .md-body h1 { font-size: 1.3rem; }
+    .md-body h2 { font-size: 1.13rem; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
+    .md-body h3 { font-size: 1.02rem; }
+    .md-body h4 { font-size: 0.96rem; color: var(--ink-secondary); }
+    .md-body h5,
+    .md-body h6 { font-size: 0.9rem; color: var(--ink-muted); }
+
+    .md-body h2 {
+      font-size: 1.07rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    .md-body h3 {
+      font-size: 0.98rem;
+    }
 
     .md-body p {
-      margin: 0 0 10px;
+      margin: 0 0 12px;
     }
 
     .md-body ul,
     .md-body ol {
-      margin: 6px 0 12px;
-      padding-left: 22px;
+      margin: 8px 0 13px;
+      padding-left: 24px;
     }
 
     .md-body li {
-      margin-bottom: 4px;
+      margin-bottom: 5px;
+    }
+
+    .md-body li > ul,
+    .md-body li > ol {
+      margin: 5px 0 6px;
+    }
+
+    .md-body li > p {
+      margin: 0 0 6px;
+    }
+
+    .md-body li.md-task-item {
+      list-style: none;
+      margin-left: -18px;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+
+    .md-task-box {
+      accent-color: var(--mori);
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      transform: translateY(2px);
+    }
+
+    .md-body ruby {
+      font-family: var(--font-jp);
+      ruby-position: over;
+      ruby-align: center;
+    }
+
+    .md-body rt {
+      font-family: var(--font-jp);
+      font-size: 0.62em;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+      user-select: none;
     }
 
     .md-body blockquote {
-      margin: 10px 0;
-      padding: 6px 12px;
+      margin: 12px 0;
+      padding: 8px 14px;
       border-left: 3px solid var(--mori);
       background: var(--surface-subtle);
       border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
       color: var(--ink-secondary);
     }
 
+    .md-body blockquote > :first-child { margin-top: 0; }
+    .md-body blockquote > :last-child { margin-bottom: 0; }
+
     .md-body code {
       font-family: var(--font-mono);
-      font-size: 0.86em;
+      font-size: 0.85em;
       background: var(--code-bg);
       border: 1px solid var(--code-border);
       padding: 1px 5px;
@@ -982,7 +1075,7 @@
     }
 
     .md-code-wrap {
-      margin: 10px 0;
+      margin: 12px 0;
       border: 1px solid var(--code-border);
       border-radius: var(--radius-md);
       background: var(--code-bg);
@@ -993,7 +1086,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-bottom: 1px solid var(--code-border);
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -1005,7 +1098,7 @@
       background: var(--surface);
       color: var(--ink-secondary);
       border-radius: var(--radius-sm);
-      padding: 2px 7px;
+      padding: 2px 8px;
       font-size: 0.71rem;
       font-weight: 600;
       cursor: pointer;
@@ -1018,11 +1111,12 @@
 
     .md-code-wrap pre {
       margin: 0;
-      padding: 11px 12px;
+      padding: 12px 14px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       font-family: var(--font-mono);
-      font-size: 0.83rem;
-      line-height: 1.55;
+      font-size: 0.84rem;
+      line-height: 1.6;
     }
 
     .md-code-wrap pre code {
@@ -1032,30 +1126,51 @@
       font-size: inherit;
     }
 
+    .hl-kw { color: var(--hl-kw); font-weight: 600; }
+    .hl-str { color: var(--hl-str); }
+    .hl-num { color: var(--hl-num); }
+    .hl-cmt { color: var(--hl-cmt); font-style: italic; }
+    .hl-fn { color: var(--hl-fn); }
+    .hl-tag { color: var(--hl-tag); }
+    .hl-attr { color: var(--hl-attr); }
+
     .md-table-wrap {
       overflow-x: auto;
-      margin: 10px 0;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+      margin: 12px 0;
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-md);
+      background: var(--surface);
     }
 
     .md-body table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.89rem;
+      line-height: 1.55;
     }
 
     .md-body th,
     .md-body td {
-      padding: 7px 10px;
+      padding: 8px 12px;
       border-bottom: 1px solid var(--border);
       text-align: left;
       vertical-align: top;
     }
 
+    .md-body tr:last-child td {
+      border-bottom: none;
+    }
+
+    .md-body tbody tr:nth-child(even) td {
+      background: rgba(127, 127, 127, 0.035);
+    }
+
     .md-body th {
       background: var(--surface-subtle);
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .md-body a {
@@ -1067,7 +1182,7 @@
     .md-body hr {
       border: none;
       border-top: 1px solid var(--border);
-      margin: 14px 0;
+      margin: 16px 0;
     }
 
     .stream-cursor {
@@ -1081,9 +1196,8 @@
     }
 
     .turn-actions {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      padding-top: 4px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1137,7 +1251,7 @@
     }
 
     .composer-inner {
-      width: min(820px, 100%);
+      width: min(780px, 100%);
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -1348,15 +1462,30 @@
       color: var(--ink);
     }
 
+    .turnstile-interactive-wrap {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: max-height 0.18s ease, opacity 0.16s ease;
+    }
+
+    .turnstile-interactive-wrap.is-visible {
+      max-height: 140px;
+      opacity: 1;
+      pointer-events: auto;
+      padding-top: 4px;
+    }
+
     .turnstile-slot {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     #turnstile-widget {
-      min-height: 32px;
+      min-height: 0;
       max-width: 100%;
       overflow: hidden;
       display: flex;
@@ -1370,14 +1499,37 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .turnstile-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+      flex-shrink: 0;
     }
 
     .turnstile-status.is-ready {
       color: var(--mori);
+      border-color: rgba(21, 128, 61, 0.25);
+    }
+
+    .turnstile-status.is-ready .turnstile-dot {
+      background: var(--mori);
     }
 
     .turnstile-status.is-error {
       color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
+
+    .turnstile-status.is-error .turnstile-dot {
+      background: var(--danger);
     }
 
     .turnstile-reload {
@@ -1593,14 +1745,26 @@
     }
   </style>
 </head>
+
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <button type="button" class="icon-btn sidebar-mobile-btn" id="btn-mobile-sidebar" aria-label="Buka riwayat chat" aria-expanded="false">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <button type="button" class="icon-btn sidebar-mobile-btn" id="btn-mobile-sidebar" aria-label="Buka riwayat chat"
+        aria-expanded="false">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
       </button>
-      <button type="button" class="icon-btn sidebar-desktop-btn" id="btn-desktop-sidebar" aria-label="Tampilkan atau sembunyikan sidebar" title="Tutup/buka sidebar">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      <button type="button" class="icon-btn sidebar-desktop-btn" id="btn-desktop-sidebar"
+        aria-label="Tampilkan atau sembunyikan sidebar" title="Tutup/buka sidebar">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="18" height="18" x="3" y="3" rx="2" />
+          <path d="M9 3v18" />
+        </svg>
       </button>
 
       <a href="../" class="brand" data-site-link="../">
@@ -1624,15 +1788,26 @@
 
       <div class="theme-group" role="group" aria-label="Tema Tampilan">
         <button type="button" class="theme-btn is-active" data-set-theme="light" aria-pressed="true" title="Mode Light">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
           <span>Light</span>
         </button>
         <button type="button" class="theme-btn" data-set-theme="paper" aria-pressed="false" title="Mode Paper">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+          </svg>
           <span>Paper</span>
         </button>
         <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Mode Dark">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
           <span>Dark</span>
         </button>
       </div>
@@ -1645,7 +1820,10 @@
     <aside class="sidebar" id="sidebar" aria-label="Riwayat Percakapan">
       <div class="sidebar-top">
         <button type="button" class="new-chat-btn" id="btn-new-chat">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
           <span>Chat Baru</span>
         </button>
       </div>
@@ -1658,9 +1836,12 @@
       <div class="chat-list" id="chat-list" role="list"></div>
 
       <div class="sidebar-site-links" aria-label="Pindah Halaman">
-        <a href="../" class="sidebar-site-link" data-site-link="../"><span>Perpustakaan ilyxx.dev</span><span>&rarr;</span></a>
-        <a href="../nihongo-no-mori/" class="sidebar-site-link" data-site-link="../nihongo-no-mori/"><span>Nihongo no Mori N3</span><span>&rarr;</span></a>
-        <a href="../n3-tango/" class="sidebar-site-link" data-site-link="../n3-tango/"><span>N3 Tango 2000</span><span>&rarr;</span></a>
+        <a href="../" class="sidebar-site-link" data-site-link="../"><span>Perpustakaan
+            ilyxx.dev</span><span>&rarr;</span></a>
+        <a href="../nihongo-no-mori/" class="sidebar-site-link" data-site-link="../nihongo-no-mori/"><span>Nihongo no
+            Mori N3</span><span>&rarr;</span></a>
+        <a href="../n3-tango/" class="sidebar-site-link" data-site-link="../n3-tango/"><span>N3 Tango
+            2000</span><span>&rarr;</span></a>
       </div>
 
       <div class="sidebar-foot">
@@ -1699,8 +1880,10 @@
             <div class="ctx-top">
               <span id="ctx-title">Konteks Materi Terhubung</span>
               <div style="display:flex;align-items:center;gap:8px;">
-                <a href="#" id="ctx-return-link" class="ctx-chip-btn" style="white-space:nowrap;flex-shrink:0;" hidden>&larr; Kembali ke Materi</a>
-                <button type="button" class="alert-close" id="btn-clear-context" aria-label="Lepas konteks materi" title="Lepas konteks materi">&times;</button>
+                <a href="#" id="ctx-return-link" class="ctx-chip-btn" style="white-space:nowrap;flex-shrink:0;"
+                  hidden>&larr; Kembali ke Materi</a>
+                <button type="button" class="alert-close" id="btn-clear-context" aria-label="Lepas konteks materi"
+                  title="Lepas konteks materi">&times;</button>
               </div>
             </div>
             <div class="ctx-preview" id="ctx-preview"></div>
@@ -1713,41 +1896,68 @@
               <div class="image-preview-name" id="image-preview-name">gambar.jpg</div>
               <div class="image-preview-meta" id="image-preview-meta"></div>
             </div>
-            <button type="button" class="mini-icon-btn is-danger" id="btn-remove-image" aria-label="Hapus lampiran gambar" title="Hapus gambar">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <button type="button" class="mini-icon-btn is-danger" id="btn-remove-image"
+              aria-label="Hapus lampiran gambar" title="Hapus gambar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
             </button>
           </div>
 
           <div class="composer-box" id="composer-box">
-            <textarea id="prompt-input" rows="2" placeholder="Tanya grammar N3, kirim teks sakubun untuk dikoreksi, tempel foto soal, atau mulai latihan kaiwa..." aria-label="Pertanyaan untuk Ily Sensei"></textarea>
+            <textarea id="prompt-input" rows="2"
+              placeholder="Tanya grammar N3, kirim teks sakubun untuk dikoreksi, tempel foto soal, atau mulai latihan kaiwa..."
+              aria-label="Pertanyaan untuk Ily Sensei"></textarea>
+
+            <div class="turnstile-interactive-wrap" id="turnstile-interactive-wrap">
+              <div id="turnstile-widget"></div>
+            </div>
 
             <div class="composer-toolbar">
               <div class="toolbar-left">
                 <div class="mode-switch" role="group" aria-label="Kecepatan respons AI">
-                  <button type="button" class="mode-pill is-active" id="btn-mode-instant" aria-pressed="true" title="Jawaban cepat tanpa penalaran panjang">Instant</button>
-                  <button type="button" class="mode-pill" id="btn-mode-thinking" aria-pressed="false" title="Mode berpikir mendalam dengan langkah penalaran">Thinking</button>
+                  <button type="button" class="mode-pill is-active" id="btn-mode-instant" aria-pressed="true"
+                    title="Jawaban cepat tanpa penalaran panjang">Instant</button>
+                  <button type="button" class="mode-pill" id="btn-mode-thinking" aria-pressed="false"
+                    title="Mode berpikir mendalam dengan langkah penalaran">Thinking</button>
                 </div>
 
                 <input type="file" id="image-file-input" accept="image/*" hidden>
-                <button type="button" class="tool-chip" id="btn-upload-image" title="Unggah atau tempel foto soal bahasa Jepang">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <button type="button" class="tool-chip" id="btn-upload-image"
+                  title="Unggah atau tempel foto soal bahasa Jepang">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                    <circle cx="9" cy="9" r="2" />
+                    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                  </svg>
                   <span>Foto Soal</span>
                 </button>
               </div>
 
               <div class="toolbar-right">
                 <div class="turnstile-slot">
-                  <div id="turnstile-widget"></div>
-                  <span class="turnstile-status" id="turnstile-status">Memuat verifikasi…</span>
+                  <span class="turnstile-status" id="turnstile-status" title="Perlindungan Turnstile aktif">
+                    <span class="turnstile-dot" aria-hidden="true"></span>
+                    <span id="turnstile-status-text">Memverifikasi…</span>
+                  </span>
                   <button type="button" class="turnstile-reload" id="btn-reload-turnstile" hidden>Muat Ulang</button>
                 </div>
 
                 <button type="button" class="send-btn" id="btn-send" disabled>
                   <span>Kirim</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m22 2-7 20-4-9-9-4Z" />
+                    <path d="M22 2 11 13" />
+                  </svg>
                 </button>
                 <button type="button" class="stop-btn" id="btn-stop" hidden>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="5" y="5" width="14" height="14" rx="2" />
+                  </svg>
                   <span>Hentikan</span>
                 </button>
               </div>
@@ -1767,39 +1977,31 @@
     (function () {
       "use strict";
 
-      var API_ENDPOINT = "https://ily-sensei.ilyasbayanulhaq130207.workers.dev/api/chat";
-      var TURNSTILE_SITE_KEY = "0x4AAAAAAGmb3NfnPSSaudfn";
-      var TURNSTILE_ACTION = "ai_chat";
-      var MODEL_ID = "@cf/google/gemma-4-26b-a4b-it";
-      var MAX_IMAGE_DATA_URL_CHARS = 1320000; // Margin aman di bawah batas 1.400.000 karakter backend
-      var MAX_CONTEXT_CHARS = 3800;
-      var MAX_HISTORY_MESSAGES = 10;
-      var MAX_HISTORY_TOTAL_CHARS = 10500;
+      var Core = window.IlySenseiCore;
+      var API_ENDPOINT = Core.API_ENDPOINT;
+      var TURNSTILE_SITE_KEY = Core.TURNSTILE_SITE_KEY;
+      var TURNSTILE_ACTION = Core.TURNSTILE_ACTION;
+      var MODEL_ID = Core.MODEL_ID;
+      var MAX_CONTEXT_CHARS = Core.MAX_CONTEXT_CHARS;
 
-      var LS_THEME = "jlpt_n3_theme";
-      var LS_CHATS = "ily_sensei_chats_v1";
-      var LS_ACTIVE_CHAT = "ily_sensei_active_chat_v1";
-      var LS_PENDING_CONTEXT = "ily_sensei_pending_context_v1";
-      var LS_UI_PREFS = "ily_sensei_ui_prefs_v1";
+      var LS_THEME = Core.LS_KEYS.THEME;
+      var LS_CHATS = Core.LS_KEYS.CHATS;
+      var LS_ACTIVE_CHAT = Core.LS_KEYS.ACTIVE_CHAT;
+      var LS_PENDING_CONTEXT = Core.LS_KEYS.PENDING_CONTEXT;
+      var LS_UI_PREFS = Core.LS_KEYS.UI_PREFS;
+      var MODE_CONFIG = Core.MODE_CONFIG;
 
-      var MODE_CONFIG = {
-        umum: {
-          label: "Umum & JLPT",
-          ctx: ""
-        },
-        sakubun: {
-          label: "Koreksi Sakubun",
-          ctx: "Mode Tutor: Koreksi Sakubun. Periksa tata bahasa, partikel, kosakata, dan kealamian kalimat Jepang pengguna. Beri: (1) Versi koreksi natural, (2) Poin kesalahan singkat, (3) Variasi tingkat kesopanan bila relevan. Jawab ringkas dalam bahasa Indonesia."
-        },
-        kaiwa: {
-          label: "Latihan Kaiwa",
-          ctx: "Mode Tutor: Latihan Kaiwa (Percakapan N3). Balas dalam bahasa Jepang alami (sertai bacaan hiragana seperlunya), beri koreksi singkat jika kalimat pengguna kurang alami, lalu ajukan satu pertanyaan lanjutan singkat."
-        },
-        kanji: {
-          label: "Kanji & Nuansa",
-          ctx: "Mode Tutor: Bedah Kanji & Nuansa N3. Jelaskan bacaan on'yomi/kun'yomi relevan, komponen/makna inti, perbedaan dengan sinonim, dan contoh kalimat ringkas."
-        }
-      };
+      var safeGet = Core.safeGet;
+      var safeSet = Core.safeSet;
+      var safeParseJson = Core.safeParseJson;
+      var genId = Core.genId;
+      var escapeHtml = Core.escapeHtml;
+      var clampText = Core.clampText;
+      var deriveDeterministicTitle = Core.deriveDeterministicTitle;
+      var renderMarkdownSafe = Core.renderMarkdownSafe;
+      var copyToClipboard = Core.copyToClipboard;
+      var compressImageFile = Core.compressImageFile;
+      var buildBoundedHistory = Core.buildBoundedHistory;
 
       var STARTER_PROMPTS = [
         {
@@ -1871,57 +2073,15 @@
       var globalAlertEl = document.getElementById("global-alert");
       var globalAlertTextEl = document.getElementById("global-alert-text");
       var btnAlertCloseEl = document.getElementById("btn-alert-close");
+      var turnstileInteractiveWrapEl = document.getElementById("turnstile-interactive-wrap");
       var turnstileWidgetEl = document.getElementById("turnstile-widget");
       var turnstileStatusEl = document.getElementById("turnstile-status");
+      var turnstileStatusTextEl = document.getElementById("turnstile-status-text");
       var btnReloadTurnstileEl = document.getElementById("btn-reload-turnstile");
       var networkChipEl = document.getElementById("network-status-chip");
       var networkLabelEl = document.getElementById("network-status-label");
 
-      // Storage helpers
-      function safeGet(key, fallback) {
-        try {
-          var v = localStorage.getItem(key);
-          return v !== null ? v : fallback;
-        } catch (_) {
-          return fallback;
-        }
-      }
-
-      function safeSet(key, value) {
-        try {
-          localStorage.setItem(key, value);
-          return true;
-        } catch (_) {
-          return false;
-        }
-      }
-
-      function safeParseJson(str, fallback) {
-        try {
-          return str ? JSON.parse(str) : fallback;
-        } catch (_) {
-          return fallback;
-        }
-      }
-
-      function genId(prefix) {
-        return (prefix || "id") + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
-      }
-
-      function escapeHtml(s) {
-        return String(s || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
-      }
-
-      function clampText(text, maxChars) {
-        var str = String(text || "").trim();
-        if (str.length <= maxChars) return str;
-        return str.slice(0, maxChars - 16).trimEnd() + "\n[…dipotong]";
-      }
+      // Persistence & UI Helpers (Core provides safeGet/safeSet/escapeHtml/clampText)
 
       // Theme sync with ilyxx.dev
       function currentThemeValue() {
@@ -2055,13 +2215,6 @@
         return chats.find(function (c) { return c.id === activeChatId; }) || chats[0];
       }
 
-      function deriveDeterministicTitle(question, fallbackCtxTitle) {
-        var raw = String(question || "").replace(/\s+/g, " ").trim();
-        if (!raw && fallbackCtxTitle) raw = fallbackCtxTitle;
-        if (!raw) return "Percakapan Baru";
-        return raw.length > 44 ? raw.slice(0, 42).trimEnd() + "…" : raw;
-      }
-
       function formatTimeShort(ts) {
         try {
           var d = new Date(ts || Date.now());
@@ -2069,203 +2222,6 @@
         } catch (_) {
           return "";
         }
-      }
-
-      // Markdown sanitizer + renderer (pure, zero unsafe HTML)
-      function sanitizeUrl(url) {
-        var clean = String(url || "").trim();
-        if (/^https?:\/\//i.test(clean)) return clean;
-        return "";
-      }
-
-      function renderInlineMarkdown(escapedLine) {
-        var tokens = [];
-        function hold(html) {
-          var idx = tokens.length;
-          tokens.push(html);
-          return "\u0000TOK" + idx + "\u0000";
-        }
-
-        // Inline code first so formatting inside code is untouched
-        var out = escapedLine.replace(/`([^`\n]+)`/g, function (_, code) {
-          return hold("<code>" + code + "</code>");
-        });
-
-        // Links [text](https://...)
-        out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, href) {
-          var decodedHref = href.replace(/&amp;/g, "&");
-          var safe = sanitizeUrl(decodedHref);
-          if (!safe) return label + " (" + href + ")";
-          return hold('<a href="' + escapeHtml(safe) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>");
-        });
-
-        // Bold + italic
-        out = out.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");
-        out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-        out = out.replace(/__([^_]+)__/g, "<strong>$1</strong>");
-        out = out.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g, "$1<em>$2</em>");
-        out = out.replace(/~~([^~]+)~~/g, "<del>$1</del>");
-
-        out = out.replace(/\u0000TOK(\d+)\u0000/g, function (_, idx) {
-          return tokens[Number(idx)] || "";
-        });
-        return out;
-      }
-
-      function renderMarkdownSafe(sourceText) {
-        var raw = String(sourceText || "").replace(/\r\n?/g, "\n");
-        if (!raw.trim()) return "";
-
-        var codeBlocks = [];
-        // Extract fenced code blocks before escaping text blocks
-        var withPlaceholders = raw.replace(/```([a-zA-Z0-9_+-]*)\n([\s\S]*?)```/g, function (_, lang, code) {
-          var idx = codeBlocks.length;
-          codeBlocks.push({
-            lang: (lang || "teks").slice(0, 24),
-            code: code.replace(/\n$/, "")
-          });
-          return "\n\u0001CODEBLOCK_" + idx + "\u0001\n";
-        });
-
-        // Handle unclosed fence during live streaming gracefully
-        withPlaceholders = withPlaceholders.replace(/```([a-zA-Z0-9_+-]*)\n([\s\S]*)$/, function (_, lang, code) {
-          var idx = codeBlocks.length;
-          codeBlocks.push({
-            lang: (lang || "teks").slice(0, 24),
-            code: code
-          });
-          return "\n\u0001CODEBLOCK_" + idx + "\u0001\n";
-        });
-
-        var lines = withPlaceholders.split("\n");
-        var htmlParts = [];
-        var i = 0;
-
-        while (i < lines.length) {
-          var line = lines[i];
-          var cbMatch = line.match(/^\u0001CODEBLOCK_(\d+)\u0001$/);
-          if (cbMatch) {
-            var cb = codeBlocks[Number(cbMatch[1])];
-            htmlParts.push(
-              '<div class="md-code-wrap">' +
-                '<div class="md-code-head">' +
-                  "<span>" + escapeHtml(cb.lang) + "</span>" +
-                  '<button type="button" class="md-code-copy" data-copy-code="1">Salin kode</button>' +
-                "</div>" +
-                "<pre><code>" + escapeHtml(cb.code) + "</code></pre>" +
-              "</div>"
-            );
-            i++;
-            continue;
-          }
-
-          if (!line.trim()) {
-            i++;
-            continue;
-          }
-
-          // Horizontal rule
-          if (/^\s{0,3}([-*_])\s*(\1\s*){2,}$/.test(line)) {
-            htmlParts.push("<hr>");
-            i++;
-            continue;
-          }
-
-          // Headings
-          var hMatch = line.match(/^\s{0,3}(#{1,4})\s+(.+)$/);
-          if (hMatch) {
-            var level = hMatch[1].length;
-            htmlParts.push("<h" + level + ">" + renderInlineMarkdown(escapeHtml(hMatch[2].trim())) + "</h" + level + ">");
-            i++;
-            continue;
-          }
-
-          // Blockquote
-          if (/^\s*>\s?/.test(line)) {
-            var bqLines = [];
-            while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
-              bqLines.push(renderInlineMarkdown(escapeHtml(lines[i].replace(/^\s*>\s?/, ""))));
-              i++;
-            }
-            htmlParts.push("<blockquote><p>" + bqLines.join("<br>") + "</p></blockquote>");
-            continue;
-          }
-
-          // Table (header + separator |---|---|)
-          if (
-            line.indexOf("|") !== -1 &&
-            i + 1 < lines.length &&
-            /^\s*\|?(\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?\s*$/.test(lines[i + 1])
-          ) {
-            var parseRow = function (rowStr) {
-              return rowStr
-                .trim()
-                .replace(/^\|/, "")
-                .replace(/\|$/, "")
-                .split("|")
-                .map(function (c) { return renderInlineMarkdown(escapeHtml(c.trim())); });
-            };
-            var headers = parseRow(line);
-            i += 2;
-            var rows = [];
-            while (i < lines.length && lines[i].trim() && lines[i].indexOf("|") !== -1 && !/^\u0001CODEBLOCK_/.test(lines[i])) {
-              rows.push(parseRow(lines[i]));
-              i++;
-            }
-            var tableHtml = '<div class="md-table-wrap"><table><thead><tr>' +
-              headers.map(function (h) { return "<th>" + h + "</th>"; }).join("") +
-              "</tr></thead><tbody>" +
-              rows.map(function (r) {
-                return "<tr>" + headers.map(function (_, idx) { return "<td>" + (r[idx] || "") + "</td>"; }).join("") + "</tr>";
-              }).join("") +
-              "</tbody></table></div>";
-            htmlParts.push(tableHtml);
-            continue;
-          }
-
-          // Unordered or ordered list
-          if (/^\s*([-*+])\s+/.test(line) || /^\s*\d+\.\s+/.test(line)) {
-            var isOrdered = /^\s*\d+\.\s+/.test(line);
-            var tag = isOrdered ? "ol" : "ul";
-            var items = [];
-            var listRe = isOrdered ? /^\s*\d+\.\s+(.*)$/ : /^\s*[-*+]\s+(.*)$/;
-            while (i < lines.length) {
-              var lm = lines[i].match(listRe);
-              if (!lm) break;
-              items.push("<li>" + renderInlineMarkdown(escapeHtml(lm[1])) + "</li>");
-              i++;
-            }
-            htmlParts.push("<" + tag + ">" + items.join("") + "</" + tag + ">");
-            continue;
-          }
-
-          // Paragraph
-          var pLines = [];
-          while (
-            i < lines.length &&
-            lines[i].trim() &&
-            !/^\u0001CODEBLOCK_/.test(lines[i]) &&
-            !/^\s{0,3}#{1,4}\s+/.test(lines[i]) &&
-            !/^\s*>\s?/.test(lines[i]) &&
-            !/^\s*([-*+]|\d+\.)\s+/.test(lines[i]) &&
-            !/^\s{0,3}([-*_])\s*(\1\s*){2,}$/.test(lines[i])
-          ) {
-            if (
-              lines[i].indexOf("|") !== -1 &&
-              i + 1 < lines.length &&
-              /^\s*\|?(\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?\s*$/.test(lines[i + 1])
-            ) {
-              break;
-            }
-            pLines.push(renderInlineMarkdown(escapeHtml(lines[i])));
-            i++;
-          }
-          if (pLines.length) {
-            htmlParts.push("<p>" + pLines.join("<br>") + "</p>");
-          }
-        }
-
-        return htmlParts.join("");
       }
 
       // Render Sidebar Chat List
@@ -2563,7 +2519,7 @@
               mdDiv.innerHTML = "<p><em>Sedang menyusun jawaban" +
                 (msg.thinkingUsed ? " & penalaran" : "") + '…</em><span class="stream-cursor" aria-hidden="true"></span></p>';
             } else {
-              mdDiv.innerHTML = renderMarkdownSafe(msg.content || "") +
+              mdDiv.innerHTML = renderMarkdownSafe(msg.content || "", isStreamingThis) +
                 (isStreamingThis ? '<span class="stream-cursor" aria-hidden="true"></span>' : "");
             }
             card.appendChild(mdDiv);
@@ -2636,35 +2592,6 @@
         return parts.join(" · ");
       }
 
-      function copyToClipboard(text, btn, doneLabel) {
-        if (!text) return;
-        var prev = btn.textContent;
-        var finish = function () {
-          btn.textContent = doneLabel || "Tersalin";
-          setTimeout(function () { btn.textContent = prev; }, 1400);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(finish).catch(function () {
-            fallbackCopy(text);
-            finish();
-          });
-        } else {
-          fallbackCopy(text);
-          finish();
-        }
-      }
-
-      function fallbackCopy(text) {
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); } catch (_) {}
-        document.body.removeChild(ta);
-      }
-
       messagesContainerEl.addEventListener("click", function (ev) {
         var btn = ev.target.closest("[data-copy-code]");
         if (!btn) return;
@@ -2695,7 +2622,7 @@
         var payload = safeParseJson(raw, null);
         if (!payload || !payload.context) return;
         // Consume once so reloading later does not repeatedly force old context unless clicked again
-        try { localStorage.removeItem(LS_PENDING_CONTEXT); } catch (_) {}
+        try { localStorage.removeItem(LS_PENDING_CONTEXT); } catch (_) { }
 
         attachedContext = {
           title: String(payload.title || "Materi Buku ilyxx.dev"),
@@ -2766,82 +2693,6 @@
         attachedContext = null;
         renderAttachedContext();
       });
-
-      // Image compression (< 1.4M chars data URL)
-      function compressImageFile(file) {
-        return new Promise(function (resolve, reject) {
-          if (!file || !/^image\//i.test(file.type || "")) {
-            reject(new Error("File harus berupa gambar (PNG, JPG, WebP, dll)."));
-            return;
-          }
-          var reader = new FileReader();
-          reader.onerror = function () { reject(new Error("Gagal membaca file gambar.")); };
-          reader.onload = function () {
-            var img = new Image();
-            img.onerror = function () { reject(new Error("Format gambar tidak didukung oleh browser.")); };
-            img.onload = function () {
-              var origW = img.naturalWidth || img.width || 1000;
-              var origH = img.naturalHeight || img.height || 1000;
-              var maxDims = [1600, 1280, 1024, 800, 640];
-              var qualities = [0.84, 0.72, 0.58, 0.45, 0.34];
-              var chosenDataUrl = "";
-              var outW = origW;
-              var outH = origH;
-
-              var canvas = document.createElement("canvas");
-              var ctx = canvas.getContext("2d");
-
-              outer:
-              for (var d = 0; d < maxDims.length; d++) {
-                var maxSide = maxDims[d];
-                var scale = Math.min(1, maxSide / Math.max(origW, origH));
-                outW = Math.max(1, Math.round(origW * scale));
-                outH = Math.max(1, Math.round(origH * scale));
-                canvas.width = outW;
-                canvas.height = outH;
-                ctx.fillStyle = "#FFFFFF";
-                ctx.fillRect(0, 0, outW, outH);
-                ctx.drawImage(img, 0, 0, outW, outH);
-
-                for (var q = 0; q < qualities.length; q++) {
-                  var attempt = canvas.toDataURL("image/jpeg", qualities[q]);
-                  if (attempt.length <= MAX_IMAGE_DATA_URL_CHARS) {
-                    chosenDataUrl = attempt;
-                    break outer;
-                  }
-                }
-              }
-
-              if (!chosenDataUrl || chosenDataUrl.length > MAX_IMAGE_DATA_URL_CHARS) {
-                reject(new Error("Ukuran gambar terlalu besar setelah kompresi (> 1,4 juta karakter). Pilih gambar lain."));
-                return;
-              }
-
-              // Small thumbnail for local UI preview / localStorage history safety
-              var tScale = Math.min(1, 240 / Math.max(origW, origH));
-              var tW = Math.max(1, Math.round(origW * tScale));
-              var tH = Math.max(1, Math.round(origH * tScale));
-              canvas.width = tW;
-              canvas.height = tH;
-              ctx.fillStyle = "#FFFFFF";
-              ctx.fillRect(0, 0, tW, tH);
-              ctx.drawImage(img, 0, 0, tW, tH);
-              var thumbUrl = canvas.toDataURL("image/jpeg", 0.65);
-
-              resolve({
-                name: file.name || "gambar-soal.jpg",
-                dataUrl: chosenDataUrl,
-                thumbUrl: thumbUrl,
-                width: outW,
-                height: outH,
-                chars: chosenDataUrl.length
-              });
-            };
-            img.src = String(reader.result || "");
-          };
-          reader.readAsDataURL(file);
-        });
-      }
 
       function handleImageSelected(file) {
         if (!file) return;
@@ -2919,19 +2770,23 @@
         }
       });
 
-      // Turnstile management
-      function setTurnstileUI(text, kind) {
-        turnstileStatusEl.textContent = text;
+      // Turnstile management (interaction-only appearance preserves server verification without box clutter)
+      function setTurnstileUI(text, kind, showInteractive) {
+        if (turnstileStatusTextEl) turnstileStatusTextEl.textContent = text;
+        else turnstileStatusEl.textContent = text;
         turnstileStatusEl.classList.remove("is-ready", "is-error");
         if (kind === "ready") turnstileStatusEl.classList.add("is-ready");
         if (kind === "error") turnstileStatusEl.classList.add("is-error");
         btnReloadTurnstileEl.hidden = kind !== "error";
+        if (turnstileInteractiveWrapEl && typeof showInteractive === "boolean") {
+          turnstileInteractiveWrapEl.classList.toggle("is-visible", showInteractive);
+        }
       }
 
       function renderTurnstile(forceRemove) {
         if (!window.turnstile || !turnstileWidgetEl) return;
         if (forceRemove && turnstileWidgetId !== null) {
-          try { window.turnstile.remove(turnstileWidgetId); } catch (_) {}
+          try { window.turnstile.remove(turnstileWidgetId); } catch (_) { }
           turnstileWidgetId = null;
         }
         if (turnstileWidgetId !== null) {
@@ -2939,7 +2794,7 @@
           return;
         }
         turnstileToken = "";
-        setTurnstileUI("Memverifikasi…", "");
+        setTurnstileUI("Memverifikasi…", "", false);
         var tsTheme = currentThemeValue() === "dark" ? "dark" : "light";
         turnstileRenderCount++;
         try {
@@ -2947,30 +2802,40 @@
             sitekey: TURNSTILE_SITE_KEY,
             action: TURNSTILE_ACTION,
             theme: tsTheme,
-            size: "compact",
+            appearance: "interaction-only",
+            execution: "render",
+            size: "flexible",
             callback: function (token) {
               turnstileToken = String(token || "");
-              setTurnstileUI("Verifikasi siap", "ready");
+              setTurnstileUI("Verifikasi siap", "ready", false);
               updateSendButtonState();
+            },
+            "before-interactive-callback": function () {
+              setTurnstileUI("Selesaikan verifikasi", "", true);
+            },
+            "after-interactive-callback": function () {
+              if (turnstileInteractiveWrapEl) {
+                turnstileInteractiveWrapEl.classList.remove("is-visible");
+              }
             },
             "expired-callback": function () {
               turnstileToken = "";
-              setTurnstileUI("Token kedaluwarsa", "error");
+              setTurnstileUI("Token kedaluwarsa", "error", true);
               updateSendButtonState();
             },
             "error-callback": function (code) {
               turnstileToken = "";
-              setTurnstileUI("Verifikasi gagal" + (code ? " (" + code + ")" : ""), "error");
+              setTurnstileUI("Verifikasi gagal" + (code ? " (" + code + ")" : ""), "error", true);
               updateSendButtonState();
             },
             "timeout-callback": function () {
               turnstileToken = "";
-              setTurnstileUI("Verifikasi timeout", "error");
+              setTurnstileUI("Verifikasi timeout", "error", true);
               updateSendButtonState();
             }
           });
         } catch (err) {
-          setTurnstileUI("Turnstile gagal dimuat", "error");
+          setTurnstileUI("Turnstile gagal dimuat", "error", true);
         }
       }
 
@@ -2978,7 +2843,7 @@
         turnstileToken = "";
         updateSendButtonState();
         if (window.turnstile && turnstileWidgetId !== null) {
-          setTurnstileUI("Memperbarui token…", "");
+          setTurnstileUI("Memperbarui token…", "", false);
           try {
             window.turnstile.reset(turnstileWidgetId);
           } catch (_) {
@@ -3064,78 +2929,57 @@
         return clampText(parts.join("\n\n"), MAX_CONTEXT_CHARS);
       }
 
-      function buildBoundedHistory(messagesSlice) {
-        var clean = [];
-        var total = 0;
-        var slice = messagesSlice.slice(-MAX_HISTORY_MESSAGES);
-        for (var i = slice.length - 1; i >= 0; i--) {
-          var m = slice[i];
-          if (!m || m.isError) continue;
-          if (m.role !== "user" && m.role !== "assistant") continue;
-          var txt = clampText(m.content || "", 1800);
-          if (!txt) continue;
-          if (total + txt.length > MAX_HISTORY_TOTAL_CHARS && clean.length > 0) break;
-          total += txt.length;
-          clean.unshift({ role: m.role, content: txt });
-        }
-        return clean;
+      function isNearScrollBottom() {
+        return (messagesScrollEl.scrollHeight - messagesScrollEl.scrollTop - messagesScrollEl.clientHeight) < 110;
       }
 
-      // SSE Stream parser + deduplication guard
-      function extractChunkFields(obj) {
-        var answerDelta = "";
-        var reasoningDelta = "";
-        var fullAnswer = "";
-        var fullReasoning = "";
-        var model = obj.model || "";
-        var usage = obj.usage || null;
-        var errorMsg = obj.error || "";
+      function updateStreamingTurnDom(assistantMsg) {
+        var turnEl = messagesContainerEl.querySelector('.turn-assistant[data-msg-id="' + assistantMsg.id + '"]');
+        if (!turnEl) {
+          renderMessages();
+          scrollMessagesToBottom();
+          return;
+        }
+        var shouldStick = isNearScrollBottom();
+        var card = turnEl.querySelector(".assistant-card");
+        var mdDiv = turnEl.querySelector(".md-body");
 
-        if (obj.choices && Array.isArray(obj.choices) && obj.choices[0]) {
-          var ch = obj.choices[0];
-          if (ch.delta) {
-            if (typeof ch.delta.content === "string") answerDelta += ch.delta.content;
-            if (typeof ch.delta.reasoning_content === "string") reasoningDelta += ch.delta.reasoning_content;
-            if (typeof ch.delta.reasoning === "string") reasoningDelta += ch.delta.reasoning;
+        // Update or insert collapsible reasoning panel in-place without resetting user's open/closed toggle
+        if (assistantMsg.reasoning && assistantMsg.reasoning.trim() && card) {
+          var details = card.querySelector(".reasoning-box");
+          if (!details) {
+            details = document.createElement("details");
+            details.className = "reasoning-box";
+            if (!assistantMsg.content) details.open = true;
+            var summary = document.createElement("summary");
+            var rBody = document.createElement("div");
+            rBody.className = "reasoning-body";
+            details.appendChild(summary);
+            details.appendChild(rBody);
+            card.insertBefore(details, mdDiv);
           }
-          if (ch.message) {
-            if (typeof ch.message.content === "string") fullAnswer = ch.message.content;
-            if (typeof ch.message.reasoning_content === "string") fullReasoning = ch.message.reasoning_content;
-            if (typeof ch.message.reasoning === "string") fullReasoning = ch.message.reasoning;
+          var sumEl = details.querySelector("summary");
+          var bodyEl = details.querySelector(".reasoning-body");
+          if (sumEl) {
+            sumEl.innerHTML = "<span>Proses Penalaran (Reasoning)</span><span>" + assistantMsg.reasoning.length + " karakter</span>";
+          }
+          if (bodyEl && bodyEl.textContent !== assistantMsg.reasoning) {
+            bodyEl.textContent = assistantMsg.reasoning;
           }
         }
 
-        if (typeof obj.delta === "string") answerDelta += obj.delta;
-        if (typeof obj.text === "string") answerDelta += obj.text;
-        if (typeof obj.token === "string") answerDelta += obj.token;
-        if (typeof obj.response === "string") answerDelta += obj.response;
-        if (typeof obj.answer_delta === "string") answerDelta += obj.answer_delta;
-        if (typeof obj.reasoning_delta === "string") reasoningDelta += obj.reasoning_delta;
-
-        if (typeof obj.answer === "string") fullAnswer = obj.answer;
-        if (typeof obj.reasoning === "string") fullReasoning = obj.reasoning;
-
-        return {
-          answerDelta: answerDelta,
-          reasoningDelta: reasoningDelta,
-          fullAnswer: fullAnswer,
-          fullReasoning: fullReasoning,
-          model: model,
-          usage: usage,
-          errorMsg: errorMsg
-        };
-      }
-
-      function applyMergedText(currentBuf, deltaText, fullText) {
-        var next = currentBuf;
-        if (deltaText) {
-          next += deltaText;
-        } else if (fullText) {
-          // Never duplicate already streamed chunks when final summary repeats answer
-          if (!next) next = fullText;
-          else if (fullText.length >= next.length && fullText.indexOf(next) === 0) next = fullText;
+        if (mdDiv) {
+          if (!assistantMsg.content) {
+            mdDiv.innerHTML = "<p><em>Sedang menyusun jawaban" +
+              (assistantMsg.thinkingUsed ? " & penalaran" : "") + '…</em><span class="stream-cursor" aria-hidden="true"></span></p>';
+          } else {
+            mdDiv.innerHTML = renderMarkdownSafe(assistantMsg.content, true) + '<span class="stream-cursor" aria-hidden="true"></span>';
+          }
         }
-        return next;
+
+        if (shouldStick) {
+          scrollMessagesToBottom();
+        }
       }
 
       async function sendChatRequest(chat, userIndex, assistantMsg, requestPayload) {
@@ -3153,154 +2997,19 @@
           didScheduleUpdate = true;
           requestAnimationFrame(function () {
             didScheduleUpdate = false;
-            renderMessages();
-            scrollMessagesToBottom();
+            if (!isSending || streamingMessageId !== assistantMsg.id) return;
+            updateStreamingTurnDom(assistantMsg);
           });
         };
 
         try {
-          var response = await fetch(API_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(requestPayload),
-            signal: activeAbortController.signal
+          await Core.executeChatRequest({
+            payload: requestPayload,
+            assistantMsg: assistantMsg,
+            signal: activeAbortController.signal,
+            onNetworkSent: resetTurnstile,
+            onProgress: scheduleRender
           });
-
-          // Reset Turnstile immediately once request hits network (token is single-use)
-          resetTurnstile();
-
-          if (!response.ok) {
-            var errText = "";
-            var errJson = null;
-            try {
-              errText = await response.text();
-              errJson = JSON.parse(errText);
-            } catch (_) {}
-
-            var rawMsg = (errJson && (errJson.error || errJson.message)) || errText || ("HTTP " + response.status);
-            var lower = String(rawMsg).toLowerCase();
-
-            if (response.status === 429 || lower.indexOf("rate limit") !== -1 || lower.indexOf("quota") !== -1 || lower.indexOf("kuota") !== -1) {
-              var retryAfter = response.headers.get("Retry-After") || (errJson && errJson.retryAfter);
-              var isQuota = lower.indexOf("quota") !== -1 || lower.indexOf("kuota") !== -1 || lower.indexOf("harian") !== -1;
-              var friendly = isQuota
-                ? "Kuota harian Cloudflare Workers AI gratis sudah habis untuk hari ini. Coba lagi setelah reset kuota."
-                : "Terlalu banyak permintaan dalam waktu singkat (Rate Limit)." + (retryAfter ? " Tunggu " + retryAfter + " detik sebelum mengirim ulang." : " Tunggu sebentar lalu kirim ulang secara manual.");
-              throw new Error(friendly);
-            }
-
-            if (response.status === 403) {
-              throw new Error("Permintaan ditolak (" + rawMsg + "). Pastikan halaman dibuka dari domain ilyxx.dev dan verifikasi Turnstile sudah selesai.");
-            }
-
-            if (response.status === 413) {
-              throw new Error("Ukuran permintaan terlalu besar. Kurangi lampiran gambar atau mulai chat baru.");
-            }
-
-            throw new Error("Server merespons error (" + response.status + "): " + rawMsg);
-          }
-
-          var ctype = (response.headers.get("content-type") || "").toLowerCase();
-          if (ctype.indexOf("application/json") !== -1 && ctype.indexOf("text/event-stream") === -1) {
-            var json = await response.json();
-            assistantMsg.content = json.answer || "";
-            assistantMsg.reasoning = json.reasoning || "";
-            assistantMsg.model = json.model || MODEL_ID;
-            assistantMsg.usage = json.usage || null;
-          } else if (response.body && response.body.getReader) {
-            var reader = response.body.getReader();
-            var decoder = new TextDecoder("utf-8");
-            var buffer = "";
-            var currentEvent = "";
-            var dataLines = [];
-
-            var flushSseEvent = function () {
-              if (!dataLines.length) {
-                currentEvent = "";
-                return;
-              }
-              var payloadStr = dataLines.join("\n").trim();
-              dataLines = [];
-              var evtName = currentEvent;
-              currentEvent = "";
-
-              if (!payloadStr || payloadStr === "[DONE]") return;
-
-              var parsed = null;
-              try {
-                parsed = JSON.parse(payloadStr);
-              } catch (_) {
-                // Plain text fallback chunk
-                assistantMsg.content += payloadStr;
-                scheduleRender();
-                return;
-              }
-
-              var extracted = extractChunkFields(parsed);
-              if (extracted.errorMsg) {
-                throw new Error(extracted.errorMsg);
-              }
-              if (evtName === "reasoning" && typeof parsed.delta === "string") {
-                assistantMsg.reasoning = applyMergedText(assistantMsg.reasoning || "", parsed.delta, "");
-              } else {
-                assistantMsg.reasoning = applyMergedText(
-                  assistantMsg.reasoning || "",
-                  extracted.reasoningDelta,
-                  extracted.fullReasoning
-                );
-                assistantMsg.content = applyMergedText(
-                  assistantMsg.content || "",
-                  extracted.answerDelta,
-                  extracted.fullAnswer
-                );
-              }
-              if (extracted.model) assistantMsg.model = extracted.model;
-              if (extracted.usage) assistantMsg.usage = extracted.usage;
-              scheduleRender();
-            };
-
-            while (true) {
-              var step = await reader.read();
-              if (step.done) break;
-              buffer += decoder.decode(step.value, { stream: true });
-              var lines = buffer.split("\n");
-              buffer = lines.pop();
-
-              for (var k = 0; k < lines.length; k++) {
-                var ln = lines[k].replace(/\r$/, "");
-                if (ln === "") {
-                  flushSseEvent();
-                } else if (ln.indexOf("event:") === 0) {
-                  currentEvent = ln.slice(6).trim();
-                } else if (ln.indexOf("data:") === 0) {
-                  dataLines.push(ln.slice(5).trimStart());
-                }
-              }
-            }
-            buffer += decoder.decode();
-            if (buffer.trim()) {
-              buffer.split("\n").forEach(function (tail) {
-                var tl = tail.replace(/\r$/, "");
-                if (tl.indexOf("data:") === 0) dataLines.push(tl.slice(5).trimStart());
-              });
-            }
-            flushSseEvent();
-          } else {
-            var fallbackRaw = await response.text();
-            try {
-              var fbJson = JSON.parse(fallbackRaw);
-              assistantMsg.content = fbJson.answer || "";
-              assistantMsg.reasoning = fbJson.reasoning || "";
-              assistantMsg.model = fbJson.model || MODEL_ID;
-              assistantMsg.usage = fbJson.usage || null;
-            } catch (_) {
-              assistantMsg.content = fallbackRaw;
-            }
-          }
-
-          if (!assistantMsg.content && !assistantMsg.isError) {
-            assistantMsg.content = "_Tidak ada teks jawaban yang dikembalikan oleh server._";
-          }
         } catch (err) {
           resetTurnstile();
           if (err && err.name === "AbortError") {
@@ -3527,4 +3236,5 @@
     })();
   </script>
 </body>
+
 </html>

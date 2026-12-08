@@ -1,0 +1,888 @@
+(function (global) {
+  "use strict";
+
+  var API_ENDPOINT = "https://ily-sensei.ilyasbayanulhaq130207.workers.dev/api/chat";
+  var TURNSTILE_SITE_KEY = "0x4AAAAAAGmb3NfnPSSaudfn";
+  var TURNSTILE_ACTION = "ai_chat";
+  var MODEL_ID = "@cf/google/gemma-4-26b-a4b-it";
+  var MAX_IMAGE_DATA_URL_CHARS = 1320000;
+  var MAX_CONTEXT_CHARS = 3800;
+  var MAX_HISTORY_MESSAGES = 10;
+  var MAX_HISTORY_TOTAL_CHARS = 10500;
+
+  var LS_KEYS = {
+    THEME: "jlpt_n3_theme",
+    CHATS: "ily_sensei_chats_v1",
+    ACTIVE_CHAT: "ily_sensei_active_chat_v1",
+    PENDING_CONTEXT: "ily_sensei_pending_context_v1",
+    UI_PREFS: "ily_sensei_ui_prefs_v1"
+  };
+
+  var MODE_CONFIG = {
+    umum: { label: "Umum & JLPT", ctx: "" },
+    sakubun: {
+      label: "Koreksi Sakubun",
+      ctx: "Mode Tutor: Koreksi Sakubun. Periksa tata bahasa, partikel, kosakata, dan kealamian kalimat Jepang pengguna. Beri: (1) Versi koreksi natural, (2) Poin kesalahan singkat, (3) Variasi tingkat kesopanan bila relevan. Jawab ringkas dalam bahasa Indonesia."
+    },
+    kaiwa: {
+      label: "Latihan Kaiwa",
+      ctx: "Mode Tutor: Latihan Kaiwa (Percakapan N3). Balas dalam bahasa Jepang alami (sertai bacaan hiragana seperlunya), beri koreksi singkat jika kalimat pengguna kurang alami, lalu ajukan satu pertanyaan lanjutan singkat."
+    },
+    kanji: {
+      label: "Kanji & Nuansa",
+      ctx: "Mode Tutor: Bedah Kanji & Nuansa N3. Jelaskan bacaan on'yomi/kun'yomi relevan, komponen/makna inti, perbedaan dengan sinonim, dan contoh kalimat ringkas."
+    }
+  };
+
+  function safeGet(key, fallback) {
+    try {
+      var v = localStorage.getItem(key);
+      return v !== null ? v : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function safeSet(key, value) {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function safeParseJson(str, fallback) {
+    try {
+      return str ? JSON.parse(str) : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function genId(prefix) {
+    return (prefix || "id") + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+  }
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function clampText(text, maxChars) {
+    var str = String(text || "").trim();
+    if (str.length <= maxChars) return str;
+    return str.slice(0, maxChars - 16).trimEnd() + "\n[…dipotong]";
+  }
+
+  function sanitizeUrl(url) {
+    var clean = String(url || "").trim();
+    if (/^https?:\/\//i.test(clean)) return clean;
+    return "";
+  }
+
+  function highlightCodeSafe(code, lang) {
+    var raw = String(code || "");
+    var l = String(lang || "").toLowerCase();
+    if (!raw) return "";
+
+    var isMarkup = /^(html|xml|svg|vue)$/.test(l);
+    var isCss = /^(css|scss|less)$/.test(l);
+    var isJson = l === "json";
+    var isHashComment = /^(py|python|bash|sh|zsh|yaml|yml|toml|ruby|rb)$/.test(l);
+    var isSql = l === "sql";
+
+    if (isJson) {
+      var jsonRe = /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
+      var outJ = "";
+      var lastJ = 0;
+      var mJ;
+      while ((mJ = jsonRe.exec(raw)) !== null) {
+        if (mJ.index > lastJ) outJ += escapeHtml(raw.slice(lastJ, mJ.index));
+        if (mJ[1]) {
+          outJ += '<span class="' + (mJ[2] ? "hl-attr" : "hl-str") + '">' + escapeHtml(mJ[1]) + "</span>" + escapeHtml(mJ[2] || "");
+        } else if (mJ[3]) {
+          outJ += '<span class="hl-kw">' + escapeHtml(mJ[3]) + "</span>";
+        } else {
+          outJ += '<span class="hl-num">' + escapeHtml(mJ[0]) + "</span>";
+        }
+        lastJ = jsonRe.lastIndex;
+      }
+      return outJ + escapeHtml(raw.slice(lastJ));
+    }
+
+    if (isMarkup) {
+      var htmlRe = /(<!--[\s\S]*?-->)|(<\/?[a-zA-Z][a-zA-Z0-9-]*)|(\s+[a-zA-Z_:.-]+)(?==)|(=)("[^"]*"|'[^']*')|(\/?>)/g;
+      var outH = "";
+      var lastH = 0;
+      var mH;
+      while ((mH = htmlRe.exec(raw)) !== null) {
+        if (mH.index > lastH) outH += escapeHtml(raw.slice(lastH, mH.index));
+        if (mH[1]) outH += '<span class="hl-cmt">' + escapeHtml(mH[1]) + "</span>";
+        else if (mH[2]) outH += '<span class="hl-tag">' + escapeHtml(mH[2]) + "</span>";
+        else if (mH[3]) outH += '<span class="hl-attr">' + escapeHtml(mH[3]) + "</span>";
+        else if (mH[4] && mH[5]) outH += escapeHtml(mH[4]) + '<span class="hl-str">' + escapeHtml(mH[5]) + "</span>";
+        else if (mH[6]) outH += '<span class="hl-tag">' + escapeHtml(mH[6]) + "</span>";
+        lastH = htmlRe.lastIndex;
+      }
+      return outH + escapeHtml(raw.slice(lastH));
+    }
+
+    var tokenRe = isHashComment
+      ? /(#[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(def|class|return|import|from|as|if|elif|else|for|while|in|not|and|or|try|except|finally|with|async|await|lambda|pass|break|continue|True|False|None|function|echo|fi|then|do|done|export|local)\b|\b\d+(?:\.\d+)?\b/g
+      : isSql
+        ? /(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:\\.|[^'\\])*')|\b(SELECT|FROM|WHERE|JOIN|LEFT|RIGHT|INNER|ON|GROUP|BY|ORDER|LIMIT|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|AS|AND|OR|NOT|NULL|DISTINCT|COUNT|select|from|where|join|on|group|by|order|limit|insert|into|values|update|set|delete|create|table|as|and|or|not|null)\b|\b\d+(?:\.\d+)?\b/g
+        : isCss
+          ? /(\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|([a-z-]+(?=\s*:))|(#[0-9a-fA-F]{3,8}\b|-?\d+(?:\.\d+)?(?:px|rem|em|vh|vw|dvh|%|ms|s)?\b)/g
+          : /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|switch|case|break|continue|try|catch|finally|throw|async|await|import|export|from|default|class|extends|new|typeof|instanceof|true|false|null|undefined|this|void)\b|\b([A-Za-z_$][\w$]*)(?=\s*\()|\b0x[0-9a-fA-F]+\b|\b\d+(?:\.\d+)?\b/g;
+
+    var outG = "";
+    var lastG = 0;
+    var mG;
+    while ((mG = tokenRe.exec(raw)) !== null) {
+      if (mG.index > lastG) outG += escapeHtml(raw.slice(lastG, mG.index));
+      if (mG[1]) {
+        outG += '<span class="hl-cmt">' + escapeHtml(mG[1]) + "</span>";
+      } else if (mG[2]) {
+        outG += '<span class="hl-str">' + escapeHtml(mG[2]) + "</span>";
+      } else if (isCss && mG[3]) {
+        outG += '<span class="hl-attr">' + escapeHtml(mG[3]) + "</span>";
+      } else if (isCss && mG[4]) {
+        outG += '<span class="hl-num">' + escapeHtml(mG[4]) + "</span>";
+      } else if (mG[3]) {
+        outG += '<span class="hl-kw">' + escapeHtml(mG[3]) + "</span>";
+      } else if (!isHashComment && !isSql && !isCss && mG[4]) {
+        outG += '<span class="hl-fn">' + escapeHtml(mG[4]) + "</span>";
+      } else {
+        outG += '<span class="hl-num">' + escapeHtml(mG[0]) + "</span>";
+      }
+      lastG = tokenRe.lastIndex;
+    }
+    return outG + escapeHtml(raw.slice(lastG));
+  }
+
+  function sanitizeRubyHtml(innerRaw) {
+    var tokens = [];
+    var work = String(innerRaw || "")
+      .replace(/<rt>([\s\S]*?)<\/rt>/gi, function (_, rtText) {
+        var idx = tokens.length;
+        tokens.push("<rt>" + escapeHtml(rtText) + "</rt>");
+        return "\u0003RT" + idx + "\u0003";
+      })
+      .replace(/<rp>([\s\S]*?)<\/rp>/gi, function (_, rpText) {
+        var idx = tokens.length;
+        tokens.push("<rp>" + escapeHtml(rpText) + "</rp>");
+        return "\u0003RT" + idx + "\u0003";
+      });
+    var escaped = escapeHtml(work).replace(/\u0003RT(\d+)\u0003/g, function (_, idx) {
+      return tokens[Number(idx)] || "";
+    });
+    return "<ruby>" + escaped + "</ruby>";
+  }
+
+  function renderInlineMarkdown(rawLine, rubyTokens, isStreaming) {
+    var tokens = [];
+    function hold(html) {
+      var idx = tokens.length;
+      tokens.push(html);
+      return "\u0000TOK" + idx + "\u0000";
+    }
+
+    var work = String(rawLine || "").replace(/\\([\\`*_{}[\]()#+\-.!|>])/g, function (_, ch) {
+      return hold(escapeHtml(ch));
+    });
+
+    work = work.replace(/`([^`\n]+)`/g, function (_, code) {
+      return hold("<code>" + escapeHtml(code) + "</code>");
+    });
+
+    if (isStreaming) {
+      var strayBacktick = work.lastIndexOf("`");
+      if (strayBacktick !== -1) {
+        work = work.slice(0, strayBacktick) + hold("&#96;") + work.slice(strayBacktick + 1);
+      }
+    }
+
+    work = work.replace(/<(https?:\/\/[^\s>]+)>/gi, function (_, url) {
+      var safe = sanitizeUrl(url);
+      if (!safe) return escapeHtml("<" + url + ">");
+      var esc = escapeHtml(safe);
+      return hold('<a href="' + esc + '" target="_blank" rel="noopener noreferrer">' + esc + "</a>");
+    });
+
+    work = work.replace(/\[([^\]]+)\]\(([^)\n]+)\)/g, function (_, label, hrefPart) {
+      var hrefToken = hrefPart.trim().split(/\s+/)[0];
+      var safe = sanitizeUrl(hrefToken);
+      var renderedLabel = renderInlineMarkdown(label, rubyTokens, false);
+      if (!safe) return renderedLabel + " (" + escapeHtml(hrefPart) + ")";
+      return hold('<a href="' + escapeHtml(safe) + '" target="_blank" rel="noopener noreferrer">' + renderedLabel + "</a>");
+    });
+
+    var out = escapeHtml(work);
+
+    out = out.replace(/(^|[\s(>])(https?:\/\/[^\s<)]+)/gi, function (_, lead, url) {
+      var cleaned = url.replace(/[.,;:!?]+$/, "");
+      var trail = url.slice(cleaned.length);
+      var safe = sanitizeUrl(cleaned.replace(/&amp;/g, "&"));
+      if (!safe) return lead + url;
+      return lead + hold('<a href="' + escapeHtml(safe) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(safe) + "</a>") + trail;
+    });
+
+    out = out.replace(/\*\*\*([^*\n]+)\*\*\*/g, "<strong><em>$1</em></strong>");
+    out = out.replace(/___([^_\n]+)___/g, "<strong><em>$1</em></strong>");
+    out = out.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    out = out.replace(/__([^_\n]+)__/g, "<strong>$1</strong>");
+    out = out.replace(/(^|[\s(\["'>])\*([^*\n]+)\*(?=[\s).,!?:;\]"'<]|$)/g, "$1<em>$2</em>");
+    out = out.replace(/(^|[\s(\["'>])_([^_\n]+)_(?=[\s).,!?:;\]"'<]|$)/g, "$1<em>$2</em>");
+    out = out.replace(/~~([^~\n]+)~~/g, "<del>$1</del>");
+
+    out = out.replace(/\u0000TOK(\d+)\u0000/g, function (_, idx) {
+      return tokens[Number(idx)] || "";
+    });
+    if (rubyTokens) {
+      out = out.replace(/\u0002RUBY_(\d+)\u0002/g, function (_, idx) {
+        return rubyTokens[Number(idx)] || "";
+      });
+    }
+    return out;
+  }
+
+  function splitTableRowCells(rowStr) {
+    var s = String(rowStr || "").trim();
+    if (s.charAt(0) === "|") s = s.slice(1);
+    if (s.length && s.charAt(s.length - 1) === "|" && (s.length < 2 || s.charAt(s.length - 2) !== "\\")) {
+      s = s.slice(0, -1);
+    }
+    var cells = [];
+    var cur = "";
+    var inCode = false;
+    for (var idx = 0; idx < s.length; idx++) {
+      var ch = s.charAt(idx);
+      if (ch === "\\" && idx + 1 < s.length && s.charAt(idx + 1) === "|") {
+        cur += "|";
+        idx++;
+      } else if (ch === "`") {
+        inCode = !inCode;
+        cur += ch;
+      } else if (ch === "|" && !inCode) {
+        cells.push(cur.trim());
+        cur = "";
+      } else {
+        cur += ch;
+      }
+    }
+    cells.push(cur.trim());
+    return cells;
+  }
+
+  function isTableSeparatorLine(lineStr) {
+    return /^\s*\|?(\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?\s*$/.test(lineStr) ||
+      /^\s*\|?\s*:?-{3,}:?\s*\|\s*:?-{3,}:?\s*\|?\s*$/.test(lineStr);
+  }
+
+  function parseTableAlignments(sepStr) {
+    return splitTableRowCells(sepStr).map(function (c) {
+      var left = c.charAt(0) === ":";
+      var right = c.charAt(c.length - 1) === ":";
+      if (left && right) return "center";
+      if (right) return "right";
+      return "left";
+    });
+  }
+
+  function matchListLine(lineStr) {
+    var ul = lineStr.match(/^(\s*)([-*+])\s+(.*)$/);
+    if (ul) {
+      return { indent: ul[1].replace(/\t/g, "  ").length, ordered: false, start: 1, content: ul[3] };
+    }
+    var ol = lineStr.match(/^(\s*)(\d+)\.\s+(.*)$/);
+    if (ol) {
+      return { indent: ol[1].replace(/\t/g, "  ").length, ordered: true, start: Number(ol[2]), content: ol[3] };
+    }
+    return null;
+  }
+
+  function renderMarkdownBlocks(lines, codeBlocks, rubyTokens, isStreaming) {
+    var htmlParts = [];
+    var i = 0;
+
+    while (i < lines.length) {
+      var line = lines[i];
+
+      var cbMatch = line.match(/^\u0001CODEBLOCK_(\d+)\u0001$/);
+      if (cbMatch) {
+        var cb = codeBlocks[Number(cbMatch[1])];
+        htmlParts.push(
+          '<div class="md-code-wrap">' +
+            '<div class="md-code-head">' +
+              "<span>" + escapeHtml(cb.lang || "teks") + "</span>" +
+              '<button type="button" class="md-code-copy" data-copy-code="1">Salin kode</button>' +
+            "</div>" +
+            "<pre><code>" + highlightCodeSafe(cb.code, cb.lang) + "</code></pre>" +
+          "</div>"
+        );
+        i++;
+        continue;
+      }
+
+      if (!line.trim()) {
+        i++;
+        continue;
+      }
+
+      if (/^\s{0,3}([-*_])(?:\s*\1){2,}\s*$/.test(line)) {
+        htmlParts.push("<hr>");
+        i++;
+        continue;
+      }
+
+      var hMatch = line.match(/^\s{0,3}(#{1,6})\s+(.+?)\s*#*$/);
+      if (hMatch) {
+        var level = hMatch[1].length;
+        htmlParts.push("<h" + level + ">" + renderInlineMarkdown(hMatch[2].trim(), rubyTokens, isStreaming) + "</h" + level + ">");
+        i++;
+        continue;
+      }
+
+      if (i + 1 < lines.length && /^\s{0,3}(=+|-+)\s*$/.test(lines[i + 1]) && !/^\s*([-*+>]|#{1,6}|\d+\.)\s/.test(line)) {
+        var sLevel = lines[i + 1].trim().charAt(0) === "=" ? 1 : 2;
+        htmlParts.push("<h" + sLevel + ">" + renderInlineMarkdown(line.trim(), rubyTokens, isStreaming) + "</h" + sLevel + ">");
+        i += 2;
+        continue;
+      }
+
+      if (/^\s*>\s?/.test(line)) {
+        var bqInner = [];
+        while (i < lines.length && (/^\s*>\s?/.test(lines[i]) || (lines[i].trim() && bqInner.length > 0 && /^\s*>/.test(lines[i])))) {
+          bqInner.push(lines[i].replace(/^\s*>\s?/, ""));
+          i++;
+        }
+        htmlParts.push("<blockquote>" + renderMarkdownBlocks(bqInner, codeBlocks, rubyTokens, isStreaming) + "</blockquote>");
+        continue;
+      }
+
+      if (line.indexOf("|") !== -1 && i + 1 < lines.length && isTableSeparatorLine(lines[i + 1])) {
+        var headers = splitTableRowCells(line);
+        var aligns = parseTableAlignments(lines[i + 1]);
+        i += 2;
+        var rows = [];
+        while (i < lines.length && lines[i].trim() && lines[i].indexOf("|") !== -1 && !/^\u0001CODEBLOCK_/.test(lines[i])) {
+          rows.push(splitTableRowCells(lines[i]));
+          i++;
+        }
+        var tHtml = '<div class="md-table-wrap"><table><thead><tr>' +
+          headers.map(function (h, idx) {
+            var al = aligns[idx] || "left";
+            return '<th style="text-align:' + al + '">' + renderInlineMarkdown(h, rubyTokens, isStreaming) + "</th>";
+          }).join("") +
+          "</tr></thead><tbody>" +
+          rows.map(function (r) {
+            return "<tr>" + headers.map(function (_, idx) {
+              var al = aligns[idx] || "left";
+              return '<td style="text-align:' + al + '">' + renderInlineMarkdown(r[idx] || "", rubyTokens, isStreaming) + "</td>";
+            }).join("") + "</tr>";
+          }).join("") +
+          "</tbody></table></div>";
+        htmlParts.push(tHtml);
+        continue;
+      }
+
+      var firstList = matchListLine(line);
+      if (firstList) {
+        var parseListAt = function (minIndent) {
+          var startItem = matchListLine(lines[i]);
+          var tag = startItem.ordered ? "ol" : "ul";
+          var startAttr = (startItem.ordered && startItem.start !== 1) ? ' start="' + startItem.start + '"' : "";
+          var baseIndent = startItem.indent;
+          var liHtml = [];
+
+          while (i < lines.length) {
+            var lm = matchListLine(lines[i]);
+            if (!lm || lm.indent < minIndent || lm.indent < baseIndent || (lm.indent === baseIndent && lm.ordered !== startItem.ordered)) {
+              break;
+            }
+            if (lm.indent > baseIndent) {
+              if (liHtml.length > 0) {
+                var nestedHtml = parseListAt(lm.indent);
+                liHtml[liHtml.length - 1] = liHtml[liHtml.length - 1].replace(/<\/li>$/, nestedHtml + "</li>");
+              } else {
+                liHtml.push("<li>" + parseListAt(lm.indent) + "</li>");
+              }
+              continue;
+            }
+
+            var itemText = lm.content;
+            var taskMatch = !lm.ordered ? itemText.match(/^\[([ xX])\]\s+(.*)$/) : null;
+            var isTask = !!taskMatch;
+            var isChecked = isTask && taskMatch[1].toLowerCase() === "x";
+            if (isTask) itemText = taskMatch[2];
+            i++;
+
+            while (
+              i < lines.length &&
+              lines[i].trim() &&
+              !matchListLine(lines[i]) &&
+              !/^\u0001CODEBLOCK_/.test(lines[i]) &&
+              !/^\s{0,3}(#{1,6}\s|>\s?|([-*_])(?:\s*\2){2,}\s*$)/.test(lines[i])
+            ) {
+              if (/^\s{2,}/.test(lines[i])) {
+                itemText += "\n" + lines[i].trim();
+                i++;
+              } else {
+                break;
+              }
+            }
+
+            var itemRendered = itemText.split("\n").map(function (seg) {
+              return renderInlineMarkdown(seg, rubyTokens, isStreaming);
+            }).join("<br>");
+
+            if (isTask) {
+              liHtml.push(
+                '<li class="md-task-item">' +
+                  '<input type="checkbox" class="md-task-box" disabled' + (isChecked ? " checked" : "") + ' aria-label="Task item">' +
+                  "<span>" + itemRendered + "</span>" +
+                "</li>"
+              );
+            } else {
+              liHtml.push("<li>" + itemRendered + "</li>");
+            }
+          }
+
+          return "<" + tag + startAttr + ">" + liHtml.join("") + "</" + tag + ">";
+        };
+
+        htmlParts.push(parseListAt(firstList.indent));
+        continue;
+      }
+
+      var pLines = [];
+      while (
+        i < lines.length &&
+        lines[i].trim() &&
+        !/^\u0001CODEBLOCK_/.test(lines[i]) &&
+        !/^\s{0,3}#{1,6}\s+/.test(lines[i]) &&
+        !/^\s*>\s?/.test(lines[i]) &&
+        !matchListLine(lines[i]) &&
+        !/^\s{0,3}([-*_])(?:\s*\1){2,}\s*$/.test(lines[i])
+      ) {
+        if (line !== lines[i] && lines[i].indexOf("|") !== -1 && i + 1 < lines.length && isTableSeparatorLine(lines[i + 1])) {
+          break;
+        }
+        if (i + 1 < lines.length && /^\s{0,3}(=+|-+)\s*$/.test(lines[i + 1]) && lines[i] === line) {
+          break;
+        }
+        pLines.push(renderInlineMarkdown(lines[i], rubyTokens, isStreaming));
+        i++;
+      }
+      if (pLines.length) {
+        htmlParts.push("<p>" + pLines.join("<br>") + "</p>");
+      }
+    }
+
+    return htmlParts.join("");
+  }
+
+  function renderMarkdownSafe(sourceText, isStreaming) {
+    var raw = String(sourceText || "").replace(/\r\n?/g, "\n");
+    if (!raw.trim()) return "";
+
+    var codeBlocks = [];
+    var withPlaceholders = raw.replace(/```([a-zA-Z0-9_+-]*)[ \t]*\n([\s\S]*?)```/g, function (_, lang, code) {
+      var idx = codeBlocks.length;
+      codeBlocks.push({
+        lang: (lang || "teks").slice(0, 24),
+        code: code.replace(/\n$/, "")
+      });
+      return "\n\u0001CODEBLOCK_" + idx + "\u0001\n";
+    });
+
+    withPlaceholders = withPlaceholders.replace(/```([a-zA-Z0-9_+-]*)[ \t]*\n([\s\S]*)$/, function (_, lang, code) {
+      var idx = codeBlocks.length;
+      codeBlocks.push({
+        lang: (lang || "teks").slice(0, 24),
+        code: code
+      });
+      return "\n\u0001CODEBLOCK_" + idx + "\u0001\n";
+    });
+
+    if (isStreaming) {
+      var lastRubyOpen = withPlaceholders.lastIndexOf("<ruby");
+      var lastRubyClose = withPlaceholders.lastIndexOf("</ruby>");
+      if (lastRubyOpen !== -1 && lastRubyOpen > lastRubyClose) {
+        withPlaceholders = withPlaceholders.slice(0, lastRubyOpen);
+      }
+    }
+
+    var rubyTokens = [];
+    withPlaceholders = withPlaceholders.replace(/<ruby>([\s\S]*?)<\/ruby>/gi, function (_, inner) {
+      if (/<(?!\/?(?:rt|rp)>)[a-z!/]/i.test(inner)) {
+        return inner;
+      }
+      var idx = rubyTokens.length;
+      rubyTokens.push(sanitizeRubyHtml(inner));
+      return "\u0002RUBY_" + idx + "\u0002";
+    });
+
+    return renderMarkdownBlocks(withPlaceholders.split("\n"), codeBlocks, rubyTokens, !!isStreaming);
+  }
+
+  function compressImageFile(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file || !/^image\//i.test(file.type || "")) {
+        reject(new Error("File harus berupa gambar (PNG, JPG, WebP, dll)."));
+        return;
+      }
+      var reader = new FileReader();
+      reader.onerror = function () { reject(new Error("Gagal membaca file gambar.")); };
+      reader.onload = function () {
+        var img = new Image();
+        img.onerror = function () { reject(new Error("Format gambar tidak didukung oleh browser.")); };
+        img.onload = function () {
+          var origW = img.naturalWidth || img.width || 1000;
+          var origH = img.naturalHeight || img.height || 1000;
+          var maxDims = [1600, 1280, 1024, 800, 640];
+          var qualities = [0.84, 0.72, 0.58, 0.45, 0.34];
+          var chosenDataUrl = "";
+          var outW = origW;
+          var outH = origH;
+
+          var canvas = document.createElement("canvas");
+          var ctx = canvas.getContext("2d");
+
+          outer:
+          for (var d = 0; d < maxDims.length; d++) {
+            var maxSide = maxDims[d];
+            var scale = Math.min(1, maxSide / Math.max(origW, origH));
+            outW = Math.max(1, Math.round(origW * scale));
+            outH = Math.max(1, Math.round(origH * scale));
+            canvas.width = outW;
+            canvas.height = outH;
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, outW, outH);
+            ctx.drawImage(img, 0, 0, outW, outH);
+
+            for (var q = 0; q < qualities.length; q++) {
+              var attempt = canvas.toDataURL("image/jpeg", qualities[q]);
+              if (attempt.length <= MAX_IMAGE_DATA_URL_CHARS) {
+                chosenDataUrl = attempt;
+                break outer;
+              }
+            }
+          }
+
+          if (!chosenDataUrl || chosenDataUrl.length > MAX_IMAGE_DATA_URL_CHARS) {
+            reject(new Error("Ukuran gambar terlalu besar setelah kompresi (> 1,4 juta karakter). Pilih gambar lain."));
+            return;
+          }
+
+          var tScale = Math.min(1, 240 / Math.max(origW, origH));
+          var tW = Math.max(1, Math.round(origW * tScale));
+          var tH = Math.max(1, Math.round(origH * tScale));
+          canvas.width = tW;
+          canvas.height = tH;
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, tW, tH);
+          ctx.drawImage(img, 0, 0, tW, tH);
+          var thumbUrl = canvas.toDataURL("image/jpeg", 0.65);
+
+          resolve({
+            name: file.name || "gambar-soal.jpg",
+            dataUrl: chosenDataUrl,
+            thumbUrl: thumbUrl,
+            width: outW,
+            height: outH,
+            chars: chosenDataUrl.length
+          });
+        };
+        img.src = String(reader.result || "");
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function buildBoundedHistory(messagesSlice) {
+    var clean = [];
+    var total = 0;
+    var slice = (messagesSlice || []).slice(-MAX_HISTORY_MESSAGES);
+    for (var i = slice.length - 1; i >= 0; i--) {
+      var m = slice[i];
+      if (!m || m.isError) continue;
+      if (m.role !== "user" && m.role !== "assistant") continue;
+      var txt = clampText(m.content || "", 1800);
+      if (!txt) continue;
+      if (total + txt.length > MAX_HISTORY_TOTAL_CHARS && clean.length > 0) break;
+      total += txt.length;
+      clean.unshift({ role: m.role, content: txt });
+    }
+    return clean;
+  }
+
+  function extractChunkFields(obj) {
+    var answerDelta = "";
+    var reasoningDelta = "";
+    var fullAnswer = "";
+    var fullReasoning = "";
+    var model = obj.model || "";
+    var usage = obj.usage || null;
+    var errorMsg = obj.error || "";
+
+    if (obj.choices && Array.isArray(obj.choices) && obj.choices[0]) {
+      var ch = obj.choices[0];
+      if (ch.delta) {
+        if (typeof ch.delta.content === "string") answerDelta += ch.delta.content;
+        if (typeof ch.delta.reasoning_content === "string") reasoningDelta += ch.delta.reasoning_content;
+        if (typeof ch.delta.reasoning === "string") reasoningDelta += ch.delta.reasoning;
+      }
+      if (ch.message) {
+        if (typeof ch.message.content === "string") fullAnswer = ch.message.content;
+        if (typeof ch.message.reasoning_content === "string") fullReasoning = ch.message.reasoning_content;
+        if (typeof ch.message.reasoning === "string") fullReasoning = ch.message.reasoning;
+      }
+    }
+
+    if (typeof obj.delta === "string") answerDelta += obj.delta;
+    if (typeof obj.text === "string") answerDelta += obj.text;
+    if (typeof obj.token === "string") answerDelta += obj.token;
+    if (typeof obj.response === "string") answerDelta += obj.response;
+    if (typeof obj.answer_delta === "string") answerDelta += obj.answer_delta;
+    if (typeof obj.reasoning_delta === "string") reasoningDelta += obj.reasoning_delta;
+
+    if (typeof obj.answer === "string") fullAnswer = obj.answer;
+    if (typeof obj.reasoning === "string") fullReasoning = obj.reasoning;
+
+    return {
+      answerDelta: answerDelta,
+      reasoningDelta: reasoningDelta,
+      fullAnswer: fullAnswer,
+      fullReasoning: fullReasoning,
+      model: model,
+      usage: usage,
+      errorMsg: errorMsg
+    };
+  }
+
+  function applyMergedText(currentBuf, deltaText, fullText) {
+    var next = currentBuf;
+    if (deltaText) {
+      next += deltaText;
+    } else if (fullText) {
+      if (!next) next = fullText;
+      else if (fullText.length >= next.length && fullText.indexOf(next) === 0) next = fullText;
+    }
+    return next;
+  }
+
+  async function executeChatRequest(options) {
+    var payload = options.payload;
+    var assistantMsg = options.assistantMsg;
+    var signal = options.signal;
+    var onNetworkSent = options.onNetworkSent;
+    var onProgress = options.onProgress;
+
+    var response = await fetch(API_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: signal
+    });
+
+    if (onNetworkSent) onNetworkSent();
+
+    if (!response.ok) {
+      var errText = "";
+      var errJson = null;
+      try {
+        errText = await response.text();
+        errJson = JSON.parse(errText);
+      } catch (_) {}
+
+      var rawMsg = (errJson && (errJson.error || errJson.message)) || errText || ("HTTP " + response.status);
+      var lower = String(rawMsg).toLowerCase();
+
+      if (response.status === 429 || lower.indexOf("rate limit") !== -1 || lower.indexOf("quota") !== -1 || lower.indexOf("kuota") !== -1) {
+        var retryAfter = response.headers.get("Retry-After") || (errJson && errJson.retryAfter);
+        var isQuota = lower.indexOf("quota") !== -1 || lower.indexOf("kuota") !== -1 || lower.indexOf("harian") !== -1;
+        var friendly = isQuota
+          ? "Kuota harian Cloudflare Workers AI gratis sudah habis untuk hari ini. Coba lagi setelah reset kuota."
+          : "Terlalu banyak permintaan dalam waktu singkat (Rate Limit)." + (retryAfter ? " Tunggu " + retryAfter + " detik sebelum mengirim ulang." : " Tunggu sebentar lalu kirim ulang secara manual.");
+        throw new Error(friendly);
+      }
+
+      if (response.status === 403) {
+        throw new Error("Permintaan ditolak (" + rawMsg + "). Pastikan halaman dibuka dari domain ilyxx.dev dan verifikasi Turnstile sudah selesai.");
+      }
+
+      if (response.status === 413) {
+        throw new Error("Ukuran permintaan terlalu besar. Kurangi lampiran gambar atau mulai chat baru.");
+      }
+
+      throw new Error("Server merespons error (" + response.status + "): " + rawMsg);
+    }
+
+    var ctype = (response.headers.get("content-type") || "").toLowerCase();
+    if (ctype.indexOf("application/json") !== -1 && ctype.indexOf("text/event-stream") === -1) {
+      var json = await response.json();
+      assistantMsg.content = json.answer || "";
+      assistantMsg.reasoning = json.reasoning || "";
+      assistantMsg.model = json.model || MODEL_ID;
+      assistantMsg.usage = json.usage || null;
+      if (onProgress) onProgress();
+    } else if (response.body && response.body.getReader) {
+      var reader = response.body.getReader();
+      var decoder = new TextDecoder("utf-8");
+      var buffer = "";
+      var currentEvent = "";
+      var dataLines = [];
+
+      var flushSseEvent = function () {
+        if (!dataLines.length) {
+          currentEvent = "";
+          return;
+        }
+        var payloadStr = dataLines.join("\n").trim();
+        dataLines = [];
+        var evtName = currentEvent;
+        currentEvent = "";
+
+        if (!payloadStr || payloadStr === "[DONE]") return;
+
+        var parsed = null;
+        try {
+          parsed = JSON.parse(payloadStr);
+        } catch (_) {
+          assistantMsg.content += payloadStr;
+          if (onProgress) onProgress();
+          return;
+        }
+
+        var extracted = extractChunkFields(parsed);
+        if (extracted.errorMsg) {
+          throw new Error(extracted.errorMsg);
+        }
+        if (evtName === "reasoning" && typeof parsed.delta === "string") {
+          assistantMsg.reasoning = applyMergedText(assistantMsg.reasoning || "", parsed.delta, "");
+        } else {
+          assistantMsg.reasoning = applyMergedText(
+            assistantMsg.reasoning || "",
+            extracted.reasoningDelta,
+            extracted.fullReasoning
+          );
+          assistantMsg.content = applyMergedText(
+            assistantMsg.content || "",
+            extracted.answerDelta,
+            extracted.fullAnswer
+          );
+        }
+        if (extracted.model) assistantMsg.model = extracted.model;
+        if (extracted.usage) assistantMsg.usage = extracted.usage;
+        if (onProgress) onProgress();
+      };
+
+      while (true) {
+        var step = await reader.read();
+        if (step.done) break;
+        buffer += decoder.decode(step.value, { stream: true });
+        var lines = buffer.split("\n");
+        buffer = lines.pop();
+
+        for (var k = 0; k < lines.length; k++) {
+          var ln = lines[k].replace(/\r$/, "");
+          if (ln === "") {
+            flushSseEvent();
+          } else if (ln.indexOf("event:") === 0) {
+            currentEvent = ln.slice(6).trim();
+          } else if (ln.indexOf("data:") === 0) {
+            dataLines.push(ln.slice(5).trimStart());
+          }
+        }
+      }
+      buffer += decoder.decode();
+      if (buffer.trim()) {
+        buffer.split("\n").forEach(function (tail) {
+          var tl = tail.replace(/\r$/, "");
+          if (tl.indexOf("data:") === 0) dataLines.push(tl.slice(5).trimStart());
+        });
+      }
+      flushSseEvent();
+    } else {
+      var fallbackRaw = await response.text();
+      try {
+        var fbJson = JSON.parse(fallbackRaw);
+        assistantMsg.content = fbJson.answer || "";
+        assistantMsg.reasoning = fbJson.reasoning || "";
+        assistantMsg.model = fbJson.model || MODEL_ID;
+        assistantMsg.usage = fbJson.usage || null;
+      } catch (_) {
+        assistantMsg.content = fallbackRaw;
+      }
+      if (onProgress) onProgress();
+    }
+
+    if (!assistantMsg.content && !assistantMsg.isError) {
+      assistantMsg.content = "_Tidak ada teks jawaban yang dikembalikan oleh server._";
+    }
+  }
+
+  function deriveDeterministicTitle(question, fallbackCtxTitle) {
+    var raw = String(question || "").replace(/\s+/g, " ").trim();
+    if (!raw && fallbackCtxTitle) raw = fallbackCtxTitle;
+    if (!raw) return "Percakapan Baru";
+    return raw.length > 44 ? raw.slice(0, 42).trimEnd() + "…" : raw;
+  }
+
+  function copyToClipboard(text, btn, doneLabel) {
+    if (!text) return;
+    var prev = btn ? btn.textContent : "";
+    var finish = function () {
+      if (!btn) return;
+      btn.textContent = doneLabel || "Tersalin";
+      setTimeout(function () { btn.textContent = prev; }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(finish).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        finish();
+      });
+    } else {
+      finish();
+    }
+  }
+
+  global.IlySenseiCore = {
+    API_ENDPOINT: API_ENDPOINT,
+    TURNSTILE_SITE_KEY: TURNSTILE_SITE_KEY,
+    TURNSTILE_ACTION: TURNSTILE_ACTION,
+    MODEL_ID: MODEL_ID,
+    MAX_IMAGE_DATA_URL_CHARS: MAX_IMAGE_DATA_URL_CHARS,
+    MAX_CONTEXT_CHARS: MAX_CONTEXT_CHARS,
+    MAX_HISTORY_MESSAGES: MAX_HISTORY_MESSAGES,
+    MAX_HISTORY_TOTAL_CHARS: MAX_HISTORY_TOTAL_CHARS,
+    LS_KEYS: LS_KEYS,
+    MODE_CONFIG: MODE_CONFIG,
+    safeGet: safeGet,
+    safeSet: safeSet,
+    safeParseJson: safeParseJson,
+    genId: genId,
+    escapeHtml: escapeHtml,
+    clampText: clampText,
+    sanitizeUrl: sanitizeUrl,
+    renderMarkdownSafe: renderMarkdownSafe,
+    compressImageFile: compressImageFile,
+    buildBoundedHistory: buildBoundedHistory,
+    executeChatRequest: executeChatRequest,
+    deriveDeterministicTitle: deriveDeterministicTitle,
+    copyToClipboard: copyToClipboard
+  };
+})(window);

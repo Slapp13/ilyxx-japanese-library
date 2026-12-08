@@ -1,7 +1,11 @@
 (function () {
   "use strict";
 
-  var LS_PENDING_CONTEXT = "ily_sensei_pending_context_v1";
+  var Core = window.IlySenseiCore;
+  var LS_PENDING_CONTEXT = (Core && Core.LS_KEYS.PENDING_CONTEXT) || "ily_sensei_pending_context_v1";
+  var LS_CHATS = (Core && Core.LS_KEYS.CHATS) || "ily_sensei_chats_v1";
+  var LS_ACTIVE_CHAT = (Core && Core.LS_KEYS.ACTIVE_CHAT) || "ily_sensei_active_chat_v1";
+
   var scriptEl = document.currentScript;
   var baseAttr = (scriptEl && scriptEl.getAttribute("data-sensei-base")) || "../ily-sensei/";
   var SENSEI_URL = window.location.protocol === "file:"
@@ -16,61 +20,251 @@
     var style = document.createElement("style");
     style.id = "ily-sensei-bridge-styles";
     style.textContent = [
+      /* Scoped tokens synced across Light / Paper / Sepia / Dark */
+      "#sensei-fab, #sensei-popup-modal {",
+      "  --sp-bg: #FAF8F5;",
+      "  --sp-surface: #FFFFFF;",
+      "  --sp-subtle: #F2EFE9;",
+      "  --sp-ink: #141417;",
+      "  --sp-ink-sec: #464652;",
+      "  --sp-ink-muted: #686878;",
+      "  --sp-border: #E4E0D7;",
+      "  --sp-border-strong: #CCC6B8;",
+      "  --sp-mori: #15803D;",
+      "  --sp-mori-hover: #166534;",
+      "  --sp-mori-soft: #DCFCE7;",
+      "  --sp-mori-soft-ink: #14532D;",
+      "  --sp-danger: #B91C1C;",
+      "  --sp-danger-soft: #FEE2E2;",
+      "  --sp-danger-border: #EF4444;",
+      "  --sp-code-bg: #F3F0EA;",
+      "  --sp-code-border: #DFDBD0;",
+      "  --sp-hl-kw: #9D174D; --sp-hl-str: #166534; --sp-hl-num: #B45309; --sp-hl-cmt: #71717A; --sp-hl-fn: #1D4ED8; --sp-hl-tag: #BE185D; --sp-hl-attr: #0F766E;",
+      "  --sp-shadow: 0 18px 44px -12px rgba(15, 23, 42, 0.28);",
+      "  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;",
+      "}",
+      "[data-theme='paper'] #sensei-fab, [data-theme='paper'] #sensei-popup-modal,",
+      "[data-theme='sepia'] #sensei-fab, [data-theme='sepia'] #sensei-popup-modal {",
+      "  --sp-bg: #F3EDE0; --sp-surface: #FCF9F2; --sp-subtle: #EBE2D0;",
+      "  --sp-ink: #1F1C18; --sp-ink-sec: #4B4339; --sp-ink-muted: #706658;",
+      "  --sp-border: #DDD2BD; --sp-border-strong: #C6B79E;",
+      "  --sp-mori: #166534; --sp-mori-hover: #14532D; --sp-mori-soft: #DCEFD8; --sp-mori-soft-ink: #14532D;",
+      "  --sp-code-bg: #EFE7D6; --sp-code-border: #D5C8B0;",
+      "  --sp-hl-kw: #831843; --sp-hl-str: #14532D; --sp-hl-num: #92400E; --sp-hl-cmt: #706658; --sp-hl-fn: #1E40AF; --sp-hl-tag: #9D174D; --sp-hl-attr: #115E59;",
+      "}",
+      "[data-theme='dark'] #sensei-fab, [data-theme='dark'] #sensei-popup-modal {",
+      "  --sp-bg: #0E1014; --sp-surface: #161920; --sp-subtle: #1D212A;",
+      "  --sp-ink: #F3F4F6; --sp-ink-sec: #CBD5E1; --sp-ink-muted: #94A3B8;",
+      "  --sp-border: #262B37; --sp-border-strong: #383F50;",
+      "  --sp-mori: #22C55E; --sp-mori-hover: #16A34A; --sp-mori-soft: rgba(34, 197, 94, 0.16); --sp-mori-soft-ink: #86EFAC;",
+      "  --sp-danger: #F87171; --sp-danger-soft: rgba(239, 68, 68, 0.16); --sp-danger-border: rgba(248, 113, 113, 0.45);",
+      "  --sp-code-bg: #12151C; --sp-code-border: #2B3140;",
+      "  --sp-hl-kw: #F472B6; --sp-hl-str: #86EFAC; --sp-hl-num: #FBBF24; --sp-hl-cmt: #94A3B8; --sp-hl-fn: #93C5FD; --sp-hl-tag: #FDA4AF; --sp-hl-attr: #5EEAD4;",
+      "  --sp-shadow: 0 22px 54px -12px rgba(0, 0, 0, 0.65);",
+      "}",
+      /* Inline Book Triggers */
       ".sensei-trigger {",
-      "  display: inline-flex;",
-      "  align-items: center;",
-      "  gap: 5px;",
-      "  font-family: inherit;",
-      "  font-size: 0.76rem;",
-      "  font-weight: 700;",
-      "  line-height: 1.2;",
-      "  text-decoration: none;",
-      "  cursor: pointer;",
-      "  border-radius: 6px;",
+      "  display: inline-flex; align-items: center; gap: 5px;",
+      "  font-family: inherit; font-size: 0.76rem; font-weight: 700; line-height: 1.2;",
+      "  text-decoration: none; cursor: pointer; border-radius: 6px;",
       "  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;",
       "  user-select: none;",
       "}",
       ".sensei-grammar-btn {",
-      "  padding: 4px 9px;",
-      "  background: rgba(255, 255, 255, 0.16);",
-      "  color: #FFFFFF;",
-      "  border: 1px solid rgba(255, 255, 255, 0.36);",
-      "  margin-left: 8px;",
-      "  flex-shrink: 0;",
+      "  padding: 4px 9px; background: rgba(255, 255, 255, 0.16); color: #FFFFFF;",
+      "  border: 1px solid rgba(255, 255, 255, 0.36); margin-left: 8px; flex-shrink: 0;",
       "}",
-      ".sensei-grammar-btn:hover {",
-      "  background: rgba(255, 255, 255, 0.28);",
-      "  color: #FFFFFF;",
-      "}",
-      ".sensei-block-bar {",
-      "  display: flex;",
-      "  justify-content: flex-end;",
-      "  margin-top: 8px;",
-      "}",
+      ".sensei-grammar-btn:hover { background: rgba(255, 255, 255, 0.28); color: #FFFFFF; }",
+      ".sensei-block-bar { display: flex; justify-content: flex-end; margin-top: 8px; }",
       ".sensei-inline-btn {",
-      "  padding: 4px 10px;",
-      "  background: var(--surface, #FFFFFF);",
-      "  color: var(--primary, var(--accent, #15803D));",
-      "  border: 1px solid var(--border-strong, #CBD5E1);",
+      "  padding: 4px 10px; background: var(--surface, #FFFFFF);",
+      "  color: var(--primary, var(--accent, #15803D)); border: 1px solid var(--border-strong, #CBD5E1);",
       "}",
       ".sensei-inline-btn:hover {",
       "  background: var(--primary-soft, var(--accent-soft, #DCFCE7));",
       "  border-color: var(--primary, var(--accent, #15803D));",
       "}",
-      ".sensei-tango-btn {",
-      "  color: var(--accent, #BE185D);",
+      ".sensei-tango-btn { color: var(--accent, #BE185D); }",
+      ".sensei-tango-btn:hover { background: var(--accent-soft, rgba(190, 24, 93, 0.12)); border-color: var(--accent, #BE185D); }",
+      ".sensei-bonus-head { display: flex; justify-content: flex-end; margin-bottom: 6px; }",
+      /* Floating Trigger Button */
+      "#sensei-fab {",
+      "  position: fixed; right: 20px; bottom: 20px; z-index: 80;",
+      "  display: inline-flex; align-items: center; gap: 8px;",
+      "  padding: 9px 14px 9px 10px; border-radius: 999px;",
+      "  background: var(--sp-surface); color: var(--sp-ink);",
+      "  border: 1px solid var(--sp-border-strong); box-shadow: var(--sp-shadow);",
+      "  font-size: 0.84rem; font-weight: 700; cursor: pointer;",
+      "  transition: transform 0.16s ease, border-color 0.16s ease, bottom 0.2s ease;",
       "}",
-      ".sensei-tango-btn:hover {",
-      "  background: var(--accent-soft, rgba(190, 24, 93, 0.12));",
-      "  border-color: var(--accent, #BE185D);",
+      "#sensei-fab:hover { border-color: var(--sp-mori); transform: translateY(-2px); }",
+      "#sensei-fab.has-backtop-visible { bottom: 74px; }",
+      "#sensei-fab[hidden] { display: none !important; }",
+      ".sensei-fab-badge {",
+      "  width: 24px; height: 24px; border-radius: 6px;",
+      "  background: var(--sp-mori); color: #FFFFFF;",
+      "  display: inline-flex; align-items: center; justify-content: center;",
+      "  font-family: 'Noto Sans JP', sans-serif; font-size: 0.78rem; font-weight: 700;",
       "}",
-      ".sensei-bonus-head {",
-      "  display: flex;",
-      "  justify-content: flex-end;",
-      "  margin-bottom: 6px;",
+      /* Pop-up Overlay & Drawer */
+      "#sensei-popup-backdrop {",
+      "  position: fixed; inset: 0; z-index: 89; background: rgba(15, 23, 42, 0.28);",
+      "  backdrop-filter: blur(1px);",
+      "}",
+      "#sensei-popup-backdrop[hidden] { display: none !important; }",
+      "#sensei-popup-modal {",
+      "  position: fixed; right: 20px; bottom: 20px; z-index: 90;",
+      "  width: min(490px, calc(100vw - 24px)); height: min(670px, calc(100dvh - 36px));",
+      "  background: var(--sp-bg); color: var(--sp-ink);",
+      "  border: 1px solid var(--sp-border-strong); border-radius: 12px;",
+      "  box-shadow: var(--sp-shadow); display: flex; flex-direction: column; overflow: hidden;",
+      "  user-select: text !important; -webkit-user-select: text !important;",
+      "}",
+      "#sensei-popup-modal[hidden] { display: none !important; }",
+      "#sensei-popup-modal *, #sensei-popup-modal *::before, #sensei-popup-modal *::after { box-sizing: border-box; }",
+      ".sp-head {",
+      "  padding: 10px 12px; background: var(--sp-surface); border-bottom: 1px solid var(--sp-border);",
+      "  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;",
+      "}",
+      ".sp-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }",
+      ".sp-monogram {",
+      "  width: 26px; height: 26px; border-radius: 6px; background: var(--sp-ink); color: var(--sp-bg);",
+      "  display: inline-flex; align-items: center; justify-content: center;",
+      "  font-family: 'Noto Sans JP', sans-serif; font-size: 0.8rem; font-weight: 700; flex-shrink: 0;",
+      "}",
+      ".sp-title { font-size: 0.9rem; font-weight: 800; letter-spacing: -0.01em; }",
+      ".sp-head-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }",
+      ".sp-btn-sm {",
+      "  padding: 4px 8px; border-radius: 5px; border: 1px solid var(--sp-border);",
+      "  background: var(--sp-bg); color: var(--sp-ink-sec); font-size: 0.74rem; font-weight: 600;",
+      "  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;",
+      "}",
+      ".sp-btn-sm[hidden] { display: none !important; }",
+      ".sp-btn-sm:hover { border-color: var(--sp-border-strong); color: var(--sp-ink); background: var(--sp-subtle); }",
+      ".sp-btn-icon {",
+      "  width: 28px; height: 28px; border-radius: 5px; border: 1px solid var(--sp-border);",
+      "  background: var(--sp-bg); color: var(--sp-ink-sec); cursor: pointer;",
+      "  display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; line-height: 1;",
+      "}",
+      ".sp-btn-icon:hover { color: var(--sp-ink); background: var(--sp-subtle); }",
+      ".sp-alert {",
+      "  margin: 8px 12px 0; padding: 8px 10px; border-radius: 6px;",
+      "  background: var(--sp-danger-soft); border: 1px solid var(--sp-danger-border); color: var(--sp-danger);",
+      "  font-size: 0.79rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;",
+      "}",
+      ".sp-alert[hidden] { display: none !important; }",
+      ".sp-messages {",
+      "  flex: 1 1 auto; overflow-y: auto; padding: 14px 14px 10px;",
+      "  display: flex; flex-direction: column; gap: 16px;",
+      "}",
+      ".sp-empty {",
+      "  background: var(--sp-surface); border: 1px solid var(--sp-border); border-radius: 8px; padding: 14px;",
+      "  font-size: 0.84rem; color: var(--sp-ink-sec);",
+      "}",
+      ".sp-empty h4 { margin: 0 0 6px; font-size: 0.95rem; color: var(--sp-ink); }",
+      ".sp-empty p { margin: 0 0 10px; line-height: 1.5; }",
+      ".sp-starter-list { display: flex; flex-direction: column; gap: 6px; }",
+      ".sp-starter-btn {",
+      "  text-align: left; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--sp-border);",
+      "  background: var(--sp-bg); color: var(--sp-ink); font-size: 0.8rem; font-weight: 600; cursor: pointer;",
+      "}",
+      ".sp-starter-btn:hover { border-color: var(--sp-mori); background: var(--sp-subtle); }",
+      ".sp-turn { display: flex; flex-direction: column; gap: 5px; }",
+      ".sp-turn-user { align-items: flex-end; }",
+      ".sp-turn-assistant { align-items: flex-start; }",
+      ".sp-user-bubble {",
+      "  max-width: 90%; background: var(--sp-surface); border: 1px solid var(--sp-border-strong);",
+      "  border-radius: 8px; padding: 8px 11px; font-size: 0.88rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word;",
+      "}",
+      ".sp-user-ctx {",
+      "  font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--sp-mori-soft-ink);",
+      "  background: var(--sp-mori-soft); padding: 2px 6px; border-radius: 4px; margin-bottom: 5px; display: inline-block;",
+      "}",
+      ".sp-role { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; color: var(--sp-ink-muted); }",
+      ".sp-role-jp { background: var(--sp-mori-soft); color: var(--sp-mori-soft-ink); padding: 1px 5px; border-radius: 4px; font-family: 'Noto Sans JP', sans-serif; }",
+      ".sp-assistant-body { width: 100%; }",
+      ".sp-assistant-body.is-error {",
+      "  background: var(--sp-danger-soft); border: 1px solid var(--sp-danger-border); border-radius: 8px; padding: 10px 12px;",
+      "}",
+      "#sensei-popup-modal .reasoning-box {",
+      "  margin-bottom: 8px; border: 1px solid var(--sp-border); background: var(--sp-surface); border-radius: 6px; overflow: hidden;",
+      "}",
+      "#sensei-popup-modal .reasoning-box summary {",
+      "  padding: 6px 10px; font-size: 0.74rem; font-weight: 700; color: var(--sp-ink-sec);",
+      "  cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;",
+      "}",
+      "#sensei-popup-modal .reasoning-box summary::-webkit-details-marker { display: none; }",
+      "#sensei-popup-modal .reasoning-body {",
+      "  padding: 8px 10px; border-top: 1px solid var(--sp-border); font-size: 0.79rem; line-height: 1.55;",
+      "  color: var(--sp-ink-sec); white-space: pre-wrap; word-break: break-word; max-height: 180px; overflow-y: auto;",
+      "}",
+      /* Markdown inside popup inherits polished GFM + ruby + syntax highlighting */
+      "#sensei-popup-modal .md-body { font-size: 0.9rem; line-height: 1.68; color: var(--sp-ink); word-break: break-word; }",
+      "#sensei-popup-modal .md-body > :first-child { margin-top: 0; } #sensei-popup-modal .md-body > :last-child { margin-bottom: 0; }",
+      "#sensei-popup-modal .md-body h1, #sensei-popup-modal .md-body h2, #sensei-popup-modal .md-body h3, #sensei-popup-modal .md-body h4 { margin: 14px 0 6px; line-height: 1.35; font-weight: 750; }",
+      "#sensei-popup-modal .md-body h1 { font-size: 1.12rem; } #sensei-popup-modal .md-body h2 { font-size: 1.02rem; border-bottom: 1px solid var(--sp-border); padding-bottom: 4px; } #sensei-popup-modal .md-body h3 { font-size: 0.94rem; }",
+      "#sensei-popup-modal .md-body p { margin: 0 0 9px; }",
+      "#sensei-popup-modal .md-body ul, #sensei-popup-modal .md-body ol { margin: 6px 0 10px; padding-left: 20px; }",
+      "#sensei-popup-modal .md-body li { margin-bottom: 4px; }",
+      "#sensei-popup-modal .md-body li.md-task-item { list-style: none; margin-left: -16px; display: flex; align-items: baseline; gap: 6px; }",
+      "#sensei-popup-modal .md-body blockquote { margin: 8px 0; padding: 6px 10px; border-left: 3px solid var(--sp-mori); background: var(--sp-subtle); color: var(--sp-ink-sec); }",
+      "#sensei-popup-modal .md-body ruby { font-family: 'Noto Sans JP', sans-serif; ruby-align: center; }",
+      "#sensei-popup-modal .md-body rt { font-family: 'Noto Sans JP', sans-serif; font-size: 0.62em; color: var(--sp-ink-muted); }",
+      "#sensei-popup-modal .md-body code { font-family: 'JetBrains Mono', monospace; font-size: 0.84em; background: var(--sp-code-bg); border: 1px solid var(--sp-code-border); padding: 1px 4px; border-radius: 4px; }",
+      "#sensei-popup-modal .md-code-wrap { margin: 8px 0; border: 1px solid var(--sp-code-border); border-radius: 6px; background: var(--sp-code-bg); overflow: hidden; }",
+      "#sensei-popup-modal .md-code-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 9px; border-bottom: 1px solid var(--sp-code-border); font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: var(--sp-ink-muted); }",
+      "#sensei-popup-modal .md-code-copy { border: 1px solid var(--sp-border); background: var(--sp-surface); color: var(--sp-ink-sec); border-radius: 4px; padding: 1px 6px; font-size: 0.68rem; font-weight: 600; cursor: pointer; }",
+      "#sensei-popup-modal .md-code-wrap pre { margin: 0; padding: 9px 10px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; line-height: 1.5; }",
+      "#sensei-popup-modal .md-code-wrap pre code { background: transparent; border: none; padding: 0; }",
+      "#sensei-popup-modal .hl-kw { color: var(--sp-hl-kw); font-weight: 600; } #sensei-popup-modal .hl-str { color: var(--sp-hl-str); } #sensei-popup-modal .hl-num { color: var(--sp-hl-num); } #sensei-popup-modal .hl-cmt { color: var(--sp-hl-cmt); font-style: italic; } #sensei-popup-modal .hl-fn { color: var(--sp-hl-fn); } #sensei-popup-modal .hl-tag { color: var(--sp-hl-tag); } #sensei-popup-modal .hl-attr { color: var(--sp-hl-attr); }",
+      "#sensei-popup-modal .md-table-wrap { overflow-x: auto; margin: 8px 0; border: 1px solid var(--sp-border); border-radius: 6px; background: var(--sp-surface); }",
+      "#sensei-popup-modal .md-body table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }",
+      "#sensei-popup-modal .md-body th, #sensei-popup-modal .md-body td { padding: 6px 8px; border-bottom: 1px solid var(--sp-border); }",
+      "#sensei-popup-modal .md-body th { background: var(--sp-subtle); font-weight: 700; white-space: nowrap; }",
+      "#sensei-popup-modal .md-body a { color: var(--sp-mori); text-decoration: underline; }",
+      ".sp-actions { display: flex; align-items: center; gap: 6px; margin-top: 6px; }",
+      ".sp-cursor { display: inline-block; width: 6px; height: 1em; background: var(--sp-mori); vertical-align: text-bottom; margin-left: 2px; opacity: 0.75; }",
+      /* Composer inside popup */
+      ".sp-composer-wrap { padding: 8px 12px 10px; background: var(--sp-surface); border-top: 1px solid var(--sp-border); display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }",
+      ".sp-ctx-banner {",
+      "  padding: 6px 9px; border-radius: 6px; border: 1px solid rgba(21,128,61,0.3); background: var(--sp-mori-soft);",
+      "  color: var(--sp-mori-soft-ink); font-size: 0.75rem; display: flex; flex-direction: column; gap: 4px;",
+      "}",
+      ".sp-ctx-banner[hidden] { display: none !important; }",
+      ".sp-ctx-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; }",
+      ".sp-ctx-chips { display: flex; flex-wrap: wrap; gap: 4px; }",
+      ".sp-ctx-chip { padding: 2px 7px; border-radius: 4px; border: 1px solid rgba(21,128,61,0.35); background: var(--sp-surface); color: var(--sp-ink); font-size: 0.71rem; font-weight: 600; cursor: pointer; }",
+      ".sp-ctx-chip:hover { border-color: var(--sp-mori); color: var(--sp-mori); }",
+      ".sp-img-bar { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border: 1px solid var(--sp-border); background: var(--sp-bg); border-radius: 6px; font-size: 0.75rem; }",
+      ".sp-img-bar[hidden] { display: none !important; }",
+      ".sp-img-bar img { width: 36px; height: 36px; border-radius: 4px; object-fit: cover; }",
+      ".sp-box { border: 1px solid var(--sp-border-strong); border-radius: 8px; background: var(--sp-bg); padding: 7px 9px; display: flex; flex-direction: column; gap: 6px; }",
+      ".sp-box:focus-within { border-color: var(--sp-mori); }",
+      ".sp-input { width: 100%; border: none; background: transparent; color: var(--sp-ink); font-family: inherit; font-size: 0.88rem; line-height: 1.45; resize: none; min-height: 36px; max-height: 120px; outline: none; }",
+      ".sp-ts-wrap { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.16s ease, opacity 0.16s ease; }",
+      ".sp-ts-wrap.is-visible { max-height: 130px; opacity: 1; padding-top: 4px; }",
+      ".sp-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; padding-top: 5px; border-top: 1px solid var(--sp-border); }",
+      ".sp-toolbar-l, .sp-toolbar-r { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }",
+      ".sp-mode-group { display: inline-flex; border: 1px solid var(--sp-border); background: var(--sp-surface); border-radius: 4px; padding: 2px; }",
+      ".sp-mode-btn { border: none; background: transparent; color: var(--sp-ink-muted); font-size: 0.71rem; font-weight: 700; padding: 3px 7px; border-radius: 3px; cursor: pointer; }",
+      ".sp-mode-btn.is-active { background: var(--sp-ink); color: var(--sp-bg); }",
+      ".sp-ts-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; color: var(--sp-ink-muted); display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border: 1px solid var(--sp-border); border-radius: 4px; background: var(--sp-surface); }",
+      ".sp-ts-pill.is-ready { color: var(--sp-mori); border-color: rgba(21,128,61,0.3); }",
+      ".sp-ts-pill.is-error { color: var(--sp-danger); border-color: var(--sp-danger-border); }",
+      ".sp-ts-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }",
+      ".sp-send-btn { padding: 5px 11px; border-radius: 5px; border: 1px solid var(--sp-mori); background: var(--sp-mori); color: #FFFFFF; font-size: 0.77rem; font-weight: 700; cursor: pointer; }",
+      ".sp-send-btn:disabled { opacity: 0.45; cursor: not-allowed; }",
+      ".sp-stop-btn { padding: 5px 11px; border-radius: 5px; border: 1px solid var(--sp-danger); background: var(--sp-danger); color: #FFFFFF; font-size: 0.77rem; font-weight: 700; cursor: pointer; }",
+      ".sp-send-btn[hidden], .sp-stop-btn[hidden] { display: none !important; }",
+      "@media (max-width: 640px) {",
+      "  #sensei-fab { right: 14px; bottom: 14px; padding: 8px 12px 8px 9px; font-size: 0.8rem; }",
+      "  #sensei-fab.has-backtop-visible { bottom: 68px; }",
+      "  #sensei-popup-modal { right: 0; bottom: 0; width: 100vw; height: 88dvh; max-height: 88dvh; border-radius: 14px 14px 0 0; }",
+      "  .sp-input { font-size: 16px; }",
+      "  .sp-composer-wrap { padding-bottom: max(10px, env(safe-area-inset-bottom)); }",
       "}",
       "@media print {",
-      "  .sensei-trigger, .sensei-block-bar, .sensei-bonus-head { display: none !important; }",
+      "  .sensei-trigger, .sensei-block-bar, .sensei-bonus-head, #sensei-fab, #sensei-popup-modal, #sensei-popup-backdrop { display: none !important; }",
       "}"
     ].join("\n");
     document.head.appendChild(style);
@@ -94,30 +288,12 @@
       var replacement = rtTexts.length ? base + "(" + rtTexts.join("") + ")" : base;
       ruby.replaceWith(document.createTextNode(replacement));
     });
-    return String(clone.textContent || "")
-      .replace(/[ \t]+/g, " ")
-      .replace(/\n{3,}/g, "\n\n")
-      .trim();
+    return String(clone.textContent || "").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
   }
 
   function clamp(str, max) {
     var s = String(str || "").trim();
-    if (s.length <= max) return s;
-    return s.slice(0, max - 12).trimEnd() + "…";
-  }
-
-  function storeAndNavigate(ev, payload) {
-    try {
-      payload.returnUrl = window.location.href;
-      payload.createdAt = Date.now();
-      localStorage.setItem(LS_PENDING_CONTEXT, JSON.stringify(payload));
-    } catch (_) {}
-    // Allow native Ctrl/Cmd/middle click to open new tab seamlessly
-    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) {
-      return;
-    }
-    ev.preventDefault();
-    window.location.href = SENSEI_URL + "?from=" + encodeURIComponent(payload.sourceBook || "book");
+    return s.length <= max ? s : s.slice(0, max - 12).trimEnd() + "…";
   }
 
   function makeSvgChatIcon(size) {
@@ -125,11 +301,734 @@
     return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
   }
 
+  function savePendingForFullPage(payload) {
+    try {
+      payload.returnUrl = window.location.href;
+      payload.createdAt = Date.now();
+      localStorage.setItem(LS_PENDING_CONTEXT, JSON.stringify(payload));
+    } catch (_) {}
+  }
+
+  // ==================== GLOBAL POP-UP WIDGET ====================
+  var popupController = null;
+
+  function createPopupWidget() {
+    if (!Core) return null;
+
+    var fab = document.createElement("button");
+    fab.type = "button";
+    fab.id = "sensei-fab";
+    fab.className = "no-print";
+    fab.setAttribute("aria-label", "Buka pop-up Tutor AI Ily Sensei");
+    fab.innerHTML = '<span class="sensei-fab-badge" aria-hidden="true">伊</span><span>Tanya Ily Sensei</span>';
+
+    var backdrop = document.createElement("div");
+    backdrop.id = "sensei-popup-backdrop";
+    backdrop.className = "no-print";
+    backdrop.hidden = true;
+
+    var modal = document.createElement("section");
+    modal.id = "sensei-popup-modal";
+    modal.className = "no-print";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "Pop-up Tutor AI Ily Sensei");
+    modal.hidden = true;
+
+    modal.innerHTML =
+      '<div class="sp-head">' +
+        '<div class="sp-head-left">' +
+          '<span class="sp-monogram" aria-hidden="true">伊</span>' +
+          '<span class="sp-title">Ily Sensei</span>' +
+        "</div>" +
+        '<div class="sp-head-actions">' +
+          '<button type="button" class="sp-btn-sm" id="sp-new-chat" title="Mulai percakapan baru">+ Baru</button>' +
+          '<a href="' + SENSEI_URL + '" class="sp-btn-sm" id="sp-fullpage-link" title="Lanjutkan di halaman chat penuh">Layar Penuh &#8599;</a>' +
+          '<button type="button" class="sp-btn-icon" id="sp-close-btn" aria-label="Tutup pop-up">&times;</button>' +
+        "</div>" +
+      "</div>" +
+      '<div class="sp-alert" id="sp-alert" hidden role="alert"><span id="sp-alert-text"></span><button type="button" id="sp-alert-close" style="background:none;border:none;color:inherit;font-weight:700;cursor:pointer;">&times;</button></div>' +
+      '<div class="sp-messages" id="sp-messages"></div>' +
+      '<div class="sp-composer-wrap">' +
+        '<div class="sp-ctx-banner" id="sp-ctx-banner" hidden>' +
+          '<div class="sp-ctx-head"><span id="sp-ctx-title">Konteks</span><button type="button" id="sp-ctx-clear" style="background:none;border:none;color:inherit;font-weight:700;cursor:pointer;" aria-label="Hapus konteks">&times;</button></div>' +
+          '<div class="sp-ctx-chips" id="sp-ctx-chips"></div>' +
+        "</div>" +
+        '<div class="sp-img-bar" id="sp-img-bar" hidden>' +
+          '<img id="sp-img-thumb" alt="Pratinjau lampiran">' +
+          '<span id="sp-img-meta" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>' +
+          '<button type="button" id="sp-img-clear" style="background:none;border:none;color:var(--sp-danger);font-weight:700;cursor:pointer;" aria-label="Hapus gambar">&times;</button>' +
+        "</div>" +
+        '<div class="sp-box">' +
+          '<textarea id="sp-input" class="sp-input" rows="2" placeholder="Tanya grammar N3, kanji, sakubun, atau kaiwa…"></textarea>' +
+          '<div class="sp-ts-wrap" id="sp-ts-wrap"><div id="sp-ts-widget"></div></div>' +
+          '<div class="sp-toolbar">' +
+            '<div class="sp-toolbar-l">' +
+              '<div class="sp-mode-group">' +
+                '<button type="button" class="sp-mode-btn is-active" id="sp-mode-instant">Instant</button>' +
+                '<button type="button" class="sp-mode-btn" id="sp-mode-thinking">Thinking</button>' +
+              "</div>" +
+              '<input type="file" id="sp-img-file" accept="image/*" hidden>' +
+              '<button type="button" class="sp-btn-sm" id="sp-img-btn" title="Unggah foto soal">Foto</button>' +
+            "</div>" +
+            '<div class="sp-toolbar-r">' +
+              '<span class="sp-ts-pill" id="sp-ts-pill"><span class="sp-ts-dot"></span><span id="sp-ts-text">Siap</span></span>' +
+              '<button type="button" class="sp-btn-sm" id="sp-ts-reload" hidden>Muat Ulang</button>' +
+              '<button type="button" class="sp-send-btn" id="sp-send" disabled>Kirim</button>' +
+              '<button type="button" class="sp-stop-btn" id="sp-stop" hidden>Hentikan</button>' +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+
+    document.body.appendChild(backdrop);
+    document.body.appendChild(modal);
+    document.body.appendChild(fab);
+
+    // Allow selecting & copying inside popup even on protected book pages
+    ["selectstart", "copy", "cut", "contextmenu"].forEach(function (evtName) {
+      modal.addEventListener(evtName, function (ev) {
+        ev.stopPropagation();
+      });
+    });
+
+    // Offset FAB cleanly above back-to-top button in Nihongo no Mori when visible
+    var backTop = document.getElementById("btn-back-top");
+    if (backTop) {
+      var syncFabPos = function () {
+        fab.classList.toggle("has-backtop-visible", backTop.classList.contains("visible"));
+      };
+      syncFabPos();
+      new MutationObserver(syncFabPos).observe(backTop, { attributes: true, attributeFilter: ["class"] });
+    }
+
+    var state = {
+      isOpen: false,
+      chats: [],
+      activeChatId: null,
+      attachedContext: null,
+      attachedImage: null,
+      thinkingMode: false,
+      isSending: false,
+      streamingMsgId: null,
+      abortController: null,
+      tsLoaded: false,
+      tsWidgetId: null,
+      tsToken: ""
+    };
+
+    var msgsEl = modal.querySelector("#sp-messages");
+    var inputEl = modal.querySelector("#sp-input");
+    var btnSend = modal.querySelector("#sp-send");
+    var btnStop = modal.querySelector("#sp-stop");
+    var btnInstant = modal.querySelector("#sp-mode-instant");
+    var btnThinking = modal.querySelector("#sp-mode-thinking");
+    var alertEl = modal.querySelector("#sp-alert");
+    var alertTxt = modal.querySelector("#sp-alert-text");
+    var ctxBanner = modal.querySelector("#sp-ctx-banner");
+    var ctxTitle = modal.querySelector("#sp-ctx-title");
+    var ctxChips = modal.querySelector("#sp-ctx-chips");
+    var imgBar = modal.querySelector("#sp-img-bar");
+    var imgThumb = modal.querySelector("#sp-img-thumb");
+    var imgMeta = modal.querySelector("#sp-img-meta");
+    var imgFile = modal.querySelector("#sp-img-file");
+    var tsWrap = modal.querySelector("#sp-ts-wrap");
+    var tsWidget = modal.querySelector("#sp-ts-widget");
+    var tsPill = modal.querySelector("#sp-ts-pill");
+    var tsText = modal.querySelector("#sp-ts-text");
+    var tsReload = modal.querySelector("#sp-ts-reload");
+
+    function showErr(msg) {
+      if (!msg) { alertEl.hidden = true; return; }
+      alertTxt.textContent = msg;
+      alertEl.hidden = false;
+    }
+
+    modal.querySelector("#sp-alert-close").addEventListener("click", function () { alertEl.hidden = true; });
+
+    function loadPopupChats() {
+      var loaded = Core.safeParseJson(Core.safeGet(LS_CHATS, "[]"), []);
+      state.chats = Array.isArray(loaded) ? loaded.filter(function (c) { return c && c.id && Array.isArray(c.messages); }) : [];
+      if (!state.chats.length) {
+        var c = { id: Core.genId("chat"), title: "Percakapan Baru", mode: "umum", updatedAt: Date.now(), messages: [] };
+        state.chats = [c];
+        state.activeChatId = c.id;
+      } else {
+        var saved = Core.safeGet(LS_ACTIVE_CHAT, "");
+        state.activeChatId = state.chats.some(function (c) { return c.id === saved; }) ? saved : state.chats[0].id;
+      }
+    }
+
+    function savePopupChats() {
+      Core.safeSet(LS_CHATS, JSON.stringify(state.chats));
+      if (state.activeChatId) Core.safeSet(LS_ACTIVE_CHAT, state.activeChatId);
+    }
+
+    function activeChat() {
+      return state.chats.find(function (c) { return c.id === state.activeChatId; }) || state.chats[0];
+    }
+
+    function updateSendBtn() {
+      var online = typeof navigator.onLine === "boolean" ? navigator.onLine : true;
+      var readyContent = Boolean(inputEl.value.trim() || state.attachedImage);
+      btnSend.disabled = state.isSending || !online || !readyContent || !state.tsToken;
+      btnSend.hidden = state.isSending;
+      btnStop.hidden = !state.isSending;
+    }
+
+    function setTsUI(text, kind, showBox) {
+      tsText.textContent = text;
+      tsPill.classList.remove("is-ready", "is-error");
+      if (kind === "ready") tsPill.classList.add("is-ready");
+      if (kind === "error") tsPill.classList.add("is-error");
+      tsReload.hidden = kind !== "error";
+      if (typeof showBox === "boolean") tsWrap.classList.toggle("is-visible", showBox);
+    }
+
+    function renderTurnstilePopup(forceRe) {
+      if (!window.turnstile) return;
+      if (forceRe && state.tsWidgetId !== null) {
+        try { window.turnstile.remove(state.tsWidgetId); } catch (_) {}
+        state.tsWidgetId = null;
+      }
+      if (state.tsWidgetId !== null) {
+        resetTurnstilePopup();
+        return;
+      }
+      state.tsToken = "";
+      setTsUI("Verifikasi…", "", false);
+      var t = document.documentElement.getAttribute("data-theme") || "light";
+      var tsTheme = t === "dark" ? "dark" : "light";
+      try {
+        state.tsWidgetId = window.turnstile.render(tsWidget, {
+          sitekey: Core.TURNSTILE_SITE_KEY,
+          action: Core.TURNSTILE_ACTION,
+          theme: tsTheme,
+          appearance: "interaction-only",
+          execution: "render",
+          size: "flexible",
+          callback: function (tok) {
+            state.tsToken = String(tok || "");
+            setTsUI("Verifikasi siap", "ready", false);
+            updateSendBtn();
+          },
+          "before-interactive-callback": function () {
+            setTsUI("Perlu verifikasi", "", true);
+          },
+          "after-interactive-callback": function () {
+            tsWrap.classList.remove("is-visible");
+          },
+          "expired-callback": function () {
+            state.tsToken = "";
+            setTsUI("Kedaluwarsa", "error", true);
+            updateSendBtn();
+          },
+          "error-callback": function () {
+            state.tsToken = "";
+            setTsUI("Gagal", "error", true);
+            updateSendBtn();
+          }
+        });
+      } catch (_) {
+        setTsUI("Error Turnstile", "error", true);
+      }
+    }
+
+    function resetTurnstilePopup() {
+      state.tsToken = "";
+      updateSendBtn();
+      if (window.turnstile && state.tsWidgetId !== null) {
+        setTsUI("Token baru…", "", false);
+        try { window.turnstile.reset(state.tsWidgetId); } catch (_) { renderTurnstilePopup(true); }
+      }
+    }
+
+    function ensureTurnstileLoaded() {
+      if (window.turnstile) {
+        renderTurnstilePopup(false);
+        return;
+      }
+      setTsUI("Memuat…", "", false);
+      if (!state.tsLoaded) {
+        state.tsLoaded = true;
+        if (!document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]')) {
+          var sc = document.createElement("script");
+          sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+          sc.async = true;
+          sc.defer = true;
+          document.head.appendChild(sc);
+        }
+      }
+      var tries = 0;
+      var poll = setInterval(function () {
+        tries++;
+        if (window.turnstile) {
+          clearInterval(poll);
+          renderTurnstilePopup(false);
+        } else if (tries > 50) {
+          clearInterval(poll);
+          setTsUI("Turnstile offline", "error", false);
+        }
+      }, 200);
+    }
+
+    tsReload.addEventListener("click", function () { renderTurnstilePopup(true); });
+
+    function renderContextBar() {
+      if (!state.attachedContext || !state.attachedContext.context) {
+        ctxBanner.hidden = true;
+        return;
+      }
+      ctxTitle.textContent = "Materi: " + state.attachedContext.title;
+      ctxChips.innerHTML = "";
+      (state.attachedContext.quickPrompts || []).slice(0, 3).forEach(function (q) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "sp-ctx-chip";
+        b.textContent = q;
+        b.addEventListener("click", function () {
+          inputEl.value = q;
+          autoSizeInput();
+          updateSendBtn();
+          inputEl.focus();
+        });
+        ctxChips.appendChild(b);
+      });
+      ctxBanner.hidden = false;
+    }
+
+    modal.querySelector("#sp-ctx-clear").addEventListener("click", function () {
+      state.attachedContext = null;
+      renderContextBar();
+    });
+
+    function renderImgBar() {
+      if (!state.attachedImage) { imgBar.hidden = true; return; }
+      imgThumb.src = state.attachedImage.thumbUrl || state.attachedImage.dataUrl;
+      imgMeta.textContent = state.attachedImage.name + " (" + state.attachedImage.chars.toLocaleString("id-ID") + " kar)";
+      imgBar.hidden = false;
+    }
+
+    modal.querySelector("#sp-img-btn").addEventListener("click", function () {
+      imgFile.value = "";
+      imgFile.click();
+    });
+    imgFile.addEventListener("change", function () {
+      if (imgFile.files && imgFile.files[0]) {
+        Core.compressImageFile(imgFile.files[0]).then(function (res) {
+          state.attachedImage = res;
+          showErr("");
+          renderImgBar();
+          updateSendBtn();
+        }).catch(function (e) { showErr(e.message); });
+      }
+    });
+    modal.querySelector("#sp-img-clear").addEventListener("click", function () {
+      state.attachedImage = null;
+      renderImgBar();
+      updateSendBtn();
+    });
+    inputEl.addEventListener("paste", function (ev) {
+      var items = ev.clipboardData && ev.clipboardData.items;
+      if (!items) return;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].type && items[i].type.indexOf("image/") === 0) {
+          var f = items[i].getAsFile();
+          if (f) {
+            ev.preventDefault();
+            Core.compressImageFile(f).then(function (res) {
+              state.attachedImage = res;
+              showErr("");
+              renderImgBar();
+              updateSendBtn();
+            }).catch(function (e) { showErr(e.message); });
+            return;
+          }
+        }
+      }
+    });
+
+    function renderPopupMessages() {
+      var chat = activeChat();
+      msgsEl.innerHTML = "";
+      if (!chat || !chat.messages.length) {
+        var empty = document.createElement("div");
+        empty.className = "sp-empty";
+        empty.innerHTML =
+          "<h4>Pop-up Tutor Ily Sensei</h4>" +
+          "<p>Tanya grammar, bedah kanji, koreksi sakubun, atau klik tombol <strong>Tanya Sensei</strong> di materi buku.</p>" +
+          '<div class="sp-starter-list">' +
+            '<button type="button" class="sp-starter-btn" data-sp-q="Jelaskan perbedaan ～せい dan ～おかげ secara singkat.">Jelaskan perbedaan ～せい dan ～おかげ</button>' +
+            '<button type="button" class="sp-starter-btn" data-sp-q="Tolong koreksi kalimat sakubun saya: 日本の料理はとてもおいしいと思います。">Koreksi sakubun bahasa Jepang</button>' +
+          "</div>";
+        empty.querySelectorAll("[data-sp-q]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            inputEl.value = b.getAttribute("data-sp-q") || "";
+            autoSizeInput();
+            updateSendBtn();
+            inputEl.focus();
+          });
+        });
+        msgsEl.appendChild(empty);
+        return;
+      }
+
+      chat.messages.forEach(function (msg, idx) {
+        var turn = document.createElement("div");
+        turn.className = "sp-turn " + (msg.role === "user" ? "sp-turn-user" : "sp-turn-assistant");
+        turn.dataset.msgId = msg.id;
+
+        if (msg.role === "user") {
+          var ub = document.createElement("div");
+          ub.className = "sp-user-bubble";
+          if (msg.contextLabel) {
+            var c = document.createElement("div");
+            c.className = "sp-user-ctx";
+            c.textContent = msg.contextLabel;
+            ub.appendChild(c);
+            ub.appendChild(document.createElement("br"));
+          }
+          ub.appendChild(document.createTextNode(msg.content || ""));
+          turn.appendChild(ub);
+        } else {
+          var isStream = state.isSending && state.streamingMsgId === msg.id;
+          var rl = document.createElement("div");
+          rl.className = "sp-role";
+          rl.innerHTML = '<span class="sp-role-jp">先生</span><span>Ily Sensei</span>';
+          var bodyWrap = document.createElement("div");
+          bodyWrap.className = "sp-assistant-body" + (msg.isError ? " is-error" : "");
+
+          if (msg.reasoning && msg.reasoning.trim()) {
+            var det = document.createElement("details");
+            det.className = "reasoning-box";
+            if (isStream && !msg.content) det.open = true;
+            var sum = document.createElement("summary");
+            sum.innerHTML = "<span>Penalaran</span><span>" + msg.reasoning.length + " kar</span>";
+            var rb = document.createElement("div");
+            rb.className = "reasoning-body";
+            rb.textContent = msg.reasoning;
+            det.appendChild(sum);
+            det.appendChild(rb);
+            bodyWrap.appendChild(det);
+          }
+
+          var md = document.createElement("div");
+          md.className = "md-body";
+          if (isStream && !msg.content) {
+            md.innerHTML = '<p><em>Menyusun jawaban…</em><span class="sp-cursor"></span></p>';
+          } else {
+            md.innerHTML = Core.renderMarkdownSafe(msg.content || "", isStream) + (isStream ? '<span class="sp-cursor"></span>' : "");
+          }
+          bodyWrap.appendChild(md);
+
+          var act = document.createElement("div");
+          act.className = "sp-actions";
+          var cp = document.createElement("button");
+          cp.type = "button";
+          cp.className = "sp-btn-sm";
+          cp.textContent = "Salin";
+          cp.disabled = !msg.content;
+          cp.addEventListener("click", function () { Core.copyToClipboard(msg.content || "", cp, "Tersalin"); });
+          act.appendChild(cp);
+
+          if (!state.isSending && idx === chat.messages.length - 1) {
+            var rg = document.createElement("button");
+            rg.type = "button";
+            rg.className = "sp-btn-sm";
+            rg.textContent = "Ulangi";
+            rg.disabled = !state.tsToken;
+            rg.addEventListener("click", function () { regeneratePopup(idx); });
+            act.appendChild(rg);
+          }
+
+          bodyWrap.appendChild(act);
+          turn.appendChild(rl);
+          turn.appendChild(bodyWrap);
+        }
+        msgsEl.appendChild(turn);
+      });
+    }
+
+    function updatePopupStreamingDom(assistantMsg) {
+      var turn = msgsEl.querySelector('.sp-turn-assistant[data-msg-id="' + assistantMsg.id + '"]');
+      if (!turn) {
+        renderPopupMessages();
+        msgsEl.scrollTop = msgsEl.scrollHeight;
+        return;
+      }
+      var stick = (msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight) < 90;
+      var bodyWrap = turn.querySelector(".sp-assistant-body");
+      var md = turn.querySelector(".md-body");
+      if (assistantMsg.reasoning && assistantMsg.reasoning.trim() && bodyWrap) {
+        var det = bodyWrap.querySelector(".reasoning-box");
+        if (!det) {
+          det = document.createElement("details");
+          det.className = "reasoning-box";
+          if (!assistantMsg.content) det.open = true;
+          det.innerHTML = '<summary></summary><div class="reasoning-body"></div>';
+          bodyWrap.insertBefore(det, md);
+        }
+        det.querySelector("summary").innerHTML = "<span>Penalaran</span><span>" + assistantMsg.reasoning.length + " kar</span>";
+        det.querySelector(".reasoning-body").textContent = assistantMsg.reasoning;
+      }
+      if (md) {
+        md.innerHTML = assistantMsg.content
+          ? Core.renderMarkdownSafe(assistantMsg.content, true) + '<span class="sp-cursor"></span>'
+          : '<p><em>Menyusun jawaban…</em><span class="sp-cursor"></span></p>';
+      }
+      if (stick) msgsEl.scrollTop = msgsEl.scrollHeight;
+    }
+
+    msgsEl.addEventListener("click", function (ev) {
+      var btn = ev.target.closest("[data-copy-code]");
+      if (!btn) return;
+      var code = btn.closest(".md-code-wrap") && btn.closest(".md-code-wrap").querySelector("pre code");
+      if (code) Core.copyToClipboard(code.textContent || "", btn, "Disalin");
+    });
+
+    async function runPopupRequest(chat, assistantMsg, payload) {
+      if (state.isSending) return;
+      state.isSending = true;
+      state.streamingMsgId = assistantMsg.id;
+      state.abortController = new AbortController();
+      updateSendBtn();
+      renderPopupMessages();
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+
+      var queued = false;
+      var tick = function () {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () {
+          queued = false;
+          if (!state.isSending || state.streamingMsgId !== assistantMsg.id) return;
+          updatePopupStreamingDom(assistantMsg);
+        });
+      };
+
+      try {
+        await Core.executeChatRequest({
+          payload: payload,
+          assistantMsg: assistantMsg,
+          signal: state.abortController.signal,
+          onNetworkSent: resetTurnstilePopup,
+          onProgress: tick
+        });
+      } catch (err) {
+        resetTurnstilePopup();
+        if (err && err.name === "AbortError") {
+          assistantMsg.aborted = true;
+          if (!assistantMsg.content) assistantMsg.content = "_Dihentikan._";
+        } else {
+          assistantMsg.isError = true;
+          assistantMsg.content = (err && err.message) || "Terjadi gangguan jaringan.";
+          showErr(assistantMsg.content);
+        }
+      } finally {
+        state.isSending = false;
+        state.streamingMsgId = null;
+        state.abortController = null;
+        chat.updatedAt = Date.now();
+        savePopupChats();
+        renderPopupMessages();
+        updateSendBtn();
+        msgsEl.scrollTop = msgsEl.scrollHeight;
+      }
+    }
+
+    function sendPopup() {
+      if (state.isSending || !state.tsToken) return;
+      var q = inputEl.value.trim();
+      if (!q && !state.attachedImage) return;
+      if (typeof navigator.onLine === "boolean" && !navigator.onLine) {
+        showErr("Anda sedang offline.");
+        return;
+      }
+      showErr("");
+      var tok = state.tsToken;
+      state.tsToken = "";
+      updateSendBtn();
+
+      var chat = activeChat();
+      var effQ = q || "Tolong baca dan jelaskan soal bahasa Jepang pada gambar ini.";
+      var modeCfg = Core.MODE_CONFIG[chat.mode || "umum"];
+      var ctxParts = [];
+      if (modeCfg && modeCfg.ctx) ctxParts.push(modeCfg.ctx);
+      if (state.attachedContext && state.attachedContext.context) ctxParts.push(state.attachedContext.context);
+
+      var uMsg = {
+        id: Core.genId("u"),
+        role: "user",
+        content: effQ,
+        contextLabel: state.attachedContext ? state.attachedContext.title : "",
+        rawContext: state.attachedContext ? state.attachedContext.context : "",
+        imageThumb: state.attachedImage ? state.attachedImage.thumbUrl : "",
+        hadImage: !!state.attachedImage
+      };
+      var aMsg = {
+        id: Core.genId("a"),
+        role: "assistant",
+        content: "",
+        reasoning: "",
+        model: "",
+        usage: null,
+        thinkingUsed: state.thinkingMode
+      };
+      if (!chat.messages.length && !chat.customTitle) {
+        chat.title = Core.deriveDeterministicTitle(effQ, uMsg.contextLabel);
+      }
+      var hist = Core.buildBoundedHistory(chat.messages);
+      chat.messages.push(uMsg, aMsg);
+
+      var payload = {
+        question: effQ,
+        context: Core.clampText(ctxParts.join("\n\n"), Core.MAX_CONTEXT_CHARS),
+        history: hist,
+        thinking: state.thinkingMode,
+        stream: true,
+        token: tok
+      };
+      if (state.attachedImage && state.attachedImage.dataUrl) payload.image = state.attachedImage.dataUrl;
+
+      inputEl.value = "";
+      state.attachedImage = null;
+      autoSizeInput();
+      renderImgBar();
+      savePopupChats();
+      runPopupRequest(chat, aMsg, payload);
+    }
+
+    function regeneratePopup(idx) {
+      if (state.isSending || !state.tsToken) return;
+      var chat = activeChat();
+      var uMsg = chat && chat.messages[idx - 1];
+      if (!uMsg || uMsg.role !== "user") return;
+      var tok = state.tsToken;
+      state.tsToken = "";
+      updateSendBtn();
+      chat.messages = chat.messages.slice(0, idx);
+      var aMsg = { id: Core.genId("a"), role: "assistant", content: "", reasoning: "", thinkingUsed: state.thinkingMode };
+      var hist = Core.buildBoundedHistory(chat.messages.slice(0, idx - 1));
+      chat.messages.push(aMsg);
+      savePopupChats();
+      runPopupRequest(chat, aMsg, {
+        question: uMsg.content,
+        context: Core.clampText(uMsg.rawContext || "", Core.MAX_CONTEXT_CHARS),
+        history: hist,
+        thinking: state.thinkingMode,
+        stream: true,
+        token: tok
+      });
+    }
+
+    function autoSizeInput() {
+      inputEl.style.height = "auto";
+      inputEl.style.height = Math.min(120, Math.max(36, inputEl.scrollHeight)) + "px";
+    }
+
+    inputEl.addEventListener("input", function () { autoSizeInput(); updateSendBtn(); });
+    inputEl.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) {
+        ev.preventDefault();
+        if (!btnSend.disabled) sendPopup();
+      }
+    });
+    btnSend.addEventListener("click", sendPopup);
+    btnStop.addEventListener("click", function () { if (state.abortController) state.abortController.abort(); });
+
+    btnInstant.addEventListener("click", function () {
+      state.thinkingMode = false;
+      btnInstant.classList.add("is-active");
+      btnThinking.classList.remove("is-active");
+    });
+    btnThinking.addEventListener("click", function () {
+      state.thinkingMode = true;
+      btnThinking.classList.add("is-active");
+      btnInstant.classList.remove("is-active");
+    });
+
+    modal.querySelector("#sp-new-chat").addEventListener("click", function () {
+      if (state.isSending) return;
+      var cur = activeChat();
+      if (cur && !cur.messages.length) return;
+      var fresh = { id: Core.genId("chat"), title: "Percakapan Baru", mode: "umum", updatedAt: Date.now(), messages: [] };
+      state.chats.unshift(fresh);
+      state.activeChatId = fresh.id;
+      savePopupChats();
+      renderPopupMessages();
+    });
+
+    modal.querySelector("#sp-fullpage-link").addEventListener("click", function () {
+      savePopupChats();
+      if (state.attachedContext) savePendingForFullPage(state.attachedContext);
+    });
+
+    function openPopup(opts) {
+      loadPopupChats();
+      if (opts && opts.contextPayload) {
+        var cur = activeChat();
+        if (cur && cur.messages.length > 0) {
+          var fresh = { id: Core.genId("chat"), title: "Percakapan Baru", mode: opts.contextPayload.mode || "umum", updatedAt: Date.now(), messages: [] };
+          state.chats.unshift(fresh);
+          state.activeChatId = fresh.id;
+          savePopupChats();
+        }
+        state.attachedContext = opts.contextPayload;
+        if (opts.contextPayload.suggestedQuestion && !inputEl.value.trim()) {
+          inputEl.value = opts.contextPayload.suggestedQuestion;
+        }
+      }
+      if (opts && opts.prompt) {
+        inputEl.value = opts.prompt;
+      }
+      state.isOpen = true;
+      modal.hidden = false;
+      backdrop.hidden = false;
+      fab.hidden = true;
+      renderContextBar();
+      renderImgBar();
+      renderPopupMessages();
+      autoSizeInput();
+      ensureTurnstileLoaded();
+      updateSendBtn();
+      setTimeout(function () { inputEl.focus(); }, 30);
+    }
+
+    function closePopup() {
+      state.isOpen = false;
+      modal.hidden = true;
+      backdrop.hidden = true;
+      fab.hidden = false;
+    }
+
+    fab.addEventListener("click", function () { openPopup(); });
+    modal.querySelector("#sp-close-btn").addEventListener("click", closePopup);
+    backdrop.addEventListener("click", closePopup);
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && state.isOpen) closePopup();
+    });
+
+    return { openPopup: openPopup, closePopup: closePopup };
+  }
+
+  function handleTriggerClick(ev, payload) {
+    savePendingForFullPage(payload);
+    // Allow Ctrl/Cmd/Shift/Middle click to open full /ily-sensei/ page in new tab
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) {
+      return;
+    }
+    ev.preventDefault();
+    if (popupController) {
+      popupController.openPopup({ contextPayload: payload });
+    } else {
+      window.location.href = SENSEI_URL + "?from=" + encodeURIComponent(payload.sourceBook || "book");
+    }
+  }
+
   // ==================== NIHONGO NO MORI N3 ====================
   function enhanceMoriContainer(root) {
     if (!root || !root.querySelectorAll) return;
 
-    // 1. Grammar Cards
     root.querySelectorAll(".grammar-card").forEach(function (card) {
       if (card.dataset.senseiBound === "1") return;
       var header = card.querySelector(".grammar-header");
@@ -157,7 +1056,7 @@
           noteText ? "Catatan:\n" + noteText : ""
         ].filter(Boolean).join("\n\n");
 
-        storeAndNavigate(ev, {
+        handleTriggerClick(ev, {
           sourceBook: "mori",
           mode: "umum",
           title: "Grammar " + num.trim() + " " + pattern,
@@ -170,11 +1069,9 @@
           ]
         });
       });
-
       header.appendChild(link);
     });
 
-    // 2. Exercise Question Blocks
     root.querySelectorAll(".question-block, .question-item").forEach(function (qEl) {
       if (qEl.dataset.senseiBound === "1") return;
       qEl.dataset.senseiBound = "1";
@@ -203,7 +1100,7 @@
           "Soal:\n" + qText
         ].filter(Boolean).join("\n\n");
 
-        storeAndNavigate(ev, {
+        handleTriggerClick(ev, {
           sourceBook: "mori",
           mode: "umum",
           title: setTitle ? clamp(setTitle, 48) : "Latihan Soal Nihongo no Mori",
@@ -216,12 +1113,10 @@
           ]
         });
       });
-
       bar.appendChild(link);
       qEl.appendChild(bar);
     });
 
-    // 3. Reading Passages
     root.querySelectorAll(".reading-passage").forEach(function (passEl) {
       if (passEl.dataset.senseiBound === "1") return;
       passEl.dataset.senseiBound = "1";
@@ -249,7 +1144,7 @@
           transText ? "Terjemahan:\n" + transText : ""
         ].filter(Boolean).join("\n\n");
 
-        storeAndNavigate(ev, {
+        handleTriggerClick(ev, {
           sourceBook: "mori",
           mode: "umum",
           title: clamp("Dokkai: " + secTitle, 48),
@@ -262,7 +1157,6 @@
           ]
         });
       });
-
       bar.appendChild(link);
       passEl.appendChild(bar);
     });
@@ -272,14 +1166,13 @@
     var bookContent = document.getElementById("book-content") || document.body;
     enhanceMoriContainer(bookContent);
     var timer = null;
-    var observer = new MutationObserver(function () {
+    new MutationObserver(function () {
       if (timer) return;
       timer = requestAnimationFrame(function () {
         timer = null;
         enhanceMoriContainer(bookContent);
       });
-    });
-    observer.observe(bookContent, { childList: true, subtree: true });
+    }).observe(bookContent, { childList: true, subtree: true });
   }
 
   // ==================== N3 TANGO 2000 ====================
@@ -288,20 +1181,16 @@
     var wordEl = el.querySelector(".word-jp, .row-jp");
     var readEl = el.querySelector(".word-reading, .row-reading");
     var meanEl = el.querySelector(".word-meaning, .row-col-meaning span");
-    var posEls = el.querySelectorAll(".pos-tag");
     var posList = [];
-    posEls.forEach(function (p) { posList.push(p.textContent.trim()); });
-
+    el.querySelectorAll(".pos-tag").forEach(function (p) { posList.push(p.textContent.trim()); });
     var examples = [];
     el.querySelectorAll(".example-item").forEach(function (ex) {
       var jp = cleanRubyText(ex.querySelector(".example-jp"));
       var idTxt = cleanRubyText(ex.querySelector(".example-id"));
       if (jp) examples.push(jp + (idTxt ? " -> " + idTxt : ""));
     });
-
     var noteEl = el.querySelector(".note-box");
     var relEl = el.querySelector(".related-list");
-
     var word = wordEl ? wordEl.textContent.trim() : "";
     var reading = readEl ? readEl.textContent.trim() : "";
     var meaning = meanEl ? meanEl.textContent.trim() : "";
@@ -332,7 +1221,6 @@
   function enhanceTangoContainer(root) {
     if (!root || !root.querySelectorAll) return;
 
-    // 1. Word cards & list rows
     root.querySelectorAll(".word-card, .word-row-item").forEach(function (card) {
       if (card.dataset.senseiBound === "1") return;
       var actions = card.querySelector(".word-actions, .row-col-actions");
@@ -347,7 +1235,7 @@
       link.innerHTML = makeSvgChatIcon(15);
       link.addEventListener("click", function (ev) {
         ev.stopPropagation();
-        storeAndNavigate(ev, extractTangoCardContext(card));
+        handleTriggerClick(ev, extractTangoCardContext(card));
       });
 
       var expandBtn = actions.querySelector(".btn-expand-row");
@@ -355,7 +1243,6 @@
       else actions.appendChild(link);
     });
 
-    // 2. Bonus groups
     root.querySelectorAll(".bonus-group").forEach(function (bg) {
       if (bg.dataset.senseiBound === "1") return;
       bg.dataset.senseiBound = "1";
@@ -369,7 +1256,7 @@
       link.innerHTML = makeSvgChatIcon(13) + "<span>Tanya Sensei</span>";
       link.addEventListener("click", function (ev) {
         var ctxText = "Buku: N3 Tango 2000 (Kolom Tambahan)\n\n" + cleanRubyText(bg);
-        storeAndNavigate(ev, {
+        handleTriggerClick(ev, {
           sourceBook: "tango",
           mode: "kanji",
           title: clamp("Kolom Tambahan: " + title, 48),
@@ -391,25 +1278,42 @@
     var appContent = document.getElementById("app-content") || document.body;
     enhanceTangoContainer(appContent);
     var timer = null;
-    var observer = new MutationObserver(function () {
+    new MutationObserver(function () {
       if (timer) return;
       timer = requestAnimationFrame(function () {
         timer = null;
         enhanceTangoContainer(appContent);
       });
-    });
-    observer.observe(appContent, { childList: true, subtree: true });
+    }).observe(appContent, { childList: true, subtree: true });
   }
 
-  // Boot
-  injectStyles();
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () {
-      if (isTango) initTango();
-      if (isMori) initMori();
+  function bindGlobalPopupButtons() {
+    document.addEventListener("click", function (ev) {
+      var openBtn = ev.target.closest("[data-open-sensei-popup]");
+      if (openBtn && popupController) {
+        ev.preventDefault();
+        popupController.openPopup();
+        return;
+      }
+      var promptBtn = ev.target.closest("[data-sensei-popup-prompt]");
+      if (promptBtn && popupController) {
+        ev.preventDefault();
+        popupController.openPopup({ prompt: promptBtn.getAttribute("data-sensei-popup-prompt") || "" });
+      }
     });
-  } else {
+  }
+
+  function boot() {
+    injectStyles();
+    popupController = createPopupWidget();
+    bindGlobalPopupButtons();
     if (isTango) initTango();
     if (isMori) initMori();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
   }
 })();
