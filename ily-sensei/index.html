@@ -2807,17 +2807,6 @@
       letter-spacing: 0;
     }
 
-    .turnstile-retry-chip {
-      border: 1px solid var(--warn-border);
-      background: var(--warn-soft);
-      color: var(--warn);
-      border-radius: var(--radius-sm);
-      padding: 5px 9px;
-      font-size: 0.73rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
     .action-btn-slot {
       display: inline-flex;
       align-items: center;
@@ -3553,9 +3542,6 @@
               </div>
 
               <div class="toolbar-right">
-                <button type="button" class="turnstile-retry-chip" id="btn-reload-turnstile" hidden>Muat Ulang
-                  Verifikasi</button>
-
                 <div class="action-btn-slot">
                   <button type="button" class="send-btn" id="btn-send" disabled>
                     <span>Kirim</span>
@@ -3651,8 +3637,8 @@
     </div>
   </div>
 
-  <script src="../assets/ily-sensei-core.js?v=20261209j"></script>
-  <script src="../assets/ily-sensei-media.js?v=20261209j"></script>
+  <script src="../assets/ily-sensei-core.js?v=20261209k"></script>
+  <script src="../assets/ily-sensei-media.js?v=20261209k"></script>
   <script>
     (function () {
       "use strict";
@@ -3755,9 +3741,8 @@
       var ensoCompleteTimer = null;
       var persistDebounceTimer = null;
 
-      var turnstileWidgetId = null;
-      var turnstileToken = "";
-      var turnstileScriptFailed = false;
+      var isVerifying = false;
+      var turnstileGate = null;
       var cmdHighlightedIdx = 0;
       var currentCmdResults = [];
 
@@ -3804,7 +3789,6 @@
       var turnstileInteractiveWrapEl = document.getElementById("turnstile-interactive-wrap");
       var turnstileHelpMsgEl = document.getElementById("turnstile-help-msg");
       var turnstileWidgetEl = document.getElementById("turnstile-widget");
-      var btnReloadTurnstileEl = document.getElementById("btn-reload-turnstile");
       var jpSelPopoverEl = document.getElementById("jp-sel-popover");
       var btnFuriganaEl = document.getElementById("btn-furigana");
       var btnCmdPaletteEl = document.getElementById("btn-cmd-palette");
@@ -3894,9 +3878,7 @@
           btn.classList.toggle("is-active", on);
           btn.setAttribute("aria-pressed", String(on));
         });
-        if (!isSending && window.turnstile && turnstileWidgetId !== null) {
-          renderTurnstile(true);
-        }
+        if (turnstileGate) turnstileGate.invalidateWidget();
       }
 
       function applyThemeWithReveal(t, triggerEl) {
@@ -4012,7 +3994,6 @@
       window.addEventListener("online", function () {
         updateNetworkState();
         hideAlert();
-        if (window.turnstile && turnstileWidgetId === null) renderTurnstile(false);
       });
 
       // LocalStorage Persistence
@@ -4289,6 +4270,7 @@
       }
 
       function deleteChat(chatId) {
+        cancelVerificationIfAny();
         if (isSending && chatId === streamingChatId && activeAbortController) {
           activeAbortController.abort();
         }
@@ -4317,6 +4299,7 @@
         chatScrollPositions[activeChatId] = messagesScrollEl.scrollTop;
         newlyAddedMsgIds.clear();
         thinkOpen = {};
+        cancelVerificationIfAny();
         activeChatId = target.id;
         visibleMessageLimit = INITIAL_MSG_WINDOW;
         safeSet(LS_ACTIVE_CHAT, activeChatId);
@@ -4334,6 +4317,7 @@
         chatScrollPositions[activeChatId] = messagesScrollEl.scrollTop;
         newlyAddedMsgIds.clear();
         thinkOpen = {};
+        cancelVerificationIfAny();
         var mode = "umum";
         visibleMessageLimit = INITIAL_MSG_WINDOW;
         var current = getActiveChat();
@@ -4800,8 +4784,8 @@
           contBtn.type = "button";
           contBtn.className = "act-btn is-continue";
           contBtn.textContent = "Lanjutkan jawaban";
-          contBtn.disabled = isSending || !turnstileToken;
-          contBtn.title = !turnstileToken ? "Menunggu verifikasi siap" : "Lanjutkan dari bagian terakhir tanpa mengulang";
+          contBtn.disabled = isSending || isVerifying;
+          contBtn.title = "Lanjutkan dari bagian terakhir tanpa mengulang";
           contBtn.addEventListener("click", function () {
             continueAtAssistantIndex(msgIndex);
           });
@@ -4813,8 +4797,8 @@
           regenBtn.type = "button";
           regenBtn.className = "act-btn";
           regenBtn.textContent = "Buat Ulang";
-          regenBtn.disabled = isSending || !turnstileToken;
-          regenBtn.title = !turnstileToken ? "Menunggu verifikasi siap" : "Kirim ulang pertanyaan untuk jawaban baru";
+          regenBtn.disabled = isSending || isVerifying;
+          regenBtn.title = "Kirim ulang pertanyaan untuk jawaban baru";
           regenBtn.addEventListener("click", function () {
             regenerateAtAssistantIndex(msgIndex);
           });
@@ -5060,96 +5044,36 @@
         }
       });
 
-      // Unobtrusive Turnstile Lifecycle
-      function setTurnstileInteractive(visible, helpText, showRetry) {
-        turnstileInteractiveWrapEl.classList.toggle("is-visible", !!visible);
-        if (helpText && turnstileHelpMsgEl) turnstileHelpMsgEl.textContent = helpText;
-        btnReloadTurnstileEl.hidden = !showRetry;
-        updateSendButtonState();
-      }
-
-      function renderTurnstile(forceReset) {
-        if (!window.turnstile || !turnstileWidgetEl) return;
-        if (forceReset && turnstileWidgetId !== null) {
-          try { window.turnstile.remove(turnstileWidgetId); } catch (_) { }
-          turnstileWidgetId = null;
+      // On-demand Turnstile: one widget, one verification at a time, executed only when a request is submitted
+      turnstileGate = Core.createTurnstileGate({
+        getContainer: function () { return turnstileWidgetEl; },
+        getTheme: function () { return currentThemeValue() === "dark" ? "dark" : "light"; },
+        onUI: function (s) {
+          if (turnstileInteractiveWrapEl) turnstileInteractiveWrapEl.classList.toggle("is-visible", !!s.visible);
+          if (s.message && turnstileHelpMsgEl) turnstileHelpMsgEl.textContent = s.message;
         }
-        if (turnstileWidgetId !== null) {
-          resetTurnstile();
-          return;
-        }
-        turnstileToken = "";
-        setTurnstileInteractive(false, "", false);
-
-        try {
-          turnstileWidgetId = window.turnstile.render(turnstileWidgetEl, {
-            sitekey: TURNSTILE_SITE_KEY,
-            action: TURNSTILE_ACTION,
-            theme: currentThemeValue() === "dark" ? "dark" : "light",
-            appearance: "interaction-only",
-            execution: "render",
-            callback: function (token) {
-              turnstileToken = String(token || "");
-              setTurnstileInteractive(false, "", false);
-            },
-            "before-interactive-callback": function () {
-              setTurnstileInteractive(true, "Selesaikan verifikasi keamanan Turnstile di bawah ini.", true);
-            },
-            "after-interactive-callback": function () {
-              setTurnstileInteractive(false, "", false);
-            },
-            "expired-callback": function () {
-              turnstileToken = "";
-              setTurnstileInteractive(true, "Token verifikasi kedaluwarsa. Muat ulang verifikasi.", true);
-            },
-            "error-callback": function (code) {
-              turnstileToken = "";
-              setTurnstileInteractive(true, "Verifikasi keamanan gagal" + (code ? " (" + code + ")" : "") + ". Coba muat ulang.", true);
-            },
-            "timeout-callback": function () {
-              turnstileToken = "";
-              setTurnstileInteractive(true, "Verifikasi keamanan timeout. Coba muat ulang.", true);
-            }
-          });
-        } catch (_) {
-          setTurnstileInteractive(false, "", true);
-        }
-      }
-
-      function resetTurnstile() {
-        turnstileToken = "";
-        setTurnstileInteractive(false, "", false);
-        if (window.turnstile && turnstileWidgetId !== null) {
-          try {
-            window.turnstile.reset(turnstileWidgetId);
-          } catch (_) {
-            renderTurnstile(true);
-          }
-        }
-      }
-
-      btnReloadTurnstileEl.addEventListener("click", function () {
-        renderTurnstile(true);
       });
 
-      function waitForTurnstileScript() {
-        if (window.turnstile) {
-          renderTurnstile(false);
-          return;
-        }
-        var attempts = 0;
-        var timer = setInterval(function () {
-          attempts++;
-          if (window.turnstile) {
-            clearInterval(timer);
-            renderTurnstile(false);
-          } else if (attempts >= 50) {
-            clearInterval(timer);
-            turnstileScriptFailed = true;
-            setTurnstileInteractive(false, "", true);
-            updateSendButtonState();
+      // Resolves with a fresh single-use token, or "" when cancelled/failed (alert already shown).
+      // isVerifying stays true after success until sendChatRequest takes over, so no second challenge can start.
+      async function acquireTurnstileToken() {
+        if (isVerifying || isSending) return "";
+        isVerifying = true;
+        updateSendButtonState();
+        try {
+          return await turnstileGate.acquire();
+        } catch (err) {
+          isVerifying = false;
+          updateSendButtonState();
+          if (!err || err.code !== "ts_cancelled") {
+            showAlert((err && err.message) || "Verifikasi keamanan gagal. Coba lagi.", "danger");
           }
-        }, 250);
+          return "";
+        }
+      }
+
+      function cancelVerificationIfAny() {
+        if (isVerifying && turnstileGate) turnstileGate.cancel();
       }
 
       function scrollMessagesToBottom() {
@@ -5179,10 +5103,11 @@
       function updateSendButtonState() {
         var online = navigator.onLine !== false;
         var hasContent = promptInputEl.value.trim().length > 0 || attachedImages.length > 0;
-        btnSendEl.disabled = isSending || !online || !hasContent || !turnstileToken;
+        var busy = isSending || isVerifying;
+        btnSendEl.disabled = busy || !online || !hasContent;
         composerBoxEl.classList.toggle("is-generating", isSending);
 
-        if (isSending) {
+        if (busy) {
           btnSendEl.hidden = true;
           btnStopEl.hidden = false;
         } else {
@@ -5192,7 +5117,7 @@
 
         messagesContainerEl.querySelectorAll(".turn-actions .act-btn").forEach(function (b) {
           if (b.textContent === "Buat Ulang" || b.textContent === "Lanjutkan jawaban") {
-            b.disabled = isSending || !online || !turnstileToken;
+            b.disabled = busy || !online;
           }
         });
       }
@@ -5211,6 +5136,7 @@
 
       btnSendEl.addEventListener("click", submitCurrentComposer);
       btnStopEl.addEventListener("click", function () {
+        if (isVerifying && !isSending) { cancelVerificationIfAny(); return; }
         if (activeAbortController) activeAbortController.abort();
       });
 
@@ -5325,6 +5251,7 @@
       }
 
       async function sendChatRequest(chat, userIndex, assistantMsg, requestPayload, reqOpts) {
+        isVerifying = false;
         isSending = true;
         streamingChatId = chat.id;
         streamingMessageId = assistantMsg.id;
@@ -5378,7 +5305,6 @@
             assistantMsg: assistantMsg,
             appendContinuation: Boolean(reqOpts && reqOpts.appendContinuation),
             signal: activeAbortController.signal,
-            onNetworkSent: resetTurnstile,
             onProgress: scheduleRender
           });
           setEnsoState(assistantMsg.isIncomplete ? "idle" : "completed");
@@ -5411,7 +5337,6 @@
               showAlert(msgStr, "danger");
               setEnsoState("error");
             }
-            if (!turnstileToken) resetTurnstile();
           }
         } finally {
           clearPendingRender();
@@ -5441,16 +5366,9 @@
       }
 
       async function submitCurrentComposer() {
-        if (isSending) return;
+        if (isSending || isVerifying) return;
         if (navigator.onLine === false) {
           showAlert("Kamu sedang offline. Hubungkan ke internet terlebih dahulu.", "danger");
-          return;
-        }
-        if (!turnstileToken) {
-          showAlert(turnstileScriptFailed
-            ? "Skrip keamanan gagal dimuat. Periksa koneksi lalu tekan Muat Ulang Verifikasi."
-            : "Menunggu verifikasi keamanan selesai.", "danger");
-          setTurnstileInteractive(true, "Tekan Muat Ulang Verifikasi bila tantangan keamanan tidak muncul.", true);
           return;
         }
 
@@ -5458,10 +5376,12 @@
         var pendingImages = attachedImages.slice();
         if (!text && !pendingImages.length) return;
 
+        // Verification runs only now; text, images and context stay untouched until a token is granted
+        var tokenToUse = await acquireTurnstileToken();
+        if (!tokenToUse) return;
+
         var effectiveQuestion = text || ("Tolong analisis dan jelaskan isi " + (pendingImages.length > 1 ? pendingImages.length + " gambar " : "") + "pada lampiran ini.");
         var chat = getActiveChat();
-        var tokenToUse = turnstileToken;
-        turnstileToken = "";
 
         var ctxTitle = attachedContext ? attachedContext.title : "";
         var ctxBody = attachedContext ? attachedContext.context : "";
@@ -5547,18 +5467,14 @@
       }
 
       async function regenerateAtAssistantIndex(assistantIndex) {
-        if (isSending || navigator.onLine === false) return;
-        if (!turnstileToken) {
-          showAlert("Menunggu token keamanan baru sebelum membuat ulang jawaban.", "danger");
-          return;
-        }
+        if (isSending || isVerifying || navigator.onLine === false) return;
 
         var chat = getActiveChat();
         var userMsg = chat.messages[assistantIndex - 1];
         if (!userMsg || userMsg.role !== "user") return;
 
-        var tokenToUse = turnstileToken;
-        turnstileToken = "";
+        var tokenToUse = await acquireTurnstileToken();
+        if (!tokenToUse) return;
 
         chat.messages = chat.messages.slice(0, assistantIndex);
         var freshAssistant = {
@@ -5613,19 +5529,15 @@
       }
 
       async function continueAtAssistantIndex(assistantIndex) {
-        if (isSending || navigator.onLine === false) return;
-        if (!turnstileToken) {
-          showAlert("Menunggu token keamanan baru sebelum melanjutkan jawaban.", "danger");
-          return;
-        }
+        if (isSending || isVerifying || navigator.onLine === false) return;
         var chat = getActiveChat();
         var userMsg = chat && chat.messages[assistantIndex - 1];
         var assistantMsg = chat && chat.messages[assistantIndex];
         if (!userMsg || userMsg.role !== "user" || !assistantMsg || assistantMsg.role !== "assistant") return;
         if (!assistantMsg.content || !assistantMsg.content.trim()) return;
 
-        var tokenToUse = turnstileToken;
-        turnstileToken = "";
+        var tokenToUse = await acquireTurnstileToken();
+        if (!tokenToUse) return;
 
         var priorHistory = buildBoundedHistory(chat.messages.slice(0, assistantIndex - 1), {
           maxMessages: Math.max(1, MAX_HISTORY_MESSAGES - 2)
@@ -5946,7 +5858,6 @@
       consumePendingBookContext();
       renderAll();
       updateNetworkState();
-      waitForTurnstileScript();
     })();
   </script>
 </body>

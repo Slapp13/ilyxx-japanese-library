@@ -2115,6 +2115,147 @@
     }
   }
 
+  // ---- On-demand Cloudflare Turnstile gate (single widget, single in-flight verification) ----
+  // Verification runs only when the caller asks for a token (send / regenerate / continue).
+  // Tokens are never cached, reused, or refreshed in the background.
+  var TURNSTILE_ACQUIRE_TIMEOUT_MS = 120000;
+
+  function createTurnstileGate(cfg) {
+    var widgetId = null;
+    var pending = null;
+    var needsReset = false;
+    var scriptWait = null;
+    var emitUI = (cfg && cfg.onUI) || function () {};
+
+    function makeErr(code, message) {
+      var e = new Error(message);
+      e.code = code;
+      return e;
+    }
+
+    function waitForScript() {
+      if (typeof window !== "undefined" && window.turnstile) return Promise.resolve(true);
+      if (scriptWait) return scriptWait;
+      scriptWait = new Promise(function (resolve) {
+        if (cfg && cfg.ensureScript) { try { cfg.ensureScript(); } catch (_) {} }
+        var tries = 0;
+        var poll = setInterval(function () {
+          tries++;
+          if (window.turnstile) { clearInterval(poll); scriptWait = null; resolve(true); }
+          else if (tries >= 60) { clearInterval(poll); scriptWait = null; resolve(false); }
+        }, 150);
+      });
+      return scriptWait;
+    }
+
+    function removeWidget() {
+      if (widgetId !== null && typeof window !== "undefined" && window.turnstile) {
+        try { window.turnstile.remove(widgetId); } catch (_) {}
+      }
+      widgetId = null;
+      needsReset = false;
+    }
+
+    function settle(ok, value) {
+      if (!pending) return;
+      var p = pending;
+      pending = null;
+      clearTimeout(p.timer);
+      emitUI({ visible: false });
+      if (ok) p.resolve(value); else p.reject(value);
+    }
+
+    function renderWidget() {
+      var container = cfg.getContainer && cfg.getContainer();
+      if (!container) throw makeErr("ts_unavailable", "Wadah verifikasi keamanan tidak tersedia.");
+      widgetId = window.turnstile.render(container, {
+        sitekey: TURNSTILE_SITE_KEY,
+        action: TURNSTILE_ACTION,
+        theme: cfg.getTheme ? cfg.getTheme() : "auto",
+        appearance: "interaction-only",
+        execution: "execute",
+        size: "flexible",
+        retry: "never",
+        "refresh-expired": "never",
+        "refresh-timeout": "never",
+        callback: function (token) {
+          if (!token) return;
+          needsReset = true;
+          settle(true, String(token));
+        },
+        "before-interactive-callback": function () {
+          if (pending) emitUI({ visible: true, message: "Selesaikan pemeriksaan keamanan untuk melanjutkan." });
+        },
+        "after-interactive-callback": function () {
+          emitUI({ visible: false });
+        },
+        "expired-callback": function () {
+          // Silent: tokens are consumed immediately and never stored, so there is nothing to refresh.
+        },
+        "error-callback": function (code) {
+          needsReset = true;
+          settle(false, makeErr("ts_failed", "Verifikasi keamanan gagal" + (code ? " (" + code + ")" : "") + ". Pesan Anda tetap tersimpan, kirim ulang untuk mencoba lagi."));
+          return true;
+        },
+        "timeout-callback": function () {
+          needsReset = true;
+          settle(false, makeErr("ts_timeout", "Verifikasi keamanan kedaluwarsa. Pesan Anda tetap tersimpan, kirim ulang untuk mencoba lagi."));
+        }
+      });
+    }
+
+    function acquire() {
+      if (pending) return pending.promise;
+      var p = {};
+      p.promise = new Promise(function (resolve, reject) { p.resolve = resolve; p.reject = reject; });
+      pending = p;
+      p.timer = setTimeout(function () {
+        if (pending !== p) return;
+        removeWidget();
+        settle(false, makeErr("ts_timeout", "Verifikasi keamanan terlalu lama. Pesan Anda tetap tersimpan, kirim ulang untuk mencoba lagi."));
+      }, TURNSTILE_ACQUIRE_TIMEOUT_MS);
+
+      waitForScript().then(function (ok) {
+        if (pending !== p) return;
+        if (!ok) {
+          settle(false, makeErr("ts_unavailable", "Skrip keamanan Cloudflare gagal dimuat. Periksa koneksi lalu coba lagi."));
+          return;
+        }
+        try {
+          if (widgetId === null) {
+            renderWidget();
+          } else if (needsReset) {
+            window.turnstile.reset(widgetId);
+            needsReset = false;
+          }
+          window.turnstile.execute(widgetId);
+        } catch (e) {
+          removeWidget();
+          settle(false, (e && e.code) ? e : makeErr("ts_failed", "Verifikasi keamanan tidak dapat dijalankan. Coba lagi."));
+        }
+      });
+      return p.promise;
+    }
+
+    function cancel() {
+      if (!pending) return;
+      removeWidget();
+      settle(false, makeErr("ts_cancelled", "Verifikasi dibatalkan."));
+    }
+
+    // Drops an idle widget (e.g. after a theme change). Never starts a challenge.
+    function invalidateWidget() {
+      if (!pending) removeWidget();
+    }
+
+    return {
+      acquire: acquire,
+      cancel: cancel,
+      invalidateWidget: invalidateWidget,
+      isPending: function () { return pending !== null; }
+    };
+  }
+
   function deriveDeterministicTitle(question, fallbackCtxTitle) {
     var raw = String(question || "").replace(/\s+/g, " ").trim();
     if (!raw && fallbackCtxTitle) raw = fallbackCtxTitle;
@@ -2155,6 +2296,7 @@
     API_ENDPOINT: API_ENDPOINT,
     TURNSTILE_SITE_KEY: TURNSTILE_SITE_KEY,
     TURNSTILE_ACTION: TURNSTILE_ACTION,
+    createTurnstileGate: createTurnstileGate,
     MODEL_ID: MODEL_ID,
     MAX_IMAGES_PER_MESSAGE: MAX_IMAGES_PER_MESSAGE,
     MAX_IMAGE_DATA_URL_CHARS: MAX_TOTAL_IMAGE_CHARS,

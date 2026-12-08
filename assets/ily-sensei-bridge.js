@@ -510,7 +510,6 @@
       '<button type="button" class="sp-btn-sm" id="sp-img-btn" title="Unggah hingga 10 gambar">Gambar</button>' +
       "</div>" +
       '<div class="sp-toolbar-r">' +
-      '<button type="button" class="sp-btn-sm" id="sp-ts-reload" hidden>Muat Ulang Verifikasi</button>' +
       '<button type="button" class="sp-send-btn" id="sp-send" disabled>Kirim</button>' +
       '<button type="button" class="sp-stop-btn" id="sp-stop" hidden>Hentikan</button>' +
       "</div>" +
@@ -558,8 +557,7 @@
       userScrolledUp: false,
       ensoState: "idle",
       tsLoaded: false,
-      tsWidgetId: null,
-      tsToken: ""
+      isVerifying: false,
     };
 
     var msgsEl = modal.querySelector("#sp-messages");
@@ -585,7 +583,6 @@
     var imgBtn = modal.querySelector("#sp-img-btn");
     var tsWrap = modal.querySelector("#sp-ts-wrap");
     var tsWidget = modal.querySelector("#sp-ts-widget");
-    var tsReload = modal.querySelector("#sp-ts-reload");
 
     function setPopupEnso(st) {
       var next = st || "idle";
@@ -663,111 +660,66 @@
     function updateSendBtn() {
       var online = typeof navigator.onLine === "boolean" ? navigator.onLine : true;
       var readyContent = Boolean(inputEl.value.trim() || state.attachedImages.length > 0);
-      btnSend.disabled = state.isSending || !online || !readyContent || !state.tsToken;
-      btnSend.hidden = state.isSending;
-      btnStop.hidden = !state.isSending;
+      var busy = state.isSending || state.isVerifying;
+      btnSend.disabled = busy || !online || !readyContent;
+      btnSend.hidden = busy;
+      btnStop.hidden = !busy;
       if (boxEl) boxEl.classList.toggle("is-generating", state.isSending);
       if (msgsEl) {
         msgsEl.querySelectorAll(".sp-actions .sp-btn-sm").forEach(function (b) {
           if (b.textContent === "Ulangi" || b.textContent === "Lanjutkan jawaban") {
-            b.disabled = state.isSending || !online || !state.tsToken;
+            b.disabled = busy || !online;
           }
         });
       }
     }
 
-    function setTsUI(showReload, showBox) {
-      tsReload.hidden = !showReload;
-      if (typeof showBox === "boolean") tsWrap.classList.toggle("is-visible", showBox);
-    }
-
-    function renderTurnstilePopup(forceRe) {
-      if (!window.turnstile) return;
-      if (forceRe && state.tsWidgetId !== null) {
-        try { window.turnstile.remove(state.tsWidgetId); } catch (_) { }
-        state.tsWidgetId = null;
-      }
-      if (state.tsWidgetId !== null) {
-        resetTurnstilePopup();
-        return;
-      }
-      state.tsToken = "";
-      setTsUI(false, false);
-      var t = document.documentElement.getAttribute("data-theme") || "light";
-      var tsTheme = t === "dark" ? "dark" : "light";
-      try {
-        state.tsWidgetId = window.turnstile.render(tsWidget, {
-          sitekey: Core.TURNSTILE_SITE_KEY,
-          action: Core.TURNSTILE_ACTION,
-          theme: tsTheme,
-          appearance: "interaction-only",
-          execution: "render",
-          size: "flexible",
-          callback: function (tok) {
-            state.tsToken = String(tok || "");
-            setTsUI(false, false);
-            updateSendBtn();
-          },
-          "before-interactive-callback": function () {
-            setTsUI(true, true);
-          },
-          "after-interactive-callback": function () {
-            tsWrap.classList.remove("is-visible");
-          },
-          "expired-callback": function () {
-            state.tsToken = "";
-            setTsUI(true, true);
-            updateSendBtn();
-          },
-          "error-callback": function () {
-            state.tsToken = "";
-            setTsUI(true, true);
-            updateSendBtn();
-          }
-        });
-      } catch (_) {
-        setTsUI(true, false);
-      }
-    }
-
-    function resetTurnstilePopup() {
-      state.tsToken = "";
-      updateSendBtn();
-      setTsUI(false, false);
-      if (window.turnstile && state.tsWidgetId !== null) {
-        try { window.turnstile.reset(state.tsWidgetId); } catch (_) { renderTurnstilePopup(true); }
-      }
-    }
-
+    // Loads the Turnstile script only; no widget is rendered and no challenge runs until a request is submitted.
     function ensureTurnstileLoaded() {
-      if (window.turnstile) {
-        renderTurnstilePopup(false);
-        return;
+      if (window.turnstile || state.tsLoaded) return;
+      state.tsLoaded = true;
+      if (!document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]')) {
+        var sc = document.createElement("script");
+        sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        sc.async = true;
+        sc.defer = true;
+        document.head.appendChild(sc);
       }
-      if (!state.tsLoaded) {
-        state.tsLoaded = true;
-        if (!document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]')) {
-          var sc = document.createElement("script");
-          sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-          sc.async = true;
-          sc.defer = true;
-          document.head.appendChild(sc);
-        }
-      }
-      var tries = 0;
-      var poll = setInterval(function () {
-        tries++;
-        if (window.turnstile) {
-          clearInterval(poll);
-          renderTurnstilePopup(false);
-        } else if (tries > 50) {
-          clearInterval(poll);
-          setTsUI(true, false);
-        }
-      }, 200);
     }
 
-    tsReload.addEventListener("click", function () { renderTurnstilePopup(true); });
+    var tsGate = Core.createTurnstileGate({
+      ensureScript: ensureTurnstileLoaded,
+      getContainer: function () { return tsWidget; },
+      getTheme: function () { return (document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "dark" : "light"; },
+      onUI: function (s) { tsWrap.classList.toggle("is-visible", !!s.visible); }
+    });
+
+    // Resolves with a fresh single-use token or "" when cancelled/failed. isVerifying stays true after success
+    // until runPopupRequest takes over, so a second challenge can never start.
+    async function acquirePopupToken() {
+      if (state.isVerifying || state.isSending) return "";
+      var themeNow = (document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "dark" : "light";
+      if (state.tsTheme && state.tsTheme !== themeNow) tsGate.invalidateWidget();
+      state.tsTheme = themeNow;
+      state.isVerifying = true;
+      updateSendBtn();
+      try {
+        return await tsGate.acquire();
+      } catch (err) {
+        state.isVerifying = false;
+        updateSendBtn();
+        if (!err || err.code !== "ts_cancelled") {
+          showErr((err && err.message) || "Verifikasi keamanan gagal. Coba lagi.");
+        }
+        return "";
+      }
+    }
+
+    function cancelPopupVerification() {
+      if (state.isVerifying && !state.isSending) tsGate.cancel();
+    }
+
+
 
     function renderContextBar() {
       if (!state.attachedContext || !state.attachedContext.context) {
@@ -1019,7 +971,7 @@
             contBtn.type = "button";
             contBtn.className = "sp-btn-sm is-continue";
             contBtn.textContent = "Lanjutkan jawaban";
-            contBtn.disabled = state.isSending || navigator.onLine === false || !state.tsToken;
+            contBtn.disabled = state.isSending || state.isVerifying || navigator.onLine === false;
             contBtn.addEventListener("click", function () { continuePopup(idx); });
             act.appendChild(contBtn);
           }
@@ -1029,7 +981,7 @@
             rg.type = "button";
             rg.className = "sp-btn-sm";
             rg.textContent = "Ulangi";
-            rg.disabled = state.isSending || navigator.onLine === false || !state.tsToken;
+            rg.disabled = state.isSending || state.isVerifying || navigator.onLine === false;
             rg.addEventListener("click", function () { regeneratePopup(idx); });
             act.appendChild(rg);
           }
@@ -1123,6 +1075,7 @@
 
     async function runPopupRequest(chat, assistantMsg, payload, reqOpts) {
       if (state.isSending) return;
+      state.isVerifying = false;
       state.isSending = true;
       state.streamingChatId = chat.id;
       state.streamingMsgId = assistantMsg.id;
@@ -1166,7 +1119,6 @@
           assistantMsg: assistantMsg,
           appendContinuation: Boolean(reqOpts && reqOpts.appendContinuation),
           signal: state.abortController.signal,
-          onNetworkSent: resetTurnstilePopup,
           onProgress: tick
         });
         setPopupEnso("idle");
@@ -1174,7 +1126,6 @@
           showErr(assistantMsg.incompleteNote);
         }
       } catch (err) {
-        resetTurnstilePopup();
         if (err && err.name === "AbortError") {
           assistantMsg.aborted = true;
           assistantMsg.finishReason = "user";
@@ -1216,7 +1167,7 @@
     }
 
     async function sendPopup() {
-      if (state.isSending || !state.tsToken) return;
+      if (state.isSending || state.isVerifying) return;
       var q = inputEl.value.trim();
       var pendingImgs = state.attachedImages.slice();
       if (!q && !pendingImgs.length) return;
@@ -1225,9 +1176,9 @@
         return;
       }
       showErr("");
-      var tok = state.tsToken;
-      state.tsToken = "";
-      updateSendBtn();
+      // Verification runs only now; the typed text and attachments stay untouched until a token is granted
+      var tok = await acquirePopupToken();
+      if (!tok) return;
 
       var chat = activeChat();
       var effQ = q || "Tolong analisis dan jelaskan isi lampiran gambar ini.";
@@ -1297,15 +1248,14 @@
     }
 
     async function continuePopup(idx) {
-      if (state.isSending || !state.tsToken) return;
+      if (state.isSending || state.isVerifying) return;
       var chat = activeChat();
       var uMsg = chat && chat.messages[idx - 1];
       var aMsg = chat && chat.messages[idx];
       if (!uMsg || uMsg.role !== "user" || !aMsg || aMsg.role !== "assistant") return;
       if (!aMsg.content || !aMsg.content.trim()) return;
-      var tok = state.tsToken;
-      state.tsToken = "";
-      updateSendBtn();
+      var tok = await acquirePopupToken();
+      if (!tok) return;
 
       var maxPerMsg = Core.MAX_HISTORY_MESSAGE_CHARS || 4000;
       var maxMsgs = Core.MAX_HISTORY_MESSAGES || 12;
@@ -1336,13 +1286,12 @@
     }
 
     async function regeneratePopup(idx) {
-      if (state.isSending || !state.tsToken) return;
+      if (state.isSending || state.isVerifying) return;
       var chat = activeChat();
       var uMsg = chat && chat.messages[idx - 1];
       if (!uMsg || uMsg.role !== "user") return;
-      var tok = state.tsToken;
-      state.tsToken = "";
-      updateSendBtn();
+      var tok = await acquirePopupToken();
+      if (!tok) return;
       chat.messages = chat.messages.slice(0, idx);
       var aMsg = { id: Core.genId("a"), role: "assistant", content: "", reasoning: "", thinkingUsed: state.thinkingMode };
       var hist = Core.buildBoundedHistory(chat.messages.slice(0, idx - 1));
@@ -1391,15 +1340,14 @@
     }
 
     async function continuePopup(idx) {
-      if (state.isSending || !state.tsToken) return;
+      if (state.isSending || state.isVerifying) return;
       var chat = activeChat();
       var uMsg = chat && chat.messages[idx - 1];
       var aMsg = chat && chat.messages[idx];
       if (!uMsg || uMsg.role !== "user" || !aMsg || aMsg.role !== "assistant") return;
       if (!aMsg.content || !aMsg.content.trim()) return;
-      var tok = state.tsToken;
-      state.tsToken = "";
-      updateSendBtn();
+      var tok = await acquirePopupToken();
+      if (!tok) return;
 
       var maxPerMsg = Core.MAX_HISTORY_MESSAGE_CHARS || 4000;
       var maxMsgs = Core.MAX_HISTORY_MESSAGES || 12;
@@ -1450,7 +1398,10 @@
       }
     });
     btnSend.addEventListener("click", sendPopup);
-    btnStop.addEventListener("click", function () { if (state.abortController) state.abortController.abort(); });
+    btnStop.addEventListener("click", function () {
+      if (state.isVerifying && !state.isSending) { cancelPopupVerification(); return; }
+      if (state.abortController) state.abortController.abort();
+    });
 
     window.addEventListener("pagehide", function () {
       var wasSending = state.isSending;
@@ -1497,6 +1448,7 @@
     }
 
     modal.querySelector("#sp-new-chat").addEventListener("click", function () {
+      cancelPopupVerification();
       if (state.isSending) return;
       var cur = activeChat();
       if (cur && !cur.messages.length) return;
@@ -1549,6 +1501,7 @@
     }
 
     function closePopup() {
+      cancelPopupVerification();
       state.isOpen = false;
       modal.hidden = true;
       backdrop.hidden = true;
