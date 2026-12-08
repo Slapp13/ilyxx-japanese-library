@@ -7,8 +7,8 @@
   var MODEL_ID = "@cf/google/gemma-4-26b-a4b-it";
   var KATEX_CSS_URL = "https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css";
   var KATEX_JS_URL = "https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js";
-  var CONNECT_TIMEOUT_MS = 35000;
-  var STREAM_IDLE_TIMEOUT_MS = 45000;
+  var CONNECT_TIMEOUT_MS = 300000;
+  var STREAM_IDLE_TIMEOUT_MS = 600000;
   var FINISH_GRACE_MS = 1500;
   var MAX_KATEX_CACHE = 450;
   var MAX_IMAGES_PER_MESSAGE = 10;
