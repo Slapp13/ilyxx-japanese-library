@@ -339,6 +339,10 @@
       ".sp-search-opt.is-selected { background: var(--sp-mori-soft); border-color: rgba(21,128,61,0.32); color: var(--sp-mori-soft-ink); }",
       ".sp-search-opt strong { font-size: 0.74rem; }",
       ".sp-search-opt span { font-size: 0.67rem; opacity: 0.85; line-height: 1.35; }",
+      ".sp-search-ctx-opt { width: 100%; margin-top: 2px; padding: 6px 7px; border-top: 1px solid var(--sp-border); border-right: none; border-bottom: none; border-left: none; background: transparent; color: var(--sp-ink); font-size: 0.68rem; line-height: 1.35; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer; border-radius: 5px; }",
+      ".sp-search-ctx-opt:hover { background: var(--sp-subtle); }",
+      ".sp-search-ctx-pill { flex-shrink: 0; padding: 1px 6px; border-radius: 999px; font-size: 0.63rem; font-weight: 700; border: 1px solid var(--sp-border-strong); color: var(--sp-ink-muted); }",
+      ".sp-search-ctx-opt[aria-checked=\"true\"] .sp-search-ctx-pill { background: var(--sp-mori-soft); border-color: rgba(21,128,61,0.45); color: var(--sp-mori-soft-ink); }",
       ".sp-search-privacy { margin-top: 2px; padding: 6px 7px 2px; border-top: 1px solid var(--sp-border); font-size: 0.66rem; line-height: 1.4; color: var(--sp-ink-muted); }",
       ".sp-ts-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; color: var(--sp-ink-muted); display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border: 1px solid var(--sp-border); border-radius: 4px; background: var(--sp-surface); }",
       ".sp-ts-pill.is-ready { color: var(--sp-mori); border-color: rgba(21,128,61,0.3); }",
@@ -499,7 +503,8 @@
       '<button type="button" class="sp-search-opt is-selected" data-sp-set-search="auto" role="menuitemradio" aria-checked="true"><strong>Auto Search (Default)</strong><span>Mencari otomatis di web saat info terkini diperlukan.</span></button>' +
       '<button type="button" class="sp-search-opt" data-sp-set-search="on" role="menuitemradio" aria-checked="false"><strong>Search On</strong><span>Selalu mengaktifkan pencarian web untuk teks terbaru.</span></button>' +
       '<button type="button" class="sp-search-opt" data-sp-set-search="off" role="menuitemradio" aria-checked="false"><strong>Search Off</strong><span>Menjawab langsung tanpa mengirim kueri web.</span></button>' +
-      '<div class="sp-search-privacy">Saat pencarian aktif, teks kueri terbaru Anda dapat dikirim ke layanan pencarian eksternal. Gambar &amp; riwayat penuh tidak dikirim.</div>' +
+      '<button type="button" class="sp-search-ctx-opt" id="sp-search-ctx-btn" role="menuitemcheckbox" aria-checked="true"><span>Sertakan topik pesan sebelumnya</span><span class="sp-search-ctx-pill" id="sp-search-ctx-pill">Aktif</span></button>' +
+      '<div class="sp-search-privacy">Saat pencarian aktif, pertanyaan terbaru serta topik singkat yang relevan dari pesan sebelumnya dapat disertakan dalam kueri pencarian eksternal. Riwayat penuh, gambar &amp; kredensial tidak pernah dikirim.</div>' +
       "</div></div>" +
       '<input type="file" id="sp-img-file" accept="image/*" multiple hidden>' +
       '<button type="button" class="sp-btn-sm" id="sp-img-btn" title="Unggah hingga 10 gambar">Gambar</button>' +
@@ -543,6 +548,7 @@
       idbThumbCache: {},
       thinkingMode: false,
       searchMode: Core.normalizeSearchMode((Core.safeParseJson(Core.safeGet(LS_UI_PREFS, ""), {}) || {}).searchMode),
+      searchUseContext: ((Core.safeParseJson(Core.safeGet(LS_UI_PREFS, ""), {}) || {}).searchUseContext) !== false,
       isSending: false,
       streamingChatId: null,
       streamingMsgId: null,
@@ -612,6 +618,14 @@
           opt.classList.toggle("is-selected", on);
           opt.setAttribute("aria-checked", String(on));
         });
+        var spCtxBtn = searchMenuEl.querySelector("#sp-search-ctx-btn");
+        var spCtxPill = searchMenuEl.querySelector("#sp-search-ctx-pill");
+        var useCtx = state.searchUseContext !== false;
+        if (spCtxBtn) {
+          spCtxBtn.setAttribute("aria-checked", String(useCtx));
+          spCtxBtn.hidden = !active;
+        }
+        if (spCtxPill) spCtxPill.textContent = useCtx ? "Aktif" : "Nonaktif";
       }
     }
 
@@ -623,9 +637,18 @@
       syncPopupSearchUI();
     }
 
+    function setPopupSearchUseContext(nextVal) {
+      state.searchUseContext = nextVal !== false;
+      var prefs = Core.safeParseJson(Core.safeGet(LS_UI_PREFS, ""), {}) || {};
+      prefs.searchUseContext = state.searchUseContext;
+      Core.safeSet(LS_UI_PREFS, JSON.stringify(prefs));
+      syncPopupSearchUI();
+    }
+
     function loadPopupChats() {
       var prefs = Core.safeParseJson(Core.safeGet(LS_UI_PREFS, ""), {}) || {};
       state.searchMode = Core.normalizeSearchMode(prefs.searchMode);
+      state.searchUseContext = prefs.searchUseContext !== false;
       syncPopupSearchUI();
       var loaded = Core.safeParseJson(Core.safeGet(LS_CHATS, "[]"), []);
       state.chats = Array.isArray(loaded) ? loaded.filter(function (c) { return c && c.id && Array.isArray(c.messages); }) : [];
@@ -1288,6 +1311,7 @@
         history: hist,
         thinking: state.thinkingMode,
         search: state.searchMode,
+        searchUseContext: state.searchUseContext !== false,
         stream: true,
         token: tok
       };
@@ -1317,9 +1341,13 @@
       state.tsToken = "";
       updateSendBtn();
 
-      var hist = Core.buildBoundedHistory(chat.messages.slice(0, idx - 1));
-      hist.push({ role: "user", content: Core.clampText(uMsg.content || "", 1500) });
-      hist.push({ role: "assistant", content: String(aMsg.content || "").slice(-2400) });
+      var maxPerMsg = Core.MAX_HISTORY_MESSAGE_CHARS || 4000;
+      var maxMsgs = Core.MAX_HISTORY_MESSAGES || 12;
+      var hist = Core.buildBoundedHistory(chat.messages.slice(0, idx - 1), {
+        maxMessages: Math.max(1, maxMsgs - 2)
+      });
+      hist.push({ role: "user", content: Core.clampText(uMsg.content || "", maxPerMsg) });
+      hist.push({ role: "assistant", content: String(aMsg.content || "").slice(-maxPerMsg) });
 
       aMsg.aborted = false;
       aMsg.isIncomplete = false;
@@ -1333,6 +1361,7 @@
         history: hist,
         thinking: state.thinkingMode,
         search: "off",
+        searchUseContext: state.searchUseContext !== false,
         stream: true,
         token: tok
       };
@@ -1360,6 +1389,7 @@
         history: hist,
         thinking: state.thinkingMode,
         search: state.searchMode,
+        searchUseContext: state.searchUseContext !== false,
         stream: true,
         token: tok
       };
@@ -1407,9 +1437,13 @@
       state.tsToken = "";
       updateSendBtn();
 
-      var hist = Core.buildBoundedHistory(chat.messages.slice(0, idx - 1));
-      hist.push({ role: "user", content: Core.clampText(uMsg.content || "", 1500) });
-      hist.push({ role: "assistant", content: String(aMsg.content || "").slice(-2400) });
+      var maxPerMsg = Core.MAX_HISTORY_MESSAGE_CHARS || 4000;
+      var maxMsgs = Core.MAX_HISTORY_MESSAGES || 12;
+      var hist = Core.buildBoundedHistory(chat.messages.slice(0, idx - 1), {
+        maxMessages: Math.max(1, maxMsgs - 2)
+      });
+      hist.push({ role: "user", content: Core.clampText(uMsg.content || "", maxPerMsg) });
+      hist.push({ role: "assistant", content: String(aMsg.content || "").slice(-maxPerMsg) });
 
       aMsg.aborted = false;
       aMsg.isIncomplete = false;
@@ -1423,6 +1457,7 @@
         history: hist,
         thinking: state.thinkingMode,
         search: "off",
+        searchUseContext: state.searchUseContext !== false,
         stream: true,
         token: tok
       };
@@ -1490,6 +1525,12 @@
           btnSearch.setAttribute("aria-expanded", "false");
         });
       });
+      var spCtxToggleBtn = searchMenuEl.querySelector("#sp-search-ctx-btn");
+      if (spCtxToggleBtn) {
+        spCtxToggleBtn.addEventListener("click", function () {
+          setPopupSearchUseContext(!(state.searchUseContext !== false));
+        });
+      }
       modal.addEventListener("click", function (ev) {
         if (!searchMenuEl.hidden && searchWrapEl && !searchWrapEl.contains(ev.target)) {
           searchMenuEl.hidden = true;
@@ -1503,8 +1544,11 @@
       var cur = activeChat();
       if (cur && !cur.messages.length) return;
       var fresh = { id: Core.genId("chat"), title: "Percakapan Baru", mode: "umum", updatedAt: Date.now(), messages: [] };
+      state.attachedImages = [];
+      state.attachedContext = null;
       state.chats.unshift(fresh);
       state.activeChatId = fresh.id;
+      renderImgBar();
       savePopupChats();
       renderPopupMessages();
     });

@@ -2773,6 +2773,49 @@
       letter-spacing: 0;
     }
 
+    .search-ctx-opt {
+      width: 100%;
+      margin-top: 4px;
+      padding: 6px 8px;
+      border-top: 1px solid var(--border);
+      border-right: none;
+      border-bottom: none;
+      border-left: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 0.72rem;
+      line-height: 1.4;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      border-radius: 7px;
+      transition: background 0.14s ease;
+    }
+
+    .search-ctx-opt:hover {
+      background: var(--bg-soft);
+    }
+
+    .search-ctx-pill {
+      flex-shrink: 0;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      font-size: 0.66rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-muted);
+    }
+
+    .search-ctx-opt[aria-checked="true"] .search-ctx-pill {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     .turnstile-retry-chip {
       border: 1px solid var(--warn-border);
       background: var(--warn-soft);
@@ -3519,8 +3562,13 @@
                       </span>
                       <span class="search-opt-check" aria-hidden="true">&#10003;</span>
                     </button>
+                    <button type="button" class="search-ctx-opt" id="btn-search-ctx-toggle" role="menuitemcheckbox"
+                      aria-checked="true">
+                      <span>Sertakan topik pesan sebelumnya pada kueri pencarian</span>
+                      <span class="search-ctx-pill" id="search-ctx-pill-state">Aktif</span>
+                    </button>
                     <div class="search-privacy-foot">
-                      Saat pencarian web aktif, kueri teks terakhir Anda dapat dikirim ke layanan pencarian eksternal. Gambar lampiran dan riwayat penuh tidak dikirim.
+                      Saat pencarian web aktif, pertanyaan terbaru serta topik singkat yang relevan dari pesan sebelumnya dapat disertakan dalam kueri ke layanan pencarian eksternal. Riwayat penuh, gambar lampiran, dan kredensial tidak pernah dikirim.
                     </div>
                   </div>
                 </div>
@@ -3611,11 +3659,15 @@
       <div class="settings-body" id="settings-tab-prefs">
         <div class="setting-block">
           <div class="setting-label">Pencarian Web Otomatis &amp; Privasi</div>
-          <p class="setting-desc">Dalam mode <strong>Auto Search</strong>, Ily Sensei otomatis mencari informasi terkini saat pertanyaan membutuhkannya dan hanya mengirim teks kueri terbaru ke layanan pencarian eksternal. Gambar lampiran, riwayat penuh, dan kredensial Anda tidak pernah dikirim ke mesin pencari.</p>
+          <p class="setting-desc">Dalam mode <strong>Auto Search</strong>, Ily Sensei otomatis mencari informasi terkini saat pertanyaan membutuhkannya. Pertanyaan terbaru serta topik singkat yang relevan dari pesan sebelumnya dapat disertakan dalam kueri eksternal agar pertanyaan lanjutan tetap akurat. Riwayat percakapan penuh, gambar lampiran, dan kredensial Anda tidak pernah dikirim ke mesin pencari.</p>
           <div class="seg-group" role="group" aria-label="Preferensi Pencarian Web">
             <button type="button" class="seg-btn is-active" data-pref-search="auto" aria-pressed="true">Auto Search</button>
             <button type="button" class="seg-btn" data-pref-search="on" aria-pressed="false">Search On</button>
             <button type="button" class="seg-btn" data-pref-search="off" aria-pressed="false">Search Off</button>
+          </div>
+          <div class="seg-group" role="group" aria-label="Konteks Topik Pencarian" style="margin-top:8px;">
+            <button type="button" class="seg-btn is-active" id="pref-search-ctx-on" data-pref-search-ctx="on" aria-pressed="true">Sertakan Topik Sebelumnya (Default)</button>
+            <button type="button" class="seg-btn" id="pref-search-ctx-off" data-pref-search-ctx="off" aria-pressed="false">Tanpa Topik Sebelumnya</button>
           </div>
         </div>
 
@@ -3637,8 +3689,8 @@
     </div>
   </div>
 
-  <script src="../assets/ily-sensei-core.js?v=20261209g"></script>
-  <script src="../assets/ily-sensei-media.js?v=20261209g"></script>
+  <script src="../assets/ily-sensei-core.js?v=20261209h"></script>
+  <script src="../assets/ily-sensei-media.js?v=20261209h"></script>
   <script>
     (function () {
       "use strict";
@@ -3652,6 +3704,8 @@
       var MAX_IMAGES = Core.MAX_IMAGES_PER_MESSAGE || 10;
       var MAX_TOTAL_IMAGE_CHARS = Core.MAX_TOTAL_IMAGE_CHARS || 1320000;
       var MAX_CONTEXT_CHARS = Core.MAX_CONTEXT_CHARS || 3800;
+      var MAX_HISTORY_MESSAGES = Core.MAX_HISTORY_MESSAGES || 12;
+      var MAX_HISTORY_MESSAGE_CHARS = Core.MAX_HISTORY_MESSAGE_CHARS || 4000;
 
       var LS_THEME = Core.LS_KEYS.THEME;
       var LS_CHATS = Core.LS_KEYS.CHATS;
@@ -3717,6 +3771,7 @@
       var currentMode = "umum";
       var thinkingMode = false;
       var searchMode = "auto";
+      var searchUseContext = true;
       var isSending = false;
       var streamingChatId = null;
       var streamingMessageId = null;
@@ -3851,6 +3906,7 @@
         var prefs = safeParseJson(safeGet(LS_UI_PREFS, ""), {});
         prefs.thinkingMode = thinkingMode;
         prefs.searchMode = searchMode;
+        prefs.searchUseContext = searchUseContext !== false;
         if ("motionPref" in prefs) delete prefs.motionPref;
         prefs.furiganaHidden = furiganaHidden;
         prefs.sidebarCollapsed = workspaceEl.classList.contains("is-sidebar-collapsed");
@@ -4002,6 +4058,7 @@
         var prefs = safeParseJson(safeGet(LS_UI_PREFS, ""), {});
         thinkingMode = !!prefs.thinkingMode;
         searchMode = normalizeSearchMode(prefs.searchMode);
+        searchUseContext = prefs.searchUseContext !== false;
         furiganaHidden = !!prefs.furiganaHidden;
         if ("motionPref" in prefs) {
           delete prefs.motionPref;
@@ -4324,9 +4381,13 @@
           return;
         }
         var fresh = createEmptyChatObj(mode);
+        attachedContext = null;
+        attachedImages = [];
         chats.unshift(fresh);
         activeChatId = fresh.id;
         syncModeUI(mode);
+        renderImageStrip();
+        renderAttachedContext();
         persistChats();
         renderAll(true);
         promptInputEl.focus();
@@ -4385,6 +4446,28 @@
           btn.classList.toggle("is-active", on);
           btn.setAttribute("aria-pressed", String(on));
         });
+        var useCtx = searchUseContext !== false;
+        var ctxToggleBtn = document.getElementById("btn-search-ctx-toggle");
+        var ctxPillEl = document.getElementById("search-ctx-pill-state");
+        if (ctxToggleBtn) {
+          ctxToggleBtn.setAttribute("aria-checked", String(useCtx));
+          ctxToggleBtn.hidden = !isActive;
+        }
+        if (ctxPillEl) {
+          ctxPillEl.textContent = useCtx ? "Aktif" : "Nonaktif";
+        }
+        document.querySelectorAll("[data-pref-search-ctx]").forEach(function (btn) {
+          var want = btn.getAttribute("data-pref-search-ctx") !== "off";
+          var on = (want === useCtx);
+          btn.classList.toggle("is-active", on);
+          btn.setAttribute("aria-pressed", String(on));
+        });
+      }
+
+      function setSearchUseContext(nextVal) {
+        searchUseContext = nextVal !== false;
+        savePrefs();
+        syncSearchUI();
       }
 
       function setSearchModeValue(nextMode) {
@@ -5531,6 +5614,7 @@
           history: historyPayload,
           thinking: thinkingMode,
           search: searchMode,
+          searchUseContext: searchUseContext !== false,
           stream: true,
           token: tokenToUse
         };
@@ -5584,6 +5668,7 @@
           history: historyPayload,
           thinking: thinkingMode,
           search: searchMode,
+          searchUseContext: searchUseContext !== false,
           stream: true,
           token: tokenToUse
         };
@@ -5633,9 +5718,11 @@
         var tokenToUse = turnstileToken;
         turnstileToken = "";
 
-        var priorHistory = buildBoundedHistory(chat.messages.slice(0, assistantIndex - 1));
-        priorHistory.push({ role: "user", content: clampText(userMsg.content || "", 1600) });
-        priorHistory.push({ role: "assistant", content: String(assistantMsg.content || "").slice(-2600) });
+        var priorHistory = buildBoundedHistory(chat.messages.slice(0, assistantIndex - 1), {
+          maxMessages: Math.max(1, MAX_HISTORY_MESSAGES - 2)
+        });
+        priorHistory.push({ role: "user", content: clampText(userMsg.content || "", MAX_HISTORY_MESSAGE_CHARS) });
+        priorHistory.push({ role: "assistant", content: String(assistantMsg.content || "").slice(-MAX_HISTORY_MESSAGE_CHARS) });
 
         assistantMsg.aborted = false;
         assistantMsg.isIncomplete = false;
@@ -5648,6 +5735,7 @@
           history: priorHistory,
           thinking: thinkingMode,
           search: "off",
+          searchUseContext: searchUseContext !== false,
           stream: true,
           token: tokenToUse
         };
@@ -5850,6 +5938,12 @@
         });
       });
 
+      document.querySelectorAll("[data-pref-search-ctx]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setSearchUseContext(btn.getAttribute("data-pref-search-ctx") !== "off");
+        });
+      });
+
       document.getElementById("btn-clear-media-only").addEventListener("click", async function () {
         if (Media && Media.clearAllImages) await Media.clearAllImages();
         idbThumbCache = {};
@@ -5928,6 +6022,12 @@
             setSearchMenuOpen(false);
           });
         });
+        var searchCtxToggleBtn = document.getElementById("btn-search-ctx-toggle");
+        if (searchCtxToggleBtn) {
+          searchCtxToggleBtn.addEventListener("click", function () {
+            setSearchUseContext(!(searchUseContext !== false));
+          });
+        }
         document.addEventListener("click", function (ev) {
           if (!searchMenuEl.hidden && searchControlWrapEl && !searchControlWrapEl.contains(ev.target)) {
             setSearchMenuOpen(false);

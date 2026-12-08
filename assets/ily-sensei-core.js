@@ -14,8 +14,9 @@
   var MAX_IMAGES_PER_MESSAGE = 10;
   var MAX_TOTAL_IMAGE_CHARS = 1320000;
   var MAX_CONTEXT_CHARS = 3800;
-  var MAX_HISTORY_MESSAGES = 10;
-  var MAX_HISTORY_TOTAL_CHARS = 10500;
+  var MAX_HISTORY_MESSAGES = 12;
+  var MAX_HISTORY_MESSAGE_CHARS = 4000;
+  var MAX_HISTORY_TOTAL_CHARS = 16000;
 
   var LS_KEYS = {
     THEME: "jlpt_n3_theme",
@@ -1480,19 +1481,27 @@
     return resized;
   }
 
-  function buildBoundedHistory(messagesSlice) {
+  function buildBoundedHistory(messagesSlice, opts) {
     var clean = [];
     var total = 0;
-    var slice = (messagesSlice || []).slice(-MAX_HISTORY_MESSAGES);
-    for (var i = slice.length - 1; i >= 0; i--) {
-      var m = slice[i];
+    var o = opts || {};
+    var maxMsgs = (typeof o.maxMessages === "number" && o.maxMessages > 0) ? o.maxMessages : MAX_HISTORY_MESSAGES;
+    var maxPerMsg = (typeof o.maxPerMessage === "number" && o.maxPerMessage > 0) ? o.maxPerMessage : MAX_HISTORY_MESSAGE_CHARS;
+    var maxTotal = (typeof o.maxTotalChars === "number" && o.maxTotalChars > 0) ? o.maxTotalChars : MAX_HISTORY_TOTAL_CHARS;
+    var arr = Array.isArray(messagesSlice) ? messagesSlice : [];
+    for (var i = arr.length - 1; i >= 0; i--) {
+      var m = arr[i];
       if (!m || m.isError) continue;
       if (m.role !== "user" && m.role !== "assistant") continue;
-      var txt = clampText(m.content || "", 1800);
+      if (m.role === "assistant" && m.aborted && !m.isIncomplete) continue;
+      var rawTxt = typeof m.content === "string" ? m.content : "";
+      var txt = clampText(rawTxt, maxPerMsg);
       if (!txt) continue;
-      if (total + txt.length > MAX_HISTORY_TOTAL_CHARS && clean.length > 0) break;
+      if (m.role === "assistant" && txt === "_Dihentikan._") continue;
+      if (total + txt.length > maxTotal && clean.length > 0) break;
       total += txt.length;
       clean.unshift({ role: m.role, content: txt });
+      if (clean.length >= maxMsgs) break;
     }
     return clean;
   }
@@ -1997,6 +2006,7 @@
     MAX_TOTAL_IMAGE_CHARS: MAX_TOTAL_IMAGE_CHARS,
     MAX_CONTEXT_CHARS: MAX_CONTEXT_CHARS,
     MAX_HISTORY_MESSAGES: MAX_HISTORY_MESSAGES,
+    MAX_HISTORY_MESSAGE_CHARS: MAX_HISTORY_MESSAGE_CHARS,
     MAX_HISTORY_TOTAL_CHARS: MAX_HISTORY_TOTAL_CHARS,
     LS_KEYS: LS_KEYS,
     MODE_CONFIG: MODE_CONFIG,
