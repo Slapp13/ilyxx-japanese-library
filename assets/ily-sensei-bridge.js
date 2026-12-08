@@ -5,11 +5,12 @@
   var LS_PENDING_CONTEXT = (Core && Core.LS_KEYS.PENDING_CONTEXT) || "ily_sensei_pending_context_v1";
   var LS_CHATS = (Core && Core.LS_KEYS.CHATS) || "ily_sensei_chats_v1";
   var LS_ACTIVE_CHAT = (Core && Core.LS_KEYS.ACTIVE_CHAT) || "ily_sensei_active_chat_v1";
+  var LS_UI_PREFS = (Core && Core.LS_KEYS.UI_PREFS) || "ily_sensei_ui_prefs_v1";
 
   var scriptEl = document.currentScript;
   var baseAttr = (scriptEl && scriptEl.getAttribute("data-sensei-base")) || "../ily-sensei/";
   var SCRIPT_DIR = (scriptEl && scriptEl.src) ? scriptEl.src.replace(/[^/?#]+(?:[?#].*)?$/, "") : "../assets/";
-  var AVATAR_URL = SCRIPT_DIR + "images/creator.webp?v=20261209d";
+  var AVATAR_URL = SCRIPT_DIR + "images/creator.webp?v=20261209e";
   var SENSEI_URL = window.location.protocol === "file:"
     ? (baseAttr.endsWith("/") ? baseAttr + "index.html" : baseAttr)
     : baseAttr;
@@ -242,6 +243,38 @@
       "#sensei-popup-modal .md-body th { background: var(--sp-subtle); font-weight: 700; white-space: nowrap; }",
       "#sensei-popup-modal .md-body a { color: var(--sp-mori); text-decoration: underline; }",
       "#sensei-popup-modal .md-body img.md-inline-img { display: block; max-width: min(210px, 100%); max-height: 210px; border-radius: 10px; border: 1px solid var(--sp-border); margin: 6px 0; object-fit: cover; }",
+      "#sensei-popup-modal .ws-cite-group { display: inline-flex; align-items: baseline; gap: 2px; margin: 0 2px; }",
+      "#sensei-popup-modal .md-body a.ws-cite { display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 0.68em; font-weight: 700; line-height: 1.1; padding: 2px 5px; margin: 0 2px; border-radius: 4px; vertical-align: 0.14em; text-decoration: none; background: var(--sp-mori-soft); color: var(--sp-mori-soft-ink); border: 1px solid rgba(21,128,61,0.28); letter-spacing: 0; }",
+      "#sensei-popup-modal .ws-cite-group a.ws-cite { margin: 0; }",
+      "#sensei-popup-modal .md-body a.ws-cite:hover { background: var(--sp-mori); color: #FFFFFF; border-color: var(--sp-mori); box-shadow: var(--sp-glow); }",
+      "#sensei-popup-modal .ws-container { margin-top: 9px; }",
+      "#sensei-popup-modal .ws-container:empty { display: none; }",
+      "#sensei-popup-modal .ws-sources-panel { border: 1px solid var(--sp-border); background: var(--sp-surface); border-radius: 8px; overflow: hidden; }",
+      "#sensei-popup-modal .ws-sources-head { padding: 7px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer; list-style: none; background: var(--sp-subtle); font-size: 0.74rem; font-weight: 700; color: var(--sp-ink-sec); }",
+      "#sensei-popup-modal .ws-sources-head::-webkit-details-marker { display: none; }",
+      "#sensei-popup-modal .ws-sources-head-left { display: inline-flex; align-items: center; gap: 6px; color: var(--sp-ink); }",
+      "#sensei-popup-modal .ws-sources-head-left svg { color: var(--sp-mori); flex-shrink: 0; }",
+      "#sensei-popup-modal .ws-sources-count { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--sp-mori-soft); color: var(--sp-mori-soft-ink); }",
+      "#sensei-popup-modal .ws-sources-chevron::before { content: '▾'; display: inline-block; font-size: 0.78rem; color: var(--sp-ink-muted); transition: transform 0.16s ease; }",
+      "#sensei-popup-modal .ws-sources-panel:not([open]) .ws-sources-chevron::before { transform: rotate(-90deg); }",
+      "#sensei-popup-modal .ws-sources-grid { padding: 7px 8px; display: grid; grid-template-columns: 1fr; gap: 6px; border-top: 1px solid var(--sp-border); }",
+      "#sensei-popup-modal .ws-source-card { display: flex; flex-direction: column; gap: 4px; padding: 7px 9px; border: 1px solid var(--sp-border); border-radius: 6px; background: var(--sp-bg); text-decoration: none; color: var(--sp-ink); min-width: 0; transition: border-color 0.15s, box-shadow 0.16s; }",
+      "#sensei-popup-modal .ws-source-card:hover { border-color: var(--sp-mori); box-shadow: var(--sp-glow); }",
+      "#sensei-popup-modal .ws-source-top { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 0.68rem; color: var(--sp-ink-muted); }",
+      "#sensei-popup-modal .ws-source-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.63rem; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: var(--sp-mori-soft); color: var(--sp-mori-soft-ink); flex-shrink: 0; }",
+      "#sensei-popup-modal .ws-source-favicon { width: 13px; height: 13px; border-radius: 3px; object-fit: contain; flex-shrink: 0; }",
+      "#sensei-popup-modal .ws-source-favicon-fallback { display: inline-flex; align-items: center; justify-content: center; width: 13px; height: 13px; color: var(--sp-ink-muted); flex-shrink: 0; }",
+      "#sensei-popup-modal .ws-source-favicon-fallback[hidden] { display: none !important; }",
+      "#sensei-popup-modal .ws-source-domain { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--sp-ink-sec); flex: 1 1 auto; }",
+      "#sensei-popup-modal .ws-source-date { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--sp-ink-muted); white-space: nowrap; flex-shrink: 0; }",
+      "#sensei-popup-modal .ws-source-title { font-size: 0.76rem; font-weight: 600; line-height: 1.38; color: var(--sp-ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
+      "#sensei-popup-modal .ws-status-note { display: flex; align-items: flex-start; gap: 7px; padding: 7px 9px; border-radius: 6px; border: 1px solid var(--sp-border); background: var(--sp-subtle); color: var(--sp-ink-sec); font-size: 0.73rem; line-height: 1.45; }",
+      "#sensei-popup-modal .ws-status-note.is-warn { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.45); color: #D97706; }",
+      "[data-theme='dark'] #sensei-popup-modal .ws-status-note.is-warn { color: #FBBF24; }",
+      "#sensei-popup-modal .ws-status-icon { display: inline-flex; padding-top: 2px; flex-shrink: 0; }",
+      "#sensei-popup-modal .ws-status-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }",
+      "#sensei-popup-modal .ws-status-copy strong { font-size: 0.73rem; font-weight: 700; }",
+      "#sensei-popup-modal .ws-status-copy span { font-size: 0.69rem; opacity: 0.9; }",
       ".sp-actions { display: flex; align-items: center; gap: 6px; margin-top: 6px; }",
       ".sp-cursor { display: inline-block; width: 6px; height: 1em; background: var(--sp-mori); vertical-align: text-bottom; margin-left: 2px; opacity: 0.75; }",
       /* Composer inside popup */
@@ -283,6 +316,20 @@
       ".sp-mode-group { display: inline-flex; border: 1px solid var(--sp-border); background: var(--sp-surface); border-radius: 4px; padding: 2px; }",
       ".sp-mode-btn { border: none; background: transparent; color: var(--sp-ink-muted); font-size: 0.71rem; font-weight: 700; padding: 3px 7px; border-radius: 3px; cursor: pointer; }",
       ".sp-mode-btn.is-active { background: var(--sp-ink); color: var(--sp-bg); }",
+      ".sp-search-wrap { position: relative; display: inline-flex; align-items: center; }",
+      ".sp-search-btn { border: 1px solid var(--sp-border); background: var(--sp-surface); color: var(--sp-ink-muted); border-radius: 5px; padding: 3px 7px; font-size: 0.71rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }",
+      ".sp-search-btn.is-active { border-color: rgba(21,128,61,0.38); background: var(--sp-mori-soft); color: var(--sp-mori-soft-ink); box-shadow: var(--sp-glow); }",
+      ".sp-search-btn[data-sp-search='on'].is-active { border-color: var(--sp-mori); }",
+      ".sp-search-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.35; }",
+      ".sp-search-btn.is-active .sp-search-dot { background: var(--sp-mori); opacity: 1; }",
+      ".sp-search-menu { position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 95; width: min(264px, calc(100vw - 36px)); padding: 5px; border-radius: 8px; border: 1px solid var(--sp-border-strong); background: var(--sp-surface); box-shadow: var(--sp-shadow), var(--sp-glow); display: flex; flex-direction: column; gap: 3px; }",
+      ".sp-search-menu[hidden] { display: none !important; }",
+      ".sp-search-opt { width: 100%; text-align: left; border: 1px solid transparent; background: transparent; color: var(--sp-ink); border-radius: 5px; padding: 6px 8px; cursor: pointer; display: flex; flex-direction: column; gap: 1px; }",
+      ".sp-search-opt:hover { background: var(--sp-subtle); }",
+      ".sp-search-opt.is-selected { background: var(--sp-mori-soft); border-color: rgba(21,128,61,0.32); color: var(--sp-mori-soft-ink); }",
+      ".sp-search-opt strong { font-size: 0.74rem; }",
+      ".sp-search-opt span { font-size: 0.67rem; opacity: 0.85; line-height: 1.35; }",
+      ".sp-search-privacy { margin-top: 2px; padding: 6px 7px 2px; border-top: 1px solid var(--sp-border); font-size: 0.66rem; line-height: 1.4; color: var(--sp-ink-muted); }",
       ".sp-ts-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; color: var(--sp-ink-muted); display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border: 1px solid var(--sp-border); border-radius: 4px; background: var(--sp-surface); }",
       ".sp-ts-pill.is-ready { color: var(--sp-mori); border-color: rgba(21,128,61,0.3); }",
       ".sp-ts-pill.is-error { color: var(--sp-danger); border-color: var(--sp-danger-border); }",
@@ -384,7 +431,7 @@
           return;
         }
         var sc = document.createElement("script");
-        sc.src = SCRIPT_DIR + "ily-sensei-media.js?v=20261209d";
+        sc.src = SCRIPT_DIR + "ily-sensei-media.js?v=20261209f";
         sc.async = true;
         sc.onload = function () { resolve(window.IlySenseiMedia || null); };
         sc.onerror = function () { resolve(null); };
@@ -426,7 +473,7 @@
       "</div>" +
       '<div class="sp-box" id="sp-box">' +
       '<span class="sp-beam-layer" aria-hidden="true"></span>' +
-      '<textarea id="sp-input" class="sp-input" rows="2" placeholder="Tanya grammar N3, kanji, sakubun, atau unggah hingga 10 foto..."></textarea>' +
+      '<textarea id="sp-input" class="sp-input" rows="2" placeholder="Tanyakan apa saja..."></textarea>' +
       '<div class="sp-ts-wrap" id="sp-ts-wrap"><div id="sp-ts-widget"></div></div>' +
       '<div class="sp-toolbar">' +
       '<div class="sp-toolbar-l">' +
@@ -434,8 +481,18 @@
       '<button type="button" class="sp-mode-btn is-active" id="sp-mode-instant">Instant</button>' +
       '<button type="button" class="sp-mode-btn" id="sp-mode-thinking">Thinking</button>' +
       "</div>" +
+      '<div class="sp-search-wrap" id="sp-search-wrap">' +
+      '<button type="button" class="sp-search-btn is-active" id="sp-search-btn" data-sp-search="auto" aria-haspopup="menu" aria-expanded="false" title="Pencarian Web: Auto">' +
+      '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>' +
+      '<span id="sp-search-label">Auto</span><span class="sp-search-dot" aria-hidden="true"></span></button>' +
+      '<div class="sp-search-menu" id="sp-search-menu" hidden role="menu" aria-label="Mode Pencarian Web">' +
+      '<button type="button" class="sp-search-opt is-selected" data-sp-set-search="auto" role="menuitemradio" aria-checked="true"><strong>Auto Search (Default)</strong><span>Mencari otomatis di web saat info terkini diperlukan.</span></button>' +
+      '<button type="button" class="sp-search-opt" data-sp-set-search="on" role="menuitemradio" aria-checked="false"><strong>Search On</strong><span>Selalu mengaktifkan pencarian web untuk teks terbaru.</span></button>' +
+      '<button type="button" class="sp-search-opt" data-sp-set-search="off" role="menuitemradio" aria-checked="false"><strong>Search Off</strong><span>Menjawab langsung tanpa mengirim kueri web.</span></button>' +
+      '<div class="sp-search-privacy">Saat pencarian aktif, teks kueri terbaru Anda dapat dikirim ke layanan pencarian eksternal. Gambar &amp; riwayat penuh tidak dikirim.</div>' +
+      "</div></div>" +
       '<input type="file" id="sp-img-file" accept="image/*" multiple hidden>' +
-      '<button type="button" class="sp-btn-sm" id="sp-img-btn" title="Unggah hingga 10 foto soal">Foto</button>' +
+      '<button type="button" class="sp-btn-sm" id="sp-img-btn" title="Unggah hingga 10 gambar">Gambar</button>' +
       "</div>" +
       '<div class="sp-toolbar-r">' +
       '<button type="button" class="sp-btn-sm" id="sp-ts-reload" hidden>Muat Ulang Verifikasi</button>' +
@@ -475,6 +532,7 @@
       attachedImages: [],
       idbThumbCache: {},
       thinkingMode: false,
+      searchMode: Core.normalizeSearchMode((Core.safeParseJson(Core.safeGet(LS_UI_PREFS, ""), {}) || {}).searchMode),
       isSending: false,
       streamingMsgId: null,
       abortController: null,
@@ -490,6 +548,10 @@
     var btnStop = modal.querySelector("#sp-stop");
     var btnInstant = modal.querySelector("#sp-mode-instant");
     var btnThinking = modal.querySelector("#sp-mode-thinking");
+    var searchWrapEl = modal.querySelector("#sp-search-wrap");
+    var btnSearch = modal.querySelector("#sp-search-btn");
+    var searchLabelEl = modal.querySelector("#sp-search-label");
+    var searchMenuEl = modal.querySelector("#sp-search-menu");
     var alertEl = modal.querySelector("#sp-alert");
     var alertTxt = modal.querySelector("#sp-alert-text");
     var ctxBanner = modal.querySelector("#sp-ctx-banner");
@@ -516,7 +578,37 @@
 
     modal.querySelector("#sp-alert-close").addEventListener("click", function () { alertEl.hidden = true; });
 
+    function syncPopupSearchUI() {
+      state.searchMode = Core.normalizeSearchMode(state.searchMode);
+      var meta = (Core.SEARCH_MODE_META && Core.SEARCH_MODE_META[state.searchMode]) || { label: "Auto", shortTitle: "Pencarian Web: Auto" };
+      var active = state.searchMode !== "off";
+      if (btnSearch) {
+        btnSearch.classList.toggle("is-active", active);
+        btnSearch.setAttribute("data-sp-search", state.searchMode);
+        btnSearch.setAttribute("title", meta.shortTitle || meta.longLabel);
+      }
+      if (searchLabelEl) searchLabelEl.textContent = meta.label || "Auto";
+      if (searchMenuEl) {
+        searchMenuEl.querySelectorAll("[data-sp-set-search]").forEach(function (opt) {
+          var on = opt.getAttribute("data-sp-set-search") === state.searchMode;
+          opt.classList.toggle("is-selected", on);
+          opt.setAttribute("aria-checked", String(on));
+        });
+      }
+    }
+
+    function setPopupSearchMode(nextMode) {
+      state.searchMode = Core.normalizeSearchMode(nextMode);
+      var prefs = Core.safeParseJson(Core.safeGet(LS_UI_PREFS, ""), {}) || {};
+      prefs.searchMode = state.searchMode;
+      Core.safeSet(LS_UI_PREFS, JSON.stringify(prefs));
+      syncPopupSearchUI();
+    }
+
     function loadPopupChats() {
+      var prefs = Core.safeParseJson(Core.safeGet(LS_UI_PREFS, ""), {}) || {};
+      state.searchMode = Core.normalizeSearchMode(prefs.searchMode);
+      syncPopupSearchUI();
       var loaded = Core.safeParseJson(Core.safeGet(LS_CHATS, "[]"), []);
       state.chats = Array.isArray(loaded) ? loaded.filter(function (c) { return c && c.id && Array.isArray(c.messages); }) : [];
       if (!state.chats.length) {
@@ -686,11 +778,11 @@
       if (!state.attachedImages.length) {
         imgBar.hidden = true;
         imgScroll.innerHTML = "";
-        imgBtn.textContent = "Foto";
+        imgBtn.textContent = "Gambar";
         return;
       }
       imgMeta.textContent = state.attachedImages.length + " / " + maxImgs + " gambar";
-      imgBtn.textContent = "Foto (" + state.attachedImages.length + "/" + maxImgs + ")";
+      imgBtn.textContent = "Gambar (" + state.attachedImages.length + "/" + maxImgs + ")";
       imgScroll.innerHTML = "";
       state.attachedImages.forEach(function (item, idx) {
         var box = document.createElement("div");
@@ -787,11 +879,12 @@
         var empty = document.createElement("div");
         empty.className = "sp-empty";
         empty.innerHTML =
-          "<h4>Tutor Cepat Ily Sensei</h4>" +
-          "<p>Tanya grammar, bedah kanji, koreksi sakubun, atau klik tombol <strong>Tanya Sensei</strong> di materi buku.</p>" +
+          "<h4>Ily Sensei · Curiosity has no limits.</h4>" +
+          "<p>Tanyakan apa saja mulai dari pengetahuan umum, coding, menulis, analisis gambar, hingga belajar bahasa Jepang atau klik <strong>Tanya Sensei</strong> di materi buku.</p>" +
           '<div class="sp-starter-list">' +
-          '<button type="button" class="sp-starter-btn" data-sp-q="Jelaskan perbedaan ～せい dan ～おかげ secara singkat.">Jelaskan perbedaan ～せい dan ～おかげ</button>' +
-          '<button type="button" class="sp-starter-btn" data-sp-q="Tolong koreksi kalimat sakubun saya: 日本の料理はとてもおいしいと思います。">Koreksi sakubun bahasa Jepang</button>' +
+          '<button type="button" class="sp-starter-btn" data-sp-q="Jelaskan sesuatu yang sulit dengan sederhana.">Jelaskan sesuatu yang sulit dengan sederhana</button>' +
+          '<button type="button" class="sp-starter-btn" data-sp-q="Bantu aku menulis kode atau menemukan ide kreatif.">Bantu menulis kode atau mencari ide</button>' +
+          '<button type="button" class="sp-starter-btn" data-sp-q="Bantu aku belajar bahasa Jepang atau memahami materi JLPT.">Bantu belajar bahasa Jepang</button>' +
           "</div>";
         empty.querySelectorAll("[data-sp-q]").forEach(function (b) {
           b.addEventListener("click", function () {
@@ -865,12 +958,19 @@
 
           var md = document.createElement("div");
           md.className = "md-body";
+          var msgSources = (msg.webSearch && Array.isArray(msg.webSearch.sources)) ? msg.webSearch.sources : null;
           if (isStream && !msg.content) {
             md.innerHTML = '<p><em>Menyusun jawaban…</em><span class="sp-cursor"></span></p>';
           } else {
-            md.innerHTML = Core.renderMarkdownSafe(msg.content || "", isStream) + (isStream ? '<span class="sp-cursor"></span>' : "");
+            md.innerHTML = Core.renderMarkdownSafe(msg.content || "", isStream, { sources: msgSources }) + (isStream ? '<span class="sp-cursor"></span>' : "");
           }
           bodyWrap.appendChild(md);
+
+          var wsWrap = document.createElement("div");
+          wsWrap.className = "ws-container";
+          var wsHtml = Core.buildWebSearchHtml(msg.webSearch);
+          if (wsHtml) wsWrap.innerHTML = wsHtml;
+          bodyWrap.appendChild(wsWrap);
 
           var act = document.createElement("div");
           act.className = "sp-actions";
@@ -934,13 +1034,34 @@
         det.querySelector("summary").innerHTML = "<span>Penalaran</span><span>" + assistantMsg.reasoning.length + " kar</span>";
         det.querySelector(".reasoning-body").textContent = assistantMsg.reasoning;
       }
+      var msgSources = (assistantMsg.webSearch && Array.isArray(assistantMsg.webSearch.sources)) ? assistantMsg.webSearch.sources : null;
       if (md) {
         md.innerHTML = assistantMsg.content
-          ? Core.renderMarkdownSafe(assistantMsg.content, true) + '<span class="sp-cursor"></span>'
+          ? Core.renderMarkdownSafe(assistantMsg.content, true, { sources: msgSources }) + '<span class="sp-cursor"></span>'
           : '<p><em>Menyusun jawaban…</em><span class="sp-cursor"></span></p>';
+      }
+      if (bodyWrap) {
+        var wsWrap = bodyWrap.querySelector(".ws-container");
+        if (wsWrap) {
+          var sig = assistantMsg.webSearch
+            ? String(assistantMsg.webSearch.status || "") + ":" + (msgSources ? msgSources.length : 0)
+            : "";
+          if (wsWrap.dataset.wsSig !== sig) {
+            wsWrap.dataset.wsSig = sig;
+            wsWrap.innerHTML = Core.buildWebSearchHtml(assistantMsg.webSearch);
+          }
+        }
       }
       if (stick) msgsEl.scrollTop = msgsEl.scrollHeight;
     }
+
+    msgsEl.addEventListener("error", function (ev) {
+      var img = ev.target;
+      if (img && img.classList && img.classList.contains("ws-source-favicon")) {
+        img.hidden = true;
+        if (img.nextElementSibling) img.nextElementSibling.hidden = false;
+      }
+    }, true);
 
     msgsEl.addEventListener("click", function (ev) {
       var btn = ev.target.closest("[data-copy-code]");
@@ -1019,7 +1140,7 @@
       updateSendBtn();
 
       var chat = activeChat();
-      var effQ = q || "Tolong baca dan jelaskan soal bahasa Jepang pada gambar ini.";
+      var effQ = q || "Tolong analisis dan jelaskan isi lampiran gambar ini.";
       var modeCfg = Core.MODE_CONFIG[chat.mode || "umum"];
       var ctxParts = [];
       if (modeCfg && modeCfg.ctx) ctxParts.push(modeCfg.ctx);
@@ -1066,6 +1187,7 @@
         context: Core.clampText(ctxParts.join("\n\n"), Core.MAX_CONTEXT_CHARS),
         history: hist,
         thinking: state.thinkingMode,
+        search: state.searchMode,
         stream: true,
         token: tok
       };
@@ -1102,6 +1224,7 @@
         context: Core.clampText(uMsg.rawContext || "", Core.MAX_CONTEXT_CHARS),
         history: hist,
         thinking: state.thinkingMode,
+        search: state.searchMode,
         stream: true,
         token: tok
       };
@@ -1163,6 +1286,28 @@
       btnThinking.classList.add("is-active");
       btnInstant.classList.remove("is-active");
     });
+
+    if (btnSearch && searchMenuEl) {
+      btnSearch.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var nextOpen = searchMenuEl.hidden;
+        searchMenuEl.hidden = !nextOpen;
+        btnSearch.setAttribute("aria-expanded", String(nextOpen));
+      });
+      searchMenuEl.querySelectorAll("[data-sp-set-search]").forEach(function (opt) {
+        opt.addEventListener("click", function () {
+          setPopupSearchMode(opt.getAttribute("data-sp-set-search"));
+          searchMenuEl.hidden = true;
+          btnSearch.setAttribute("aria-expanded", "false");
+        });
+      });
+      modal.addEventListener("click", function (ev) {
+        if (!searchMenuEl.hidden && searchWrapEl && !searchWrapEl.contains(ev.target)) {
+          searchMenuEl.hidden = true;
+          btnSearch.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
 
     modal.querySelector("#sp-new-chat").addEventListener("click", function () {
       if (state.isSending) return;

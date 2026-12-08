@@ -4,9 +4,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Ily Sensei · Tutor AI Bahasa Jepang N3 | ilyxx.dev</title>
+  <title>Ily Sensei | Curiosity has no limits.</title>
   <meta name="description"
-    content="Tutor AI bahasa Jepang Ily Sensei untuk tata bahasa JLPT N3, bedah kanji, kosakata, koreksi sakubun, latihan kaiwa, dan analisis multi foto soal.">
+    content="Ily Sensei adalah asisten AI serbaguna untuk belajar, menulis, coding, analisis gambar, mencari ide, dan menjawab berbagai pertanyaan.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ilyxx.dev">
+  <meta property="og:url" content="https://ilyxx.dev/ily-sensei/">
+  <meta property="og:title" content="Ily Sensei">
+  <meta property="og:description" content="Curiosity has no limits. Belajar, bertanya, berkarya, dan menemukan hal baru.">
+  <meta property="og:image" content="https://ilyxx.dev/assets/images/ily-sensei-og.png?v=20261209e">
+  <meta property="og:image:secure_url" content="https://ilyxx.dev/assets/images/ily-sensei-og.png?v=20261209e">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ily Sensei, Curiosity has no limits.">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ily Sensei">
+  <meta name="twitter:description" content="Curiosity has no limits. Belajar, bertanya, berkarya, dan menemukan hal baru.">
+  <meta name="twitter:image" content="https://ilyxx.dev/assets/images/ily-sensei-og.png?v=20261209e">
   <meta name="theme-color" content="#FAF8F5">
   <script>
     (function () {
@@ -1509,6 +1525,257 @@
       animation: turnEnterUp 0.22s ease both;
     }
 
+    /* Inline Web Search Citations & Sources Section */
+    .ws-cite-group {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
+      margin: 0 2px;
+    }
+
+    .md-body a.ws-cite {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.69em;
+      font-weight: 700;
+      line-height: 1.1;
+      padding: 2px 5px;
+      margin: 0 2px;
+      border-radius: 4px;
+      vertical-align: 0.14em;
+      text-decoration: none;
+      background: var(--mori-soft);
+      color: var(--mori-soft-ink);
+      border: 1px solid rgba(21, 128, 61, 0.28);
+      letter-spacing: 0;
+      word-spacing: normal;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.16s ease, transform 0.14s ease;
+    }
+
+    .ws-cite-group a.ws-cite {
+      margin: 0;
+    }
+
+    .md-body a.ws-cite:hover {
+      background: var(--mori);
+      color: #FFFFFF;
+      border-color: var(--mori);
+      box-shadow: var(--glow-soft);
+      transform: translateY(-1px);
+    }
+
+    .ws-container {
+      margin-top: 12px;
+    }
+
+    .ws-container:empty {
+      display: none;
+    }
+
+    .ws-sources-panel {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ws-sources-head {
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      list-style: none;
+      background: var(--surface-subtle);
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      user-select: none;
+    }
+
+    .ws-sources-head::-webkit-details-marker {
+      display: none;
+    }
+
+    .ws-sources-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink);
+    }
+
+    .ws-sources-head-left svg {
+      color: var(--mori);
+      flex-shrink: 0;
+    }
+
+    .ws-sources-count {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--mori-soft);
+      color: var(--mori-soft-ink);
+    }
+
+    .ws-sources-chevron::before {
+      content: "▾";
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      transition: transform 0.16s ease;
+    }
+
+    .ws-sources-panel:not([open]) .ws-sources-chevron::before {
+      transform: rotate(-90deg);
+    }
+
+    .ws-sources-grid {
+      padding: 9px 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .ws-source-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      text-decoration: none;
+      color: var(--ink);
+      min-width: 0;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.16s ease, transform 0.14s ease;
+    }
+
+    .ws-source-card:hover {
+      border-color: var(--mori);
+      background: var(--surface);
+      box-shadow: var(--glow-soft);
+      transform: translateY(-1px);
+    }
+
+    .ws-source-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+
+    .ws-source-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--mori-soft);
+      color: var(--mori-soft-ink);
+      flex-shrink: 0;
+    }
+
+    .ws-source-favicon {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .ws-source-favicon-fallback {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .ws-source-favicon-fallback[hidden] {
+      display: none !important;
+    }
+
+    .ws-source-domain {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      flex: 1 1 auto;
+    }
+
+    .ws-source-date {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ws-source-title {
+      font-size: 0.79rem;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .ws-status-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 0.76rem;
+      line-height: 1.48;
+    }
+
+    .ws-status-note.is-warn {
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+      color: var(--warn);
+    }
+
+    .ws-status-icon {
+      display: inline-flex;
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .ws-status-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .ws-status-copy strong {
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .ws-status-copy span {
+      font-size: 0.72rem;
+      opacity: 0.9;
+    }
+
     /* Markdown & Open Japanese/Latin Readability Typography */
     .md-body {
       font-family: var(--font-sans), var(--font-jp);
@@ -2213,6 +2480,7 @@
     .toolbar-right {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
@@ -2267,6 +2535,139 @@
       border-color: var(--mori);
       color: var(--ink);
       box-shadow: var(--glow-soft);
+    }
+
+    /* Composer Smart Web Search Control */
+    .search-control-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .search-chip.is-search-active {
+      border-color: rgba(21, 128, 61, 0.36);
+      background: var(--mori-soft);
+      color: var(--mori-soft-ink);
+      box-shadow: var(--glow-soft);
+    }
+
+    .search-chip[data-search-mode="on"].is-search-active {
+      border-color: var(--mori);
+      box-shadow: var(--glow-ring);
+    }
+
+    .search-chip[data-search-mode="off"] {
+      color: var(--ink-muted);
+      box-shadow: none;
+    }
+
+    .search-state-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.35;
+      flex-shrink: 0;
+    }
+
+    .search-chip.is-search-active .search-state-dot {
+      background: var(--mori);
+      opacity: 1;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.55);
+    }
+
+    .search-menu {
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 10px);
+      z-index: 65;
+      width: min(312px, calc(100vw - 26px));
+      padding: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      box-shadow: var(--shadow-md), var(--glow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      animation: popIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .search-menu[hidden] {
+      display: none !important;
+    }
+
+    .search-opt {
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 7px 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .search-opt:hover {
+      background: var(--surface-subtle);
+    }
+
+    .search-opt.is-selected {
+      background: var(--mori-soft);
+      border-color: rgba(21, 128, 61, 0.3);
+      color: var(--mori-soft-ink);
+    }
+
+    .search-opt-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .search-opt-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .search-opt-desc {
+      font-size: 0.7rem;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    .search-opt.is-selected .search-opt-desc {
+      color: var(--mori-soft-ink);
+      opacity: 0.88;
+    }
+
+    .search-opt-check {
+      font-size: 0.76rem;
+      font-weight: 800;
+      opacity: 0;
+      color: var(--mori);
+      flex-shrink: 0;
+      padding-top: 1px;
+    }
+
+    .search-opt.is-selected .search-opt-check {
+      opacity: 1;
+    }
+
+    .search-privacy-foot {
+      margin-top: 3px;
+      padding: 7px 8px 3px;
+      border-top: 1px solid var(--border);
+      font-size: 0.69rem;
+      line-height: 1.48;
+      color: var(--ink-muted);
+      letter-spacing: 0;
     }
 
     .turnstile-retry-chip {
@@ -2708,10 +3109,22 @@
         padding: 6px 10px max(10px, env(safe-area-inset-bottom));
       }
 
-      .toolbar-left,
+      .composer-toolbar {
+        align-items: center;
+        gap: 6px;
+      }
+
+      .toolbar-left {
+        width: auto;
+        flex: 1 1 auto;
+        justify-content: flex-start;
+        gap: 6px;
+      }
+
       .toolbar-right {
-        width: 100%;
-        justify-content: space-between;
+        width: auto;
+        margin-left: auto;
+        justify-content: flex-end;
       }
     }
 
@@ -2763,7 +3176,7 @@
       <a href="../" class="brand" data-site-link="../">
         <span class="brand-enso" aria-hidden="true">
           <span class="enso-aura"></span>
-          <img class="sensei-avatar-sm" src="../assets/images/creator.webp?v=20261209d" alt="">
+          <img class="sensei-avatar-sm" src="../assets/images/creator.webp?v=20261209e" alt="">
           <svg class="enso-svg" width="30" height="30" viewBox="0 0 48 48">
             <g class="enso-ring-anim">
               <path class="enso-stroke-main" stroke-width="3.4" d="M 35 12 A 15 15 0 1 0 38 28" />
@@ -2774,7 +3187,7 @@
           </svg>
         </span>
         <span>Ily Sensei</span>
-        <span class="brand-tag">AI N3</span>
+        <span class="brand-tag">AI</span>
       </a>
 
       <nav class="nav-links" aria-label="Navigasi situs">
@@ -2901,11 +3314,12 @@
           <span class="subbar-state-pill" id="enso-state-label">Siap</span>
         </div>
 
-        <div class="preset-pills" role="group" aria-label="Mode Tutor">
-          <button type="button" class="preset-btn is-active" data-mode="umum">Umum &amp; JLPT</button>
-          <button type="button" class="preset-btn" data-mode="sakubun">Koreksi Sakubun</button>
-          <button type="button" class="preset-btn" data-mode="kaiwa">Latihan Kaiwa</button>
-          <button type="button" class="preset-btn" data-mode="kanji">Kanji &amp; Nuansa</button>
+        <div class="preset-pills" role="group" aria-label="Mode Percakapan">
+          <button type="button" class="preset-btn is-active" data-mode="umum">Umum</button>
+          <button type="button" class="preset-btn" data-mode="coding">Coding &amp; Teknis</button>
+          <button type="button" class="preset-btn" data-mode="sakubun">Sakubun</button>
+          <button type="button" class="preset-btn" data-mode="kaiwa">Kaiwa</button>
+          <button type="button" class="preset-btn" data-mode="kanji">Bahasa Jepang</button>
         </div>
       </div>
 
@@ -2946,8 +3360,8 @@
           <div class="composer-box" id="composer-box">
             <span class="composer-beam-layer" aria-hidden="true"></span>
             <textarea id="prompt-input" rows="2"
-              placeholder="Tanya grammar N3, kirim teks sakubun, atau unggah hingga 10 foto soal..."
-              aria-label="Pertanyaan untuk Ily Sensei"></textarea>
+              placeholder="Tanyakan apa saja..."
+              aria-label="Tanyakan apa saja kepada Ily Sensei"></textarea>
 
             <div class="turnstile-interactive-wrap" id="turnstile-interactive-wrap">
               <span class="turnstile-help-msg" id="turnstile-help-msg">Selesaikan pemeriksaan keamanan untuk
@@ -2964,16 +3378,60 @@
                     title="Mode penalaran bertahap">Thinking</button>
                 </div>
 
+                <div class="search-control-wrap" id="search-control-wrap">
+                  <button type="button" class="tool-chip search-chip is-search-active" id="btn-search-toggle"
+                    data-search-mode="auto" aria-haspopup="menu" aria-expanded="false"
+                    title="Pencarian Web: Auto (mencari di internet otomatis bila diperlukan)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                      <path d="M2 12h20" />
+                    </svg>
+                    <span id="search-mode-label">Auto Search</span>
+                    <span class="search-state-dot" aria-hidden="true"></span>
+                  </button>
+                  <div class="search-menu" id="search-menu" hidden role="menu" aria-label="Mode Pencarian Web">
+                    <button type="button" class="search-opt is-selected" data-set-search="auto" role="menuitemradio"
+                      aria-checked="true">
+                      <span class="search-opt-main">
+                        <span class="search-opt-title">Auto Search (Default)</span>
+                        <span class="search-opt-desc">Mencari di web otomatis saat pertanyaan membutuhkan info terkini.</span>
+                      </span>
+                      <span class="search-opt-check" aria-hidden="true">&#10003;</span>
+                    </button>
+                    <button type="button" class="search-opt" data-set-search="on" role="menuitemradio"
+                      aria-checked="false">
+                      <span class="search-opt-main">
+                        <span class="search-opt-title">Search On</span>
+                        <span class="search-opt-desc">Selalu mengaktifkan pencarian web untuk pertanyaan teks terbaru.</span>
+                      </span>
+                      <span class="search-opt-check" aria-hidden="true">&#10003;</span>
+                    </button>
+                    <button type="button" class="search-opt" data-set-search="off" role="menuitemradio"
+                      aria-checked="false">
+                      <span class="search-opt-main">
+                        <span class="search-opt-title">Search Off</span>
+                        <span class="search-opt-desc">Menjawab langsung dari model tanpa mengirim kueri web.</span>
+                      </span>
+                      <span class="search-opt-check" aria-hidden="true">&#10003;</span>
+                    </button>
+                    <div class="search-privacy-foot">
+                      Saat pencarian web aktif, kueri teks terakhir Anda dapat dikirim ke layanan pencarian eksternal. Gambar lampiran dan riwayat penuh tidak dikirim.
+                    </div>
+                  </div>
+                </div>
+
                 <input type="file" id="image-file-input" accept="image/*" multiple hidden>
                 <button type="button" class="tool-chip" id="btn-upload-image"
-                  title="Unggah hingga 10 foto soal (atau tempel Ctrl+V / tarik ke kotak ketik)">
+                  title="Unggah hingga 10 gambar (atau tempel Ctrl+V / tarik ke kotak ketik)">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
                     <circle cx="9" cy="9" r="2" />
                     <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
                   </svg>
-                  <span id="upload-label">Foto Soal</span>
+                  <span id="upload-label">Gambar</span>
                 </button>
               </div>
 
@@ -3049,9 +3507,19 @@
 
       <div class="settings-body" id="settings-tab-prefs">
         <div class="setting-block">
+          <div class="setting-label">Pencarian Web Otomatis &amp; Privasi</div>
+          <p class="setting-desc">Dalam mode <strong>Auto Search</strong>, Ily Sensei otomatis mencari informasi terkini saat pertanyaan membutuhkannya dan hanya mengirim teks kueri terbaru ke layanan pencarian eksternal. Gambar lampiran, riwayat penuh, dan kredensial Anda tidak pernah dikirim ke mesin pencari.</p>
+          <div class="seg-group" role="group" aria-label="Preferensi Pencarian Web">
+            <button type="button" class="seg-btn is-active" data-pref-search="auto" aria-pressed="true">Auto Search</button>
+            <button type="button" class="seg-btn" data-pref-search="on" aria-pressed="false">Search On</button>
+            <button type="button" class="seg-btn" data-pref-search="off" aria-pressed="false">Search Off</button>
+          </div>
+        </div>
+
+        <div class="setting-block">
           <div class="setting-label">Penyimpanan Lokal Browser</div>
-          <p class="setting-desc">Riwayat percakapan disimpan di localStorage, sedangkan foto soal beresolusi penuh
-            disimpan terpisah di IndexedDB per percakapan.</p>
+          <p class="setting-desc">Riwayat percakapan disimpan di localStorage, sedangkan lampiran gambar beresolusi
+            penuh disimpan terpisah di IndexedDB per percakapan.</p>
           <div class="seg-group">
             <button type="button" class="seg-btn" id="btn-clear-media-only">Bersihkan Cache Foto Lokal</button>
             <button type="button" class="seg-btn" id="btn-clear-all-chats"
@@ -3066,8 +3534,8 @@
     </div>
   </div>
 
-  <script src="../assets/ily-sensei-core.js?v=20261209d"></script>
-  <script src="../assets/ily-sensei-media.js?v=20261209d"></script>
+  <script src="../assets/ily-sensei-core.js?v=20261209f"></script>
+  <script src="../assets/ily-sensei-media.js?v=20261209f"></script>
   <script>
     (function () {
       "use strict";
@@ -3090,6 +3558,8 @@
       var LS_SAVED_VOCAB = Core.LS_KEYS.SAVED_VOCAB;
 
       var MODE_CONFIG = Core.MODE_CONFIG;
+      var SEARCH_MODE_META = Core.SEARCH_MODE_META;
+      var normalizeSearchMode = Core.normalizeSearchMode;
       var safeGet = Core.safeGet;
       var safeSet = Core.safeSet;
       var safeParseJson = Core.safeParseJson;
@@ -3106,23 +3576,33 @@
       var STARTER_PROMPTS = [
         {
           mode: "umum",
-          label: "Grammar JLPT N3",
-          text: "Jelaskan perbedaan pola ~わけだ, ~わけではない, dan ~わけにはいかない beserta contoh kalimat N3 yang jelas."
+          label: "Konsep & Sains",
+          text: "Jelaskan sesuatu yang sulit dengan sederhana."
         },
         {
-          mode: "sakubun",
-          label: "Koreksi Sakubun",
-          text: "Tolong koreksi sakubun saya ini agar lebih natural:\n昨日、友達と一緒に渋谷へ映画を見に行ったのに、とても楽しかったです。"
+          mode: "umum",
+          label: "Ide & Karya",
+          text: "Bantu aku menemukan ide kreatif."
         },
         {
-          mode: "kaiwa",
-          label: "Latihan Kaiwa",
-          text: "Ayo mulai latihan kaiwa bahasa Jepang level N3 dengan tema memesan meja dan makanan di restoran."
+          mode: "coding",
+          label: "Coding & Debugging",
+          text: "Bantu aku menulis kode."
+        },
+        {
+          mode: "umum",
+          label: "Matematika & Logika",
+          text: "Bantu aku memahami soal matematika."
+        },
+        {
+          mode: "umum",
+          label: "Analisis Gambar",
+          text: "Analisis gambar ini."
         },
         {
           mode: "kanji",
-          label: "Kanji & Nuansa",
-          text: "Bandingkan nuansa penggunaan 決める (kimeru) dan 決まる (kimaru), serta 続ける dan 続く."
+          label: "Bahasa Jepang",
+          text: "Bantu aku belajar bahasa Jepang."
         }
       ];
 
@@ -3132,6 +3612,7 @@
       var editingChatId = null;
       var currentMode = "umum";
       var thinkingMode = false;
+      var searchMode = "auto";
       var isSending = false;
       var streamingMessageId = null;
       var activeAbortController = null;
@@ -3170,6 +3651,10 @@
       var btnNewChatEl = document.getElementById("btn-new-chat");
       var btnModeInstantEl = document.getElementById("btn-mode-instant");
       var btnModeThinkingEl = document.getElementById("btn-mode-thinking");
+      var searchControlWrapEl = document.getElementById("search-control-wrap");
+      var btnSearchToggleEl = document.getElementById("btn-search-toggle");
+      var searchModeLabelEl = document.getElementById("search-mode-label");
+      var searchMenuEl = document.getElementById("search-menu");
       var btnUploadImageEl = document.getElementById("btn-upload-image");
       var uploadLabelEl = document.getElementById("upload-label");
       var imageFileInputEl = document.getElementById("image-file-input");
@@ -3260,6 +3745,7 @@
       function savePrefs() {
         var prefs = safeParseJson(safeGet(LS_UI_PREFS, ""), {});
         prefs.thinkingMode = thinkingMode;
+        prefs.searchMode = searchMode;
         if ("motionPref" in prefs) delete prefs.motionPref;
         prefs.furiganaHidden = furiganaHidden;
         prefs.sidebarCollapsed = workspaceEl.classList.contains("is-sidebar-collapsed");
@@ -3395,6 +3881,7 @@
       function loadState() {
         var prefs = safeParseJson(safeGet(LS_UI_PREFS, ""), {});
         thinkingMode = !!prefs.thinkingMode;
+        searchMode = normalizeSearchMode(prefs.searchMode);
         furiganaHidden = !!prefs.furiganaHidden;
         if ("motionPref" in prefs) {
           delete prefs.motionPref;
@@ -3715,6 +4202,44 @@
         btnModeThinkingEl.setAttribute("aria-pressed", String(thinkingMode));
       }
 
+      function setSearchMenuOpen(open) {
+        if (!searchMenuEl || !btnSearchToggleEl) return;
+        searchMenuEl.hidden = !open;
+        btnSearchToggleEl.setAttribute("aria-expanded", String(!!open));
+      }
+
+      function syncSearchUI() {
+        searchMode = normalizeSearchMode(searchMode);
+        var meta = (SEARCH_MODE_META && SEARCH_MODE_META[searchMode]) || { longLabel: "Auto Search", shortTitle: "Pencarian Web: Auto" };
+        var isActive = searchMode !== "off";
+        if (btnSearchToggleEl) {
+          btnSearchToggleEl.classList.toggle("is-search-active", isActive);
+          btnSearchToggleEl.setAttribute("data-search-mode", searchMode);
+          btnSearchToggleEl.setAttribute("title", meta.shortTitle || meta.longLabel);
+        }
+        if (searchModeLabelEl) {
+          searchModeLabelEl.textContent = meta.longLabel || "Auto Search";
+        }
+        if (searchMenuEl) {
+          searchMenuEl.querySelectorAll("[data-set-search]").forEach(function (opt) {
+            var on = opt.getAttribute("data-set-search") === searchMode;
+            opt.classList.toggle("is-selected", on);
+            opt.setAttribute("aria-checked", String(on));
+          });
+        }
+        document.querySelectorAll("[data-pref-search]").forEach(function (btn) {
+          var on = btn.getAttribute("data-pref-search") === searchMode;
+          btn.classList.toggle("is-active", on);
+          btn.setAttribute("aria-pressed", String(on));
+        });
+      }
+
+      function setSearchModeValue(nextMode) {
+        searchMode = normalizeSearchMode(nextMode);
+        savePrefs();
+        syncSearchUI();
+      }
+
       // Open Lightbox for message images or composer images
       async function openMessageImagesLightbox(imagesMetaList, startIndex, triggerEl) {
         if (!Media || !imagesMetaList || !imagesMetaList.length) return;
@@ -3750,7 +4275,7 @@
           empty.innerHTML =
             '<div class="hero-enso-wrap hero-anim-item hero-anim-1" aria-hidden="true">' +
             '<span class="enso-aura"></span>' +
-            '<img class="hero-avatar-center" src="../assets/images/creator.webp?v=20261209d" alt="">' +
+            '<img class="hero-avatar-center" src="../assets/images/creator.webp?v=20261209e" alt="">' +
             '<svg class="enso-svg" width="76" height="76" viewBox="0 0 64 64">' +
             '<g class="enso-ring-anim">' +
             '<path class="enso-stroke-main" stroke-width="3.2" d="M 48 16 A 21 21 0 1 0 51 39" />' +
@@ -3760,9 +4285,9 @@
             '</g>' +
             '</svg>' +
             '</div>' +
-            '<div class="empty-kicker hero-anim-item hero-anim-2">Tutor Bahasa Jepang · JLPT N3</div>' +
-            '<h2 class="empty-title hero-anim-item hero-anim-3">Belajar bareng <span class="jp">イリー先生</span> (Ily Sensei)</h2>' +
-            '<p class="empty-desc hero-anim-item hero-anim-4">Tanya pola tata bahasa, bedah kanji dan kosakata, koreksi karangan (<em>sakubun</em>), latihan percakapan (<em>kaiwa</em>), atau lampirkan hingga 10 foto soal.</p>' +
+            '<div class="empty-kicker hero-anim-item hero-anim-2">Curiosity has no limits.</div>' +
+            '<h2 class="empty-title hero-anim-item hero-anim-3">Apa yang sedang kamu pikirkan?</h2>' +
+            '<p class="empty-desc hero-anim-item hero-anim-4">Belajar, bertanya, berkarya, dan menemukan hal baru bersama Ily Sensei.</p>' +
             '<div class="starter-grid hero-anim-item hero-anim-5" id="starter-grid"></div>';
 
           var grid = empty.querySelector("#starter-grid");
@@ -3855,7 +4380,7 @@
                   btn.className = "msg-img-btn";
                   btn.setAttribute("aria-label", "Lihat gambar " + (imgIdx + 1) + " dari " + msg.images.length);
                   var imgEl = document.createElement("img");
-                  imgEl.alt = imgMeta.name || ("Foto soal " + (imgIdx + 1));
+                  imgEl.alt = imgMeta.name || ("Gambar lampiran " + (imgIdx + 1));
                   imgEl.loading = "lazy";
                   imgEl.dataset.mediaId = imgMeta.id;
                   if (idbThumbCache[imgMeta.id]) {
@@ -3893,7 +4418,7 @@
               roleBarA.innerHTML =
                 '<span class="brand-enso" style="width:26px;height:26px;" aria-hidden="true">' +
                 '<span class="enso-aura"></span>' +
-                '<img class="sensei-avatar-sm" style="width:19px;height:19px;" src="../assets/images/creator.webp?v=20261209d" alt="">' +
+                '<img class="sensei-avatar-sm" style="width:19px;height:19px;" src="../assets/images/creator.webp?v=20261209e" alt="">' +
                 (isStreamingThis
                   ? '<svg class="enso-svg" width="26" height="26" viewBox="0 0 48 48"><g class="enso-ring-anim"><path class="enso-stroke-main" stroke-width="3.8" d="M 35 12 A 15 15 0 1 0 38 28" /></g><g class="enso-ring-inner"><path class="enso-stroke-accent" stroke-width="2.2" d="M 24 7 A 17 17 0 0 1 40 21" /></g></svg>'
                   : '<svg class="enso-svg" width="26" height="26" viewBox="0 0 48 48"><path class="enso-stroke-main" stroke-width="2.5" style="opacity:0.45;" d="M 35 12 A 15 15 0 1 0 38 28" /></svg>') +
@@ -3920,14 +4445,21 @@
 
               var mdDiv = document.createElement("div");
               mdDiv.className = "md-body";
+              var msgSources = (msg.webSearch && Array.isArray(msg.webSearch.sources)) ? msg.webSearch.sources : null;
               if (isStreamingThis && !msg.content) {
                 mdDiv.innerHTML = "<p><em>Sedang menyusun jawaban" +
                   (msg.thinkingUsed ? " dan penalaran" : "") + '...</em><span class="stream-cursor" aria-hidden="true"></span></p>';
               } else {
-                mdDiv.innerHTML = renderMarkdownSafe(msg.content || "", isStreamingThis) +
+                mdDiv.innerHTML = renderMarkdownSafe(msg.content || "", isStreamingThis, { sources: msgSources }) +
                   (isStreamingThis ? '<span class="stream-cursor" aria-hidden="true"></span>' : "");
               }
               card.appendChild(mdDiv);
+
+              var wsWrap = document.createElement("div");
+              wsWrap.className = "ws-container";
+              var wsHtml = Core.buildWebSearchHtml(msg.webSearch);
+              if (wsHtml) wsWrap.innerHTML = wsHtml;
+              card.appendChild(wsWrap);
 
               if (msg.aborted) {
                 var abortNote = document.createElement("p");
@@ -3985,6 +4517,14 @@
           });
         }
       }
+
+      messagesContainerEl.addEventListener("error", function (ev) {
+        var img = ev.target;
+        if (img && img.classList && img.classList.contains("ws-source-favicon")) {
+          img.hidden = true;
+          if (img.nextElementSibling) img.nextElementSibling.hidden = false;
+        }
+      }, true);
 
       messagesContainerEl.addEventListener("click", function (ev) {
         var btn = ev.target.closest("[data-copy-code]");
@@ -4066,12 +4606,12 @@
           showAlert('Tersimpan ke Kosakata: "' + clampText(picked, 48) + '"');
           setTimeout(hideAlert, 2000);
         } else if (act === "translate") {
-          promptInputEl.value = 'Terjemahkan dan berikan cara baca (hiragana) singkat untuk: "' + picked + '"';
+          promptInputEl.value = 'Terjemahkan bagian ini dengan jelas dan alami: "' + picked + '"';
           autoResizeComposer();
           updateSendButtonState();
           promptInputEl.focus();
         } else if (act === "explain") {
-          promptInputEl.value = 'Jelaskan makna, fungsi partikel, atau nuansa tata bahasa dari: "' + picked + '"';
+          promptInputEl.value = 'Jelaskan maksud atau detail dari bagian ini: "' + picked + '"';
           autoResizeComposer();
           updateSendButtonState();
           promptInputEl.focus();
@@ -4089,6 +4629,7 @@
         renderAttachedContext();
         renderImageStrip();
         syncThinkingUI();
+        syncSearchUI();
         updateSendButtonState();
         scrollMessagesToBottom();
       }
@@ -4176,11 +4717,11 @@
         if (!attachedImages.length) {
           imageStripCardEl.hidden = true;
           imageThumbScrollEl.innerHTML = "";
-          uploadLabelEl.textContent = "Foto Soal";
+          uploadLabelEl.textContent = "Gambar";
           return;
         }
         imageStripCountEl.textContent = attachedImages.length + " / " + MAX_IMAGES;
-        uploadLabelEl.textContent = "Foto (" + attachedImages.length + "/" + MAX_IMAGES + ")";
+        uploadLabelEl.textContent = "Gambar (" + attachedImages.length + "/" + MAX_IMAGES + ")";
         imageThumbScrollEl.innerHTML = "";
 
         attachedImages.forEach(function (item, idx) {
@@ -4477,6 +5018,7 @@
         }
 
         var mdDiv = card.querySelector(".md-body");
+        var msgSources = (assistantMsg.webSearch && Array.isArray(assistantMsg.webSearch.sources)) ? assistantMsg.webSearch.sources : null;
         if (mdDiv) {
           if (!assistantMsg.content) {
             mdDiv.innerHTML = "<p><em>Sedang menyusun jawaban" +
@@ -4484,7 +5026,17 @@
           } else {
             setEnsoState("responding");
             tickEnsoPulse();
-            mdDiv.innerHTML = renderMarkdownSafe(assistantMsg.content, true) + '<span class="stream-cursor" aria-hidden="true"></span>';
+            mdDiv.innerHTML = renderMarkdownSafe(assistantMsg.content, true, { sources: msgSources }) + '<span class="stream-cursor" aria-hidden="true"></span>';
+          }
+        }
+        var wsWrap = card.querySelector(".ws-container");
+        if (wsWrap) {
+          var wsSig = assistantMsg.webSearch
+            ? String(assistantMsg.webSearch.status || "") + ":" + (msgSources ? msgSources.length : 0)
+            : "";
+          if (wsWrap.dataset.wsSig !== wsSig) {
+            wsWrap.dataset.wsSig = wsSig;
+            wsWrap.innerHTML = Core.buildWebSearchHtml(assistantMsg.webSearch);
           }
         }
         if (nearBottom) scrollMessagesToBottom();
@@ -4569,7 +5121,7 @@
         var pendingImages = attachedImages.slice();
         if (!text && !pendingImages.length) return;
 
-        var effectiveQuestion = text || ("Tolong jelaskan isi " + (pendingImages.length > 1 ? pendingImages.length + " gambar " : "") + "soal bahasa Jepang pada lampiran.");
+        var effectiveQuestion = text || ("Tolong analisis dan jelaskan isi " + (pendingImages.length > 1 ? pendingImages.length + " gambar " : "") + "pada lampiran ini.");
         var chat = getActiveChat();
         var tokenToUse = turnstileToken;
         turnstileToken = "";
@@ -4619,7 +5171,7 @@
         };
 
         if (!chat.customTitle && chat.messages.length === 0) {
-          chat.title = deriveDeterministicTitle(text || (pendingImages.length ? "Analisis " + pendingImages.length + " Foto Soal" : ""), ctxTitle);
+          chat.title = deriveDeterministicTitle(text || (pendingImages.length ? "Analisis " + pendingImages.length + " Gambar" : ""), ctxTitle);
         }
 
         var userIndex = chat.messages.length;
@@ -4635,6 +5187,7 @@
           context: buildCombinedContext(ctxBody),
           history: historyPayload,
           thinking: thinkingMode,
+          search: searchMode,
           stream: true,
           token: tokenToUse
         };
@@ -4687,6 +5240,7 @@
           context: buildCombinedContext(userMsg.rawContext || ""),
           history: historyPayload,
           thinking: thinkingMode,
+          search: searchMode,
           stream: true,
           token: tokenToUse
         };
@@ -4727,11 +5281,15 @@
         var items = [
           { group: "Aksi Cepat", title: "Buat Chat Baru", sub: "Ctrl+Shift+O", run: function () { startNewChat(currentMode); } },
           { group: "Aksi Cepat", title: thinkingMode ? "Beralih ke Mode Instant" : "Beralih ke Mode Thinking", sub: "Mode AI", run: function () { thinkingMode = !thinkingMode; savePrefs(); syncThinkingUI(); } },
+          { group: "Pencarian Web", title: "Pencarian Web: Auto Search", sub: searchMode === "auto" ? "Aktif" : "Default", run: function () { setSearchModeValue("auto"); } },
+          { group: "Pencarian Web", title: "Pencarian Web: Selalu Aktif (Search On)", sub: searchMode === "on" ? "Aktif" : "Pilih", run: function () { setSearchModeValue("on"); } },
+          { group: "Pencarian Web", title: "Pencarian Web: Nonaktif (Search Off)", sub: searchMode === "off" ? "Aktif" : "Privat", run: function () { setSearchModeValue("off"); } },
           { group: "Aksi Cepat", title: furiganaHidden ? "Tampilkan Furigana" : "Sembunyikan Furigana", sub: "Bacaan Kanji", run: function () { applyFuriganaState(!furiganaHidden); } },
-          { group: "Mode Tutor", title: "Mode: Umum & JLPT N3", sub: "Preset", run: function () { syncModeUI("umum"); persistChats(); } },
-          { group: "Mode Tutor", title: "Mode: Koreksi Sakubun", sub: "Preset", run: function () { syncModeUI("sakubun"); persistChats(); } },
-          { group: "Mode Tutor", title: "Mode: Latihan Kaiwa", sub: "Preset", run: function () { syncModeUI("kaiwa"); persistChats(); } },
-          { group: "Mode Tutor", title: "Mode: Kanji & Nuansa", sub: "Preset", run: function () { syncModeUI("kanji"); persistChats(); } },
+          { group: "Mode Percakapan", title: "Mode: Umum (Serbaguna)", sub: "Default", run: function () { syncModeUI("umum"); persistChats(); } },
+          { group: "Mode Percakapan", title: "Mode: Coding & Teknis", sub: "Preset", run: function () { syncModeUI("coding"); persistChats(); } },
+          { group: "Mode Percakapan", title: "Mode: Sakubun (Menulis Jepang)", sub: "Khusus", run: function () { syncModeUI("sakubun"); persistChats(); } },
+          { group: "Mode Percakapan", title: "Mode: Kaiwa (Percakapan Jepang)", sub: "Khusus", run: function () { syncModeUI("kaiwa"); persistChats(); } },
+          { group: "Mode Percakapan", title: "Mode: Bahasa Jepang (JLPT)", sub: "Khusus", run: function () { syncModeUI("kanji"); persistChats(); } },
           { group: "Tampilan", title: "Tema: Light", sub: "Terang", run: function () { applyThemeWithReveal("light", btnCmdPaletteEl); } },
           { group: "Tampilan", title: "Tema: Paper (Washi)", sub: "Hangat", run: function () { applyThemeWithReveal("paper", btnCmdPaletteEl); } },
           { group: "Tampilan", title: "Tema: Dark", sub: "Gelap", run: function () { applyThemeWithReveal("dark", btnCmdPaletteEl); } },
@@ -4905,6 +5463,11 @@
       document.querySelectorAll("[data-stab]").forEach(function (t) {
         t.addEventListener("click", function () { switchSettingsTab(t.getAttribute("data-stab")); });
       });
+      document.querySelectorAll("[data-pref-search]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setSearchModeValue(btn.getAttribute("data-pref-search"));
+        });
+      });
 
       document.getElementById("btn-clear-media-only").addEventListener("click", async function () {
         if (Media && Media.clearAllImages) await Media.clearAllImages();
@@ -4973,6 +5536,30 @@
         syncThinkingUI();
       });
 
+      if (btnSearchToggleEl && searchMenuEl) {
+        btnSearchToggleEl.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          setSearchMenuOpen(searchMenuEl.hidden);
+        });
+        searchMenuEl.querySelectorAll("[data-set-search]").forEach(function (opt) {
+          opt.addEventListener("click", function () {
+            setSearchModeValue(opt.getAttribute("data-set-search"));
+            setSearchMenuOpen(false);
+          });
+        });
+        document.addEventListener("click", function (ev) {
+          if (!searchMenuEl.hidden && searchControlWrapEl && !searchControlWrapEl.contains(ev.target)) {
+            setSearchMenuOpen(false);
+          }
+        });
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" && !searchMenuEl.hidden) {
+            setSearchMenuOpen(false);
+            btnSearchToggleEl.focus();
+          }
+        });
+      }
+
       document.querySelectorAll(".theme-btn[data-set-theme]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           applyThemeWithReveal(btn.getAttribute("data-set-theme"), btn);
@@ -4991,6 +5578,7 @@
       applyTheme(currentThemeValue());
       applyFuriganaState(furiganaHidden);
       syncModeUI(currentMode);
+      syncSearchUI();
       consumePendingBookContext();
       renderAll();
       updateNetworkState();

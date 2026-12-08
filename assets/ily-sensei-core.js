@@ -23,19 +23,90 @@
   // Concise system-level Humanizer guidance appended only when mode/context benefits (no extra API call)
   var HUMANIZER_NOTE = "Gaya tulisan: jawab alami, lugas, langsung ke inti tanpa basa-basi pembuka/penutup klise atau pujian berlebihan. Hindari tanda pisah panjang (--, em dash, en dash) pada kalimat biasa; gunakan koma, titik, titik dua, atau tanda kurung secara wajar. Tetap gunakan pemformatan Markdown bila memperjelas struktur.";
 
+  var SEARCH_MODE_META = {
+    auto: {
+      id: "auto",
+      label: "Auto",
+      longLabel: "Auto Search",
+      shortTitle: "Pencarian Web: Auto",
+      desc: "Mencari informasi terkini di internet secara otomatis saat diperlukan."
+    },
+    on: {
+      id: "on",
+      label: "Aktif",
+      longLabel: "Search On",
+      shortTitle: "Pencarian Web: Aktif",
+      desc: "Mengaktifkan pencarian web untuk pertanyaan teks terbaru."
+    },
+    off: {
+      id: "off",
+      label: "Nonaktif",
+      longLabel: "Search Off",
+      shortTitle: "Pencarian Web: Nonaktif",
+      desc: "Menjawab tanpa mengirim kueri ke pencarian web eksternal."
+    }
+  };
+
+  var WEB_STATUS_INFO = {
+    ok: {
+      kind: "ok",
+      label: "Sumber Web Terverifikasi",
+      note: ""
+    },
+    rate_limited: {
+      kind: "warn",
+      label: "Batas pencarian web sementara penuh",
+      note: "Permintaan pencarian web sedang dibatasi. Jawaban disusun dari pengetahuan model."
+    },
+    unavailable: {
+      kind: "warn",
+      label: "Pencarian web sedang tidak tersedia",
+      note: "Layanan pencarian gagal dijangkau sementara. Jawaban disusun tanpa rujukan web baru."
+    },
+    empty: {
+      kind: "muted",
+      label: "Tidak ditemukan hasil web yang cocok",
+      note: "Pencarian tidak menemukan sumber yang relevan untuk kueri ini."
+    },
+    not_configured: {
+      kind: "muted",
+      label: "Pencarian web belum aktif di server",
+      note: "Layanan pencarian eksternal belum dikonfigurasi pada server."
+    },
+    needs_query: {
+      kind: "muted",
+      label: "Memerlukan pertanyaan teks untuk mencari",
+      note: "Tambahkan kata kunci atau pertanyaan teks agar pencarian web dapat dijalankan."
+    },
+    skipped_private: {
+      kind: "muted",
+      label: "Pencarian web dilewati demi privasi",
+      note: "Permintaan dijawab langsung tanpa mengirim data ke layanan pencarian eksternal."
+    }
+  };
+
+  function normalizeSearchMode(mode) {
+    var m = String(mode || "").trim().toLowerCase();
+    return (m === "on" || m === "off" || m === "auto") ? m : "auto";
+  }
+
   var MODE_CONFIG = {
-    umum: { label: "Umum & JLPT", ctx: HUMANIZER_NOTE },
+    umum: { label: "Umum", ctx: HUMANIZER_NOTE },
+    coding: {
+      label: "Coding & Teknis",
+      ctx: "Mode Coding & Teknis: bantu menulis kode bersih, debugging, arsitektur perangkat lunak, logika, dan matematika langkah demi langkah secara akurat. " + HUMANIZER_NOTE
+    },
     sakubun: {
       label: "Koreksi Sakubun",
       ctx: "Mode Koreksi Sakubun: periksa tata bahasa, partikel, kosakata, dan kealamian kalimat Jepang. Beri versi koreksi natural dan poin perbaikan singkat dalam bahasa Indonesia. " + HUMANIZER_NOTE
     },
     kaiwa: {
       label: "Latihan Kaiwa",
-      ctx: "Mode Latihan Kaiwa (level N3): balas dengan bahasa Jepang alami disertai koreksi singkat bila ada yang kurang natural, lalu ajukan satu pertanyaan lanjutan singkat. " + HUMANIZER_NOTE
+      ctx: "Mode Latihan Kaiwa (bahasa Jepang): balas dengan bahasa Jepang alami disertai koreksi singkat bila ada yang kurang natural, lalu ajukan satu pertanyaan lanjutan singkat. " + HUMANIZER_NOTE
     },
     kanji: {
-      label: "Kanji & Nuansa",
-      ctx: "Mode Kanji & Nuansa N3: jelaskan bacaan relevan, makna inti, pembeda dengan sinonim, dan contoh kalimat ringkas. " + HUMANIZER_NOTE
+      label: "Bahasa Jepang",
+      ctx: "Mode Bahasa Jepang (JLPT N5 hingga N1): jelaskan tata bahasa, kanji, bacaan relevan, makna inti, pembeda sinonim, dan contoh kalimat ringkas sesuai kebutuhan pengguna. " + HUMANIZER_NOTE
     }
   };
 
@@ -88,6 +159,219 @@
     var clean = String(url || "").trim();
     if (/^https?:\/\//i.test(clean)) return clean;
     return "";
+  }
+
+  function sanitizeExternalUrl(url) {
+    var clean = String(url || "").trim();
+    if (!clean || !/^https?:\/\//i.test(clean)) return "";
+    try {
+      var parsed = new URL(clean);
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+      if (parsed.username || parsed.password) return "";
+      var host = String(parsed.hostname || "").toLowerCase();
+      if (!host || host.indexOf(".") === -1) return "";
+      if (
+        host === "localhost" ||
+        /\.local$/i.test(host) ||
+        /^127\./.test(host) ||
+        /^10\./.test(host) ||
+        /^192\.168\./.test(host) ||
+        /^169\.254\./.test(host) ||
+        /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
+        /^0\./.test(host) ||
+        host === "[::1]"
+      ) {
+        return "";
+      }
+      return parsed.href;
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function formatSourceDate(rawDate) {
+    var raw = String(rawDate || "").replace(/\s+/g, " ").trim();
+    if (!raw) return "";
+    if (/^\d{4}-\d{2}-\d{2}/.test(raw)) {
+      var ts = Date.parse(raw);
+      if (!isNaN(ts)) {
+        try {
+          return new Intl.DateTimeFormat("id-ID", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+          }).format(new Date(ts));
+        } catch (_) {}
+      }
+    }
+    return raw.length > 32 ? raw.slice(0, 32).trimEnd() : raw;
+  }
+
+  function normalizeWebSources(rawList) {
+    if (!Array.isArray(rawList) || !rawList.length) return [];
+    var out = [];
+    var seenUrls = {};
+    for (var i = 0; i < rawList.length; i++) {
+      var item = rawList[i];
+      if (!item || typeof item !== "object") continue;
+      var safeUrl = sanitizeExternalUrl(item.url || item.href || item.link || "");
+      if (!safeUrl || seenUrls[safeUrl]) continue;
+      seenUrls[safeUrl] = true;
+
+      var hostname = "";
+      try {
+        hostname = new URL(safeUrl).hostname.replace(/^www\./i, "");
+      } catch (_) {}
+
+      var rawId = String(item.id || item.ref || item.tag || item.index || "").trim();
+      var idMatch = rawId.match(/^s?(\d+)$/i);
+      var idLabel = idMatch ? ("S" + Number(idMatch[1])) : ("S" + (out.length + 1));
+
+      var title = String(item.title || item.name || hostname || "Sumber Web").replace(/\s+/g, " ").trim();
+      if (title.length > 140) title = title.slice(0, 137).trimEnd() + "...";
+
+      var domain = String(item.siteName || item.domain || item.source || hostname || "").replace(/^www\./i, "").trim();
+      var pubDate = formatSourceDate(item.publishedDate || item.publishedAt || item.datePublished || item.date || "");
+      var favicon = sanitizeExternalUrl(item.favicon || item.icon || item.faviconUrl || "");
+      if (!favicon && hostname) {
+        favicon = "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(hostname) + "&sz=32";
+      }
+
+      out.push({
+        id: idLabel,
+        url: safeUrl,
+        title: title,
+        domain: domain,
+        date: pubDate,
+        favicon: favicon
+      });
+    }
+    return out;
+  }
+
+  function buildSourceMap(sources) {
+    if (!Array.isArray(sources) || !sources.length) return null;
+    var map = {};
+    var count = 0;
+    for (var i = 0; i < sources.length; i++) {
+      var s = sources[i];
+      if (!s || !s.id || !s.url) continue;
+      var safe = sanitizeExternalUrl(s.url);
+      if (!safe) continue;
+      var key = String(s.id).trim().toUpperCase().replace(/^S0+(\d+)$/, "S$1");
+      map[key] = {
+        id: key,
+        url: safe,
+        title: s.title || s.domain || safe,
+        domain: s.domain || "",
+        date: s.date || ""
+      };
+      count++;
+    }
+    return count > 0 ? map : null;
+  }
+
+  function makeCitationHtml(src) {
+    var titleTip = escapeHtml(src.title + (src.domain ? " (" + src.domain + ")" : ""));
+    return '<a class="ws-cite" href="' + escapeHtml(src.url) + '" target="_blank" rel="noopener noreferrer" data-cite-id="' + escapeHtml(src.id) + '" title="' + titleTip + '">' + escapeHtml(src.id) + "</a>";
+  }
+
+  function parseWebSearchHeaders(response) {
+    var status = "";
+    var rawSources = [];
+    if (response && response.headers) {
+      status = String(response.headers.get("X-Ily-Web-Status") || "").trim().toLowerCase();
+      var headerVal = response.headers.get("X-Ily-Web-Sources") || "%5B%5D";
+      try {
+        rawSources = JSON.parse(decodeURIComponent(headerVal));
+      } catch (_) {
+        try {
+          rawSources = JSON.parse(headerVal);
+        } catch (__) {
+          rawSources = [];
+        }
+      }
+    }
+    return {
+      status: status,
+      sources: normalizeWebSources(rawSources)
+    };
+  }
+
+  function mergeWebSearchMeta(baseMeta, wsObj) {
+    var next = {
+      requestedMode: baseMeta && baseMeta.requestedMode ? baseMeta.requestedMode : "auto",
+      status: baseMeta && baseMeta.status ? baseMeta.status : "",
+      sources: (baseMeta && Array.isArray(baseMeta.sources)) ? baseMeta.sources : []
+    };
+    if (!wsObj || typeof wsObj !== "object") return next;
+    if (wsObj.status || wsObj.webStatus) {
+      next.status = String(wsObj.status || wsObj.webStatus || "").trim().toLowerCase();
+    }
+    var list = Array.isArray(wsObj.sources) ? wsObj.sources
+      : (Array.isArray(wsObj.results) ? wsObj.results
+      : (Array.isArray(wsObj.items) ? wsObj.items : null));
+    if (list) {
+      next.sources = normalizeWebSources(list);
+    }
+    return next;
+  }
+
+  function getWebStatusInfo(status) {
+    var key = String(status || "").trim().toLowerCase();
+    return WEB_STATUS_INFO[key] || null;
+  }
+
+  var WS_GLOBE_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>';
+
+  function buildWebSearchHtml(webSearch) {
+    if (!webSearch || !webSearch.status) return "";
+    var status = String(webSearch.status || "").trim().toLowerCase();
+    if (!status || status === "off" || status === "skipped") return "";
+
+    var sources = normalizeWebSources(webSearch.sources || []);
+    if (status === "ok") {
+      if (!sources.length) {
+        return '<div class="ws-status-note is-muted" data-web-status="ok">' +
+          '<span class="ws-status-icon">' + WS_GLOBE_SVG + "</span>" +
+          '<div class="ws-status-copy"><strong>Pencarian web selesai</strong><span>Tidak ada sumber eksternal terverifikasi untuk ditampilkan.</span></div>' +
+          "</div>";
+      }
+      var cards = sources.map(function (src) {
+        var faviconHtml = src.favicon
+          ? '<img class="ws-source-favicon" src="' + escapeHtml(src.favicon) + '" alt="" width="14" height="14" loading="lazy" referrerpolicy="no-referrer">' +
+            '<span class="ws-source-favicon-fallback" hidden aria-hidden="true">' + WS_GLOBE_SVG + "</span>"
+          : '<span class="ws-source-favicon-fallback" aria-hidden="true">' + WS_GLOBE_SVG + "</span>";
+        var dateHtml = src.date
+          ? '<span class="ws-source-date">' + escapeHtml(src.date) + "</span>"
+          : "";
+        return '<a class="ws-source-card" href="' + escapeHtml(src.url) + '" target="_blank" rel="noopener noreferrer" data-source-id="' + escapeHtml(src.id) + '">' +
+          '<div class="ws-source-top">' +
+            '<span class="ws-source-badge">' + escapeHtml(src.id) + "</span>" +
+            faviconHtml +
+            '<span class="ws-source-domain">' + escapeHtml(src.domain || "web") + "</span>" +
+            dateHtml +
+          "</div>" +
+          '<div class="ws-source-title">' + escapeHtml(src.title) + "</div>" +
+        "</a>";
+      }).join("");
+
+      return '<details class="ws-sources-panel" open data-web-status="ok">' +
+        '<summary class="ws-sources-head">' +
+          '<span class="ws-sources-head-left">' + WS_GLOBE_SVG + "<span>Sumber Web</span>" +
+          '<span class="ws-sources-count">' + sources.length + " terverifikasi</span></span>" +
+          '<span class="ws-sources-chevron" aria-hidden="true"></span>' +
+        "</summary>" +
+        '<div class="ws-sources-grid">' + cards + "</div>" +
+      "</details>";
+    }
+
+    var info = getWebStatusInfo(status);
+    if (!info) return "";
+    return '<div class="ws-status-note is-' + escapeHtml(info.kind) + '" data-web-status="' + escapeHtml(status) + '">' +
+      '<span class="ws-status-icon">' + WS_GLOBE_SVG + "</span>" +
+      '<div class="ws-status-copy"><strong>' + escapeHtml(info.label) + "</strong><span>" + escapeHtml(info.note) + "</span></div>" +
+    "</div>";
   }
 
   function highlightCodeSafe(code, lang) {
@@ -189,7 +473,7 @@
     return "<ruby>" + escaped + "</ruby>";
   }
 
-  function renderInlineMarkdown(rawLine, rubyTokens, isStreaming) {
+  function renderInlineMarkdown(rawLine, rubyTokens, isStreaming, sourceMap) {
     var tokens = [];
     function hold(html) {
       var idx = tokens.length;
@@ -230,7 +514,7 @@
     work = work.replace(/\[([^\]]+)\]\(([^)\n]+)\)/g, function (_, label, hrefPart) {
       var hrefToken = hrefPart.trim().split(/\s+/)[0];
       var safe = sanitizeUrl(hrefToken);
-      var renderedLabel = renderInlineMarkdown(label, rubyTokens, false);
+      var renderedLabel = renderInlineMarkdown(label, rubyTokens, false, null);
       if (!safe) return renderedLabel + " (" + escapeHtml(hrefPart) + ")";
       return hold('<a href="' + escapeHtml(safe) + '" target="_blank" rel="noopener noreferrer">' + renderedLabel + "</a>");
     });
@@ -252,6 +536,27 @@
     out = out.replace(/(^|[\s(\["'>])\*([^*\n]+)\*(?=[\s).,!?:;\]"'<]|$)/g, "$1<em>$2</em>");
     out = out.replace(/(^|[\s(\["'>])_([^_\n]+)_(?=[\s).,!?:;\]"'<]|$)/g, "$1<em>$2</em>");
     out = out.replace(/~~([^~\n]+)~~/g, "<del>$1</del>");
+
+    if (sourceMap) {
+      out = out.replace(/\[((?:S\d{1,2}\s*,\s*)+S\d{1,2})\]/gi, function (fullMatch, innerList) {
+        var parts = innerList.split(/\s*,\s*/);
+        var validBadges = [];
+        for (var pIdx = 0; pIdx < parts.length; pIdx++) {
+          var key = parts[pIdx].trim().toUpperCase().replace(/^S0+(\d+)$/, "S$1");
+          var srcItem = sourceMap[key];
+          if (!srcItem || !srcItem.url) return fullMatch;
+          validBadges.push(makeCitationHtml(srcItem));
+        }
+        return hold('<span class="ws-cite-group">' + validBadges.join("") + "</span>");
+      });
+
+      out = out.replace(/\[S(\d{1,2})\]/gi, function (fullMatch, numStr) {
+        var key = "S" + Number(numStr);
+        var src = sourceMap[key];
+        if (!src || !src.url) return fullMatch;
+        return hold(makeCitationHtml(src));
+      });
+    }
 
     out = out.replace(/\u0000TOK(\d+)\u0000/g, function (_, idx) {
       return tokens[Number(idx)] || "";
@@ -319,7 +624,7 @@
     return null;
   }
 
-  function renderMarkdownBlocks(lines, codeBlocks, rubyTokens, isStreaming) {
+  function renderMarkdownBlocks(lines, codeBlocks, rubyTokens, isStreaming, sourceMap) {
     var htmlParts = [];
     var i = 0;
 
@@ -353,17 +658,17 @@
         continue;
       }
 
-      var hMatch = line.match(/^\s{0,3}(#{1,6})\s+(.+?)\s*#*$/);
+        var hMatch = line.match(/^\s{0,3}(#{1,6})\s+(.+?)\s*#*$/);
       if (hMatch) {
         var level = hMatch[1].length;
-        htmlParts.push("<h" + level + ">" + renderInlineMarkdown(hMatch[2].trim(), rubyTokens, isStreaming) + "</h" + level + ">");
+        htmlParts.push("<h" + level + ">" + renderInlineMarkdown(hMatch[2].trim(), rubyTokens, isStreaming, sourceMap) + "</h" + level + ">");
         i++;
         continue;
       }
 
       if (i + 1 < lines.length && /^\s{0,3}(=+|-+)\s*$/.test(lines[i + 1]) && !/^\s*([-*+>]|#{1,6}|\d+\.)\s/.test(line)) {
         var sLevel = lines[i + 1].trim().charAt(0) === "=" ? 1 : 2;
-        htmlParts.push("<h" + sLevel + ">" + renderInlineMarkdown(line.trim(), rubyTokens, isStreaming) + "</h" + sLevel + ">");
+        htmlParts.push("<h" + sLevel + ">" + renderInlineMarkdown(line.trim(), rubyTokens, isStreaming, sourceMap) + "</h" + sLevel + ">");
         i += 2;
         continue;
       }
@@ -374,7 +679,7 @@
           bqInner.push(lines[i].replace(/^\s*>\s?/, ""));
           i++;
         }
-        htmlParts.push("<blockquote>" + renderMarkdownBlocks(bqInner, codeBlocks, rubyTokens, isStreaming) + "</blockquote>");
+        htmlParts.push("<blockquote>" + renderMarkdownBlocks(bqInner, codeBlocks, rubyTokens, isStreaming, sourceMap) + "</blockquote>");
         continue;
       }
 
@@ -390,13 +695,13 @@
         var tHtml = '<div class="md-table-wrap"><table><thead><tr>' +
           headers.map(function (h, idx) {
             var al = aligns[idx] || "left";
-            return '<th style="text-align:' + al + '">' + renderInlineMarkdown(h, rubyTokens, isStreaming) + "</th>";
+            return '<th style="text-align:' + al + '">' + renderInlineMarkdown(h, rubyTokens, isStreaming, sourceMap) + "</th>";
           }).join("") +
           "</tr></thead><tbody>" +
           rows.map(function (r) {
             return "<tr>" + headers.map(function (_, idx) {
               var al = aligns[idx] || "left";
-              return '<td style="text-align:' + al + '">' + renderInlineMarkdown(r[idx] || "", rubyTokens, isStreaming) + "</td>";
+              return '<td style="text-align:' + al + '">' + renderInlineMarkdown(r[idx] || "", rubyTokens, isStreaming, sourceMap) + "</td>";
             }).join("") + "</tr>";
           }).join("") +
           "</tbody></table></div>";
@@ -451,7 +756,7 @@
             }
 
             var itemRendered = itemText.split("\n").map(function (seg) {
-              return renderInlineMarkdown(seg, rubyTokens, isStreaming);
+              return renderInlineMarkdown(seg, rubyTokens, isStreaming, sourceMap);
             }).join("<br>");
 
             if (isTask) {
@@ -489,7 +794,7 @@
         if (i + 1 < lines.length && /^\s{0,3}(=+|-+)\s*$/.test(lines[i + 1]) && lines[i] === line) {
           break;
         }
-        pLines.push(renderInlineMarkdown(lines[i], rubyTokens, isStreaming));
+        pLines.push(renderInlineMarkdown(lines[i], rubyTokens, isStreaming, sourceMap));
         i++;
       }
       if (pLines.length) {
@@ -500,9 +805,11 @@
     return htmlParts.join("");
   }
 
-  function renderMarkdownSafe(sourceText, isStreaming) {
+  function renderMarkdownSafe(sourceText, isStreaming, options) {
     var raw = String(sourceText || "").replace(/\r\n?/g, "\n");
     if (!raw.trim()) return "";
+
+    var sourceMap = (options && Array.isArray(options.sources)) ? buildSourceMap(options.sources) : null;
 
     var codeBlocks = [];
     var withPlaceholders = raw.replace(/```([a-zA-Z0-9_+-]*)[ \t]*\n([\s\S]*?)```/g, function (_, lang, code) {
@@ -541,7 +848,7 @@
       return "\u0002RUBY_" + idx + "\u0002";
     });
 
-    return renderMarkdownBlocks(withPlaceholders.split("\n"), codeBlocks, rubyTokens, !!isStreaming);
+    return renderMarkdownBlocks(withPlaceholders.split("\n"), codeBlocks, rubyTokens, !!isStreaming, sourceMap);
   }
 
   // Adaptive image compression supporting single & multi-image payloads strictly under total budget
@@ -795,6 +1102,14 @@
       throw new Error("Server merespons error (" + response.status + "): " + rawMsg);
     }
 
+    var headerMeta = parseWebSearchHeaders(response);
+    assistantMsg.webSearch = {
+      requestedMode: normalizeSearchMode(payload && payload.search),
+      status: headerMeta.status,
+      sources: headerMeta.sources
+    };
+    if (headerMeta.status && onProgress) onProgress();
+
     var ctype = (response.headers.get("content-type") || "").toLowerCase();
     if (ctype.indexOf("application/json") !== -1 && ctype.indexOf("text/event-stream") === -1) {
       var json = await response.json();
@@ -802,6 +1117,9 @@
       assistantMsg.reasoning = json.reasoning || "";
       assistantMsg.model = json.model || MODEL_ID;
       assistantMsg.usage = json.usage || null;
+      if (json.webSearch) {
+        assistantMsg.webSearch = mergeWebSearchMeta(assistantMsg.webSearch, json.webSearch);
+      }
       if (onProgress) onProgress();
     } else if (response.body && response.body.getReader) {
       var reader = response.body.getReader();
@@ -888,6 +1206,9 @@
         assistantMsg.reasoning = fbJson.reasoning || "";
         assistantMsg.model = fbJson.model || MODEL_ID;
         assistantMsg.usage = fbJson.usage || null;
+        if (fbJson.webSearch) {
+          assistantMsg.webSearch = mergeWebSearchMeta(assistantMsg.webSearch, fbJson.webSearch);
+        }
       } catch (_) {
         assistantMsg.content = fallbackRaw;
       }
@@ -949,6 +1270,8 @@
     LS_KEYS: LS_KEYS,
     MODE_CONFIG: MODE_CONFIG,
     HUMANIZER_NOTE: HUMANIZER_NOTE,
+    SEARCH_MODE_META: SEARCH_MODE_META,
+    normalizeSearchMode: normalizeSearchMode,
     safeGet: safeGet,
     safeSet: safeSet,
     safeParseJson: safeParseJson,
@@ -956,6 +1279,12 @@
     escapeHtml: escapeHtml,
     clampText: clampText,
     sanitizeUrl: sanitizeUrl,
+    sanitizeExternalUrl: sanitizeExternalUrl,
+    normalizeWebSources: normalizeWebSources,
+    parseWebSearchHeaders: parseWebSearchHeaders,
+    mergeWebSearchMeta: mergeWebSearchMeta,
+    getWebStatusInfo: getWebStatusInfo,
+    buildWebSearchHtml: buildWebSearchHtml,
     renderMarkdownSafe: renderMarkdownSafe,
     compressImageFile: compressImageFile,
     fitImagesUnderTotalBudget: fitImagesUnderTotalBudget,
