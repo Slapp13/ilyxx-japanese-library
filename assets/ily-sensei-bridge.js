@@ -10,7 +10,7 @@
   var scriptEl = document.currentScript;
   var baseAttr = (scriptEl && scriptEl.getAttribute("data-sensei-base")) || "../ily-sensei/";
   var SCRIPT_DIR = (scriptEl && scriptEl.src) ? scriptEl.src.replace(/[^/?#]+(?:[?#].*)?$/, "") : "../assets/";
-  var AVATAR_URL = SCRIPT_DIR + "images/creator.webp?v=20261209e";
+  var AVATAR_URL = SCRIPT_DIR + "images/creator.webp?v=20261209f";
   var SENSEI_URL = window.location.protocol === "file:"
     ? (baseAttr.endsWith("/") ? baseAttr + "index.html" : baseAttr)
     : baseAttr;
