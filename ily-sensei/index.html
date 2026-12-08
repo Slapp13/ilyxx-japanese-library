@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light" data-motion="full">
+<html lang="id" data-theme="light">
 
 <head>
   <meta charset="UTF-8">
@@ -18,15 +18,6 @@
         }
         var prefsRaw = localStorage.getItem("ily_sensei_ui_prefs_v1");
         var prefs = prefsRaw ? JSON.parse(prefsRaw) : {};
-        var motionPref = prefs.motionPref || "auto";
-        var effective = motionPref;
-        if (effective === "auto") {
-          var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          var mem = navigator.deviceMemory;
-          var cores = navigator.hardwareConcurrency;
-          effective = (rm || (typeof mem === "number" && mem <= 4) || (typeof cores === "number" && cores <= 4)) ? "lite" : "full";
-        }
-        document.documentElement.setAttribute("data-motion", effective === "lite" ? "lite" : "full");
         if (prefs.furiganaHidden) {
           document.documentElement.setAttribute("data-furigana", "off");
         }
@@ -211,15 +202,39 @@
 
     body {
       height: 100dvh;
-      font-family: var(--font-sans);
+      font-family: var(--font-sans), var(--font-jp);
+      font-size: 16px;
+      font-weight: 400;
       background-color: var(--bg);
       color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.72;
+      letter-spacing: 0.008em;
       -webkit-font-smoothing: antialiased;
       display: flex;
       flex-direction: column;
       overflow: hidden;
       user-select: text;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-new(root) {
+      z-index: 9999;
+      animation: themeRevealClip 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes themeRevealClip {
+      from {
+        clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%));
+      }
+      to {
+        clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%));
+      }
     }
 
     a {
@@ -251,8 +266,7 @@
     .topbar {
       flex: 0 0 56px;
       height: 56px;
-      background: var(--nav-bg);
-      backdrop-filter: blur(12px);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -790,7 +804,8 @@
       pointer-events: none;
       overflow: hidden;
       opacity: 0;
-      transition: opacity 0.45s ease;
+      background: radial-gradient(420px circle at var(--amb-px, 50%) var(--amb-py, 36%), rgba(34, 197, 94, 0.08), transparent 70%);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .main-pane.is-empty-state .ambient-layer {
@@ -799,10 +814,9 @@
 
     .ambient-orb {
       position: absolute;
-      width: 520px;
-      height: 520px;
+      width: 500px;
+      height: 500px;
       border-radius: 50%;
-      filter: blur(76px);
       transform: translate3d(var(--amb-x, 0px), var(--amb-y, 0px), 0);
       will-change: transform;
     }
@@ -810,23 +824,36 @@
     .ambient-orb-emerald {
       top: -120px;
       left: 50%;
-      margin-left: -320px;
-      background: radial-gradient(circle, var(--glow-emerald) 0%, transparent 68%);
+      margin-left: -340px;
+      background: radial-gradient(circle, var(--glow-emerald) 0%, rgba(21, 128, 61, 0.04) 44%, transparent 70%);
+      animation: ambientDriftA 13s ease-in-out infinite alternate;
     }
 
     .ambient-orb-cyan {
-      top: 40px;
+      top: 30px;
       left: 50%;
       margin-left: -40px;
       width: 440px;
       height: 440px;
-      background: radial-gradient(circle, var(--glow-cyan) 0%, transparent 70%);
+      background: radial-gradient(circle, var(--glow-cyan) 0%, rgba(45, 212, 191, 0.04) 44%, transparent 70%);
+      animation: ambientDriftB 16s ease-in-out infinite alternate;
     }
 
-    html[data-motion="lite"] .ambient-orb {
-      transform: none !important;
-      filter: none;
-      background: radial-gradient(circle, rgba(21, 128, 61, 0.08) 0%, transparent 64%);
+    @keyframes ambientDriftA {
+      from { opacity: 0.72; }
+      50% { opacity: 1; }
+      to { opacity: 0.8; }
+    }
+
+    @keyframes ambientDriftB {
+      from { opacity: 0.85; }
+      50% { opacity: 0.6; }
+      to { opacity: 0.95; }
+    }
+
+    .main-pane:not(.is-empty-state) .ambient-orb,
+    body.is-tab-hidden .ambient-orb {
+      animation-play-state: paused !important;
     }
 
     .chat-subbar {
@@ -952,17 +979,28 @@
       line-height: 1;
     }
 
-    /* Living Enso Ring Component */
+    /* Living Avatar Multi-Layer Energy Ring */
     .enso-svg {
       display: block;
       overflow: visible;
+    }
+
+    .enso-aura {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 197, 94, 0.28) 0%, rgba(45, 212, 191, 0.14) 52%, transparent 74%);
+      opacity: 0.72;
+      pointer-events: none;
+      transform-origin: center;
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
     .enso-stroke-main {
       fill: none;
       stroke: var(--mori);
       stroke-linecap: round;
-      transition: stroke 0.25s ease, opacity 0.25s ease;
+      transition: stroke 0.28s ease, opacity 0.28s ease;
       transform-origin: center;
     }
 
@@ -970,93 +1008,98 @@
       fill: none;
       stroke: var(--cyan-accent);
       stroke-linecap: round;
-      opacity: 0.65;
+      opacity: 0.78;
       transform-origin: center;
-      transition: opacity 0.25s ease;
+      transition: stroke 0.28s ease, opacity 0.28s ease;
     }
 
-    .enso-ring-anim {
+    .enso-ring-anim,
+    .enso-ring-inner {
       transform-origin: center;
     }
 
     @keyframes ensoBreathe {
-
-      0%,
-      100% {
-        transform: scale(1) rotate(0deg);
-        opacity: 0.9;
-      }
-
-      50% {
-        transform: scale(1.06) rotate(8deg);
-        opacity: 1;
-      }
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+      50% { transform: scale(1.07) rotate(12deg); opacity: 1; }
     }
 
-    @keyframes ensoWait {
-
-      0%,
-      100% {
-        transform: scale(0.95) rotate(0deg);
-        opacity: 0.72;
-      }
-
-      50% {
-        transform: scale(1.06) rotate(180deg);
-        opacity: 1;
-      }
+    @keyframes ensoAuraPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.55; }
+      50% { transform: scale(1.12); opacity: 0.92; }
     }
 
-    @keyframes ensoThink {
-      from {
-        transform: rotate(0deg);
-      }
+    @keyframes ensoWaitSpin {
+      from { transform: rotate(0deg) scale(1.03); }
+      to { transform: rotate(360deg) scale(1.03); }
+    }
 
-      to {
-        transform: rotate(360deg);
-      }
+    @keyframes ensoThinkOuter {
+      from { transform: rotate(0deg) scale(1.04); }
+      to { transform: rotate(360deg) scale(1.04); }
+    }
+
+    @keyframes ensoThinkInner {
+      from { transform: rotate(360deg) scale(0.97); }
+      to { transform: rotate(0deg) scale(0.97); }
     }
 
     @keyframes ensoComplete {
-      0% {
-        transform: scale(0.94);
-        filter: drop-shadow(0 0 10px var(--glow-cyan));
-      }
-
-      50% {
-        transform: scale(1.1);
-        filter: drop-shadow(0 0 14px var(--glow-emerald));
-      }
-
-      100% {
-        transform: scale(1);
-        filter: none;
-      }
+      0% { transform: scale(0.92); filter: drop-shadow(0 0 12px var(--glow-cyan)); }
+      45% { transform: scale(1.14); filter: drop-shadow(0 0 18px var(--glow-emerald)); }
+      100% { transform: scale(1); filter: none; }
     }
 
-    html[data-motion="full"] body[data-enso-state="idle"] .enso-ring-anim {
-      animation: ensoBreathe 5.2s ease-in-out infinite;
+    @keyframes ensoErrorShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-2px); }
+      75% { transform: translateX(2px); }
     }
 
-    html[data-motion="full"] body[data-enso-state="waiting"] .enso-ring-anim {
-      animation: ensoWait 1.5s ease-in-out infinite;
+    body[data-enso-state="idle"] .enso-ring-anim {
+      animation: ensoBreathe 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
-    html[data-motion="full"] body[data-enso-state="thinking"] .enso-ring-anim {
-      animation: ensoThink 3.2s linear infinite;
+    body[data-enso-state="idle"] .enso-aura {
+      animation: ensoAuraPulse 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
-    html[data-motion="full"] body[data-enso-state="responding"] .enso-ring-anim {
-      transition: transform 0.14s ease-out;
+    body[data-enso-state="waiting"] .enso-ring-anim {
+      animation: ensoWaitSpin 1.2s linear infinite;
     }
 
-    body.enso-pulse-tick .enso-ring-anim {
-      transform: scale(1.1) !important;
-      filter: drop-shadow(0 0 8px var(--glow-cyan));
+    body[data-enso-state="waiting"] .enso-aura {
+      opacity: 0.95;
+      transform: scale(1.1);
     }
 
-    html[data-motion="full"] body[data-enso-state="completed"] .enso-ring-anim {
-      animation: ensoComplete 0.85s ease-out 1;
+    body[data-enso-state="thinking"] .enso-ring-anim {
+      animation: ensoThinkOuter 2.4s linear infinite;
+    }
+
+    body[data-enso-state="thinking"] .enso-ring-inner {
+      animation: ensoThinkInner 3.6s linear infinite;
+    }
+
+    body[data-enso-state="thinking"] .enso-aura {
+      animation: ensoAuraPulse 1.8s ease-in-out infinite;
+    }
+
+    body[data-enso-state="responding"] .enso-ring-anim {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: ensoThinkOuter 6s linear infinite;
+    }
+
+    body.enso-pulse-tick .enso-aura {
+      transform: scale(1.22) !important;
+      opacity: 1 !important;
+    }
+
+    body[data-enso-state="completed"] .enso-ring-anim {
+      animation: ensoComplete 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1;
+    }
+
+    body[data-enso-state="error"] .enso-ring-anim {
+      animation: ensoErrorShake 0.4s ease-in-out 2;
     }
 
     body[data-enso-state="error"] .enso-stroke-main {
@@ -1065,11 +1108,56 @@
 
     body[data-enso-state="error"] .enso-stroke-accent {
       stroke: var(--warn);
-      opacity: 0.55;
+      opacity: 0.7;
     }
 
-    body.is-tab-hidden .enso-ring-anim {
+    body[data-enso-state="error"] .enso-aura {
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.26) 0%, transparent 72%);
+    }
+
+    body.is-tab-hidden .enso-ring-anim,
+    body.is-tab-hidden .enso-ring-inner,
+    body.is-tab-hidden .enso-aura {
       animation-play-state: paused !important;
+    }
+
+    /* Welcome Stagger Reveal + Spotlight Cards */
+    @keyframes heroBlurReveal {
+      from {
+        opacity: 0;
+        filter: blur(6px);
+        transform: translate3d(0, 12px, 0);
+      }
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .hero-anim-item {
+      animation: heroBlurReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .hero-anim-1 { animation-delay: 0.03s; }
+    .hero-anim-2 { animation-delay: 0.09s; }
+    .hero-anim-3 { animation-delay: 0.15s; }
+    .hero-anim-4 { animation-delay: 0.21s; }
+    .hero-anim-5 { animation-delay: 0.27s; }
+
+    @keyframes turnEnterUp {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .turn.is-new-turn {
+      animation: turnEnterUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     /* Messages Stream */
@@ -1124,27 +1212,31 @@
 
     .hero-enso-wrap {
       position: relative;
-      width: 72px;
-      height: 72px;
+      width: 78px;
+      height: 78px;
       margin: 0 auto 14px;
       display: grid;
       place-items: center;
       border-radius: 50%;
-      background: radial-gradient(circle, var(--mori-soft) 0%, transparent 72%);
     }
 
     .hero-avatar-center {
-      position: absolute;
-      width: 46px;
-      height: 46px;
+      position: relative;
+      z-index: 1;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1px solid rgba(21, 128, 61, 0.35);
+      border: 1.5px solid rgba(34, 197, 94, 0.42);
+      box-shadow: 0 4px 16px -4px rgba(21, 128, 61, 0.35);
     }
 
     .hero-enso-wrap .enso-svg {
-      position: relative;
+      position: absolute;
+      inset: 0;
+      margin: auto;
       z-index: 2;
+      pointer-events: none;
     }
 
     .empty-kicker {
@@ -1186,6 +1278,8 @@
     }
 
     .starter-card {
+      position: relative;
+      overflow: hidden;
       border: 1px solid var(--border);
       background: var(--surface);
       border-radius: var(--radius-md);
@@ -1193,16 +1287,33 @@
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.16s, background-color 0.16s, box-shadow 0.2s, transform 0.14s;
+      transition: border-color 0.18s ease, box-shadow 0.22s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .starter-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(34, 197, 94, 0.14), transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .starter-card:hover::before {
+      opacity: 1;
     }
 
     .starter-card:hover {
       border-color: var(--cyan-accent);
-      background: var(--surface);
       box-shadow: var(--glow-ring);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+    }
+
+    .starter-card:active {
+      transform: translateY(0) scale(0.99);
     }
 
     .starter-label {
@@ -1215,10 +1326,11 @@
     }
 
     .starter-text {
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.87rem;
+      font-weight: 500;
+      letter-spacing: 0.008em;
       color: var(--ink);
-      line-height: 1.48;
+      line-height: 1.54;
     }
 
     /* Message Turns */
@@ -1279,8 +1391,12 @@
     .user-text {
       white-space: pre-wrap;
       word-break: break-word;
-      font-size: 0.94rem;
-      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.68;
+      letter-spacing: 0.01em;
+      word-spacing: 0.015em;
+      font-family: var(--font-sans), var(--font-jp);
     }
 
     /* Multi-image grid inside User bubble */
@@ -1376,9 +1492,11 @@
     }
 
     .reasoning-body {
-      padding: 10px 13px;
-      font-size: 0.83rem;
-      line-height: 1.6;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      font-weight: 400;
+      line-height: 1.72;
+      letter-spacing: 0.008em;
       color: var(--ink-secondary);
       white-space: pre-wrap;
       word-break: break-word;
@@ -1387,14 +1505,20 @@
       overflow-y: auto;
     }
 
-    /* Markdown & Japanese Typography */
+    .reasoning-box[open] .reasoning-body {
+      animation: turnEnterUp 0.22s ease both;
+    }
+
+    /* Markdown & Open Japanese/Latin Readability Typography */
     .md-body {
-      font-family: var(--font-sans);
-      font-size: 0.96rem;
-      line-height: 1.75;
+      font-family: var(--font-sans), var(--font-jp);
+      font-size: 0.975rem;
+      font-weight: 400;
+      line-height: 1.78;
       color: var(--ink);
       word-break: break-word;
-      letter-spacing: -0.005em;
+      letter-spacing: 0.012em;
+      word-spacing: 0.02em;
     }
 
     .md-body>*:first-child {
@@ -1406,7 +1530,7 @@
     }
 
     .md-body p {
-      margin: 0.7em 0;
+      margin: 0.78em 0;
     }
 
     .md-body h1,
@@ -1415,16 +1539,17 @@
     .md-body h4,
     .md-body h5,
     .md-body h6 {
-      margin: 1.25em 0 0.5em;
-      font-weight: 800;
-      line-height: 1.32;
+      margin: 1.25em 0 0.55em;
+      font-weight: 700;
+      line-height: 1.35;
       color: var(--ink);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.015em;
+      word-spacing: normal;
     }
 
     .md-body h1 {
-      font-size: 1.28rem;
-      padding-bottom: 0.32em;
+      font-size: 1.26rem;
+      padding-bottom: 0.34em;
       border-bottom: 1px solid var(--border);
     }
 
@@ -1438,17 +1563,33 @@
 
     .md-body ul,
     .md-body ol {
-      margin: 0.65em 0 0.85em;
-      padding-left: 1.45em;
+      margin: 0.7em 0 0.9em;
+      padding-left: 1.48em;
     }
 
     .md-body li {
-      margin: 0.34em 0;
+      margin: 0.4em 0;
+      line-height: 1.76;
     }
 
     .md-body li>ul,
     .md-body li>ol {
-      margin: 0.25em 0;
+      margin: 0.28em 0;
+    }
+
+    .md-body ruby,
+    .md-body :lang(ja) {
+      font-family: var(--font-jp), var(--font-sans);
+      letter-spacing: normal;
+      word-spacing: normal;
+    }
+
+    .md-inline-code,
+    .md-code-wrap pre,
+    .md-code-wrap code {
+      letter-spacing: 0;
+      word-spacing: normal;
+      font-weight: 400;
     }
 
     .md-body blockquote {
@@ -1676,13 +1817,32 @@
       font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.14s;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s, color 0.16s, background-color 0.16s, box-shadow 0.18s;
     }
 
     .act-btn:hover:not(:disabled) {
       border-color: var(--mori);
       color: var(--ink);
       box-shadow: var(--glow-soft);
+      transform: translateY(-1px);
+    }
+
+    .act-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .act-btn.is-copied {
+      border-color: var(--mori);
+      background: var(--mori-soft);
+      color: var(--mori-soft-ink);
+      box-shadow: var(--glow-soft);
+      animation: copyPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes copyPop {
+      0% { transform: scale(0.92); }
+      55% { transform: scale(1.06); }
+      100% { transform: scale(1); }
     }
 
     .act-btn:disabled {
@@ -1702,6 +1862,12 @@
       background: var(--surface);
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-md), var(--glow-soft);
+      animation: popIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(4px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .jp-sel-btn {
@@ -1843,6 +2009,11 @@
       scrollbar-width: thin;
     }
 
+    @keyframes thumbPopIn {
+      from { opacity: 0; transform: scale(0.84); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
     .composer-thumb-item {
       position: relative;
       width: 68px;
@@ -1852,6 +2023,14 @@
       overflow: hidden;
       flex: 0 0 auto;
       background: var(--surface-subtle);
+      animation: thumbPopIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.18s ease;
+    }
+
+    .composer-thumb-item:hover {
+      border-color: var(--cyan-accent);
+      box-shadow: var(--glow-soft);
+      transform: translateY(-1px);
     }
 
     .composer-thumb-open {
@@ -1894,45 +2073,65 @@
       background: var(--danger);
     }
 
-    /* Composer Shell + Active Generation Border Beam */
+    /* Composer Shell + 360-degree Traveling Magic UI Style Border Beam */
     .composer-box {
       position: relative;
       border: 1px solid var(--border-strong);
-      background: var(--composer-bg);
-      backdrop-filter: blur(12px);
+      background: var(--surface);
       border-radius: var(--radius-lg);
-      padding: 10px 12px 9px;
+      padding: 11px 13px 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       box-shadow: var(--shadow-md);
-      transition: border-color 0.2s, box-shadow 0.22s;
+      transition: border-color 0.2s, box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .composer-box::before {
+    .composer-box::after {
       content: "";
       position: absolute;
-      inset: -1.5px;
-      border-radius: calc(var(--radius-lg) + 1.5px);
-      padding: 1.5px;
-      background: linear-gradient(95deg, transparent 15%, var(--mori) 42%, var(--cyan-accent) 58%, transparent 85%);
-      background-size: 240% 100%;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(280px circle at var(--comp-x, 50%) var(--comp-y, 50%), rgba(34, 197, 94, 0.08), transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .composer-box:hover::after {
+      opacity: 1;
+    }
+
+    .composer-beam-layer {
+      position: absolute;
+      inset: -2px;
+      border-radius: calc(var(--radius-lg) + 2px);
+      padding: 2px;
+      overflow: hidden;
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       mask-composite: exclude;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.24s ease;
     }
 
-    @keyframes borderBeamFlow {
-      0% {
-        background-position: 100% 0%;
-      }
+    .composer-beam-layer::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 960px;
+      height: 960px;
+      margin: -480px 0 0 -480px;
+      background: conic-gradient(from 0deg, transparent 0deg, transparent 225deg, var(--mori) 285deg, var(--cyan-accent) 330deg, #86EFAC 352deg, transparent 360deg);
+      will-change: transform;
+    }
 
-      100% {
-        background-position: -140% 0%;
-      }
+    @keyframes borderBeamRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     .composer-box:focus-within {
@@ -1940,12 +2139,12 @@
       box-shadow: var(--shadow-md), var(--glow-ring);
     }
 
-    .composer-box.is-generating::before {
+    .composer-box.is-generating .composer-beam-layer {
       opacity: 1;
     }
 
-    html[data-motion="full"] .composer-box.is-generating::before {
-      animation: borderBeamFlow 2.1s linear infinite;
+    .composer-box.is-generating .composer-beam-layer::before {
+      animation: borderBeamRotate 1.85s linear infinite;
     }
 
     .composer-box.is-dragover {
@@ -1955,12 +2154,17 @@
     }
 
     #prompt-input {
+      position: relative;
+      z-index: 1;
       width: 100%;
       border: none;
       background: transparent;
       color: var(--ink);
+      font-family: var(--font-sans), var(--font-jp);
       font-size: 0.95rem;
-      line-height: 1.55;
+      font-weight: 400;
+      line-height: 1.62;
+      letter-spacing: 0.01em;
       resize: none;
       min-height: 44px;
       max-height: 190px;
@@ -2030,7 +2234,7 @@
       padding: 5px 10px;
       border-radius: 4px;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s, color 0.18s, box-shadow 0.2s;
     }
 
     .mode-pill:hover {
@@ -2041,6 +2245,7 @@
       background: var(--surface);
       color: var(--mori);
       box-shadow: var(--glow-soft);
+      transform: scale(1.02);
     }
 
     .tool-chip {
@@ -2090,7 +2295,13 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.14s ease, background-color 0.15s ease, box-shadow 0.18s ease, opacity 0.15s;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, box-shadow 0.2s ease, opacity 0.16s ease;
+      animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .send-btn:active:not(:disabled),
+    .stop-btn:active {
+      transform: scale(0.95);
     }
 
     .send-btn {
@@ -2126,7 +2337,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.72rem;
+      font-size: 0.73rem;
+      font-weight: 400;
+      letter-spacing: 0.008em;
+      line-height: 1.5;
       color: var(--ink-muted);
       padding: 0 3px;
     }
@@ -2136,16 +2350,21 @@
       position: fixed;
       inset: 0;
       z-index: 120;
-      background: rgba(8, 11, 16, 0.56);
-      backdrop-filter: blur(4px);
+      background: rgba(8, 11, 16, 0.6);
       display: flex;
       align-items: flex-start;
       justify-content: center;
       padding: clamp(24px, 9vh, 92px) 14px 20px;
+      animation: dialogFade 0.18s ease both;
+    }
+
+    @keyframes dialogFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .dialog-card {
-      width: min(560px, 100%);
+      width: min(540px, 100%);
       max-height: 82dvh;
       background: var(--surface);
       border: 1px solid var(--border-strong);
@@ -2154,6 +2373,12 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      animation: dialogCardIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes dialogCardIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .cmd-input-row {
@@ -2275,7 +2500,10 @@
     }
 
     .setting-desc {
-      font-size: 0.79rem;
+      font-size: 0.81rem;
+      font-weight: 400;
+      letter-spacing: 0.008em;
+      line-height: 1.58;
       color: var(--ink-muted);
       margin: 0;
     }
@@ -2488,11 +2716,20 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-
       .enso-ring-anim,
-      .composer-box::before,
-      .stream-cursor {
+      .enso-ring-inner,
+      .enso-aura,
+      .ambient-orb,
+      .composer-beam-layer::before,
+      .hero-anim-item,
+      .turn.is-new-turn,
+      .composer-thumb-item,
+      .stream-cursor,
+      .dialog-backdrop,
+      .dialog-card,
+      ::view-transition-new(root) {
         animation: none !important;
+        filter: none !important;
       }
 
       .ambient-orb {
@@ -2525,11 +2762,14 @@
 
       <a href="../" class="brand" data-site-link="../">
         <span class="brand-enso" aria-hidden="true">
-          <img class="sensei-avatar-sm" src="../assets/images/creator.webp?v=20261209c" alt="">
-          <svg class="enso-svg" width="29" height="29" viewBox="0 0 48 48">
+          <span class="enso-aura"></span>
+          <img class="sensei-avatar-sm" src="../assets/images/creator.webp?v=20261209d" alt="">
+          <svg class="enso-svg" width="30" height="30" viewBox="0 0 48 48">
             <g class="enso-ring-anim">
-              <path class="enso-stroke-main" stroke-width="3.6" d="M 35 12 A 15 15 0 1 0 38 28" />
-              <path class="enso-stroke-accent" stroke-width="2" d="M 24 8 A 16 16 0 0 1 39 20" />
+              <path class="enso-stroke-main" stroke-width="3.4" d="M 35 12 A 15 15 0 1 0 38 28" />
+            </g>
+            <g class="enso-ring-inner">
+              <path class="enso-stroke-accent" stroke-width="2" d="M 24 7 A 17 17 0 0 1 40 21" />
             </g>
           </svg>
         </span>
@@ -2561,8 +2801,8 @@
         <span style="font-family:var(--font-jp);font-size:0.78rem;font-weight:700;">振</span>
       </button>
 
-      <button type="button" class="icon-btn" id="btn-open-settings" title="Pengaturan, Kosakata Tersimpan & Info"
-        aria-label="Buka Pengaturan dan Tentang">
+      <button type="button" class="icon-btn" id="btn-open-settings" title="Pengaturan &amp; Kosakata Tersimpan"
+        aria-label="Buka Pengaturan">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path
@@ -2704,6 +2944,7 @@
           </div>
 
           <div class="composer-box" id="composer-box">
+            <span class="composer-beam-layer" aria-hidden="true"></span>
             <textarea id="prompt-input" rows="2"
               placeholder="Tanya grammar N3, kirim teks sakubun, atau unggah hingga 10 foto soal..."
               aria-label="Pertanyaan untuk Ily Sensei"></textarea>
@@ -2794,13 +3035,12 @@
     </div>
   </div>
 
-  <!-- Settings, Vocabulary & About Dialog -->
+  <!-- Settings & Saved Vocabulary Dialog -->
   <div class="dialog-backdrop" id="settings-backdrop" hidden>
     <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="settings-heading">
       <div class="settings-head">
         <div class="settings-tabs" role="tablist">
-          <button type="button" class="settings-tab is-active" data-stab="prefs" id="settings-heading">Pengaturan &amp;
-            Info</button>
+          <button type="button" class="settings-tab is-active" data-stab="prefs" id="settings-heading">Pengaturan</button>
           <button type="button" class="settings-tab" data-stab="vocab">Kosakata Tersimpan (<span
               id="vocab-count-badge">0</span>)</button>
         </div>
@@ -2808,17 +3048,6 @@
       </div>
 
       <div class="settings-body" id="settings-tab-prefs">
-        <div class="setting-block">
-          <div class="setting-label">Mode Animasi &amp; Performa Adaptif</div>
-          <p class="setting-desc" id="motion-status-desc">Otomatis menyesuaikan efek visual dengan kemampuan perangkat
-            dan preferensi sistem.</p>
-          <div class="seg-group" id="motion-pref-group">
-            <button type="button" class="seg-btn is-active" data-motion-pref="auto">Auto (Rekomendasi)</button>
-            <button type="button" class="seg-btn" data-motion-pref="full">Full (Animasi Penuh)</button>
-            <button type="button" class="seg-btn" data-motion-pref="lite">Lite (Hemat Baterai)</button>
-          </div>
-        </div>
-
         <div class="setting-block">
           <div class="setting-label">Penyimpanan Lokal Browser</div>
           <p class="setting-desc">Riwayat percakapan disimpan di localStorage, sedangkan foto soal beresolusi penuh
@@ -2829,15 +3058,6 @@
               style="color:var(--danger);border-color:var(--danger-border);">Hapus Semua Riwayat Chat</button>
           </div>
         </div>
-
-        <div class="setting-block">
-          <div class="setting-label">Tentang Ily Sensei</div>
-          <p class="setting-desc">
-            Tutor AI bahasa Jepang milik <strong>ilyxx.dev</strong>, ditenagai model
-            <code>@cf/google/gemma-4-26b-a4b-it</code> via Cloudflare Workers AI dan dilindungi Cloudflare Turnstile.
-            Judul percakapan dan penyimpanan kosakata berjalan sepenuhnya secara lokal agar kuota API tetap hemat.
-          </p>
-        </div>
       </div>
 
       <div class="settings-body" id="settings-tab-vocab" hidden>
@@ -2846,8 +3066,8 @@
     </div>
   </div>
 
-  <script src="../assets/ily-sensei-core.js?v=20261209c"></script>
-  <script src="../assets/ily-sensei-media.js?v=20261209c"></script>
+  <script src="../assets/ily-sensei-core.js?v=20261209d"></script>
+  <script src="../assets/ily-sensei-media.js?v=20261209d"></script>
   <script>
     (function () {
       "use strict";
@@ -2920,10 +3140,9 @@
       var idbThumbCache = {}; // { [imageId]: thumbUrl }
       var visibleMessageLimit = INITIAL_MSG_WINDOW;
       var searchQuery = "";
-      var motionPref = "auto";
-      var effectiveMotion = "full";
       var furiganaHidden = false;
       var savedVocab = [];
+      var newlyAddedMsgIds = new Set();
       var ensoState = "idle";
       var ensoCompleteTimer = null;
       var ensoPulseTimer = null;
@@ -2984,7 +3203,6 @@
       var btnSidebarVocabEl = document.getElementById("btn-sidebar-vocab");
       var settingsBackdropEl = document.getElementById("settings-backdrop");
       var btnCloseSettingsEl = document.getElementById("btn-close-settings");
-      var motionStatusDescEl = document.getElementById("motion-status-desc");
       var vocabCountBadgeEl = document.getElementById("vocab-count-badge");
       var vocabListWrapEl = document.getElementById("vocab-list-wrap");
 
@@ -3017,27 +3235,12 @@
       }
 
       function tickEnsoPulse() {
-        if (effectiveMotion === "lite" || document.hidden) return;
+        if (document.hidden) return;
         document.body.classList.add("enso-pulse-tick");
         if (ensoPulseTimer) clearTimeout(ensoPulseTimer);
         ensoPulseTimer = setTimeout(function () {
           document.body.classList.remove("enso-pulse-tick");
         }, 120);
-      }
-
-      function applyMotionPreference(pref) {
-        motionPref = (pref === "lite" || pref === "full") ? pref : "auto";
-        effectiveMotion = Core.computeAdaptiveMotionMode(motionPref);
-        document.documentElement.setAttribute("data-motion", effectiveMotion);
-        document.querySelectorAll("[data-motion-pref]").forEach(function (btn) {
-          btn.classList.toggle("is-active", btn.getAttribute("data-motion-pref") === motionPref);
-        });
-        if (motionStatusDescEl) {
-          motionStatusDescEl.textContent =
-            "Aktif saat ini: " + (effectiveMotion === "lite" ? "Lite (animasi minimal)" : "Full (animasi penuh)") +
-            (motionPref === "auto" ? " · Deteksi otomatis perangkat" : " · Pilihan manual");
-        }
-        savePrefs();
       }
 
       function applyFuriganaState(hidden) {
@@ -3057,13 +3260,13 @@
       function savePrefs() {
         var prefs = safeParseJson(safeGet(LS_UI_PREFS, ""), {});
         prefs.thinkingMode = thinkingMode;
-        prefs.motionPref = motionPref;
+        if ("motionPref" in prefs) delete prefs.motionPref;
         prefs.furiganaHidden = furiganaHidden;
         prefs.sidebarCollapsed = workspaceEl.classList.contains("is-sidebar-collapsed");
         safeSet(LS_UI_PREFS, JSON.stringify(prefs));
       }
 
-      // Theme Sync
+      // Theme Sync + Circular View Transition Reveal
       function currentThemeValue() {
         var attr = document.documentElement.getAttribute("data-theme") || "light";
         return (attr === "paper" || attr === "dark") ? attr : "light";
@@ -3087,26 +3290,68 @@
         }
       }
 
-      // Ambient cursor parallax (empty chat + desktop + full motion + visible tab)
+      function applyThemeWithReveal(t, triggerEl) {
+        var norm = t === "sepia" ? "paper" : ((t === "paper" || t === "dark") ? t : "light");
+        if (norm === currentThemeValue()) return;
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!document.startViewTransition || reduceMotion || !triggerEl) {
+          applyTheme(norm);
+          return;
+        }
+        var rect = triggerEl.getBoundingClientRect();
+        var x = rect.left + rect.width / 2;
+        var y = rect.top + rect.height / 2;
+        var endR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+        document.documentElement.style.setProperty("--theme-x", x + "px");
+        document.documentElement.style.setProperty("--theme-y", y + "px");
+        document.documentElement.style.setProperty("--theme-r", Math.ceil(endR) + "px");
+        document.startViewTransition(function () {
+          applyTheme(norm);
+        });
+      }
+
+      // Ambient cursor parallax & spotlight hover tracking (rAF-throttled)
       var ambRafPending = false;
       var ambTargetX = 0;
       var ambTargetY = 0;
+      var ambPctX = 50;
+      var ambPctY = 36;
       var ambientLayerEl = document.getElementById("ambient-layer");
 
-      mainPaneEl.addEventListener("mousemove", function (ev) {
-        if (effectiveMotion === "lite" || !mainPaneEl.classList.contains("is-empty-state") || document.hidden) return;
+      mainPaneEl.addEventListener("pointermove", function (ev) {
+        if (!mainPaneEl.classList.contains("is-empty-state") || document.hidden) return;
         var rect = mainPaneEl.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        ambTargetX = ((ev.clientX - rect.left) / rect.width - 0.5) * 44;
-        ambTargetY = ((ev.clientY - rect.top) / rect.height - 0.5) * 32;
+        var rx = (ev.clientX - rect.left) / rect.width;
+        var ry = (ev.clientY - rect.top) / rect.height;
+        ambTargetX = (rx - 0.5) * 52;
+        ambTargetY = (ry - 0.5) * 38;
+        ambPctX = Math.round(rx * 100);
+        ambPctY = Math.round(ry * 100);
         if (!ambRafPending && ambientLayerEl) {
           ambRafPending = true;
           requestAnimationFrame(function () {
             ambRafPending = false;
             ambientLayerEl.style.setProperty("--amb-x", ambTargetX.toFixed(1) + "px");
             ambientLayerEl.style.setProperty("--amb-y", ambTargetY.toFixed(1) + "px");
+            ambientLayerEl.style.setProperty("--amb-px", ambPctX + "%");
+            ambientLayerEl.style.setProperty("--amb-py", ambPctY + "%");
           });
         }
+      });
+
+      var compSpotlightRaf = false;
+      composerBoxEl.addEventListener("pointermove", function (ev) {
+        if (compSpotlightRaf) return;
+        compSpotlightRaf = true;
+        var cx = ev.clientX;
+        var cy = ev.clientY;
+        requestAnimationFrame(function () {
+          compSpotlightRaf = false;
+          var r = composerBoxEl.getBoundingClientRect();
+          composerBoxEl.style.setProperty("--comp-x", Math.round(cx - r.left) + "px");
+          composerBoxEl.style.setProperty("--comp-y", Math.round(cy - r.top) + "px");
+        });
       });
 
       document.addEventListener("visibilitychange", function () {
@@ -3150,8 +3395,11 @@
       function loadState() {
         var prefs = safeParseJson(safeGet(LS_UI_PREFS, ""), {});
         thinkingMode = !!prefs.thinkingMode;
-        motionPref = prefs.motionPref || "auto";
         furiganaHidden = !!prefs.furiganaHidden;
+        if ("motionPref" in prefs) {
+          delete prefs.motionPref;
+          safeSet(LS_UI_PREFS, JSON.stringify(prefs));
+        }
         if (prefs.sidebarCollapsed) {
           workspaceEl.classList.add("is-sidebar-collapsed");
         }
@@ -3412,6 +3660,7 @@
       function switchChat(chatId) {
         var target = chats.find(function (c) { return c.id === chatId; });
         if (!target) return;
+        newlyAddedMsgIds.clear();
         activeChatId = target.id;
         visibleMessageLimit = INITIAL_MSG_WINDOW;
         safeSet(LS_ACTIVE_CHAT, activeChatId);
@@ -3421,6 +3670,7 @@
 
       function startNewChat(modeOverride) {
         if (isSending) return;
+        newlyAddedMsgIds.clear();
         var mode = MODE_CONFIG[modeOverride] ? modeOverride : currentMode;
         visibleMessageLimit = INITIAL_MSG_WINDOW;
         var current = getActiveChat();
@@ -3498,28 +3748,37 @@
           var empty = document.createElement("div");
           empty.className = "empty-state";
           empty.innerHTML =
-            '<div class="hero-enso-wrap" aria-hidden="true">' +
-            '<img class="hero-avatar-center" src="../assets/images/creator.webp?v=20261209c" alt="">' +
-            '<svg class="enso-svg" width="66" height="66" viewBox="0 0 64 64">' +
+            '<div class="hero-enso-wrap hero-anim-item hero-anim-1" aria-hidden="true">' +
+            '<span class="enso-aura"></span>' +
+            '<img class="hero-avatar-center" src="../assets/images/creator.webp?v=20261209d" alt="">' +
+            '<svg class="enso-svg" width="76" height="76" viewBox="0 0 64 64">' +
             '<g class="enso-ring-anim">' +
-            '<path class="enso-stroke-main" stroke-width="3.4" d="M 48 16 A 21 21 0 1 0 51 39" />' +
-            '<path class="enso-stroke-accent" stroke-width="2" d="M 32 9 A 23 23 0 0 1 53 27" />' +
+            '<path class="enso-stroke-main" stroke-width="3.2" d="M 48 16 A 21 21 0 1 0 51 39" />' +
+            '</g>' +
+            '<g class="enso-ring-inner">' +
+            '<path class="enso-stroke-accent" stroke-width="2" d="M 32 7 A 25 25 0 0 1 55 28" />' +
             '</g>' +
             '</svg>' +
             '</div>' +
-            '<div class="empty-kicker">Tutor Bahasa Jepang · JLPT N3</div>' +
-            '<h2 class="empty-title">Belajar bareng <span class="jp">イリー先生</span> (Ily Sensei)</h2>' +
-            '<p class="empty-desc">Tanya pola tata bahasa, bedah kanji dan kosakata, koreksi karangan (<em>sakubun</em>), latihan percakapan (<em>kaiwa</em>), atau lampirkan hingga 10 foto soal.</p>' +
-            '<div class="starter-grid" id="starter-grid"></div>';
+            '<div class="empty-kicker hero-anim-item hero-anim-2">Tutor Bahasa Jepang · JLPT N3</div>' +
+            '<h2 class="empty-title hero-anim-item hero-anim-3">Belajar bareng <span class="jp">イリー先生</span> (Ily Sensei)</h2>' +
+            '<p class="empty-desc hero-anim-item hero-anim-4">Tanya pola tata bahasa, bedah kanji dan kosakata, koreksi karangan (<em>sakubun</em>), latihan percakapan (<em>kaiwa</em>), atau lampirkan hingga 10 foto soal.</p>' +
+            '<div class="starter-grid hero-anim-item hero-anim-5" id="starter-grid"></div>';
 
           var grid = empty.querySelector("#starter-grid");
-          STARTER_PROMPTS.forEach(function (sp) {
+          STARTER_PROMPTS.forEach(function (sp, spIdx) {
             var card = document.createElement("button");
             card.type = "button";
-            card.className = "starter-card";
+            card.className = "starter-card hero-anim-item";
+            card.style.animationDelay = (0.24 + spIdx * 0.055) + "s";
             card.innerHTML =
               '<span class="starter-label">' + escapeHtml(sp.label) + '</span>' +
               '<span class="starter-text">' + escapeHtml(sp.text) + '</span>';
+            card.addEventListener("pointermove", function (ev) {
+              var rect = card.getBoundingClientRect();
+              card.style.setProperty("--spot-x", Math.round(ev.clientX - rect.left) + "px");
+              card.style.setProperty("--spot-y", Math.round(ev.clientY - rect.top) + "px");
+            });
             card.addEventListener("click", function () {
               syncModeUI(sp.mode);
               persistChats();
@@ -3558,8 +3817,12 @@
           (function (msgIndex) {
             var msg = chat.messages[msgIndex];
             var turn = document.createElement("article");
-            turn.className = "turn " + (msg.role === "user" ? "turn-user" : "turn-assistant");
+            var isFreshTurn = newlyAddedMsgIds.has(msg.id);
+            turn.className = "turn " + (msg.role === "user" ? "turn-user" : "turn-assistant") + (isFreshTurn ? " is-new-turn" : "");
             turn.dataset.msgId = msg.id;
+            if (isFreshTurn) {
+              newlyAddedMsgIds.delete(msg.id);
+            }
 
             if (msg.role === "user") {
               var roleBar = document.createElement("div");
@@ -3628,11 +3891,12 @@
               var roleBarA = document.createElement("div");
               roleBarA.className = "turn-role-bar";
               roleBarA.innerHTML =
-                '<span class="brand-enso" style="width:24px;height:24px;" aria-hidden="true">' +
-                '<img class="sensei-avatar-sm" style="width:18px;height:18px;" src="../assets/images/creator.webp?v=20261209c" alt="">' +
+                '<span class="brand-enso" style="width:26px;height:26px;" aria-hidden="true">' +
+                '<span class="enso-aura"></span>' +
+                '<img class="sensei-avatar-sm" style="width:19px;height:19px;" src="../assets/images/creator.webp?v=20261209d" alt="">' +
                 (isStreamingThis
-                  ? '<svg class="enso-svg" width="24" height="24" viewBox="0 0 48 48"><g class="enso-ring-anim"><path class="enso-stroke-main" stroke-width="4" d="M 35 12 A 15 15 0 1 0 38 28" /><path class="enso-stroke-accent" stroke-width="2" d="M 24 8 A 16 16 0 0 1 39 20" /></g></svg>'
-                  : '') +
+                  ? '<svg class="enso-svg" width="26" height="26" viewBox="0 0 48 48"><g class="enso-ring-anim"><path class="enso-stroke-main" stroke-width="3.8" d="M 35 12 A 15 15 0 1 0 38 28" /></g><g class="enso-ring-inner"><path class="enso-stroke-accent" stroke-width="2.2" d="M 24 7 A 17 17 0 0 1 40 21" /></g></svg>'
+                  : '<svg class="enso-svg" width="26" height="26" viewBox="0 0 48 48"><path class="enso-stroke-main" stroke-width="2.5" style="opacity:0.45;" d="M 35 12 A 15 15 0 1 0 38 28" /></svg>') +
                 '</span>' +
                 '<span>Ily Sensei</span>' +
                 (msg.thinkingUsed ? '<span class="chat-mode-tag">Thinking</span>' : "");
@@ -4359,6 +4623,8 @@
         }
 
         var userIndex = chat.messages.length;
+        newlyAddedMsgIds.add(userMsg.id);
+        newlyAddedMsgIds.add(assistantMsg.id);
         chat.messages.push(userMsg);
         chat.messages.push(assistantMsg);
         chat.updatedAt = Date.now();
@@ -4413,6 +4679,7 @@
           thinkingUsed: thinkingMode
         };
         var historyPayload = buildBoundedHistory(chat.messages.slice(0, assistantIndex - 1));
+        newlyAddedMsgIds.add(freshAssistant.id);
         chat.messages.push(freshAssistant);
 
         var payload = {
@@ -4465,10 +4732,10 @@
           { group: "Mode Tutor", title: "Mode: Koreksi Sakubun", sub: "Preset", run: function () { syncModeUI("sakubun"); persistChats(); } },
           { group: "Mode Tutor", title: "Mode: Latihan Kaiwa", sub: "Preset", run: function () { syncModeUI("kaiwa"); persistChats(); } },
           { group: "Mode Tutor", title: "Mode: Kanji & Nuansa", sub: "Preset", run: function () { syncModeUI("kanji"); persistChats(); } },
-          { group: "Tampilan", title: "Tema: Light", sub: "Terang", run: function () { applyTheme("light"); } },
-          { group: "Tampilan", title: "Tema: Paper (Washi)", sub: "Hangat", run: function () { applyTheme("paper"); } },
-          { group: "Tampilan", title: "Tema: Dark", sub: "Gelap", run: function () { applyTheme("dark"); } },
-          { group: "Lainnya", title: "Buka Pengaturan & Kosakata Tersimpan", sub: "Dialog", run: function () { openSettingsModal("prefs"); } },
+          { group: "Tampilan", title: "Tema: Light", sub: "Terang", run: function () { applyThemeWithReveal("light", btnCmdPaletteEl); } },
+          { group: "Tampilan", title: "Tema: Paper (Washi)", sub: "Hangat", run: function () { applyThemeWithReveal("paper", btnCmdPaletteEl); } },
+          { group: "Tampilan", title: "Tema: Dark", sub: "Gelap", run: function () { applyThemeWithReveal("dark", btnCmdPaletteEl); } },
+          { group: "Lainnya", title: "Buka Pengaturan", sub: "Dialog", run: function () { openSettingsModal("prefs"); } },
           { group: "Lainnya", title: "Buka Kosakata Tersimpan", sub: savedVocab.length + " item", run: function () { openSettingsModal("vocab"); } },
           { group: "Navigasi", title: "Perpustakaan ilyxx.dev", sub: "Beranda", run: function () { window.location.href = window.location.protocol === "file:" ? "../index.html" : "../"; } },
           { group: "Navigasi", title: "Nihongo no Mori N3", sub: "Buku", run: function () { window.location.href = window.location.protocol === "file:" ? "../nihongo-no-mori/index.html" : "../nihongo-no-mori/"; } },
@@ -4638,11 +4905,6 @@
       document.querySelectorAll("[data-stab]").forEach(function (t) {
         t.addEventListener("click", function () { switchSettingsTab(t.getAttribute("data-stab")); });
       });
-      document.querySelectorAll("[data-motion-pref]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          applyMotionPreference(btn.getAttribute("data-motion-pref"));
-        });
-      });
 
       document.getElementById("btn-clear-media-only").addEventListener("click", async function () {
         if (Media && Media.clearAllImages) await Media.clearAllImages();
@@ -4713,7 +4975,7 @@
 
       document.querySelectorAll(".theme-btn[data-set-theme]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          applyTheme(btn.getAttribute("data-set-theme"));
+          applyThemeWithReveal(btn.getAttribute("data-set-theme"), btn);
         });
       });
 
@@ -4727,7 +4989,6 @@
       loadState();
       setEnsoState("idle");
       applyTheme(currentThemeValue());
-      applyMotionPreference(motionPref);
       applyFuriganaState(furiganaHidden);
       syncModeUI(currentMode);
       consumePendingBookContext();

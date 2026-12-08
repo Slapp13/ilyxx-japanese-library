@@ -935,22 +935,6 @@
     }
   }
 
-  function computeAdaptiveMotionMode(pref) {
-    if (pref === "lite") return "lite";
-    if (pref === "full") return "full";
-    try {
-      if (global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return "lite";
-      }
-      var mem = navigator.deviceMemory;
-      var cores = navigator.hardwareConcurrency;
-      if ((typeof mem === "number" && mem <= 4) || (typeof cores === "number" && cores <= 4)) {
-        return "lite";
-      }
-    } catch (_) {}
-    return "full";
-  }
-
   global.IlySenseiCore = {
     API_ENDPOINT: API_ENDPOINT,
     TURNSTILE_SITE_KEY: TURNSTILE_SITE_KEY,
@@ -978,7 +962,6 @@
     buildBoundedHistory: buildBoundedHistory,
     executeChatRequest: executeChatRequest,
     deriveDeterministicTitle: deriveDeterministicTitle,
-    copyToClipboard: copyToClipboard,
-    computeAdaptiveMotionMode: computeAdaptiveMotionMode
+    copyToClipboard: copyToClipboard
   };
 })(window);
