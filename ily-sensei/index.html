@@ -3523,7 +3523,7 @@
                       <span class="search-opt-check" aria-hidden="true">&#10003;</span>
                     </button>
                     <div class="search-privacy-foot">
-                      Saat pencarian web aktif, pertanyaan terbaru dan konteks relevan dari pesan sebelumnya dapat disertakan dalam kueri ke layanan pencarian eksternal. Riwayat penuh, gambar lampiran, dan kredensial tidak pernah dikirim.
+                      Saat pencarian web aktif, pertanyaan terbaru dan konteks relevan dari pesan sebelumnya dapat disertakan dalam kueri ke LangSearch. Riwayat lengkap dan lampiran gambar tidak dikirim sebagai lampiran pencarian. Deteksi kredensial bersifat heuristik dan tidak menjamin semua data sensitif teridentifikasi.
                     </div>
                   </div>
                 </div>
@@ -3611,12 +3611,17 @@
       <div class="settings-body" id="settings-tab-prefs">
         <div class="setting-block">
           <div class="setting-label">Pencarian Web Otomatis &amp; Privasi</div>
-          <p class="setting-desc">Dalam mode <strong>Auto Search</strong>, Ily Sensei otomatis mencari informasi terkini saat pertanyaan membutuhkannya. Pertanyaan terbaru dan konteks relevan dari pesan sebelumnya dapat disertakan dalam kueri eksternal agar pertanyaan lanjutan tetap akurat. Riwayat percakapan penuh, gambar lampiran, dan kredensial Anda tidak pernah dikirim ke mesin pencari.</p>
+          <p class="setting-desc">Dalam mode <strong>Auto Search</strong>, Ily Sensei otomatis mencari informasi terkini saat pertanyaan membutuhkannya. Pertanyaan terbaru dan konteks relevan dari pesan sebelumnya dapat disertakan dalam kueri LangSearch agar pertanyaan lanjutan tetap akurat. Riwayat percakapan penuh, gambar lampiran, dan kredensial Anda tidak pernah dikirim ke mesin pencari.</p>
           <div class="seg-group" role="group" aria-label="Preferensi Pencarian Web">
             <button type="button" class="seg-btn is-active" data-pref-search="auto" aria-pressed="true">Auto Search</button>
             <button type="button" class="seg-btn" data-pref-search="on" aria-pressed="false">Search On</button>
             <button type="button" class="seg-btn" data-pref-search="off" aria-pressed="false">Search Off</button>
           </div>
+        </div>
+
+        <div class="setting-block">
+          <div class="setting-label">Privasi &amp; Pemrosesan Data AI</div>
+          <p class="setting-desc">Pertanyaan, konteks, riwayat relevan, dan lampiran dapat diproses oleh Cloudflare Workers dan penyedia AI (Google Gemini, Groq, OpenRouter, atau Cloudflare Workers AI), tergantung rute model. Cloudflare Turnstile digunakan untuk verifikasi keamanan. Saat pencarian web aktif, kueri dan konteks relevan dapat dikirim ke LangSearch. Hindari memasukkan kata sandi, kredensial, atau data pribadi sensitif; deteksi otomatis tidak menjamin seluruh informasi sensitif teridentifikasi. Jika rute Gemini gratis digunakan, Google dapat menggunakan input dan output untuk meningkatkan produknya, termasuk peninjauan manusia. Jangan masukkan informasi sensitif, rahasia, atau pribadi. Ketentuan: https://ai.google.dev/gemini-api/terms.</p>
         </div>
 
         <div class="setting-block">
@@ -3637,8 +3642,8 @@
     </div>
   </div>
 
-  <script src="../assets/ily-sensei-core.js?v=20261209m"></script>
-  <script src="../assets/ily-sensei-media.js?v=20261209m"></script>
+  <script src="../assets/ily-sensei-core.js?v=20261210a"></script>
+  <script src="../assets/ily-sensei-media.js?v=20261210a"></script>
   <script>
     (function () {
       "use strict";
@@ -3878,7 +3883,7 @@
           btn.classList.toggle("is-active", on);
           btn.setAttribute("aria-pressed", String(on));
         });
-        if (turnstileGate) turnstileGate.invalidateWidget();
+        if (turnstileGate) { turnstileGate.invalidateWidget(); turnstileGate.prewarm(); }
       }
 
       function applyThemeWithReveal(t, triggerEl) {
@@ -5122,6 +5127,7 @@
         });
       }
 
+      promptInputEl.addEventListener("focus", function () { turnstileGate.prewarm(); });
       promptInputEl.addEventListener("input", function () {
         autoResizeComposer();
         updateSendButtonState();
@@ -5278,7 +5284,9 @@
           if (activeScrollRaf) { cancelAnimationFrame(activeScrollRaf); activeScrollRaf = null; }
         };
 
+        var networkStarted = false;
         var lastPaintTs = 0;
+        var initialAnswer = assistantMsg.content || "", firstAnswerQueued = false;
         var flushScheduledRender = function () {
           activeStreamFlushTimer = null;
           if (!isSending || streamingMessageId !== assistantMsg.id) return;
@@ -5290,18 +5298,27 @@
           });
         };
 
-        // Batch token UI updates at ~85ms cadence independent of chunk frequency
+        // Batch subsequent token UI updates at ~36ms cadence independent of chunk frequency
         var scheduleRender = function () {
           if (!isSending || streamingMessageId !== assistantMsg.id) return;
-          if (activeStreamFlushTimer || activeStreamRaf) return;
+          if (!firstAnswerQueued && assistantMsg.content && assistantMsg.content !== initialAnswer) {
+          firstAnswerQueued = true;
+          if (activeStreamFlushTimer) { clearTimeout(activeStreamFlushTimer); activeStreamFlushTimer = null; }
+          if (!activeStreamRaf) flushScheduledRender();
+          return;
+        }
+        if (activeStreamFlushTimer || activeStreamRaf) return;
           var elapsed = performance.now() - lastPaintTs;
-          var waitMs = elapsed >= 85 ? 0 : (85 - elapsed);
-          activeStreamFlushTimer = setTimeout(flushScheduledRender, waitMs);
+          var waitMs = elapsed >= 36 ? 0 : (36 - elapsed);
+          if (!waitMs) flushScheduledRender();
+        else activeStreamFlushTimer = setTimeout(flushScheduledRender, waitMs);
         };
 
         try {
           // The message is already visible. Verify only before the network request.
-          if (reqOpts && reqOpts.verifyBeforeSend) {
+          var preparationTasks = [];
+        if (reqOpts && reqOpts.verifyBeforeSend) {
+          preparationTasks.push((async function () {
             var verifySignal = activeAbortController.signal;
             var cancelGate = function () { turnstileGate.cancel(); };
             isVerifying = true;
@@ -5320,8 +5337,15 @@
               isVerifying = false;
               verifySignal.removeEventListener("abort", cancelGate);
             }
-          }
-          await Core.executeChatRequest({
+                    })());
+        }
+        if (reqOpts && reqOpts.mediaReady) preparationTasks.push(reqOpts.mediaReady);
+        if (reqOpts && reqOpts.prepareMedia) preparationTasks.push(Promise.resolve().then(reqOpts.prepareMedia));
+        try { await Promise.all(preparationTasks); }
+        catch (error) { turnstileGate.cancel(); await Promise.allSettled(preparationTasks); throw error; }
+        if (activeAbortController.signal.aborted) throw new DOMException("Dibatalkan", "AbortError");
+        networkStarted = true;
+        await Core.executeChatRequest({
             payload: requestPayload,
             assistantMsg: assistantMsg,
             appendContinuation: Boolean(reqOpts && reqOpts.appendContinuation),
@@ -5333,7 +5357,10 @@
             showAlert(assistantMsg.incompleteNote + " Anda dapat menekan Lanjutkan jawaban.");
           }
         } catch (err) {
-          if (err && err.name === "AbortError") {
+          if (!networkStarted && reqOpts && reqOpts.previousMessages) {
+            chat.messages = reqOpts.previousMessages;
+            showAlert((err && err.message) || "Permintaan dibatalkan.", "danger"); setEnsoState("idle");
+          } else if (err && err.name === "AbortError") {
             assistantMsg.aborted = true;
             assistantMsg.finishReason = "user";
             if (assistantMsg.content && assistantMsg.content.trim()) {
@@ -5370,7 +5397,7 @@
           renderChatList();
           if (activeChatId === chat.id) {
             renderActiveHeader();
-            var finalizedInPlace = finalizeActiveTurnInPlace(chat, assistantMsg);
+            var finalizedInPlace = chat.messages.indexOf(assistantMsg) !== -1 && finalizeActiveTurnInPlace(chat, assistantMsg);
             if (!finalizedInPlace) {
               renderMessages();
             }
@@ -5492,8 +5519,7 @@
         var userMsg = chat.messages[assistantIndex - 1];
         if (!userMsg || userMsg.role !== "user") return;
 
-        var tokenToUse = await acquireTurnstileToken();
-        if (!tokenToUse) return;
+        var previousMessages = chat.messages.slice();
 
         chat.messages = chat.messages.slice(0, assistantIndex);
         var freshAssistant = {
@@ -5514,11 +5540,13 @@
           thinking: thinkingMode,
           search: searchMode,
           stream: true,
-          token: tokenToUse
+          token: ""
         };
 
+        var prepareMedia = async function () {
         // Rehydrate images from IndexedDB if the user message originally had them
-        if (Array.isArray(userMsg.images) && userMsg.images.length && Media && Media.getImage) {
+        if (Array.isArray(userMsg.images) && userMsg.images.length) {
+          if (!Media || !Media.getImage) throw new Error("Lampiran lama tidak dapat dibuka.");
           var loadedDataUrls = [];
           for (var i = 0; i < userMsg.images.length; i++) {
             var rec = await Media.getImage(userMsg.images[i].id);
@@ -5535,6 +5563,7 @@
               if (sourceUrl) loadedDataUrls.push(sourceUrl);
             }
           }
+          if (loadedDataUrls.length !== userMsg.images.length) throw new Error("Lampiran lama tidak lengkap. Unggah kembali gambar.");
           if (loadedDataUrls.length === 1) {
             payload.image = loadedDataUrls[0];
             payload.images = loadedDataUrls;
@@ -5543,8 +5572,10 @@
           }
         }
 
-        persistChats();
-        sendChatRequest(chat, assistantIndex - 1, freshAssistant, payload);
+        };
+
+        // Persist only after preflight succeeds or the request settles.
+        sendChatRequest(chat, assistantIndex - 1, freshAssistant, payload, { verifyBeforeSend: true, prepareMedia: prepareMedia, previousMessages: previousMessages });
       }
 
       async function continueAtAssistantIndex(assistantIndex) {
@@ -5555,8 +5586,7 @@
         if (!userMsg || userMsg.role !== "user" || !assistantMsg || assistantMsg.role !== "assistant") return;
         if (!assistantMsg.content || !assistantMsg.content.trim()) return;
 
-        var tokenToUse = await acquireTurnstileToken();
-        if (!tokenToUse) return;
+
 
         var priorHistory = buildBoundedHistory(chat.messages.slice(0, assistantIndex - 1), {
           maxMessages: Math.max(1, MAX_HISTORY_MESSAGES - 2)
@@ -5576,11 +5606,11 @@
           thinking: thinkingMode,
           search: "off",
           stream: true,
-          token: tokenToUse
+          token: ""
         };
 
         persistChats();
-        sendChatRequest(chat, assistantIndex - 1, assistantMsg, payload, { appendContinuation: true });
+        sendChatRequest(chat, assistantIndex - 1, assistantMsg, payload, { appendContinuation: true, verifyBeforeSend: true });
       }
 
       // Command Palette (Ctrl+K)
@@ -5876,6 +5906,7 @@
       syncSearchUI();
       consumePendingBookContext();
       renderAll();
+      turnstileGate.prewarm();
       updateNetworkState();
     })();
   </script>

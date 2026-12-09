@@ -446,7 +446,7 @@
           return;
         }
         var sc = document.createElement("script");
-        sc.src = SCRIPT_DIR + "ily-sensei-media.js?v=20261209g";
+        sc.src = SCRIPT_DIR + "ily-sensei-media.js?v=20261210a";
         sc.async = true;
         sc.onload = function () { resolve(window.IlySenseiMedia || null); };
         sc.onerror = function () { resolve(null); };
@@ -504,7 +504,7 @@
       '<button type="button" class="sp-search-opt is-selected" data-sp-set-search="auto" role="menuitemradio" aria-checked="true"><strong>Auto Search (Default)</strong><span>Mencari otomatis di web saat info terkini diperlukan.</span></button>' +
       '<button type="button" class="sp-search-opt" data-sp-set-search="on" role="menuitemradio" aria-checked="false"><strong>Search On</strong><span>Selalu mengaktifkan pencarian web untuk teks terbaru.</span></button>' +
       '<button type="button" class="sp-search-opt" data-sp-set-search="off" role="menuitemradio" aria-checked="false"><strong>Search Off</strong><span>Menjawab langsung tanpa mengirim kueri web.</span></button>' +
-      '<div class="sp-search-privacy">Saat pencarian aktif, pertanyaan terbaru dan konteks relevan dari pesan sebelumnya dapat disertakan dalam kueri pencarian eksternal. Riwayat penuh, gambar &amp; kredensial tidak pernah dikirim.</div>' +
+      '<div class="sp-search-privacy">Pertanyaan, konteks, riwayat relevan, dan lampiran dapat diproses oleh Cloudflare Workers dan penyedia AI (Google Gemini, Groq, OpenRouter, atau Cloudflare Workers AI), tergantung rute model. Cloudflare Turnstile digunakan untuk verifikasi keamanan. Saat pencarian web aktif, kueri dan konteks relevan dapat dikirim ke LangSearch. Hindari memasukkan kata sandi, kredensial, atau data pribadi sensitif; deteksi otomatis tidak menjamin seluruh informasi sensitif teridentifikasi. Jika rute Gemini gratis digunakan, Google dapat menggunakan input dan output untuk meningkatkan produknya, termasuk peninjauan manusia. Jangan masukkan informasi sensitif, rahasia, atau pribadi. Ketentuan: https://ai.google.dev/gemini-api/terms.</div>' +
       "</div></div>" +
       '<input type="file" id="sp-img-file" accept="image/*" multiple hidden>' +
       '<button type="button" class="sp-btn-sm" id="sp-img-btn" title="Unggah hingga 10 gambar">Gambar</button>' +
@@ -683,6 +683,7 @@
         sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
         sc.async = true;
         sc.defer = true;
+        sc.addEventListener("error", function () { state.tsLoaded = false; sc.remove(); }, { once: true });
         document.head.appendChild(sc);
       }
     }
@@ -693,6 +694,13 @@
       getTheme: function () { return (document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "dark" : "light"; },
       onUI: function (s) { tsWrap.classList.toggle("is-visible", !!s.visible); }
     });
+
+    function prewarmPopupVerification() {
+      var themeNow = (document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "dark" : "light";
+      if (state.tsTheme && state.tsTheme !== themeNow) tsGate.invalidateWidget();
+      state.tsTheme = themeNow;
+      tsGate.prewarm();
+    }
 
     // Resolves with a fresh single-use token or "" when cancelled/failed. isVerifying stays true after success
     // until runPopupRequest takes over, so a second challenge can never start.
@@ -861,6 +869,40 @@
       });
     }
 
+    function buildPopupActions(chat, msg, idx) {
+          var act = document.createElement("div");
+          act.className = "sp-actions";
+          var cp = document.createElement("button");
+          cp.type = "button";
+          cp.className = "sp-btn-sm";
+          cp.textContent = "Salin";
+          cp.disabled = !msg.content;
+          cp.addEventListener("click", function () { Core.copyToClipboard(msg.content || "", cp, "Tersalin"); });
+          act.appendChild(cp);
+
+          if (!state.isSending && (msg.isIncomplete || msg.aborted) && !msg.isError && msg.content) {
+            var contBtn = document.createElement("button");
+            contBtn.type = "button";
+            contBtn.className = "sp-btn-sm is-continue";
+            contBtn.textContent = "Lanjutkan jawaban";
+            contBtn.disabled = state.isSending || state.isVerifying || navigator.onLine === false;
+            contBtn.addEventListener("click", function () { continuePopup(idx); });
+            act.appendChild(contBtn);
+          }
+
+          if (!state.isSending && idx === chat.messages.length - 1) {
+            var rg = document.createElement("button");
+            rg.type = "button";
+            rg.className = "sp-btn-sm";
+            rg.textContent = "Ulangi";
+            rg.disabled = state.isSending || state.isVerifying || navigator.onLine === false;
+            rg.addEventListener("click", function () { regeneratePopup(idx); });
+            act.appendChild(rg);
+          }
+
+      return act;
+    }
+
     function renderPopupMessages() {
       var chat = activeChat();
       msgsEl.innerHTML = "";
@@ -956,36 +998,7 @@
             bodyWrap.appendChild(incDiv);
           }
 
-          var act = document.createElement("div");
-          act.className = "sp-actions";
-          var cp = document.createElement("button");
-          cp.type = "button";
-          cp.className = "sp-btn-sm";
-          cp.textContent = "Salin";
-          cp.disabled = !msg.content;
-          cp.addEventListener("click", function () { Core.copyToClipboard(msg.content || "", cp, "Tersalin"); });
-          act.appendChild(cp);
-
-          if (!state.isSending && (msg.isIncomplete || msg.aborted) && !msg.isError && msg.content) {
-            var contBtn = document.createElement("button");
-            contBtn.type = "button";
-            contBtn.className = "sp-btn-sm is-continue";
-            contBtn.textContent = "Lanjutkan jawaban";
-            contBtn.disabled = state.isSending || state.isVerifying || navigator.onLine === false;
-            contBtn.addEventListener("click", function () { continuePopup(idx); });
-            act.appendChild(contBtn);
-          }
-
-          if (!state.isSending && idx === chat.messages.length - 1) {
-            var rg = document.createElement("button");
-            rg.type = "button";
-            rg.className = "sp-btn-sm";
-            rg.textContent = "Ulangi";
-            rg.disabled = state.isSending || state.isVerifying || navigator.onLine === false;
-            rg.addEventListener("click", function () { regeneratePopup(idx); });
-            act.appendChild(rg);
-          }
-
+          var act = buildPopupActions(chat, msg, idx);
           bodyWrap.appendChild(act);
           turn.appendChild(rl);
           turn.appendChild(bodyWrap);
@@ -1006,6 +1019,34 @@
           });
         });
       }
+    }
+
+    function finalizePopupTurnInPlace(chat, msg) {
+      if (state.activeChatId !== chat.id || chat.messages.indexOf(msg) === -1) return false;
+      var turn = msgsEl.querySelector('.sp-turn-assistant[data-msg-id="' + msg.id + '"]');
+      var body = turn && turn.querySelector('.sp-assistant-body');
+      var md = body && body.querySelector('.md-body');
+      if (!body || !md) return false;
+      body.classList.toggle('is-error', !!msg.isError);
+      Core.syncThinkPanel(body, md, msg, false, state.thinkOpen);
+      delete md.dataset.spPlaceholder;
+      Core.renderIncrementalMarkdown(md, msg.content || '', false, { sources: (msg.webSearch && msg.webSearch.sources) || null });
+      var ws = body.querySelector('.ws-container');
+      if (ws) { var html = Core.buildWebSearchHtml(msg.webSearch); if (ws.innerHTML !== html) ws.innerHTML = html; }
+      var old = body.querySelector('.sp-incomplete-note');
+      if (old) old.remove();
+      if ((msg.isIncomplete || msg.aborted) && !msg.isError) {
+        var note = document.createElement('div'); note.className = 'sp-incomplete-note';
+        note.textContent = msg.incompleteNote || (msg.aborted ? 'Generasi dihentikan sebelum selesai.' : 'Jawaban belum selesai.');
+        body.insertBefore(note, body.querySelector('.sp-actions'));
+      }
+      chat.messages.forEach(function (m, idx) {
+        if (m.role !== 'assistant') return;
+        var t = msgsEl.querySelector('.sp-turn-assistant[data-msg-id="' + m.id + '"]');
+        var act = t && t.querySelector('.sp-actions');
+        if (act) act.replaceWith(buildPopupActions(chat, m, idx));
+      });
+      return true;
     }
 
     function updatePopupStreamingDom(chatId, assistantMsg) {
@@ -1092,7 +1133,9 @@
         if (state.streamRaf) { cancelAnimationFrame(state.streamRaf); state.streamRaf = null; }
       };
 
-      var lastPaintTs = 0;
+      var networkStarted = false;
+        var lastPaintTs = 0;
+      var initialAnswer = assistantMsg.content || "", firstAnswerQueued = false;
       var flushTick = function () {
         state.streamFlushTimer = null;
         if (!state.isSending || state.streamingMsgId !== assistantMsg.id) return;
@@ -1107,15 +1150,24 @@
 
       var tick = function () {
         if (!state.isSending || state.streamingMsgId !== assistantMsg.id) return;
+        if (!firstAnswerQueued && assistantMsg.content && assistantMsg.content !== initialAnswer) {
+          firstAnswerQueued = true;
+          if (state.streamFlushTimer) { clearTimeout(state.streamFlushTimer); state.streamFlushTimer = null; }
+          if (!state.streamRaf) flushTick();
+          return;
+        }
         if (state.streamFlushTimer || state.streamRaf) return;
         var elapsed = performance.now() - lastPaintTs;
-        var waitMs = elapsed >= 85 ? 0 : (85 - elapsed);
-        state.streamFlushTimer = setTimeout(flushTick, waitMs);
+        var waitMs = elapsed >= 36 ? 0 : (36 - elapsed);
+        if (!waitMs) flushTick();
+        else state.streamFlushTimer = setTimeout(flushTick, waitMs);
       };
 
       try {
         // The message is already visible. Verify only before the network request.
+        var preparationTasks = [];
         if (reqOpts && reqOpts.verifyBeforeSend) {
+          preparationTasks.push((async function () {
           var verifySignal = state.abortController.signal;
           var cancelGate = function () { tsGate.cancel(); };
           state.isVerifying = true;
@@ -1137,11 +1189,14 @@
             state.isVerifying = false;
             verifySignal.removeEventListener("abort", cancelGate);
           }
+                  })());
         }
-        if (reqOpts && reqOpts.mediaReady) {
-          await reqOpts.mediaReady;
-          if (state.abortController.signal.aborted) throw new DOMException("Dibatalkan", "AbortError");
-        }
+        if (reqOpts && reqOpts.mediaReady) preparationTasks.push(reqOpts.mediaReady);
+        if (reqOpts && reqOpts.prepareMedia) preparationTasks.push(Promise.resolve().then(reqOpts.prepareMedia));
+        try { await Promise.all(preparationTasks); }
+        catch (error) { tsGate.cancel(); await Promise.allSettled(preparationTasks); throw error; }
+        if (state.abortController.signal.aborted) throw new DOMException("Dibatalkan", "AbortError");
+        networkStarted = true;
         await Core.executeChatRequest({
           payload: payload,
           assistantMsg: assistantMsg,
@@ -1154,7 +1209,10 @@
           showErr(assistantMsg.incompleteNote);
         }
       } catch (err) {
-        if (err && err.name === "AbortError") {
+          if (!networkStarted && reqOpts && reqOpts.previousMessages) {
+            chat.messages = reqOpts.previousMessages;
+            showErr((err && err.message) || "Permintaan dibatalkan."); setPopupEnso("idle");
+          } else if (err && err.name === "AbortError") {
           assistantMsg.aborted = true;
           assistantMsg.finishReason = "user";
           if (assistantMsg.content && assistantMsg.content.trim()) {
@@ -1188,9 +1246,11 @@
         state.abortController = null;
         chat.updatedAt = Date.now();
         savePopupChats();
-        renderPopupMessages();
+        if (state.activeChatId === chat.id) {
+          if (!finalizePopupTurnInPlace(chat, assistantMsg)) renderPopupMessages();
+          if (!state.userScrolledUp) msgsEl.scrollTop = msgsEl.scrollHeight;
+        }
         updateSendBtn();
-        if (!state.userScrolledUp) msgsEl.scrollTop = msgsEl.scrollHeight;
       }
     }
 
@@ -1273,51 +1333,12 @@
       runPopupRequest(chat, aMsg, payload, { verifyBeforeSend: true, mediaReady: mediaReady });
     }
 
-    async function continuePopup(idx) {
-      if (state.isSending || state.isVerifying) return;
-      var chat = activeChat();
-      var uMsg = chat && chat.messages[idx - 1];
-      var aMsg = chat && chat.messages[idx];
-      if (!uMsg || uMsg.role !== "user" || !aMsg || aMsg.role !== "assistant") return;
-      if (!aMsg.content || !aMsg.content.trim()) return;
-      var tok = await acquirePopupToken();
-      if (!tok) return;
-
-      var maxPerMsg = Core.MAX_HISTORY_MESSAGE_CHARS || 4000;
-      var maxMsgs = Core.MAX_HISTORY_MESSAGES || 12;
-      var hist = Core.buildBoundedHistory(chat.messages.slice(0, idx - 1), {
-        maxMessages: Math.max(1, maxMsgs - 2)
-      });
-      hist.push({ role: "user", content: Core.clampText(uMsg.content || "", maxPerMsg) });
-      hist.push({ role: "assistant", content: String(aMsg.content || "").slice(-maxPerMsg) });
-
-      aMsg.aborted = false;
-      aMsg.isIncomplete = false;
-      aMsg.incompleteNote = "";
-      aMsg.finishReason = "";
-      showErr("");
-
-      var payload = {
-        question: "Lanjutkan jawaban sebelumnya tepat dari kata atau baris terakhir tanpa mengulang bagian yang sudah ditulis.",
-        context: Core.clampText(uMsg.rawContext || "", Core.MAX_CONTEXT_CHARS),
-        history: hist,
-        thinking: state.thinkingMode,
-        search: "off",
-        stream: true,
-        token: tok
-      };
-
-      savePopupChats();
-      runPopupRequest(chat, aMsg, payload, { appendContinuation: true });
-    }
-
     async function regeneratePopup(idx) {
       if (state.isSending || state.isVerifying) return;
       var chat = activeChat();
       var uMsg = chat && chat.messages[idx - 1];
       if (!uMsg || uMsg.role !== "user") return;
-      var tok = await acquirePopupToken();
-      if (!tok) return;
+      var previousMessages = chat.messages.slice();
       chat.messages = chat.messages.slice(0, idx);
       var aMsg = { id: Core.genId("a"), role: "assistant", content: "", reasoning: "", thinkingUsed: state.thinkingMode };
       var hist = Core.buildBoundedHistory(chat.messages.slice(0, idx - 1));
@@ -1330,11 +1351,13 @@
         thinking: state.thinkingMode,
         search: state.searchMode,
         stream: true,
-        token: tok
+        token: ""
       };
 
+        var prepareMedia = async function () {
       if (Array.isArray(uMsg.images) && uMsg.images.length) {
         var Media = await ensureMediaLoaded();
+        if (!Media || !Media.getImage) throw new Error("Lampiran lama tidak dapat dibuka.");
         if (Media && Media.getImage) {
           var loaded = [];
           for (var i = 0; i < uMsg.images.length; i++) {
@@ -1352,6 +1375,7 @@
               if (srcUrl) loaded.push(srcUrl);
             }
           }
+          if (loaded.length !== uMsg.images.length) throw new Error("Lampiran lama tidak lengkap. Unggah kembali gambar.");
           if (loaded.length === 1) {
             payload.image = loaded[0];
             payload.images = loaded;
@@ -1361,8 +1385,10 @@
         }
       }
 
-      savePopupChats();
-      runPopupRequest(chat, aMsg, payload);
+        };
+
+      // Persist only after preflight succeeds or the request settles.
+      runPopupRequest(chat, aMsg, payload, { verifyBeforeSend: true, prepareMedia: prepareMedia, previousMessages: previousMessages });
     }
 
     async function continuePopup(idx) {
@@ -1372,8 +1398,7 @@
       var aMsg = chat && chat.messages[idx];
       if (!uMsg || uMsg.role !== "user" || !aMsg || aMsg.role !== "assistant") return;
       if (!aMsg.content || !aMsg.content.trim()) return;
-      var tok = await acquirePopupToken();
-      if (!tok) return;
+
 
       var maxPerMsg = Core.MAX_HISTORY_MESSAGE_CHARS || 4000;
       var maxMsgs = Core.MAX_HISTORY_MESSAGES || 12;
@@ -1396,11 +1421,11 @@
         thinking: state.thinkingMode,
         search: "off",
         stream: true,
-        token: tok
+        token: ""
       };
 
       savePopupChats();
-      runPopupRequest(chat, aMsg, payload, { appendContinuation: true });
+      runPopupRequest(chat, aMsg, payload, { appendContinuation: true, verifyBeforeSend: true });
     }
 
     var lastSpVal = "";
@@ -1416,6 +1441,7 @@
       inputEl.style.height = Math.min(120, Math.max(36, inputEl.scrollHeight)) + "px";
     }
 
+    inputEl.addEventListener("focus", prewarmPopupVerification);
     inputEl.addEventListener("input", function () { autoSizeInput(); updateSendBtn(); });
     inputEl.addEventListener("keydown", function (ev) {
       if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) {
@@ -1522,6 +1548,7 @@
       autoSizeInput();
       ensureMediaLoaded();
       ensureTurnstileLoaded();
+      prewarmPopupVerification();
       updateSendBtn();
       setTimeout(function () { inputEl.focus(); }, 30);
     }

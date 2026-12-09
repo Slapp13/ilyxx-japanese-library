@@ -9,7 +9,7 @@
   var KATEX_JS_URL = "https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js";
   var CONNECT_TIMEOUT_MS = 300000;
   var STREAM_IDLE_TIMEOUT_MS = 600000;
-  var FINISH_GRACE_MS = 1500;
+  var FINISH_GRACE_MS = 450;
   var MAX_KATEX_CACHE = 450;
   var MAX_IMAGES_PER_MESSAGE = 10;
   var MAX_TOTAL_IMAGE_CHARS = 1320000;
@@ -1852,13 +1852,21 @@
       var rawMsg = (errJson && (errJson.error || errJson.message)) || errText || ("HTTP " + response.status);
       var lower = String(rawMsg).toLowerCase();
 
-      if (response.status === 429 || lower.indexOf("rate limit") !== -1 || lower.indexOf("quota") !== -1 || lower.indexOf("kuota") !== -1) {
-        var retryAfter = response.headers.get("Retry-After") || (errJson && errJson.retryAfter);
-        var isQuota = lower.indexOf("quota") !== -1 || lower.indexOf("kuota") !== -1 || lower.indexOf("harian") !== -1;
-        var friendly = isQuota
-          ? "Kuota harian Cloudflare Workers AI gratis sudah habis untuk hari ini. Coba lagi setelah reset kuota."
-          : "Terlalu banyak permintaan dalam waktu singkat (Rate Limit)." + (retryAfter ? " Tunggu " + retryAfter + " detik sebelum mengirim ulang." : " Tunggu sebentar lalu kirim ulang secara manual.");
-        throw new Error(friendly);
+      var errorCode = String((errJson && errJson.code) || '').toUpperCase();
+      if (response.status === 429 || errorCode === 'PROVIDER_DAILY_QUOTA' || errorCode === 'PROVIDER_RATE_LIMIT' || errorCode === 'REQUEST_BUSY' || errorCode === 'PROVIDER_UNAVAILABLE') {
+        var retryRaw = response.headers.get('Retry-After') || (errJson && errJson.retryAfter);
+        var seconds = Number(retryRaw);
+        if (retryRaw && !Number.isFinite(seconds)) seconds = Math.ceil((Date.parse(retryRaw) - Date.now()) / 1000);
+        var wait = retryRaw && Number.isFinite(seconds) && seconds > 0 ? ' Coba lagi dalam ' + Math.ceil(seconds) + ' detik.' : ' Coba lagi sebentar.';
+        var friendly;
+        if (errorCode === 'USER_RATE_LIMIT') friendly = 'Batas 10 pesan per menit tercapai.' + wait;
+        else if (errorCode === 'PROVIDER_DAILY_QUOTA' || (errJson && errJson.daily === true)) friendly = 'Kuota harian layanan AI yang tersedia telah tercapai. Coba lagi setelah reset.';
+        else if (errorCode === 'REQUEST_BUSY') friendly = 'Permintaan lain masih diproses.' + wait;
+        else friendly = 'Layanan AI sedang sibuk atau mencapai batas sementara.' + wait;
+        var rateErr = new Error(friendly);
+        rateErr.code = errorCode || 'RATE_LIMIT_UNKNOWN';
+        rateErr.status = response.status;
+        throw rateErr;
       }
 
       if (response.status === 403) {
@@ -1872,6 +1880,9 @@
       throw new Error("Server merespons error (" + response.status + "): " + rawMsg);
     }
 
+    var headerModel = response.headers.get("X-Ily-Model") || "";
+    if (headerModel) assistantMsg.model = headerModel;
+    var finishGraceMs = response.headers.get("X-Ily-Stream-Contract") === "terminal-v2" ? FINISH_GRACE_MS : 1500;
     var headerMeta = parseWebSearchHeaders(response);
     if (!appendContinuation || headerMeta.status) {
       assistantMsg.webSearch = {
@@ -1909,7 +1920,7 @@
         var json = await response.json();
         clearTimers();
         applyContentUpdate("", json.answer || "", "", json.reasoning || "");
-        assistantMsg.model = json.model || MODEL_ID;
+        assistantMsg.model = headerModel || (json.meta && json.meta.model) || json.model || MODEL_ID;
         assistantMsg.usage = json.usage || null;
         if (json.finish_reason || (json.choices && json.choices[0] && json.choices[0].finish_reason)) {
           finishReason = normalizeFinishReason(json.finish_reason || json.choices[0].finish_reason);
@@ -1972,9 +1983,9 @@
           if (extracted.finishReason) {
             finishReason = extracted.finishReason;
             // Shorten wait after valid completion signal so idle sockets never stall UI
-            armIdleTimer(FINISH_GRACE_MS);
+            armIdleTimer(finishGraceMs);
           }
-          if (extracted.model) assistantMsg.model = extracted.model;
+          if (extracted.model && !headerModel) assistantMsg.model = extracted.model;
           if (extracted.usage) assistantMsg.usage = extracted.usage;
           if (onProgress) onProgress();
         };
@@ -2009,7 +2020,7 @@
           while (!stopReading) {
             var step = await reader.read();
             if (step.done) break;
-            armIdleTimer(finishReason ? FINISH_GRACE_MS : idleTimeoutMs);
+            armIdleTimer(finishReason ? finishGraceMs : idleTimeoutMs);
             buffer += decoder.decode(step.value, { stream: true });
             processBufferLines(false);
           }
@@ -2042,7 +2053,7 @@
         try {
           var fbJson = JSON.parse(fallbackRaw);
           applyContentUpdate("", fbJson.answer || "", "", fbJson.reasoning || "");
-          assistantMsg.model = fbJson.model || MODEL_ID;
+          assistantMsg.model = headerModel || (fbJson.meta && fbJson.meta.model) || fbJson.model || MODEL_ID;
           assistantMsg.usage = fbJson.usage || null;
           finishReason = normalizeFinishReason(fbJson.finish_reason) || "stop";
           if (fbJson.webSearch) {
@@ -2204,6 +2215,16 @@
       });
     }
 
+    // Pre-render only. No challenge execution or reusable token is generated.
+    function prewarm() {
+      if (widgetId !== null || pending) return Promise.resolve(false);
+      return waitForScript().then(function (ok) {
+        if (!ok || widgetId !== null || pending) return false;
+        try { renderWidget(); return true; }
+        catch (_) { removeWidget(); return false; }
+      }).catch(function () { return false; });
+    }
+
     function acquire() {
       if (pending) return pending.promise;
       var p = {};
@@ -2249,6 +2270,7 @@
     }
 
     return {
+      prewarm: prewarm,
       acquire: acquire,
       cancel: cancel,
       invalidateWidget: invalidateWidget,
