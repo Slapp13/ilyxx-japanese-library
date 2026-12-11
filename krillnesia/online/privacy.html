@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050a14">
+  <title>Privasi Krillnesia Online</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="./">krillnesia<span>.</span><small>PRIVASI</small></a><a class="button ghost" href="./">Kembali</a></header>
+    <article class="panel">
+      <p class="eyebrow">KEBIJAKAN PRIVASI</p>
+      <h1>Data kamu, kendali kamu.</h1>
+      <p class="muted">Kebijakan ini menjelaskan fitur daring Krillnesia. Permainan lokal tetap dapat dimainkan tanpa akun dan tetap menyimpan progres lokal dengan kunci yang sudah ada.</p>
+      <h2>Apa yang disimpan?</h2>
+      <ul>
+        <li><strong>Mode tamu:</strong> ID acak, nama tampilan, nama pengguna jika dibuat, sesi, skor kompetitif harian, dan data room yang diperlukan.</li>
+        <li><strong>Akun Google:</strong> ID akun Google, email terverifikasi, nama tampilan, foto profil jika tersedia, nama pengguna, dan sesi. Login Google bersifat opsional.</li>
+        <li><strong>Teman:</strong> permintaan pertemanan, hubungan teman, blokir, dan token undangan yang memiliki masa berlaku.</li>
+        <li><strong>Pesta Daring:</strong> nama pemain, room, pertanyaan aktif, jawaban yang sudah dipakai, giliran, timer, hati, skor, dan hasil pertandingan.</li>
+        <li><strong>Selam kompetitif:</strong> tanggal, tujuh jawaban, tingkat kelangkaan, skor, dan waktu penyelesaian untuk papan peringkat teman.</li>
+      </ul>
+      <h2>Tempat penyimpanan</h2>
+      <p>Data akun, teman, sesi, skor kompetitif, dan indeks room disimpan di Cloudflare D1. Status pertandingan langsung disimpan pada Cloudflare Durable Objects. Cookie sesi bernama <code>kn_session</code> menggunakan HttpOnly, Secure pada HTTPS, dan SameSite=Lax. Token sesi tidak disimpan di localStorage.</p>
+      <p>Pengaturan, draf jawaban, riwayat permainan lokal, dan progres lama tetap berada di peramban dengan namespace <code>ily:selam:v1:</code>. Kunci pemulihan room daring menggunakan <code>ily:selam:online:v1:room</code>. Fitur daring tidak menghapus atau menimpa data lokal tersebut.</p>
+      <h2>Google Sign-In dan penggabungan riwayat</h2>
+      <p>Jika kamu memilih Masuk Google, browser diarahkan ke Google untuk otorisasi OpenID Connect. Krillnesia memverifikasi tanda tangan token dan klaim identitas di server. Token akses Google tidak disimpan di localStorage. Jika akun Google sudah ada dan ada riwayat tamu pada browser itu, Krillnesia menawarkan penggabungan secara terpisah. Hanya riwayat selam harian yang sudah selesai yang dipindahkan setelah kamu menyetujui. Ronde yang sedang berjalan dan pengaturan perangkat tetap lokal.</p>
+      <h2>Berbagi jawaban</h2>
+      <p>Pengaturan berbagi jawaban harian tersedia di profil. Jika aktif, teman dapat melihat jawaban dan tingkat kelangkaan setelah mereka menyelesaikan selam harian sendiri. Kamu dapat menonaktifkannya kapan saja. Papan peringkat daring saat ini hanya untuk teman, bukan papan peringkat publik global.</p>
+      <h2>Room dan pemain lain</h2>
+      <p>Nama tampilan, skor, hati, status hidup, dan giliran dapat terlihat oleh pemain lain di room. Jangan gunakan nama lengkap atau informasi pribadi sebagai nama pemain. Room pribadi membutuhkan kode undangan. Blokir dan hapus teman tersedia pada halaman komunitas.</p>
+      <h2>Retensi, ekspor, dan penghapusan</h2>
+      <p>Sesi berakhir setelah masa berlakunya. Room lobi yang tidak dimulai akan kedaluwarsa. Catatan kompetitif disimpan untuk riwayat dan papan peringkat. Data tamu yang tidak aktif selama 90 hari dapat dibersihkan secara otomatis. Kamu dapat mengekspor data akun atau menghapus akun dari halaman komunitas. Penghapusan akun menghapus data yang terhubung melalui relasi akun di database. Salinan riwayat lokal tidak ikut dihapus; hapus dari pengaturan peramban jika kamu juga ingin menghapus salinan tersebut.</p>
+      <h2>Keamanan dan batasan</h2>
+      <p>Permintaan perubahan menggunakan pemeriksaan asal dan token CSRF, sesi cookie, pembatasan laju, serta penilaian server untuk selam kompetitif dan Pesta Daring. Skor riwayat yang diimpor dari perangkat ditandai sebagai impor dan tidak dianggap sebagai bukti hasil kompetitif yang diverifikasi server. Jangan kirim kata sandi, token, atau data sensitif melalui saran permainan.</p>
+      <h2>Pembayaran dan iklan</h2>
+      <p>Versi ini tidak memproses pembayaran, kartu, atau transaksi. Tidak ada integrasi checkout yang diaktifkan oleh add-on ini.</p>
+      <p class="muted">Krillnesia adalah adaptasi independen dan tidak berafiliasi dengan Krillion.io.</p>
+    </article>
+    <footer><a href="./">Kembali ke komunitas</a><a href="../">Kembali ke permainan lokal</a></footer>
+  </main>
+</body>
+</html>

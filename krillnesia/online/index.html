@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050a14">
+  <title>Krillnesia Daring | ilyxx.dev</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="../">krillnesia<span>.</span><small>DARING</small></a>
+      <div class="account">
+        <span id="account-label">Menyambungkan...</span>
+        <a id="login-link" class="button ghost" href="/api/krillnesia/auth/google/start" hidden>Masuk Google</a>
+        <button id="logout-button" class="button ghost" hidden>Keluar</button>
+      </div>
+    </header>
+
+    <section class="hero panel">
+      <p class="eyebrow">RUANG KOMUNITAS</p>
+      <h1>Selam bersama.</h1>
+      <p>Temukan teman, buat ruang, dan bertahan sampai menjadi penyelam terakhir.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#pesta">Buka Pesta Daring</a>
+        <a class="button ghost" href="../">Kembali ke Selam Harian</a>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <article class="panel" id="profil">
+        <div class="section-head"><div><p class="eyebrow">IDENTITAS</p><h2>Profil penyelam</h2></div><span id="profile-kind" class="pill">Tamu</span></div>
+        <form id="username-form" class="stack">
+          <label for="username">Nama pengguna</label>
+          <div class="inline"><input id="username" name="username" minlength="3" maxlength="20" placeholder="nama_penyelam" autocomplete="username"><button class="button primary">Simpan</button></div>
+          <small>3-20 karakter: huruf kecil, angka, atau garis bawah.</small>
+        </form>
+        <label class="toggle-row"><span><strong>Bagikan jawaban harian kepada teman</strong><small>Teman hanya melihat jawaban setelah mereka menyelesaikan selam harian sendiri.</small></span><input id="share-answers" type="checkbox" checked></label>
+        <p id="profile-status" class="status" role="status"></p>
+      </article>
+
+      <article class="panel">
+        <div class="section-head"><div><p class="eyebrow">DATA AKUN</p><h2>Riwayat dan privasi</h2></div></div>
+        <p class="muted">Mode tamu tetap dapat bermain. Masuk dengan Google bersifat opsional untuk menyimpan identitas dan pertemanan lintas perangkat.</p>
+        <div class="stack actions">
+          <button id="export-button" class="button ghost">Ekspor data akun</button>
+          <button id="import-history-button" class="button ghost" hidden>Impor riwayat lokal</button>
+          <button id="delete-button" class="button danger" hidden>Hapus akun</button>
+        </div>
+        <p id="account-status" class="status" role="status"></p>
+      </article>
+    </section>
+
+    <section class="grid two">
+      <article class="panel" id="teman">
+        <div class="section-head"><div><p class="eyebrow">SOSIAL</p><h2>Teman penyelam</h2></div></div>
+        <form id="friend-form" class="stack">
+          <label for="friend-username">Tambah berdasarkan nama pengguna</label>
+          <div class="inline"><input id="friend-username" placeholder="nama_teman" maxlength="20"><button class="button primary">Kirim</button></div>
+        </form>
+        <div class="inline invite-row"><button id="invite-button" class="button ghost">Buat tautan undangan</button><button id="copy-invite" class="button ghost" hidden>Salin tautan</button></div>
+        <p id="friend-status" class="status" role="status"></p>
+        <div class="subsection"><h3>Permintaan masuk</h3><div id="incoming-list" class="list empty">Belum ada permintaan.</div></div>
+        <div class="subsection"><h3>Teman</h3><div id="friends-list" class="list empty">Belum ada teman.</div></div>
+      </article>
+
+      <article class="panel" id="peringkat">
+        <div class="section-head"><div><p class="eyebrow">HARI INI</p><h2>Papan peringkat teman</h2></div><button id="refresh-leaderboard" class="button ghost small">Muat ulang</button></div>
+        <p class="muted">Peringkat hanya menampilkan kamu dan teman yang sudah menyelesaikan selam kompetitif hari ini.</p>
+        <div id="leaderboard" class="list empty">Belum ada skor tersimpan.</div>
+      </article>
+    </section>
+
+    <section class="panel" id="daily">
+      <div class="section-head"><div><p class="eyebrow">MODE KOMPETITIF</p><h2>Selam harian tersinkron</h2></div><span class="pill">7 soal</span></div>
+      <p class="muted">Mode ini memakai penilaian server untuk skor papan peringkat. Selam Harian lokal yang lama tetap tersedia dan tidak berubah.</p>
+      <div id="daily-idle" class="inline"><button id="daily-start" class="button primary">Mulai selam kompetitif</button><button id="daily-resume" class="button ghost" hidden>Lanjutkan selam</button></div>
+      <div id="daily-game" hidden>
+        <div class="daily-meta"><span id="daily-round">SOAL 1 DARI 7</span><span id="daily-timer">3</span></div>
+        <h3 id="daily-question" class="question"></h3>
+        <form id="daily-answer-form" class="inline"><input id="daily-answer" maxlength="256" placeholder="Ketik satu jawaban..." autocomplete="off"><button id="daily-submit" class="button primary">Kirim</button></form>
+        <p id="daily-status" class="status" role="status"></p>
+        <button id="daily-next" class="button ghost" hidden>Lanjut ke soal berikutnya</button>
+      </div>
+      <div id="daily-results" hidden></div>
+    </section>
+
+    <section class="panel" id="pesta">
+      <div class="section-head"><div><p class="eyebrow">MULTIPEMAIN</p><h2>Pesta Ikan Buntal daring</h2></div><span class="pill live">Waktu nyata</span></div>
+      <p class="muted">Jawab sebelum sumbu waktu habis, lalu puffer berpindah ke pemain berikutnya. Jawaban yang sudah digunakan tidak dapat diulang pada soal yang sama.</p>
+      <div id="party-lobby" class="grid party-grid">
+        <form id="create-room-form" class="stack">
+          <h3>Buat ruang</h3>
+          <label for="party-name">Nama di ruang</label><input id="party-name" maxlength="24" placeholder="Nama penyelam">
+          <label for="party-size">Jumlah pemain</label><select id="party-size"><option value="2">1 lawan 1</option><option value="3">3 pemain</option><option value="4">4 pemain</option><option value="5">5 pemain</option><option value="6" selected>6 pemain</option><option value="8">8 pemain</option><option value="9">9 pemain</option><option value="10">10 pemain</option></select>
+          <label for="party-visibility">Visibilitas ruang</label><select id="party-visibility"><option value="public">Publik - tampil di daftar</option><option value="private">Pribadi - kode undangan</option></select>
+          <label for="party-mode">Jenis permainan</label><select id="party-mode"><option value="quick">Santai - tanpa rating</option><option value="rated">Berperingkat</option></select>
+          <button class="button primary">Buat ruang</button>
+        </form>
+        <form id="join-room-form" class="stack">
+          <h3>Gabung dengan kode</h3>
+          <label for="room-code">Kode ruang</label><input id="room-code" maxlength="4" placeholder="ABCD" autocapitalize="characters">
+          <button class="button ghost">Gabung ruang</button>
+          <button id="quick-match" type="button" class="button primary">Cari permainan cepat</button>
+          <div class="subsection"><div class="section-head"><h3>Ruang publik</h3><button id="refresh-rooms" type="button" class="button ghost small">Muat ulang</button></div><div id="public-rooms" class="list empty">Memuat ruang...</div></div>
+        </form>
+      </div>
+      <p id="party-status" class="status" role="status"></p>
+      <div id="party-room" hidden>
+        <div class="room-head"><div><p class="eyebrow">KODE RUANG</p><strong id="active-room-code" class="room-code">----</strong></div><span id="room-state" class="pill">Lobi</span></div>
+        <div class="fuse-wrap"><div id="fuse-bar" class="fuse-bar"></div><strong id="fuse-timer">--</strong></div>
+        <h3 id="party-question" class="question">Menunggu pemain...</h3>
+        <div id="party-players" class="player-grid"></div>
+        <form id="party-answer-form" class="inline" hidden><input id="party-answer" maxlength="128" placeholder="Jawabanmu..."><button class="button primary">Jawab &amp; oper</button></form>
+        <div class="inline room-actions"><button id="party-start" class="button primary" hidden>Mulai permainan</button><button id="party-leave" class="button danger">Keluar ruang</button></div>
+        <p id="party-live-status" class="status" role="status"></p>
+      </div>
+    </section>
+
+    <footer><a href="../">krillnesia. utama</a><span>Fitur daring terpisah dari mesin selam lokal.</span><a href="./privacy.html">Privasi</a></footer>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
