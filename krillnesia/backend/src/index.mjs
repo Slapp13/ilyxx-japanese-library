@@ -42,6 +42,32 @@ const originOf = (request) => {
   return origin ? new URL(origin).origin : null;
 };
 const appOrigin = (env) => new URL(env.APP_ORIGIN || 'http://localhost:8787').origin;
+
+const corsHeaders = (origin) => new Headers({
+  'access-control-allow-origin': origin,
+  'access-control-allow-credentials': 'true',
+  'access-control-allow-methods': 'GET, POST, OPTIONS',
+  'access-control-allow-headers': 'Content-Type, X-CSRF-Token',
+  'access-control-max-age': '86400',
+  'vary': 'Origin',
+});
+
+function withCors(response, origin) {
+  if (!origin || response.status === 101) return response;
+
+  const headers = new Headers(response.headers);
+  headers.set('access-control-allow-origin', origin);
+  headers.set('access-control-allow-credentials', 'true');
+
+  const vary = headers.get('vary');
+  headers.set('vary', vary ? vary + ', Origin' : 'Origin');
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
 const safeReturnUrl = (env) => env.APP_RETURN_URL || `${appOrigin(env)}/krillnesia/online/`;
 const isDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value)
   && Number.isFinite(Date.parse(`${value}T00:00:00Z`))
@@ -815,12 +841,54 @@ export default {
       }
       return env.ASSETS.fetch(new Request(url, request));
     }
+    const origin = originOf(request);
+
+    if (request.method === 'OPTIONS') {
+      if (origin !== appOrigin(env)) {
+        return fail('Asal permintaan tidak diizinkan.', 403);
+      }
+
+      const method = (request.headers.get('access-control-request-method') || '').toUpperCase();
+
+      if (!['GET', 'POST'].includes(method)) {
+        return fail('Metode CORS tidak diizinkan.', 405);
+      }
+
+      const requestedHeaders = (request.headers.get('access-control-request-headers') || '')
+        .split(',')
+        .map(value => value.trim().toLowerCase())
+        .filter(Boolean);
+
+      if (requestedHeaders.some(header =>
+        !['content-type', 'x-csrf-token'].includes(header)
+      )) {
+        return fail('Header CORS tidak diizinkan.', 403);
+      }
+
+      return new Response(null, {
+        status: 204,
+        headers: corsHeaders(origin),
+      });
+    }
+
+    let response;
+
     try {
-      return await apiHandler(request, env);
+      response = await apiHandler(request, env);
     } catch (error) {
       const status = Number(error?.status) || 500;
-      return fail(status >= 500 ? 'Terjadi gangguan server. Coba lagi.' : error.message, status);
+      response = fail(
+        status >= 500 ? 'Terjadi gangguan server. Coba lagi.' : error.message,
+        status
+      );
     }
+
+    // WebSocket upgrade responses must remain untouched.
+    if (request.headers.get('upgrade')?.toLowerCase() === 'websocket') {
+      return response;
+    }
+
+    return withCors(response, origin === appOrigin(env) ? origin : null);
   },
 };
 

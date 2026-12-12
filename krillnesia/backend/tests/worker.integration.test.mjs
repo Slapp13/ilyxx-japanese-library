@@ -69,6 +69,46 @@ test('SQLite-backed Worker integration: sessions, CSRF, friends, daily scoring, 
     const req = new Request(base + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
     return worker.fetch(req, env);
   }
+  const preflight = await worker.fetch(new Request(
+    'https://api.ilyxx.dev/api/krillnesia/party/rooms',
+    {
+      method: 'OPTIONS',
+      headers: {
+        origin: 'https://ilyxx.dev',
+        'access-control-request-method': 'POST',
+        'access-control-request-headers': 'content-type,x-csrf-token',
+      },
+    }
+  ), env);
+
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get('access-control-allow-origin'), 'https://ilyxx.dev');
+  assert.equal(preflight.headers.get('access-control-allow-credentials'), 'true');
+
+  const apiHealth = await worker.fetch(new Request(
+    'https://api.ilyxx.dev/api/krillnesia/health',
+    { headers: { origin: 'https://ilyxx.dev' } }
+  ), env);
+
+  assert.equal(apiHealth.status, 200);
+  assert.equal(apiHealth.headers.get('access-control-allow-origin'), 'https://ilyxx.dev');
+  assert.equal(apiHealth.headers.get('access-control-allow-credentials'), 'true');
+
+  const blocked = await worker.fetch(new Request(
+    'https://api.ilyxx.dev/api/krillnesia/me',
+    {
+      method: 'OPTIONS',
+      headers: {
+        origin: 'https://untrusted.example',
+        'access-control-request-method': 'POST',
+        'access-control-request-headers': 'content-type,x-csrf-token',
+      },
+    }
+  ), env);
+
+  assert.equal(blocked.status, 403);
+  assert.equal(blocked.headers.get('access-control-allow-origin'), null);
+
   async function guest() {
     const r = await call('/me');
     assert.equal(r.status, 200);

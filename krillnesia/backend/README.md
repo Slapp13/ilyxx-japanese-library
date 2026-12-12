@@ -1,6 +1,6 @@
 # Krillnesia Online backend
 
-Cloudflare Worker API untuk Krillnesia Online. Frontend disajikan melalui GitHub Pages; Worker menangani API pada `/api/krillnesia/*`, sesi guest, room, dan WebSocket.
+Cloudflare Worker API untuk Krillnesia Online. Frontend disajikan melalui GitHub Pages; Worker menggunakan Custom Domain `api.ilyxx.dev` untuk API, sesi guest, room, dan WebSocket.
 
 ## Identitas Ilyxx
 
@@ -23,7 +23,7 @@ Ilyxx ID pada website adalah profil lokal browser berbasis nama tampilan. Tidak 
 ## Deploy
 
 1. Pastikan zone Cloudflare `ilyxx.dev` terhubung ke akun yang sama.
-2. Pastikan route `ilyxx.dev/api/krillnesia/*` tersedia.
+2. Pastikan Custom Domain `api.ilyxx.dev` tersedia dan zone Active.
 3. Jalankan `npm run db:remote` setelah memeriksa database dan backup.
 4. Jalankan `npm run deploy`.
 5. Pastikan GitHub Pages mempublikasikan folder website utama.
@@ -33,3 +33,8 @@ Jangan commit `wrangler.jsonc`, `.dev.vars`, token, atau kredensial. File templa
 ## Bank soal
 
 Worker mengimpor `../bank-active.mjs` dan `../rules.mjs` dari proyek Krillnesia produksi, sehingga memakai bank soal aktif produksi, bukan fixture kandidat.
+
+
+## API subdomain
+
+The static site stays on GitHub Pages at https://ilyxx.dev. The Worker uses https://api.ilyxx.dev. Credentialed CORS is restricted to https://ilyxx.dev. WebSocket upgrades use wss://api.ilyxx.dev.

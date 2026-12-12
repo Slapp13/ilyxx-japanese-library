@@ -1,4 +1,9 @@
-const API = '/api/krillnesia';
+const API_ORIGIN = new URL(
+  document.querySelector('meta[name="krillnesia-api-origin"]')?.content || location.origin
+).origin;
+
+const API = API_ORIGIN + '/api/krillnesia';
+const API_WS = API.replace(/^https:/, 'wss:').replace(/^http:/, 'ws:');
 const $ = (id) => document.getElementById(id);
 let csrf = '';
 let me = null;
@@ -25,7 +30,7 @@ async function api(path, options = {}) {
   if (options.body !== undefined) headers.set('content-type', 'application/json');
   if (options.method && options.method !== 'GET') headers.set('x-csrf-token', csrf);
   const response = await fetch(API + path, {
-    method: options.method || 'GET', headers, credentials: 'same-origin',
+    method: options.method || 'GET', headers, credentials: 'include',
     body: options.body === undefined ? undefined : JSON.stringify(options.body),
   });
   const type = response.headers.get('content-type') || '';
@@ -183,8 +188,7 @@ async function connectRoom(room) {
 function openRoomSocket(room) {
   if (activeRoomId !== room.id) return;
   setStatus('party-live-status', 'Menghubungkan ke ruang...');
-  const scheme = location.protocol === 'https:' ? 'wss:' : 'ws:';
-  const socket = new WebSocket(scheme + '//' + location.host + API + '/party/rooms/' + encodeURIComponent(room.id) + '/socket');
+  const socket = new WebSocket(API_WS + '/party/rooms/' + encodeURIComponent(room.id) + '/socket');
   roomSocket = socket;
   socket.addEventListener('open', () => {
     if (socket !== roomSocket) return;

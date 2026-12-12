@@ -13,3 +13,12 @@ From krillnesia/backend: copy wrangler.template.jsonc to wrangler.jsonc, run npm
 Use two different browsers, devices, or isolated browser profiles. Create distinct local names, open Krillnesia Online, create a private Duel 1v1 room, join with its code, and start when both are connected. Verify shared prompt, shared countdown, independent answers, seven rounds, score, draw, reconnect, and original local game. Duel is currently casual; old Party mode retains its rating option.
 
 The answer bank is included in the static local game, so do not treat online scores as cheat-proof.
+
+
+## API subdomain
+
+- `ilyxx.dev`: GitHub Pages, DNS only.
+- `www.ilyxx.dev`: `slapp13.github.io`, DNS only.
+- `api.ilyxx.dev`: Cloudflare Worker Custom Domain.
+- Browser CORS origin: `https://ilyxx.dev`.
+- WebSocket endpoint: `wss://api.ilyxx.dev`.
