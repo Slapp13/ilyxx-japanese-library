@@ -14,3 +14,38 @@ input,select{width:100%;background:#050d19;border:1px solid #36516f;color:#e8f1f
 @media(max-width:420px){.inline{flex-direction:column}.inline .button{width:100%}.topbar{flex-direction:column}.account{width:100%;justify-content:space-between}.brand{font-size:26px}.hero-actions{flex-direction:column;align-items:stretch}.room-head{align-items:flex-start}}
 
 #duel-history{margin-top:18px}#duel-history details{margin:10px 0;padding:12px;border:1px solid #44546c;border-radius:8px}#duel-history summary{cursor:pointer;font-weight:700}#duel-history p{margin:8px 0}.player-card.answered{border-color:#55c98c}.player-card.own{box-shadow:inset 0 0 0 1px #5e9add}#party-name[readonly]{opacity:.85}#party-size:disabled,#party-mode:disabled{opacity:.5}[hidden]{display:none!important}
+
+/* KRILLNESIA ONLINE LAYOUT ISOLATION FIX */
+/* Override game-screen positioning inherited from ../style.css. */
+.shell .panel {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+
+.shell > .hero.panel {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 14px 0;
+  overflow: visible;
+  text-align: left;
+  pointer-events: auto;
+  transform: none;
+}
+
+.shell > .hero.panel,
+.shell > .hero.panel * {
+  pointer-events: auto;
+}
+
+.shell > .hero.panel h1 {
+  line-height: 1.05;
+  white-space: normal;
+}
