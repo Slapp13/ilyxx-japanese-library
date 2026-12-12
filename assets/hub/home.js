@@ -4,7 +4,7 @@
   const themeKey = "jlpt_n3_theme";
   const themePicker = document.getElementById("hub-theme");
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  const themes = { dark: "#0a0e13", light: "#f3f5f0", paper: "#f4eddd" };
+  const themes = { dark: "#131a1c", light: "#f8f5ed", paper: "#eee4d0" };
   const menu = document.getElementById("btn-mobile-menu");
   const navigation = document.getElementById("site-nav");
 
@@ -69,7 +69,7 @@
   readBookProgress();
   window.addEventListener("pageshow", readBookProgress);
   window.addEventListener("storage", (event) => {
-    if (event.key === themeKey) applyTheme(event.newValue || "dark");
+    if (event.key === themeKey) applyTheme(event.newValue || "light");
     if (!event.key || event.key === "jlpt_n3_vocab_checked" || event.key === "n3_tango_2000_id_v1") readBookProgress();
   });
 
