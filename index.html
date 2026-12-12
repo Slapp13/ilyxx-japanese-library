@@ -994,6 +994,112 @@
       }
     }
   </style>
+  <style id="krillnesia-card-identity-style">
+    .krill-live-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(77, 227, 255, 0.24);
+      background: rgba(8, 19, 34, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+    html[data-theme="light"] .krill-live-box {
+      background: rgba(14, 116, 144, 0.06);
+      border-color: rgba(14, 116, 144, 0.25);
+    }
+    .krill-live-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .krill-live-user {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .krill-live-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      padding: 2px;
+      background: #050a14;
+      border: 1px solid rgba(77, 227, 255, 0.35);
+      image-rendering: pixelated;
+      flex-shrink: 0;
+    }
+    .krill-live-name {
+      font-weight: 700;
+      color: #e8f1ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    html[data-theme="light"] .krill-live-name {
+      color: #0f172a;
+    }
+    .krill-live-handle {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.72rem;
+      opacity: 0.78;
+      margin-left: 4px;
+    }
+    .krill-live-badge {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: rgba(77, 227, 255, 0.14);
+      color: #4de3ff;
+      border: 1px solid rgba(77, 227, 255, 0.3);
+    }
+    html[data-theme="light"] .krill-live-badge {
+      background: rgba(14, 116, 144, 0.12);
+      color: #0e7490;
+      border-color: rgba(14, 116, 144, 0.3);
+    }
+    .krill-live-badge.is-guest {
+      background: rgba(148, 163, 184, 0.14);
+      color: #94a3b8;
+      border-color: rgba(148, 163, 184, 0.28);
+    }
+    html[data-theme="light"] .krill-live-badge.is-guest {
+      color: #475569;
+    }
+    .krill-live-stats {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.72rem;
+      opacity: 0.86;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .krill-live-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+    .krill-live-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4de3ff, #ffd166);
+      transition: width 0.35s ease;
+    }
+  </style>
+<link rel="stylesheet" href="assets/ilyxx-id.css?v=2">
 </head>
 <body id="home">
   <a href="#main-content" class="skip-link">Langsung ke isi utama</a>
@@ -1021,6 +1127,7 @@
       </nav>
 
       <div class="nav-right">
+<button type="button" class="btn-outline" data-ilyxx-profile>Masuk Ilyxx ID</button>
         <div class="theme-squares" role="group" aria-label="Pilih mode tampilan">
           <button type="button" class="square-mode-btn" data-set-theme="light" aria-pressed="true" aria-label="Mode Light (Terang)" title="Mode Light (Terang)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
@@ -1469,5 +1576,194 @@
   </script>
   <script defer src="assets/ily-sensei-core.js?v=20261210a"></script>
   <script defer src="assets/ily-sensei-bridge.js?v=20261210a" data-sensei-base="ily-sensei/"></script>
+  <script id="krillnesia-card-identity-sync">
+    (function () {
+      var LS_KRILL_IDENTITY = "ily:selam:v1:identity";
+      var LS_KRILL_HISTORY = "ily:selam:v1:history";
+      var ALLOWED_AVATARS = { krill: 1, schooler: 1, rare: 1, deepcut: 1, evil: 1 };
+
+      function wibToday() {
+        try {
+          return new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Jakarta",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+          }).format(new Date());
+        } catch (_) {
+          return new Date().toISOString().slice(0, 10);
+        }
+      }
+
+      function computeDiveStats(history) {
+        if (!history || typeof history !== "object") {
+          return { played: 0, current: 0, best: 0, todayScore: null, hasGold: false };
+        }
+        var entries = Object.values(history);
+        var daily = entries
+          .filter(function (r) { return r && r.mode === "daily" && typeof r.date === "string"; })
+          .sort(function (a, b) { return a.date.localeCompare(b.date); });
+
+        var streak = 0;
+        var last = null;
+        for (var i = 0; i < daily.length; i++) {
+          var d = daily[i].date;
+          streak = last && (Date.parse(d) - Date.parse(last) === 86400000) ? streak + 1 : 1;
+          last = d;
+        }
+        var today = wibToday();
+        var diff = last ? (Date.parse(today) - Date.parse(last)) / 86400000 : Infinity;
+        var current = diff <= 1 ? streak : 0;
+        var best = 0;
+        for (var j = 0; j < daily.length; j++) {
+          var sc = Number(daily[j].score) || 0;
+          if (sc > best) best = sc;
+        }
+        var todayRun = history[today] && history[today].mode === "daily" ? history[today] : null;
+        var hasGold = entries.some(function (r) {
+          return Array.isArray(r && r.results) && r.results.some(function (x) { return x && x.tier === "krillion"; });
+        });
+        return {
+          played: daily.length,
+          current: current,
+          best: best,
+          todayScore: todayRun ? (Number(todayRun.score) || 0) : null,
+          hasGold: hasGold
+        };
+      }
+
+      function findKrillnesiaCard() {
+        var links = document.querySelectorAll('a[href^="krillnesia/"], a[data-book-link^="krillnesia/"]');
+        for (var i = 0; i < links.length; i++) {
+          var link = links[i];
+          if (link.closest("footer, nav")) continue;
+          var card = link.closest("article, .book-card, .project-card, .library-card, [class*='card']");
+          return { card: card || link, link: link };
+        }
+        return null;
+      }
+
+      function renderKrillnesiaCard() {
+        var found = findKrillnesiaCard();
+        if (!found) return;
+
+        var identity = null;
+        var history = null;
+        try { identity = JSON.parse(localStorage.getItem(LS_KRILL_IDENTITY) || "null"); } catch (_) {}
+        try { history = JSON.parse(localStorage.getItem(LS_KRILL_HISTORY) || "null"); } catch (_) {}
+
+        var stats = computeDiveStats(history);
+        var claimed = !!(identity && identity.claimed && identity.name);
+        var avatarKey = identity && ALLOWED_AVATARS[identity.avatar] ? identity.avatar : "krill";
+        var avatarFile = (avatarKey === "krill" && stats.hasGold) ? "krill-gold.svg" : (avatarKey + ".svg");
+
+        var box = document.getElementById("krillnesia-live-box");
+        if (!box) {
+          box = document.createElement("div");
+          box.id = "krillnesia-live-box";
+          box.className = "krill-live-box";
+          box.setAttribute("aria-label", "Status penyelam lokal Krillnesia");
+
+          var top = document.createElement("div");
+          top.className = "krill-live-top";
+
+          var userWrap = document.createElement("div");
+          userWrap.className = "krill-live-user";
+
+          var img = document.createElement("img");
+          img.id = "krill-live-avatar";
+          img.className = "krill-live-avatar";
+          img.width = 22;
+          img.height = 22;
+          img.alt = "";
+          img.onerror = function () { this.src = "krillnesia/assets/krill.svg"; };
+
+          var nameEl = document.createElement("span");
+          nameEl.id = "krill-live-name";
+          nameEl.className = "krill-live-name";
+
+          var handleEl = document.createElement("span");
+          handleEl.id = "krill-live-handle";
+          handleEl.className = "krill-live-handle";
+
+          userWrap.appendChild(img);
+          userWrap.appendChild(nameEl);
+          userWrap.appendChild(handleEl);
+
+          var badge = document.createElement("span");
+          badge.id = "krill-live-badge";
+          badge.className = "krill-live-badge";
+
+          top.appendChild(userWrap);
+          top.appendChild(badge);
+
+          var statsRow = document.createElement("div");
+          statsRow.className = "krill-live-stats";
+          var leftStat = document.createElement("span");
+          leftStat.id = "krill-live-stat-left";
+          var rightStat = document.createElement("span");
+          rightStat.id = "krill-live-stat-right";
+          statsRow.appendChild(leftStat);
+          statsRow.appendChild(rightStat);
+
+          var track = document.createElement("div");
+          track.className = "krill-live-track";
+          var fill = document.createElement("div");
+          fill.id = "krill-live-fill";
+          fill.className = "krill-live-fill";
+          track.appendChild(fill);
+
+          box.appendChild(top);
+          box.appendChild(statsRow);
+          box.appendChild(track);
+
+          if (found.card === found.link) {
+            found.link.appendChild(box);
+          } else {
+            found.card.insertBefore(box, found.link);
+          }
+        }
+
+        document.getElementById("krill-live-avatar").src = "krillnesia/assets/" + avatarFile;
+        document.getElementById("krill-live-name").textContent = claimed ? identity.name : "Penyelam Lokal";
+        document.getElementById("krill-live-handle").textContent = claimed && identity.handle ? ("@" + identity.handle) : "";
+
+        var badgeEl = document.getElementById("krill-live-badge");
+        badgeEl.classList.toggle("is-guest", !claimed);
+        if (stats.todayScore !== null) {
+          badgeEl.textContent = "HARI INI " + stats.todayScore + "/700";
+        } else {
+          badgeEl.textContent = claimed ? "PROFIL LOKAL" : "BELUM MASUK";
+        }
+
+        var leftEl = document.getElementById("krill-live-stat-left");
+        var rightEl = document.getElementById("krill-live-stat-right");
+        if (stats.played > 0) {
+          leftEl.textContent = "Streak " + stats.current + "h · " + stats.played + " selam";
+          rightEl.textContent = "Rekor " + stats.best + " (" + (stats.best * 10).toLocaleString("id-ID") + "m)";
+        } else {
+          leftEl.textContent = "0 selam harian";
+          rightEl.textContent = "Target 700 poin (7.000m)";
+        }
+
+        var pct = Math.min(100, Math.round((stats.best / 700) * 100));
+        document.getElementById("krill-live-fill").style.width = pct + "%";
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", renderKrillnesiaCard);
+      } else {
+        renderKrillnesiaCard();
+      }
+
+      window.addEventListener("ilyxx:profile", renderKrillnesiaCard);
+      window.addEventListener("storage", function (evt) {
+        if (!evt.key || evt.key === LS_KRILL_IDENTITY || evt.key === LS_KRILL_HISTORY) {
+          renderKrillnesiaCard();
+        }
+      });
+    })();
+  </script>
+<script defer src="assets/ilyxx-id.js?v=2"></script>
 </body>
 </html>
