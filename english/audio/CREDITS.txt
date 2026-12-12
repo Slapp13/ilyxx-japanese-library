@@ -1,0 +1,7 @@
+English Sidequest practice audio
+Original exercise scripts for ilyxx.dev
+Synthesized locally with the Piper en_US-ljspeech-medium voice.
+
+Model: https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium
+Speech dataset: https://keithito.com/LJ-Speech-Dataset/
+The voice model and synthesis software are separate from these MP3 files.

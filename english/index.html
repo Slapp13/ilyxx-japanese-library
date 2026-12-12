@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English Sidequest — ilyxx.dev</title>
+  <meta name="description" content="Belajar bahasa Inggris dengan misi, mini-game, audio, dan latihan dari Pre-A1 sampai A2.">
+  <link rel="canonical" href="https://ilyxx.dev/english/">
+  <meta property="og:title" content="English Sidequest — ilyxx.dev">
+  <meta property="og:description" content="Belajar bahasa Inggris lewat misi, cerita, dan mini-game.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilyxx.dev/english/">
+  <meta property="og:image" content="https://ilyxx.dev/assets/hub/ilyxx-preview.jpg">
+  <link rel="icon" type="image/png" href="../assets/images/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;650;700;750;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const theme = localStorage.getItem("jlpt_n3_theme");
+      if (["light", "paper", "dark"].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../assets/hub/home.css">
+  <link rel="stylesheet" href="sidequest.css">
+  <script type="module" src="js/main.mjs"></script>
+  <script defer src="../assets/ily-sensei-core.js?v=20261210a"></script>
+  <script defer src="../assets/ily-sensei-bridge.js?v=20261210a" data-sensei-base="../ily-sensei/"></script>
+</head>
+<body class="sidequest">
+  <a class="skip-link" href="#workspace">Langsung ke isi</a>
+  <header class="site-header">
+    <div class="wrap quest-header">
+      <a href="../index.html" class="brand" aria-label="Beranda ilyxx.dev">
+        <img src="../assets/images/logo-icon.png" alt="" width="32" height="32">
+        <span>ilyxx<span class="brand-suffix">.dev</span></span>
+      </a>
+      <nav aria-label="Navigasi English Sidequest">
+        <a href="#home">Misi</a>
+        <a href="#review">Review <span id="nav-review-count"></span></a>
+        <a href="#passport">Skill Passport</a>
+      </nav>
+      <output id="nav-xp" aria-label="Total XP">0 XP</output>
+    </div>
+  </header>
+  <main id="workspace" class="wrap quest-workspace" tabindex="-1">
+    <section class="card screen">
+      <h1>English Sidequest</h1>
+      <p>Memuat jalur belajar…</p>
+      <noscript><p>Aktifkan JavaScript untuk membuka misi dan menyimpan progres.</p></noscript>
+    </section>
+  </main>
+  <p class="wrap storage-note" id="storage-note" role="status" hidden>Penyimpanan perangkat tidak tersedia. Progres sesi ini belum tersimpan.</p>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a href="../index.html" class="brand"><span>ilyxx<span class="brand-suffix">.dev</span></span></a>
+      <p>English Sidequest menyimpan progres di perangkat ini.</p>
+      <a href="#settings">Pengaturan progres</a>
+    </div>
+  </footer>
+</body>
+</html>
