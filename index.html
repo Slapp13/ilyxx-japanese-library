@@ -1,181 +1,1473 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ilyxx.dev — Belajar, main, dan tanya AI</title>
-  <meta name="description" content="Belajar bahasa Jepang dan Inggris, mainkan trivia Krillnesia, atau ngobrol dengan Ily Sensei di ilyxx.dev.">
-  <meta name="theme-color" content="#0a0e13">
-  <link rel="canonical" href="https://ilyxx.dev/">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WZNWR75Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ilyxx.dev | Perpustakaan Digital Belajar Bahasa Jepang Bahasa Indonesia</title>
+  <meta name="description" content="Materi JLPT N3 dalam bahasa Indonesia, latihan English Sidequest, trivia Krillnesia, dan asisten Ily Sensei.">
+  <meta name="theme-color" content="#141417">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/images/logo-icon.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="ilyxx.dev">
-  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="ilyxx.dev · Perpustakaan Belajar Bahasa Jepang">
   <meta property="og:url" content="https://ilyxx.dev/">
-  <meta property="og:title" content="ilyxx.dev — Belajar, main, dan tanya AI">
-  <meta property="og:description" content="Bahasa Jepang, English Sidequest, Krillnesia, dan Ily Sensei dalam satu situs.">
-  <meta property="og:image" content="https://ilyxx.dev/assets/hub/ilyxx-preview.jpg">
+  <meta property="og:title" content="ilyxx.dev | Belajar Bahasa Jepang, Lebih Mudah.">
+  <meta property="og:description" content="Pelajari materi JLPT N3 dan bahasa Inggris, mainkan Krillnesia, atau ngobrol dengan Ily Sensei.">
+  <meta property="og:image" content="https://ilyxx.dev/assets/images/og-banner.png">
+  <meta property="og:image:secure_url" content="https://ilyxx.dev/assets/images/og-banner.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Buku terbuka di depan gerbang bercahaya yang menghadap laut.">
+  <meta property="og:image:alt" content="ilyxx.dev Perpustakaan Digital Belajar Bahasa Jepang">
+  <meta property="og:locale" content="id_ID">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ilyxx.dev — Belajar, main, dan tanya AI">
-  <meta name="twitter:description" content="Bahasa Jepang, English Sidequest, Krillnesia, dan Ily Sensei dalam satu situs.">
-  <meta name="twitter:image" content="https://ilyxx.dev/assets/hub/ilyxx-preview.jpg">
-  <link rel="icon" type="image/png" href="assets/images/logo-icon.png">
-  <link rel="apple-touch-icon" href="assets/images/logo-icon.png">
+  <meta name="twitter:title" content="ilyxx.dev | Belajar Bahasa Jepang, Lebih Mudah.">
+  <meta name="twitter:description" content="Jelajahi koleksi materi belajar bahasa Jepang dalam Bahasa Indonesia, lengkap dengan latihan interaktif dan fitur pendukung belajar.">
+  <meta name="twitter:image" content="https://ilyxx.dev/assets/images/og-banner.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;650;700;750;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
-    try {
-      const theme = localStorage.getItem("jlpt_n3_theme");
-      if (["light", "paper", "dark"].includes(theme)) document.documentElement.dataset.theme = theme;
-    } catch {}
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag("js", new Date());
+    (function () {
+      try {
+        var t = localStorage.getItem("jlpt_n3_theme");
+        if (t === "paper" || t === "dark" || t === "light") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (_) {}
+    })();
   </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WZNWR75Q"></script>
-  <link rel="stylesheet" href="assets/hub/home.css">
-  <script defer src="assets/hub/home.js"></script>
-  <script defer src="assets/ily-sensei-core.js?v=20261210a"></script>
-  <script defer src="assets/ily-sensei-bridge.js?v=20261210a" data-sensei-base="ily-sensei/"></script>
+  <style>
+    :root,
+    [data-theme="light"] {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-subtle: #F2EFE9;
+      --surface-hover: #EAE5DC;
+      --ink: #141417;
+      --ink-secondary: #464652;
+      --ink-muted: #686878;
+      --border: #E4E0D7;
+      --border-strong: #CCC6B8;
+
+      --mori: #15803D;
+      --mori-hover: #166534;
+      --mori-soft: #ECFDF3;
+      --mori-border: #86EFAC;
+
+      --tango: #BE185D;
+      --tango-hover: #9D174D;
+      --tango-soft: #FDF2F7;
+      --tango-border: #F9A8D4;
+
+      --accent: #141417;
+      --on-accent: #FFFFFF;
+
+      --shadow-sm: 0 1px 3px rgba(20, 20, 23, 0.05);
+      --shadow-md: 0 10px 28px -6px rgba(20, 20, 23, 0.08);
+      --shadow-lg: 0 22px 48px -12px rgba(20, 20, 23, 0.14);
+
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+      --radius-sm: 4px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --t-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+      --t-med: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="paper"] {
+      --bg: #F3EDE0;
+      --surface: #FCF9F2;
+      --surface-subtle: #EBE2D0;
+      --surface-hover: #E1D6C0;
+      --ink: #1F1C18;
+      --ink-secondary: #51473C;
+      --ink-muted: #6E6153;
+      --border: #DDD2BE;
+      --border-strong: #C4B59B;
+
+      --mori: #166534;
+      --mori-hover: #14532D;
+      --mori-soft: #E6F4EA;
+      --mori-border: #86EFAC;
+
+      --tango: #A61B52;
+      --tango-hover: #881342;
+      --tango-soft: #F7E6EC;
+      --tango-border: #F472B6;
+
+      --accent: #1F1C18;
+      --on-accent: #FCF9F2;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0E1014;
+      --surface: #161920;
+      --surface-subtle: #1D212A;
+      --surface-hover: #252A36;
+      --ink: #F3F4F6;
+      --ink-secondary: #B6BCC8;
+      --ink-muted: #8E96A6;
+      --border: #262B37;
+      --border-strong: #383F50;
+
+      --mori: #22C55E;
+      --mori-hover: #4ADE80;
+      --mori-soft: rgba(34, 197, 94, 0.14);
+      --mori-border: rgba(74, 222, 128, 0.38);
+
+      --tango: #F472B6;
+      --tango-hover: #F9A8D4;
+      --tango-soft: rgba(244, 114, 182, 0.15);
+      --tango-border: rgba(244, 114, 182, 0.38);
+
+      --accent: #F3F4F6;
+      --on-accent: #0E1014;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px -6px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 24px 52px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: clip;
+      transition: background var(--t-med), color var(--t-med);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; cursor: pointer; }
+
+    :focus-visible {
+      outline: 2px solid var(--mori);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 999;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      transition: top var(--t-fast);
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* ---------- Top Navbar ---------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      height: 64px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: background var(--t-fast), color var(--t-fast);
+    }
+    .nav-item:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-squares {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .square-mode-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      transition: border-color var(--t-fast), transform var(--t-fast);
+    }
+    .square-mode-btn[data-set-theme="light"] { background: #FFFFFF; color: #141417; }
+    .square-mode-btn[data-set-theme="paper"] { background: #F3EDE0; color: #51473C; }
+    .square-mode-btn[data-set-theme="dark"] { background: #161920; color: #F3F4F6; }
+    .square-mode-btn:hover { border-color: var(--ink); }
+    .square-mode-btn[aria-pressed="true"] {
+      border: 2px solid var(--mori);
+      box-shadow: 0 0 0 2px var(--mori-soft);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+
+    .mobile-nav-drawer {
+      display: none;
+      padding: 12px 20px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mobile-nav-drawer.is-open { display: flex; }
+
+    /* ---------- Main Container ---------- */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Hero Section ---------- */
+    .hero {
+      padding: 52px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .badge-free {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--mori-soft);
+      border: 1px solid var(--mori-border);
+      color: var(--mori);
+      font-size: 0.79rem;
+      font-weight: 700;
+    }
+
+    .badge-jp {
+      font-family: var(--font-jp);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .hero-title {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 0 0 24px;
+      max-width: 62ch;
+      font-size: clamp(1rem, 1.5vw, 1.12rem);
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 22px;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.94rem;
+      font-weight: 700;
+      transition: opacity var(--t-fast), transform var(--t-fast);
+    }
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: border-color var(--t-fast), background var(--t-fast);
+    }
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: var(--surface-subtle);
+    }
+    .btn-sensei {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      background: var(--mori-soft);
+      color: var(--mori-soft-ink);
+      border: 1px solid rgba(21, 128, 61, 0.38);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: border-color var(--t-fast), background-color var(--t-fast), transform var(--t-fast);
+    }
+    .btn-sensei:hover {
+      border-color: var(--mori);
+      box-shadow: 0 0 0 1px rgba(21, 128, 61, 0.25), 0 0 18px -4px rgba(8, 145, 178, 0.22);
+      transform: translateY(-1px);
+    }
+    .sensei-panel { margin-bottom: 26px; }
+    .sensei-banner {
+      position: relative;
+      overflow: hidden;
+      padding: 22px 18px;
+      background: #0c1214;
+      color: #f6f9f8;
+    }
+    .sensei-visual {
+      position: absolute;
+      right: 2%;
+      top: 12px;
+      width: clamp(76px, 22vw, 135px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+    .sensei-visual img {
+      position: absolute;
+      width: 300%;
+      max-width: none;
+      height: auto;
+      left: -188.5%;
+      top: -27.5%;
+    }
+    .sensei-label { font: 700 .68rem/1.4 var(--font-mono); color: #73eaa6; }
+    .sensei-copy h2 { margin: 12px 0 2px; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; }
+    .sensei-copy p { color: #c0d0db; line-height: 1.5; margin: 12px 0; }
+    .sensei-copy .sensei-tagline { color: #44df91; font-weight: 700; margin: 6px 0 18px; }
+    .sensei-label, .sensei-copy h2, .sensei-tagline { display: block; max-width: 68%; }
+    .sensei-topics { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sensei-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      max-width: 22rem;
+      margin-inline: auto;
+      padding-top: 12px;
+      text-align: center;
+    }
+    .sensei-controls > :is(button, a) {
+      min-height: 46px;
+      height: auto;
+      padding: 8px;
+      justify-content: center;
+    }
+    .sensei-topic {
+      min-height: 44px;
+      padding: 6px 10px;
+      border: 1px solid #394754;
+      border-radius: 6px;
+      background: #151b22;
+      color: #e5eff6;
+      font: 600 .84rem/1.3 var(--font-sans, sans-serif);
+    }
+    .sensei-topic:is(:hover, :focus-visible) { outline: 2px solid #6ce8a0; outline-offset: 0; }
+    @media (min-width: 48rem) and (forced-colors: none) {
+      .sensei-banner { padding: 0; aspect-ratio: 1200 / 630; }
+      .sensei-visual { inset: 0; width: 100%; aspect-ratio: auto; border-radius: 0; }
+      .sensei-visual img { position: static; width: 100%; display: block; }
+      .sensei-copy {
+        position: absolute;
+        width: 1px; height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      /* Align native topic buttons with the four labels in the 1200 × 630 artwork. */
+      .sensei-topic {
+        position: absolute;
+        left: 6.3333%;
+        bottom: 24.6%;
+        height: 6%;
+        width: 19.1667%;
+        padding: 0;
+        color: transparent;
+        background: transparent;
+        border: 0;
+      }
+      .sensei-topic:nth-child(2) { left: 26.25%; width: 11.75%; }
+      .sensei-topic:nth-child(3) { left: 38.8333%; width: 12.25%; }
+      .sensei-topic:nth-child(4) { top: 76.83%; bottom: auto; width: 16.8333%; }
+      .sensei-topic:is(:hover, :focus-visible, :active) { background: rgb(96 245 163 / 12%); }
+    }
+    .book-jacket { display: block; }
+    .book-jacket img { display: block; width: 100%; height: auto; }
+    .book-jacket:focus-visible { outline-offset: -4px; }
+
+    .hero-notice {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero-notice-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Editorial Japanese Stamp Panel on Right of Hero */
+    .hero-stamp {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 230px;
+      padding: 22px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stamp-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stamp-kanji {
+      font-family: var(--font-jp);
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .stamp-seal {
+      padding: 3px 7px;
+      border: 1.5px solid var(--tango);
+      border-radius: 3px;
+      color: var(--tango);
+      font-family: var(--font-jp);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .stamp-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 0.8rem;
+    }
+
+    .stamp-stat-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink-secondary);
+    }
+    .stamp-stat-row strong {
+      font-family: var(--font-mono);
+      color: var(--ink);
+    }
+
+    /* ---------- Library Section ---------- */
+    .section-block {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+    }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    @media (max-width: 65rem) {
+      .library-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .book-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--t-med), box-shadow var(--t-med), border-color var(--t-fast);
+    }
+
+    .book-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .book-card-mori:hover { border-color: var(--mori); }
+    .book-card-tango:hover { border-color: var(--tango); }
+
+
+    .cover-main-title {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .book-body {
+      padding: 24px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 18px;
+    }
+
+    .book-desc {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .hl-dot-mori { color: var(--mori); flex-shrink: 0; }
+    .hl-dot-tango { color: var(--tango); flex-shrink: 0; }
+
+    /* Live Browser Progress Box inside Book Card */
+    .book-progress-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .book-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.78rem;
+    }
+
+    .book-progress-label {
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .book-progress-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .book-progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .book-progress-fill-mori {
+      height: 100%;
+      width: 0%;
+      background: var(--mori);
+      border-radius: 999px;
+      transition: width 300ms ease;
+    }
+
+    .book-progress-fill-tango {
+      height: 100%;
+      width: 0%;
+      background: var(--tango);
+      border-radius: 999px;
+      transition: width 300ms ease;
+    }
+
+    .book-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-chip {
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: border-color var(--t-fast), color var(--t-fast);
+    }
+    .quick-chip:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .book-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-book {
+      flex: 1;
+      height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      transition: background var(--t-fast), transform var(--t-fast);
+    }
+    .btn-book:hover { transform: translateY(-1px); }
+
+    .btn-book-mori { background: #15803D; }
+    .btn-book-mori:hover { background: #166534; }
+
+    .btn-book-tango { background: #BE185D; }
+    .btn-book-tango:hover { background: #9D174D; }
+
+    /* ---------- Features Section ---------- */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+
+    .feature-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .feature-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      padding: 36px 0 48px;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .footer-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-stamp { width: 100%; flex-direction: row; align-items: center; gap: 20px; }
+      .stamp-top { border-bottom: none; padding-bottom: 0; }
+      .stamp-stats { margin-top: 0; flex: 1; }
+      .library-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .navbar-inner { padding: 0 16px; }
+      .container { padding: 0 16px; }
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .hero { padding: 34px 0 32px; }
+      .hero-stamp { flex-direction: column; align-items: stretch; }
+      .highlights-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .book-body { padding: 20px 18px; }
+    }
+
+    html { scroll-padding-top: 80px; scroll-padding-bottom: 78px; }
+    a[href], button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--mori); outline-offset: 3px; }
+    button:active, .nav-item:active, .quick-chip:active { filter: brightness(.92); }
+    .nav-item, .square-mode-btn, .mobile-menu-btn, .quick-chip, .footer-links a, .btn-primary, .btn-sensei, .btn-outline, .btn-book { min-height: 44px; }
+    .nav-links .nav-item { padding-inline: 8px; white-space: nowrap; }
+    .navbar .brand-text { white-space: nowrap; }
+    .mobile-nav-drawer { max-height: calc(100dvh - 64px); overflow-y: auto; }
+    .footer-links a { display: inline-flex; align-items: center; }
+    @font-face {
+      font-family: KrillnesiaPixel;
+      src: url("krillnesia/assets/vt323-latin-400-normal.woff2") format("woff2");
+      font-display: swap;
+    }
+    .krillnesia-feature {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      background: linear-gradient(160deg, #12374a, #0b172b 58%, #07101c);
+      border: 1px solid #43778d; color: #effaff; padding: 28px;
+      border-radius: 16px; margin-block: 28px;
+    }
+    .krillnesia-feature-copy { min-width: 0; max-width: 640px; }
+    .krillnesia-feature h2 {
+      font: 400 clamp(2.35rem, 6vw, 4rem)/1 KrillnesiaPixel, monospace;
+      margin: 8px 0 12px; text-shadow: -2px 2px #ff5d8f, 2px -2px #4de3ff;
+    }
+    .krillnesia-feature p { color: #c3dbe9; font-size: .94rem; line-height: 1.65; margin: 0 0 16px; }
+    .krill-kicker { font-size: .6875rem; letter-spacing: .16em; text-transform: uppercase; color: #78e4fc; font-weight: 700; }
+    .krill-actions, .english-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .krill-open, .krill-online {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 8px 13px;
+      background: #6de4ff; color: #071321; border: 1px solid #a3f0ff; font-weight: 700; border-radius: 5px;
+    }
+    .krill-online { background: #122a3c; color: #effaff; border-color: #608699; }
+    .krill-open:hover { background: #bdf3ff; }
+    .krill-online:hover { background: #224558; }
+    .krill-open:focus-visible, .krill-online:focus-visible { outline-color: #fff; }
+    .krill-open:active, .krill-online:active { filter: brightness(.9); }
+    .krillnesia-feature-art { width: 100px; height: 100px; object-fit: contain; image-rendering: pixelated; flex: none; }
+    .english-panel {
+      padding: clamp(18px, 4vw, 28px); border: 1px solid var(--mori-border);
+      border-radius: var(--radius-lg); background: var(--surface); border-top: 3px solid var(--mori);
+    }
+    .english-panel p { max-width: 58ch; margin: 6px 0 15px; color: var(--ink-secondary); }
+    .english-actions .btn-outline { margin: 0; }
+    @media (max-width: 1180px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-flex; min-width: 44px; }
+    }
+    @media (max-width: 600px) {
+      .krillnesia-feature { padding: 21px 16px; gap: 8px; }
+      .krillnesia-feature-art { width: 54px; height: 54px; align-self: flex-start; }
+      .square-mode-btn { width: 44px; }
+    }
+    @media (max-width: 440px) {
+      .navbar-inner { gap: 7px; padding-inline: 10px; }
+      .brand { gap: 6px; min-width: 0; }
+      .brand-tag { display: none; }
+      .nav-right, .theme-squares { gap: 4px; }
+    }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      :is(.krillnesia-feature, .sensei-panel, .book-card, .english-panel, .feature-card, .hero-stamp) {
+        transition: scale 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+      }
+      :is(.krillnesia-feature, .sensei-panel, .book-card, .english-panel, .feature-card, .hero-stamp):is(:hover, :focus-within) {
+        scale: 1.012;
+      }
+      :is(header, main, footer) :is(a, button) {
+        transition: scale 150ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+      }
+      :is(header, main, footer) :is(a, button):is(:hover, :focus-visible) { scale: 1.025; }
+      .book-jacket:is(:hover, :focus-visible) { scale: 1.01; }
+      .book-card:hover { transform: none; }
+    }
+    @media (hover: none), (prefers-reduced-motion: reduce) {
+      .btn-primary:hover, .btn-book:hover, .btn-sensei:hover, .book-card:hover { transform: none; }
+    }
+    :is(header, main, footer) :is(a, button):active { filter: brightness(.86); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 <body id="home">
-  <a class="skip-link" href="#main-content">Langsung ke isi</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
+  <a href="#main-content" class="skip-link">Langsung ke isi utama</a>
+
+  <!-- Navbar -->
+  <header class="navbar" role="banner">
+    <div class="navbar-inner">
       <a href="#home" class="brand" aria-label="Beranda ilyxx.dev">
-        <img src="assets/images/logo-icon.png" alt="" width="32" height="32">
-        <span>ilyxx<span class="brand-suffix">.dev</span></span>
+        <img src="assets/images/logo-icon.png" alt="Logo ilyxx.dev" class="brand-logo" width="36" height="36">
+        <span class="brand-text">
+          <span class="brand-name">ilyxx.dev</span>
+          <span class="brand-tag">Perpustakaan Belajar Bahasa Jepang</span>
+        </span>
       </a>
-      <button class="menu-toggle" type="button" id="btn-mobile-menu" aria-expanded="false" aria-controls="site-nav" aria-label="Buka navigasi">
-        <span></span><span></span>
-      </button>
-      <nav id="site-nav" aria-label="Navigasi utama">
-        <a href="#library">Belajar</a>
-        <a href="#play">Main</a>
-        <a href="#ai-tutor">Ily Sensei</a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#home" class="nav-item">Home</a>
+        <a href="#library" class="nav-item">Library</a>
+        <a href="nihongo-no-mori/" class="nav-item" data-book-link="nihongo-no-mori/">Nihongo no Mori N3</a>
+        <a href="n3-tango/" class="nav-item" data-book-link="n3-tango/">N3 Tango 2000</a>
+        <a href="ily-sensei/" class="nav-item" data-book-link="ily-sensei/">Ily Sensei (AI)</a>
+        <a href="#english-sidequest" class="nav-item">English</a>
+        <a href="#trivia-indonesia" class="nav-item">Krillnesia</a>
+        <a href="#fitur" class="nav-item">Fitur</a>
       </nav>
-      <div class="header-actions">
-        <label class="theme-picker">
-          <span class="sr-only">Tema situs</span>
-          <select id="hub-theme">
-            <option value="dark">Gelap</option>
-            <option value="light">Terang</option>
-            <option value="paper">Kertas</option>
-          </select>
-        </label>
-        <a class="button button-outline header-chat" href="ily-sensei/" data-book-link="ily-sensei/" data-open-sensei-popup>Tanya AI <span aria-hidden="true">↗</span></a>
+
+      <div class="nav-right">
+        <div class="theme-squares" role="group" aria-label="Pilih mode tampilan">
+          <button type="button" class="square-mode-btn" data-set-theme="light" aria-pressed="true" aria-label="Mode Light (Terang)" title="Mode Light (Terang)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+          <button type="button" class="square-mode-btn" data-set-theme="paper" aria-pressed="false" aria-label="Mode Paper (Kertas)" title="Mode Paper (Kertas)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+          </button>
+          <button type="button" class="square-mode-btn" data-set-theme="dark" aria-pressed="false" aria-label="Mode Dark (Gelap)" title="Mode Dark (Gelap)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+        </div>
+
+        <button type="button" class="mobile-menu-btn" id="btn-mobile-menu" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
     </div>
+
+    <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Navigasi seluler">
+      <a href="#home" class="nav-item">Home</a>
+      <a href="#library" class="nav-item">Library (Koleksi Buku)</a>
+      <a href="nihongo-no-mori/" class="nav-item" data-book-link="nihongo-no-mori/">Buku 1: Nihongo no Mori N3</a>
+      <a href="n3-tango/" class="nav-item" data-book-link="n3-tango/">Buku 2: N3 Tango 2000 Bahasa Indonesia</a>
+      <a href="ily-sensei/" class="nav-item" data-book-link="ily-sensei/">Ily Sensei (AI)</a>
+      <a href="#english-sidequest" class="nav-item">English Sidequest</a>
+      <a href="#trivia-indonesia" class="nav-item">Krillnesia</a>
+      <a href="#fitur" class="nav-item">Fitur Pembelajaran</a>
+    </nav>
   </header>
-  <main id="main-content" class="wrap">
+
+  <!-- Main Content -->
+  <main id="main-content" class="container">
+    <!-- Hero Section -->
     <section class="hero" aria-labelledby="hero-heading">
-      <picture>
-        <source media="(max-width: 720px)" srcset="assets/hub/portal-mobile.webp">
-        <img class="hero-art" src="assets/hub/portal.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
-      </picture>
-      <div class="hero-inner">
-        <h1 id="hero-heading">Belajar, main,<br>dan <span>tanya AI.</span></h1>
-        <p>Mulai dari bahasa Jepang atau Inggris, lanjut main trivia Indonesia, atau ngobrol dengan Ily Sensei.</p>
-        <div class="action-row">
-          <a class="button button-primary" href="#library">Jelajahi situs <span aria-hidden="true">↓</span></a>
-          <a class="button button-quiet hero-link" href="english/" data-book-link="english/">Coba English Sidequest <span aria-hidden="true">↗</span></a>
+      <div class="hero-grid">
+        <div>
+          <div class="hero-meta-row">
+            <span class="badge-free">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Gratis dan tanpa iklan</span>
+            </span>
+            <span class="badge-jp">日本語学習デジタル文庫</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title">Belajar Bahasa Jepang, Lebih Mudah.</h1>
+          <p class="hero-sub">
+            Belajar JLPT N3 lewat Nihongo no Mori dan N3 Tango 2000, dengan penjelasan bahasa Indonesia, kuis, dan simulasi ujian.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#library" class="btn-primary">
+              <span>Jelajahi Buku</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+            </a>
+            <button type="button" class="btn-sensei" data-open-sensei-popup="1">
+              <img src="assets/images/creator.webp?v=20261209f" alt="" width="22" height="22" style="border-radius:50%;object-fit:cover;border:1px solid rgba(21,128,61,0.35);" aria-hidden="true">
+              <span>Tanya Ily Sensei</span>
+            </button>
+            <a href="nihongo-no-mori/" class="btn-outline" data-book-link="nihongo-no-mori/">Buka Nihongo no Mori</a>
+            <a href="n3-tango/" class="btn-outline" data-book-link="n3-tango/">Buka N3 Tango 2000</a>
+          </div>
+
+          <div class="hero-notice">
+            <span class="hero-notice-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              <span>Nyaman dibuka di HP &amp; desktop</span>
+            </span>
+            <span class="hero-notice-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+              <span>Progres hafalan tersimpan otomatis di browser</span>
+            </span>
+          </div>
         </div>
+
+        <aside class="hero-stamp" aria-label="Ringkasan koleksi">
+          <div class="stamp-top">
+            <div>
+              <div class="stamp-kanji">文庫</div>
+              <div style="font-size:0.75rem;color:var(--ink-muted);margin-top:4px;font-weight:600">Koleksi JLPT N3</div>
+            </div>
+            <span class="stamp-seal">日本語</span>
+          </div>
+          <div class="stamp-stats">
+            <div class="stamp-stat-row"><span>Buku Tersedia</span><strong>2 Edisi</strong></div>
+            <div class="stamp-stat-row"><span>Kosakata N3</span><strong>3.550+</strong></div>
+            <div class="stamp-stat-row"><span>Pola Grammar</span><strong>110 Pola</strong></div>
+            <div class="stamp-stat-row"><span>Simulasi &amp; Soal</span><strong>381+ Soal</strong></div>
+            <div class="stamp-stat-row"><span>Asisten AI</span><strong>Ily Sensei</strong></div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section class="content-section" id="library" aria-labelledby="library-heading">
-      <div class="section-head">
-        <h2 id="library-heading">Belajar bahasa</h2>
+    <section class="section-block" id="trivia-indonesia" aria-labelledby="krillnesia-heading">
+      <div class="krillnesia-feature">
+        <div class="krillnesia-feature-copy">
+          <div class="krill-kicker">Permainan Pengetahuan Indonesia</div>
+          <h2 id="krillnesia-heading">krillnesia.</h2>
+          <p>Tujuh pertanyaan, 25 detik setiap soal. Temukan jawaban yang jarang terpikir dan menyelamlah semakin dalam. Mainkan selam harian, arsip, paket tematik, atau mode tanpa batas.</p>
+          <div class="krill-actions">
+            <a class="krill-open" href="krillnesia/" data-book-link="krillnesia/">Mulai menyelam</a>
+            <a class="krill-online" href="krillnesia/online/" data-book-link="krillnesia/online/">Main daring</a>
+          </div>
+        </div>
+        <img class="krillnesia-feature-art" src="krillnesia/assets/krill.svg" alt="" width="100" height="100" loading="lazy">
       </div>
-      <div class="learn-grid">
-        <article class="card english-card" aria-labelledby="english-heading">
-          <div class="english-orbit" aria-hidden="true"><span>Aa</span></div>
-          <div class="card-main">
-            <p class="eyebrow">Bahasa Inggris <span>·</span> Pre-A1–A2</p>
-            <h3 id="english-heading">English<br>Sidequest<span>.</span></h3>
-            <p>Jalani misi sehari-hari, mainkan mini-game, dan latih bahasa Inggris lewat cerita.</p>
-            <div class="action-row">
-              <a class="button button-primary" href="english/" data-book-link="english/">Mulai misi <span aria-hidden="true">↗</span></a>
-              <a class="button button-quiet" href="english/#placement" data-book-link="english/#placement">Cek level</a>
+    </section>
+
+    <!-- Library Section -->
+    <section id="library" class="section-block" aria-labelledby="library-heading">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Koleksi Perpustakaan</div>
+          <h2 id="library-heading" class="section-title">Pilih Buku Pembelajaran</h2>
+          <p class="section-sub">Kedua buku telah diterjemahkan lengkap ke Bahasa Indonesia dan dilengkapi fitur latihan mandiri.</p>
+        </div>
+      </div>
+
+      <section class="sensei-panel" id="ai-tutor" aria-labelledby="ai-spotlight-heading">
+        <div class="sensei-banner">
+          <div class="sensei-visual">
+            <img src="assets/images/ily-sensei-mountain.png" alt="" width="1200" height="630" loading="lazy" decoding="async">
+          </div>
+          <div class="sensei-copy">
+            <span class="sensei-label">ILYXX.DEV · AI ASSISTANT</span>
+            <h2 id="ai-spotlight-heading">Ily Sensei</h2>
+            <p class="sensei-tagline" lang="en">Curiosity has no limits.</p>
+            <p>Belajar, bertanya, berkarya, dan menemukan hal baru bersama Ily Sensei untuk sains, coding, menulis, analisis gambar, dan bahasa Jepang.</p>
+          </div>
+          <div class="sensei-topics" role="group" aria-label="Mulai chat tentang topik">
+            <button class="sensei-topic" type="button" data-sensei-popup-prompt="Bantu aku memahami konsep matematika atau sains dengan contoh sehari-hari.">Pengetahuan &amp; Matematika</button>
+            <button class="sensei-topic" type="button" data-sensei-popup-prompt="Bantu aku mengembangkan ide untuk proyek coding atau tulisan.">Coding &amp; Karya</button>
+            <button class="sensei-topic" type="button" data-sensei-popup-prompt="Aku ingin membahas sebuah gambar. Bantu aku melihat detailnya setelah aku mengunggahnya.">Analisis Gambar</button>
+            <button class="sensei-topic" type="button" data-sensei-popup-prompt="Bantu aku belajar bahasa Jepang sesuai level JLPT-ku, dari N5 sampai N1.">Bahasa Jepang N5 ke N1</button>
+          </div>
+        </div>
+        <div class="sensei-controls">
+            <button type="button" class="btn-book btn-book-mori" data-open-sensei-popup="1">
+              <span>Buka chat</span>
+            </button>
+            <a href="ily-sensei/" class="btn-outline" data-book-link="ily-sensei/">
+              <span>Halaman Ily Sensei</span>
+            </a>
+        </div>
+      </section>
+
+      <div class="library-grid">
+        <!-- CARD 1: Nihongo no Mori N3 -->
+        <article class="book-card book-card-mori">
+          <a class="book-jacket" href="nihongo-no-mori/" data-book-link="nihongo-no-mori/" aria-label="Buka buku Nihongo no Mori N3">
+            <img src="assets/images/og-banner.png" alt="Lulus JLPT N3 dengan Satu Buku Ini" width="1200" height="630" loading="lazy">
+          </a>
+
+          <div class="book-body">
+            <h3 class="cover-main-title">Nihongo no Mori N3</h3>
+            <p class="book-desc">
+              Materi persiapan JLPT N3 dengan 2.164 kosakata, 110 pola grammar, latihan soal, reading, listening, dan simulasi ujian.
+            </p>
+
+            <div class="highlights-grid" aria-label="Fitur utama Nihongo no Mori N3">
+              <div class="highlight-item">
+                <svg class="hl-dot-mori" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>2.164 kosakata</span>
+              </div>
+              <div class="highlight-item">
+                <svg class="hl-dot-mori" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>110 grammar</span>
+              </div>
+              <div class="highlight-item">
+                <svg class="hl-dot-mori" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Latihan interaktif</span>
+              </div>
+              <div class="highlight-item">
+                <svg class="hl-dot-mori" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Simulasi JLPT N3</span>
+              </div>
+            </div>
+
+            <div class="book-progress-box">
+              <div class="book-progress-top">
+                <span class="book-progress-label">Progres Kosakata Anda</span>
+                <span class="book-progress-val" id="mori-prog-text">0 / 2.164 (0%)</span>
+              </div>
+              <div class="book-progress-track" aria-hidden="true">
+                <div class="book-progress-fill-mori" id="mori-prog-fill"></div>
+              </div>
+            </div>
+
+            <div class="book-quick-links" aria-label="Pintasan bab Nihongo no Mori">
+              <a href="nihongo-no-mori/?bab=vocab-list" class="quick-chip" data-book-link="nihongo-no-mori/?bab=vocab-list">Daftar Kosakata</a>
+              <a href="nihongo-no-mori/?bab=grammar-part-1" class="quick-chip" data-book-link="nihongo-no-mori/?bab=grammar-part-1">110 Tata Bahasa</a>
+              <a href="nihongo-no-mori/?bab=reading" class="quick-chip" data-book-link="nihongo-no-mori/?bab=reading">Reading (読解)</a>
+              <a href="nihongo-no-mori/?bab=listening" class="quick-chip" data-book-link="nihongo-no-mori/?bab=listening">Listening (聴解)</a>
+              <a href="nihongo-no-mori/?bab=mock-exam-1" class="quick-chip" data-book-link="nihongo-no-mori/?bab=mock-exam-1">2 Simulasi Ujian</a>
+            </div>
+
+            <div class="book-footer">
+              <a href="nihongo-no-mori/" class="btn-book btn-book-mori" data-book-link="nihongo-no-mori/">
+                <span>Mulai Belajar</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
             </div>
           </div>
         </article>
-        <article class="card japanese-card" aria-labelledby="japanese-heading">
-          <div class="japanese-card-head">
-            <div><p class="eyebrow">Bahasa Jepang <span>·</span> JLPT</p><h3 id="japanese-heading">Japanese Learning</h3></div>
-            <span class="japanese-sign" lang="ja" aria-hidden="true">日本語</span>
-          </div>
-          <a href="nihongo-no-mori/" data-book-link="nihongo-no-mori/" class="book-row">
-            <div class="book-row-label"><strong>Nihongo no Mori N3</strong><span aria-hidden="true">↗</span></div>
-            <div class="book-row-meta"><span>Tata bahasa, bacaan, dan simulasi ujian</span><span id="mori-prog-text">0 / 2.164</span></div>
-            <progress id="mori-prog-fill" value="0" max="2164" aria-label="Progres kosakata Nihongo no Mori N3"></progress>
+
+        <!-- CARD 2: N3 Tango 2000 Bahasa Indonesia -->
+        <article class="book-card book-card-tango">
+          <a class="book-jacket" href="n3-tango/" data-book-link="n3-tango/" aria-label="Buka buku N3 Tango 2000">
+            <img src="assets/images/tango-banner.png" alt="" width="1200" height="630" loading="lazy">
           </a>
-          <a href="n3-tango/" data-book-link="n3-tango/" class="book-row">
-            <div class="book-row-label"><strong>N3 Tango 2000</strong><span aria-hidden="true">↗</span></div>
-            <div class="book-row-meta"><span>Kosakata, contoh kalimat, dan kuis</span><span id="tango-prog-text">0 / 1.393</span></div>
-            <progress id="tango-prog-fill" value="0" max="1393" aria-label="Progres kosakata N3 Tango 2000"></progress>
-          </a>
-          <div class="book-shortcuts" aria-label="Materi JLPT">
-            <a href="nihongo-no-mori/?bab=grammar-part-1" data-book-link="nihongo-no-mori/?bab=grammar-part-1">Tata bahasa</a>
-            <a href="nihongo-no-mori/?bab=mock-exam-1" data-book-link="nihongo-no-mori/?bab=mock-exam-1">Simulasi ujian</a>
-            <a href="n3-tango/#ch1" data-book-link="n3-tango/#ch1">Bab 1 Tango</a>
+
+          <div class="book-body">
+            <h3 class="cover-main-title">N3 Tango 2000 Bahasa Indonesia</h3>
+            <p class="book-desc">
+              Materi kosakata JLPT N3 dengan terjemahan Bahasa Indonesia untuk membantu proses menghafal dan memahami kata.
+            </p>
+
+            <div class="highlights-grid" aria-label="Fitur utama N3 Tango 2000 Bahasa Indonesia">
+              <div class="highlight-item">
+                <svg class="hl-dot-tango" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>1.393 kata utama &amp; 501 kata terkait</span>
+              </div>
+              <div class="highlight-item">
+                <svg class="hl-dot-tango" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>12 Chapter &amp; 60 Section tematik</span>
+              </div>
+              <div class="highlight-item">
+                <svg class="hl-dot-tango" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>8 kolom Keigo, Salam &amp; Idiom</span>
+              </div>
+              <div class="highlight-item">
+                <svg class="hl-dot-tango" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Mode Kartu, List, Lembar Merah &amp; Audio</span>
+              </div>
+            </div>
+
+            <div class="book-progress-box">
+              <div class="book-progress-top">
+                <span class="book-progress-label">Progres Kosakata Anda</span>
+                <span class="book-progress-val" id="tango-prog-text">0 / 1.393 (0%)</span>
+              </div>
+              <div class="book-progress-track" aria-hidden="true">
+                <div class="book-progress-fill-tango" id="tango-prog-fill"></div>
+              </div>
+            </div>
+
+            <div class="book-quick-links" aria-label="Pintasan bagian N3 Tango 2000">
+              <a href="n3-tango/#ch1" class="quick-chip" data-book-link="n3-tango/#ch1">Chapter 1-12</a>
+              <a href="n3-tango/#all" class="quick-chip" data-book-link="n3-tango/#all">List Semua Kosakata</a>
+              <a href="n3-tango/#bonus-comm-1" class="quick-chip" data-book-link="n3-tango/#bonus-comm-1">Kolom Keigo &amp; これも覚えよう</a>
+              <a href="n3-tango/#index" class="quick-chip" data-book-link="n3-tango/#index">Indeks 50 Bunyi (あ-わ)</a>
+            </div>
+
+            <div class="book-footer">
+              <a href="n3-tango/" class="btn-book btn-book-tango" data-book-link="n3-tango/">
+                <span>Mulai Belajar</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="content-section" id="play" aria-labelledby="play-heading">
-      <div class="section-head"><h2 id="play-heading">Main gim</h2></div>
-      <article class="card game-card">
-        <div class="game-copy">
-          <p class="eyebrow">Trivia Indonesia</p>
-          <h3>Krillnesia<span>.</span></h3>
-          <p>Jawab trivia bahasa Indonesia, kejar skor harian, atau bertahan di Pesta Ikan Buntal bersama teman.</p>
-          <div class="action-row">
-            <a class="button button-teal" href="krillnesia/" data-book-link="krillnesia/">Main Krillnesia <span aria-hidden="true">↗</span></a>
-            <a class="button button-quiet" href="krillnesia/online/" data-book-link="krillnesia/online/">Mode daring</a>
-          </div>
-        </div>
-        <div class="game-art" aria-hidden="true">
-          <img src="krillnesia/assets/puffer.svg" width="138" height="138" alt="" loading="lazy" decoding="async">
-          <img src="krillnesia/assets/krill.svg" width="74" height="74" alt="" loading="lazy" decoding="async">
-        </div>
-      </article>
+    <section class="section-block english-panel" id="english-sidequest" aria-labelledby="english-heading">
+      <h2 class="section-title" id="english-heading" lang="en">English Sidequest</h2>
+      <p>Latih bahasa Inggris dari Pre-A1 sampai A2. Dengarkan percakapan, susun kalimat, dan selesaikan misi sehari-hari.</p>
+      <div class="english-actions">
+        <a class="btn-primary" href="english/" data-book-link="english/">Mulai misi</a>
+        <a class="btn-outline" href="english/#placement" data-book-link="english/#placement">Cek level</a>
+      </div>
     </section>
 
-    <section class="content-section" id="ai-tutor" aria-labelledby="ai-spotlight-heading">
-      <div class="section-head"><h2 id="ai-spotlight-heading">Asisten AI</h2></div>
-      <article class="card sensei-card">
-        <div class="sensei-mark" aria-hidden="true"><img src="assets/images/creator.webp" width="112" height="112" alt="" loading="lazy" decoding="async"></div>
-        <div class="sensei-copy">
-          <h3>Ily Sensei</h3>
-          <p>Bahas materi, cari ide tulisan, atau dapatkan bantuan saat coding.</p>
-          <div class="action-row">
-            <a class="button button-primary" href="ily-sensei/" data-book-link="ily-sensei/" data-open-sensei-popup>Buka chat <span aria-hidden="true">↗</span></a>
-            <a class="button button-quiet" href="ily-sensei/" data-book-link="ily-sensei/">Halaman Ily Sensei</a>
-          </div>
-          <div class="sensei-prompts" aria-label="Contoh topik">
-            <a href="ily-sensei/" data-book-link="ily-sensei/" data-sensei-popup-prompt="Jelaskan topik yang akan aku berikan dengan analogi sehari-hari dan satu contoh.">Jelaskan topik</a>
-            <a href="ily-sensei/" data-book-link="ily-sensei/" data-sensei-popup-prompt="Bantu aku menyusun ide tulisan berdasarkan topik yang akan aku berikan.">Ide tulisan</a>
-            <a href="ily-sensei/" data-book-link="ily-sensei/" data-sensei-popup-prompt="Bantu aku memahami masalah coding yang akan aku jelaskan.">Bantu coding</a>
-          </div>
+    <!-- Features & Platform Highlights Section -->
+    <section id="fitur" class="section-block" aria-labelledby="fitur-heading">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Pendukung Belajar</div>
+          <h2 id="fitur-heading" class="section-title">Fitur latihan dan belajar</h2>
         </div>
-      </article>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3 class="feature-title">Furigana &amp; Lembar Merah</h3>
+          <p class="feature-desc">Tampilkan atau sembunyikan cara baca kanji (furigana) serta tutup terjemahan Indonesia untuk menguji daya ingat secara aktif.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h3 class="feature-title">Kuis, Kartu Kilat &amp; Simulasi</h3>
+          <p class="feature-desc">Latih pemahaman lewat kuis pilihan ganda, kartu kilat (flashcard), pelafalan suara Jepang, hingga paket simulasi ujian JLPT N3.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 class="feature-title">Asisten AI Ily Sensei (Popup &amp; Penuh)</h3>
+          <p class="feature-desc">Tanyakan apa saja mulai dari coding, matematika, penulisan, ide kreatif, analisis multi gambar, hingga pelajaran bahasa Jepang melalui pop-up cepat atau halaman chat penuh.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="feature-title">Gratis Tanpa Iklan</h3>
+          <p class="feature-desc">Seluruh materi bisa diakses langsung tanpa biaya langganan, tanpa gangguan pop-up iklan, dan tanpa kewajiban membuat akun.</p>
+        </div>
+
+      </div>
     </section>
   </main>
 
-  <footer id="fitur" class="site-footer">
-    <div class="wrap footer-inner">
-      <a href="#home" class="brand" aria-label="Kembali ke beranda ilyxx.dev">
-        <img src="assets/images/logo-icon.png" width="28" height="28" alt="">
-        <span>ilyxx<span class="brand-suffix">.dev</span></span>
-      </a>
-      <p>Progres belajar disimpan di browser perangkat ini.</p>
-      <a href="#home">Kembali ke atas <span aria-hidden="true">↑</span></a>
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <strong>ilyxx.dev</strong> &middot; Perpustakaan Digital Pembelajaran Bahasa Jepang Bahasa Indonesia
+      </div>
+      <nav class="footer-links" aria-label="Tautan bawah">
+        <a href="#home">Home</a>
+        <a href="#library">Library</a>
+        <a href="nihongo-no-mori/" data-book-link="nihongo-no-mori/">Nihongo no Mori N3</a>
+        <a href="n3-tango/" data-book-link="n3-tango/">N3 Tango 2000</a>
+        <a href="ily-sensei/" data-book-link="ily-sensei/">Ily Sensei</a>
+        <a href="english/" data-book-link="english/">English Sidequest</a>
+        <a href="krillnesia/" data-book-link="krillnesia/">Krillnesia</a>
+      </nav>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var LS_THEME = "jlpt_n3_theme";
+      var LS_MORI_VOCAB = "jlpt_n3_vocab_checked";
+      var LS_TANGO_STATE = "n3_tango_2000_id_v1";
+
+      // 1. Theme Switcher (Light / Paper / Dark) synced across ilyxx.dev
+      var themeBtns = document.querySelectorAll("[data-set-theme]");
+      function applyTheme(t, remember) {
+        if (t !== "light" && t !== "paper" && t !== "dark") t = "dark";
+        document.documentElement.setAttribute("data-theme", t);
+        if (remember) {
+          try { localStorage.setItem(LS_THEME, t); } catch (_) {}
+        }
+        themeBtns.forEach(function (btn) {
+          var active = btn.getAttribute("data-set-theme") === t;
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+
+      applyTheme(document.documentElement.getAttribute("data-theme"));
+      window.addEventListener("storage", function (evt) {
+        if (evt.key === LS_THEME) applyTheme(evt.newValue);
+      });
+
+      themeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyTheme(btn.getAttribute("data-set-theme"), true);
+        });
+      });
+
+      // 2. Mobile Menu Toggle
+      var mobileBtn = document.getElementById("btn-mobile-menu");
+      var mobileDrawer = document.getElementById("mobile-nav-drawer");
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener("click", function () {
+          var open = mobileDrawer.classList.toggle("is-open");
+          mobileBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        mobileDrawer.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            mobileDrawer.classList.remove("is-open");
+            mobileBtn.setAttribute("aria-expanded", "false");
+            var href = a.getAttribute("href");
+            if (href && href.charAt(0) === "#") {
+              var destination = document.getElementById(href.slice(1));
+              if (destination) {
+                destination.tabIndex = -1;
+                destination.focus({ preventScroll: true });
+              }
+            }
+          });
+        });
+        document.addEventListener("keydown", function (evt) {
+          if (evt.key !== "Escape" || !mobileDrawer.classList.contains("is-open")) return;
+          mobileDrawer.classList.remove("is-open");
+          mobileBtn.setAttribute("aria-expanded", "false");
+          mobileBtn.focus();
+        });
+      }
+
+      // 3. Read Live Study Progress from localStorage without modifying existing keys
+      try {
+        var rawMori = localStorage.getItem(LS_MORI_VOCAB);
+        if (rawMori) {
+          var arrMori = JSON.parse(rawMori);
+          if (Array.isArray(arrMori)) {
+            var countMori = arrMori.length;
+            var pctMori = Math.min(100, Math.round((countMori / 2164) * 100));
+            var moriTxt = document.getElementById("mori-prog-text");
+            var moriFill = document.getElementById("mori-prog-fill");
+            if (moriTxt) moriTxt.textContent = countMori.toLocaleString("id-ID") + " / 2.164 (" + pctMori + "%)";
+            if (moriFill) moriFill.style.width = pctMori + "%";
+          }
+        }
+      } catch (_) {}
+
+      try {
+        var rawTango = localStorage.getItem(LS_TANGO_STATE);
+        if (rawTango) {
+          var parsedTango = JSON.parse(rawTango);
+          if (parsedTango && parsedTango.known) {
+            var countTango = Object.keys(parsedTango.known).length;
+            var pctTango = Math.min(100, Math.round((countTango / 1393) * 100));
+            var tangoTxt = document.getElementById("tango-prog-text");
+            var tangoFill = document.getElementById("tango-prog-fill");
+            if (tangoTxt) tangoTxt.textContent = countTango.toLocaleString("id-ID") + " / 1.393 (" + pctTango + "%)";
+            if (tangoFill) tangoFill.style.width = pctTango + "%";
+          }
+        }
+      } catch (_) {}
+
+      // 4. Local file:// compatibility helper (keeps clean /nihongo-no-mori/ URLs on GitHub Pages)
+      if (window.location.protocol === "file:") {
+        document.querySelectorAll("a[data-book-link]").forEach(function (a) {
+          var raw = a.getAttribute("data-book-link");
+          if (raw.endsWith("/")) {
+            a.setAttribute("href", raw + "index.html");
+          } else if (raw.indexOf("/?") !== -1) {
+            a.setAttribute("href", raw.replace("/?", "/index.html?"));
+          } else if (raw.indexOf("/#") !== -1) {
+            a.setAttribute("href", raw.replace("/#", "/index.html#"));
+          }
+        });
+      }
+    })();
+  </script>
+  <script defer src="assets/ily-sensei-core.js?v=20261210a"></script>
+  <script defer src="assets/ily-sensei-bridge.js?v=20261210a" data-sensei-base="ily-sensei/"></script>
 </body>
 </html>
