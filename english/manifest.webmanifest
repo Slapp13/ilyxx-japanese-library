@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "English Sidequest — ilyxx.dev",
+  "short_name": "Sidequest",
+  "description": "Belajar bahasa Inggris lewat misi, cerita, audio, dan latihan adaptif dari Pre-A1 sampai A2.",
+  "lang": "id-ID",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e101b",
+  "theme_color": "#17142a",
+  "categories": ["education", "games", "learning"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

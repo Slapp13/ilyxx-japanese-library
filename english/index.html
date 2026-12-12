@@ -2,16 +2,21 @@
 <html lang="id" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17142a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <title>English Sidequest — ilyxx.dev</title>
-  <meta name="description" content="Belajar bahasa Inggris dengan misi, mini-game, audio, dan latihan dari Pre-A1 sampai A2.">
+  <meta name="description" content="Belajar bahasa Inggris lewat 18 misi, mini-game, audio, spaced review, streak sehat, dan jalur Pre-A1 sampai A2.">
   <link rel="canonical" href="https://ilyxx.dev/english/">
   <meta property="og:title" content="English Sidequest — ilyxx.dev">
-  <meta property="og:description" content="Belajar bahasa Inggris lewat misi, cerita, dan mini-game.">
+  <meta property="og:description" content="Belajar bahasa Inggris lewat petualangan, cerita, audio, review adaptif, dan tantangan harian.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ilyxx.dev/english/">
-  <meta property="og:image" content="https://ilyxx.dev/assets/hub/ilyxx-preview.jpg">
-  <link rel="icon" type="image/png" href="../assets/images/logo-icon.png">
+  <meta property="og:image" content="https://ilyxx.dev/english/icons/icon-512.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;650;700;750;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -21,28 +26,30 @@
       if (["light", "paper", "dark"].includes(theme)) document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <link rel="stylesheet" href="../assets/hub/home.css">
   <link rel="stylesheet" href="sidequest.css">
   <script type="module" src="js/main.mjs"></script>
-  <script defer src="../assets/ily-sensei-core.js?v=20261210a"></script>
-  <script defer src="../assets/ily-sensei-bridge.js?v=20261210a" data-sensei-base="../ily-sensei/"></script>
+  <script defer src="../assets/ily-sensei-core.js?v=20261210a" onerror="document.documentElement.classList.add('no-ily-sensei')"></script>
+  <script defer src="../assets/ily-sensei-bridge.js?v=20261210a" data-sensei-base="../ily-sensei/" onerror="document.documentElement.classList.add('no-ily-sensei')"></script>
 </head>
 <body class="sidequest">
   <a class="skip-link" href="#workspace">Langsung ke isi</a>
   <header class="site-header">
     <div class="wrap quest-header">
       <a href="../index.html" class="brand" aria-label="Beranda ilyxx.dev">
-        <img src="../assets/images/logo-icon.png" alt="" width="32" height="32">
+        <img src="./icons/icon-192.png" alt="" width="32" height="32">
         <span>ilyxx<span class="brand-suffix">.dev</span></span>
       </a>
       <nav aria-label="Navigasi English Sidequest">
-        <a href="#home">Misi</a>
+        <a href="#home">Jalur</a>
         <a href="#review">Review <span id="nav-review-count"></span></a>
         <a href="#passport">Skill Passport</a>
+        <a href="#settings">Pengaturan</a>
       </nav>
+      <output id="nav-streak" aria-label="Streak belajar">0 hari</output>
       <output id="nav-xp" aria-label="Total XP">0 XP</output>
     </div>
   </header>
+  <p class="network-note" id="network-status" role="status" hidden>Kamu sedang offline. Misi dan audio yang pernah dibuka tetap bisa digunakan; koneksi diperlukan untuk memuat materi baru.</p>
   <main id="workspace" class="wrap quest-workspace" tabindex="-1">
     <section class="card screen">
       <h1>English Sidequest</h1>
@@ -58,5 +65,12 @@
       <a href="#settings">Pengaturan progres</a>
     </div>
   </footer>
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

@@ -1,10 +1,24 @@
 import { GAME_NAMES, LEVELS, PLACEMENT, QUESTS, SKILLS } from "./content.mjs";
-import { XP_PER_QUEST, accepted, dayLabel, placementDecision, read, reset, reviewSchedule, save, shuffle } from "./progress.mjs";
+import { XP_PER_QUEST, accepted, dayLabel, getSkillStats, getStudyStats, placementDecision, read, recordSkillResult, recordStudySession, reset, reviewSchedule, save, setDailyGoal, shuffle } from "./progress.mjs";
 
 const root = document.getElementById("workspace");
 const storageNote = document.getElementById("storage-note");
 const byId = new Map(QUESTS.map((quest) => [quest.id, quest]));
 const objectiveSkills = ["vocabulary", "grammar", "reading", "listening"];
+const ICONS = {
+  flame: '<path d="M12 22c4.2 0 7-2.8 7-6.7 0-2.5-1.2-4.6-3.8-6.7.1 2-1 3.1-2.1 3.7.3-4-1.4-7.2-4.7-10.3.2 4-1.1 6.2-3 8.5C3.9 12.4 5 16.4 5 17.3 5 20.1 7.8 22 12 22Z"/><path d="M12 22c-1.8-1-2.5-2.2-2.5-3.8 0-1.2.6-2.2 1.7-3.3.1 1.3.7 2.1 1.6 2.7.9-.8 1.2-1.7 1.1-2.8 1.6 1.3 2.4 2.6 2.4 4.1 0 1.5-1.1 2.7-2.7 3.1"/>',
+  bolt: '<path d="m13 2-9 12h7l-1 8 10-13h-7l0-7Z"/>',
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h7"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>',
+  trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+};
+const icon = (name, className = "") => '<svg class="sq-icon ' + className + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (ICONS[name] || ICONS.check) + '</svg>';
+const mascot = (className = "") => '<svg class="sq-mascot ' + className + '" viewBox="0 0 140 132" aria-hidden="true" focusable="false"><path class="sq-mascot-body" d="M18 78C13 52 28 29 54 25c5-15 17-19 27-8 25 0 43 18 43 43 0 31-21 53-54 53-28 0-47-12-52-35Z"/><path class="sq-mascot-leaf" d="M68 22C64 7 75 1 91 5c-2 12-10 19-23 17Z"/><circle class="sq-mascot-eye" cx="54" cy="65" r="4.5"/><circle class="sq-mascot-eye" cx="86" cy="65" r="4.5"/><path class="sq-mascot-mouth" d="M58 81c7 8 17 8 24 0"/><path class="sq-mascot-cheek" d="M37 76h8M95 76h8"/></svg>';
+const xpTotal = () => QUESTS.filter(({ id }) => completed(id)).length * XP_PER_QUEST + getStudyStats().dailyBonusXP;
 let level = read("selectedLevel") || read("placement")?.start || "Pre-A1";
 let currentQuest = null;
 let placement = null;
@@ -16,7 +30,7 @@ let phraseAudio = null;
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 })[char]);
-const route = () => location.hash.slice(1).split("/");
+const route = () => (location.hash.slice(1) || "home").split("/");
 const completed = (id) => Boolean(read("done." + id));
 const available = (quest) => !quest.bossOf || completed(quest.bossOf);
 const quizId = (quest, index) => quest.id + "." + index;
@@ -55,22 +69,30 @@ function stopMedia() {
   }
 }
 
+function updateNetworkStatus() {
+  const note = document.getElementById("network-status");
+  if (note) note.hidden = navigator.onLine;
+}
+
 function setContent(html, focus = false) {
   stopMedia();
   root.innerHTML = html;
   updateNavigation();
+  updateNetworkStatus();
   if (focus) root.querySelector("h1")?.focus({ preventScroll: true });
 }
 
 function updateNavigation() {
-  const count = QUESTS.filter(({ id }) => completed(id)).length;
   const due = dueReviews().length;
-  document.getElementById("nav-xp").textContent = count * XP_PER_QUEST + " XP";
+  const stats = getStudyStats();
+  document.getElementById("nav-xp").textContent = xpTotal() + " XP";
   document.getElementById("nav-review-count").textContent = due ? "(" + due + ")" : "";
+  const streak = document.getElementById("nav-streak");
+  if (streak) streak.textContent = stats.currentStreak + " hari";
   const [current] = route();
   for (const link of document.querySelectorAll(".quest-header nav a")) {
     const tab = link.hash.slice(1);
-    const active = tab === current || tab === "home" && current !== "review" && current !== "passport";
+    const active = tab === current || tab === "home" && current !== "review" && current !== "passport" && current !== "settings";
     if (active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
@@ -79,44 +101,81 @@ function updateNavigation() {
 function renderHome(focus) {
   const selected = LEVELS.find(({ id }) => id === level) ?? LEVELS[0];
   level = selected.id;
-  const choices = QUESTS.filter((quest) => quest.level === level && available(quest));
+  const availableChoices = QUESTS.filter((quest) => quest.level === level && available(quest));
+  const choices = availableChoices.length ? availableChoices : QUESTS.filter((quest) => quest.level === level);
+  const freshChoices = choices.filter((quest) => !completed(quest.id));
+  const dailyPool = freshChoices.length ? freshChoices : choices;
   const seed = Number(dayLabel().replaceAll("-", ""));
-  const today = choices[seed % choices.length];
+  const today = dailyPool[seed % dailyPool.length] ?? QUESTS[0];
   const resume = byId.get(read("resume"));
-  const results = read("placement");
+  const stats = getStudyStats();
+  const completedCount = QUESTS.filter(({ id }) => completed(id)).length;
+  const todayDone = stats.sessionIdsToday.includes("lesson:" + today.id);
+  const dailyPercent = Math.min(100, Math.round((stats.dailySessions / stats.dailyGoal) * 100));
   const unitNames = [...new Set(QUESTS.filter((quest) => quest.level === level).map((quest) => quest.unit))];
   const buttons = LEVELS.map((item) => '<button class="button button-outline" type="button" data-level="' +
     esc(item.id) + '" aria-pressed="' + (item.id === level) + '">' + esc(item.id) + "</button>").join("");
-  const units = unitNames.map((unit) => '<article class="card unit-card"><h3>' + esc(unit) + "</h3>" +
-    QUESTS.filter((quest) => quest.level === level && quest.unit === unit).map((quest) => {
-      const info = completed(quest.id) ? "Selesai" : quest.bossOf ? "Boss Battle" : "Misi cerita";
-      if (!available(quest)) return '<div class="quest-item"><strong lang="en">' + esc(quest.title) + "</strong><small>Terkunci · selesaikan misi sebelumnya</small></div>";
-      return '<a class="quest-item" href="' + hrefQuest(quest.id) + '"><strong lang="en">' + esc(quest.title) +
-        "</strong><small>" + info + "</small></a>";
-    }).join("") + "</article>").join("");
-  const skillList = Object.entries(SKILLS).map(([key, title]) => {
-    const result = results?.skills?.[key];
-    const display = result?.level
-      ? esc(result.level) + (result.self ? "<span>Penilaian diri</span>" : "")
-      : '<span>Belum dinilai</span>';
-    return "<li><span>" + esc(title) + "</span><strong>" + display + "</strong></li>";
+  const week = stats.week.map((day) => '<div class="sq-week-day ' + (day.active ? "is-active" : "") + (day.date === dayLabel() ? " is-today" : "") +
+    '" aria-label="' + esc(day.label + (day.active ? ", sudah belajar" : ", belum belajar")) + '"><span>' + esc(day.label) +
+    '</span><i aria-hidden="true">' + (day.active ? icon("check") : "") + '</i></div>').join("");
+  const unitCards = unitNames.map((unit, unitIndex) => {
+    const quests = QUESTS.filter((quest) => quest.level === level && quest.unit === unit);
+    const unitDone = quests.filter((quest) => completed(quest.id)).length;
+    const nodes = quests.map((quest, index) => {
+      const done = completed(quest.id);
+      const locked = !available(quest);
+      const inProgress = !done && Boolean(read("checkpoint." + quest.id));
+      const status = done ? "Selesai" : locked ? "Terkunci" : inProgress ? "Lanjutkan" : quest.bossOf ? "Boss challenge" : "Misi cerita";
+      const nodeClass = "sq-path-node" + (done ? " is-done" : "") + (locked ? " is-locked" : "") + (inProgress ? " is-current" : "");
+      const body = '<span class="sq-node-icon">' + (done ? icon("check") : locked ? icon("lock") : quest.bossOf ? icon("trophy") : '<span>' + (index + 1) + '</span>') +
+        '</span><span class="sq-node-copy"><strong lang="en">' + esc(quest.title) + '</strong><small>' + esc(status) + ' · ' + esc(quest.goal) +
+        '</small></span><span class="sq-node-xp">' + (done ? "✓" : "50 XP") + '</span>';
+      return locked
+        ? '<div class="' + nodeClass + '" aria-disabled="true">' + body + '</div>'
+        : '<a class="' + nodeClass + '" href="' + hrefQuest(quest.id) + '">' + body + '</a>';
+    }).join("");
+    return '<section class="sq-world-card"><div class="sq-world-heading"><div><span class="sq-kicker">WORLD ' + String(unitIndex + 1).padStart(2, "0") +
+      '</span><h3>' + esc(unit) + '</h3></div><span class="sq-world-count">' + unitDone + '/' + quests.length + ' selesai</span></div>' +
+      '<div class="sq-path-track">' + nodes + '</div></section>';
+  }).join("");
+  const mastery = Object.entries(SKILLS).map(([key, title]) => {
+    const item = getSkillStats()[key] ?? { attempts: 0, correct: 0 };
+    const attempts = Number(item.attempts) || 0;
+    const accuracy = attempts ? Math.round((Number(item.correct) || 0) / attempts * 100) : 0;
+    const progress = Math.min(100, Math.round(attempts / 12 * 100));
+    return '<article class="sq-skill-card"><div><span>' + esc(title) + '</span><strong>' + (attempts ? accuracy + '% akurasi' : 'Belum mulai') +
+      '</strong></div><div class="sq-meter"><span style="width:' + progress + '%"></span></div><small>' + attempts + ' latihan tercatat</small></article>';
   }).join("");
   const homeActions = resume && available(resume)
     ? primary("Lanjutkan misi", hrefQuest(resume.id)) + quiet("Cek level", "#placement")
-    : primary("Find Your Level", "#placement") + quiet("Quick Play", hrefQuest(today.id));
+    : primary("Temukan levelku", "#placement") + quiet("Quick play", hrefQuest(today.id));
+  const dailyAction = todayDone ? quiet("Ulangi misi", hrefQuest(today.id)) : primary("Mulai daily quest", hrefQuest(today.id));
 
-  setContent('<section class="quest-home-hero"><div><h1 tabindex="-1" lang="en">English<br>Sidequest<span>.</span></h1>' +
-    '<p>Belajar bahasa Inggris lewat misi, mini-game, dan percakapan sehari-hari.</p>' + actions(homeActions) +
-    '</div><article class="todays-quest"><p class="eyebrow" lang="en">Today’s Quest</p><h2 lang="en">' + esc(today.title) +
-    "</h2><p>" + esc(today.level) + " · " + esc(today.goal) + '</p><a href="' + hrefQuest(today.id) +
-    '">Mulai misi <span aria-hidden="true">↗</span></a></article></section>' +
-    '<section class="path-panel" id="levels"><div class="path-heading"><div><h2>Jalur belajar</h2><p>' +
-    esc(selected.description) + '</p></div><div class="level-tabs" role="group" aria-label="Pilih tingkat belajar">' + buttons +
-    '</div></div><div class="journey-grid">' + units + "</div></section>" +
-    '<section class="path-panel"><div class="path-heading"><h2>Kemampuanmu</h2></div><ul class="skills-list">' +
-    skillList + '</ul><div class="side-actions">' + quiet("Buka Skill Passport", "#passport") +
-    quiet("Review kosakata", "#review") + quiet(results ? "Lihat hasil cek level" : "Cek level", results ? "#placement-result" : "#placement") +
-    "</div></section>", focus);
+  setContent('<div class="sq-dashboard">' +
+    '<section class="sq-hero"><div class="sq-hero-copy"><p class="sq-kicker">ILYXX.DEV · ENGLISH ADVENTURE</p>' +
+    '<h1 tabindex="-1">Small steps.<br><em>Real fluency.</em></h1><p>Bangun kemampuan bahasa Inggris lewat misi pendek, cerita, audio, dan latihan yang terus menyesuaikan progresmu.</p>' +
+    '<div class="sq-hero-actions">' + homeActions + '</div><div class="sq-hero-footnote">' + esc(selected.id) + ' · ' + esc(selected.description) + '</div></div>' +
+    '<div class="sq-hero-art"><div class="sq-orbit sq-orbit-one"></div><div class="sq-orbit sq-orbit-two"></div>' + mascot("sq-mascot-hero") +
+    '<div class="sq-floating-note"><span class="sq-floating-dot"></span><span><strong>Keep it curious</strong><small>One lesson at a time</small></span></div></div></section>' +
+    '<section class="sq-stat-grid" aria-label="Ringkasan progres">' +
+    '<article class="sq-stat-card"><span class="sq-stat-icon sq-icon-flame">' + icon("flame") + '</span><div><strong>' + stats.currentStreak + '</strong><span>day streak</span></div><small>Terbaik ' + stats.bestStreak + ' hari</small></article>' +
+    '<article class="sq-stat-card"><span class="sq-stat-icon sq-icon-xp">' + icon("bolt") + '</span><div><strong>' + xpTotal() + '</strong><span>total XP</span></div><small>+20 XP saat target harian tercapai</small></article>' +
+    '<article class="sq-stat-card"><span class="sq-stat-icon sq-icon-book">' + icon("book") + '</span><div><strong>' + completedCount + '<small>/' + QUESTS.length + '</small></strong><span>misi selesai</span></div><small>Terus buka jalur baru</small></article>' +
+    '<article class="sq-stat-card"><span class="sq-stat-icon sq-icon-review">' + icon("target") + '</span><div><strong>' + dueReviews().length + '</strong><span>review jatuh tempo</span></div><small>' + stats.reviewSessionsCompleted + ' review terselesaikan</small></article>' +
+    '</section>' +
+    '<section class="sq-daily-grid"><article class="sq-panel sq-daily-card"><div class="sq-panel-top"><span class="sq-kicker">TODAY’S ADVENTURE</span><span class="sq-daily-status ' + (todayDone ? "is-done" : "") + '">' + (todayDone ? "Completed today" : "Ready when you are") + '</span></div>' +
+    '<div class="sq-daily-body"><div><h2 lang="en">' + esc(today.title) + '</h2><p>' + esc(today.level) + ' · ' + esc(today.goal) + '</p><span class="sq-reward-tag">' + icon("bolt") + ' 50 XP first completion</span></div>' +
+    mascot("sq-mascot-daily") + '</div><div class="sq-daily-footer">' + dailyAction + '<span class="sq-muted">' + (todayDone ? "Kamu sudah belajar hari ini. Nice!" : "A short session is enough to make progress.") + '</span></div></article>' +
+    '<article class="sq-panel sq-goal-card"><div class="sq-panel-top"><span class="sq-kicker">DAILY GOAL</span><span class="sq-goal-count">' + stats.dailySessions + ' / ' + stats.dailyGoal + '</span></div>' +
+    '<h2>' + (stats.dailyGoalComplete ? "Target hari ini tercapai!" : "Satu langkah kecil hari ini") + '</h2><p>' + (stats.dailyGoalComplete ? "Bonus harian sudah masuk. Besok kita lanjut lagi." : "Selesaikan sesi belajar untuk menjaga ritme dan mendapatkan bonus XP.") + '</p>' +
+    '<div class="sq-meter sq-meter-large" role="progressbar" aria-label="Progres target harian" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + dailyPercent + '"><span style="width:' + dailyPercent + '%"></span></div>' +
+    '<div class="sq-week-label"><span>Weekly consistency</span><strong>' + stats.weeklyActiveDays + ' / 7 days</strong></div><div class="sq-week" aria-label="Aktivitas tujuh hari terakhir">' + week + '</div>' +
+    '<p class="sq-goal-footnote">Target harian bisa diatur dari Pengaturan progres.</p></article></section>' +
+    '<section class="sq-path-section" id="levels"><div class="sq-section-heading"><div><p class="sq-kicker">YOUR LEARNING MAP</p><h2>Choose your next step</h2><p>' + esc(selected.description) + '</p></div>' +
+    '<div class="level-tabs" role="group" aria-label="Pilih tingkat belajar">' + buttons + '</div></div><div class="sq-world-grid">' + unitCards + '</div></section>' +
+    '<section class="sq-panel sq-mastery-panel"><div class="sq-section-heading"><div><p class="sq-kicker">SKILL TRACKER</p><h2>Skills in progress</h2><p>Latihan yang benar dan review akan memperbarui catatan kemampuanmu.</p></div>' + quiet("Buka Skill Passport", "#passport") + '</div>' +
+    '<div class="sq-skill-grid">' + mastery + '</div><div class="sq-bottom-actions">' + quiet("Review yang jatuh tempo", "#review") + quiet("Pengaturan progres", "#settings") + '</div></section>' +
+    '</div>', focus);
 }
 
 function quizMarkup(item, seed, { transcript = true, review = false } = {}) {
@@ -196,11 +255,13 @@ function presentAnswer(item, info, nextKey) {
     ? "<ul>" + item.pairs.map((pair) => '<li><span lang="en">' + esc(pair.text) + "</span> — " + esc(pair.meaning) + "</li>").join("") + "</ul>"
     : "";
   const reaction = item.reactions?.[info.reply];
-  const status = info.passed ? "Tepat" : "Coba lagi";
+  const coachTitle = info.passed ? "Nice work!" : "Keep going — you are learning.";
+  const coachCopy = info.passed ? "Jawabanmu benar. Simpan pola ini dan coba gunakan lagi di misi berikutnya." : "Tidak apa-apa. Perhatikan contoh, lalu gunakan kesempatan berikutnya untuk mencoba lagi.";
   const button = !info.passed && item.type === "write" && nextKey === "quest-next" ? "Coba lagi" : "Lanjut";
-  return '<div class="note-box result-feedback ' + (info.passed ? "good" : "retry") + '" role="status" tabindex="-1" id="answer-feedback">' +
-    "<strong>" + status + "</strong>" + (reaction ? "<p>" + esc(reaction) + "</p>" : "") +
-    (item.feedback ? "<p>" + esc(item.feedback) + "</p>" : "") + matches + "</div>" + action(button, nextKey);
+  return '<div class="sq-coach ' + (info.passed ? "is-happy" : "is-helpful") + '" role="status" tabindex="-1" id="answer-feedback">' +
+    mascot("sq-mascot-coach") + '<div class="sq-coach-copy"><strong>' + coachTitle + '</strong><p>' + coachCopy + '</p>' +
+    (reaction ? "<p>" + esc(reaction) + "</p>" : "") + (item.feedback ? "<p>" + esc(item.feedback) + "</p>" : "") + matches +
+    (info.dailyBonusAwarded ? '<span class="sq-bonus-pill">+20 daily bonus XP</span>' : "") + '</div></div>' + action(button, nextKey);
 }
 
 function renderQuest(focus = false) {
@@ -211,10 +272,12 @@ function renderQuest(focus = false) {
   let body;
   if (result) {
     if (!result.passed) {
-      body = "<p>Capai minimal 75% soal latihan untuk menyelesaikan Boss Battle.</p>" +
+      body = "<p>Capai minimal 75% soal latihan untuk menyelesaikan Boss Battle. Latihanmu tetap dihitung sebagai aktivitas hari ini.</p>" +
+        (result.dailyBonusAwarded ? '<p class="sq-reward-pill">' + icon("bolt") + ' Target harian tercapai · +20 XP</p>' : "") +
         actions(action("Ulangi Boss Battle", "restart-quest") + quiet("Kembali ke jalur", "#levels"));
     } else {
-      body = "<p>" + (result.fresh ? "Misi selesai. Kamu mendapat " + XP_PER_QUEST + " XP." : "Latihan selesai.") + "</p>" +
+      body = "<p>" + (result.fresh ? "Misi selesai. Kamu mendapat " + XP_PER_QUEST + " XP." : "Latihan selesai. Progres belajarmu tetap tercatat.") + "</p>" +
+        (result.dailyBonusAwarded ? '<p class="sq-reward-pill">' + icon("bolt") + ' Target harian tercapai · +20 XP</p>' : "") +
         '<div class="note-box"><strong>Skill Passport</strong><p>' + esc(quest.goal) + "</p></div>" +
         actions(primary("Kembali ke jalur", "#levels") + quiet("Lihat Skill Passport", "#passport")) +
         '<p><a class="button button-outline" href="../ily-sensei/" data-sensei-popup-prompt="' +
@@ -249,8 +312,11 @@ function gradeQuest(form) {
   const reply = responseFrom(form, item);
   const passed = accepted(item, reply);
   currentQuest.feedback = { passed, reply };
-  if (!passed && item.type !== "write") {
-    persist("review." + quizId(quest, step - 2), reviewSchedule(null, false));
+  recordSkillResult(item.skill, passed);
+  if (item.type !== "write") {
+    const id = quizId(quest, step - 2);
+    const previousReview = read("review." + id);
+    if (!passed || previousReview) persist("review." + id, reviewSchedule(previousReview, passed));
   }
   if (passed && item.type !== "write") currentQuest.good += 1;
   renderQuest();
@@ -268,7 +334,8 @@ function nextQuest() {
     const passed = !state.quest.bossOf || state.good >= Math.ceil((state.quest.activities.length - 1) * .75);
     const fresh = passed && !completed(state.quest.id);
     if (fresh) persist("done." + state.quest.id, dayLabel());
-    state.result = { passed, fresh };
+    const activity = recordStudySession("lesson:" + state.quest.id);
+    state.result = { passed, fresh, dailyBonusAwarded: activity.bonusAwarded };
     persist("checkpoint." + state.quest.id, null);
     persist("resume", null);
   } else {
@@ -402,27 +469,61 @@ function gradeReview(form) {
   const reply = responseFrom(form, item, true);
   const passed = accepted(item, reply);
   persist("review." + id, reviewSchedule(read("review." + id), passed));
-  reviewFeedback = { item, reply, passed };
+  recordSkillResult(item.skill, passed);
+  const activity = recordStudySession("review:" + id);
+  reviewFeedback = { item, reply, passed, dailyBonusAwarded: activity.bonusAwarded };
   renderReview(true);
 }
 
 function renderPassport(focus) {
   const stamped = QUESTS.filter(({ id }) => completed(id)).length;
+  const stats = getStudyStats();
+  const skillStats = getSkillStats();
+  const badges = [
+    { title: "First steps", detail: "Selesaikan misi pertamamu", unlocked: stamped >= 1, mark: "01" },
+    { title: "Pathfinder", detail: "Selesaikan 5 misi", unlocked: stamped >= 5, mark: "05" },
+    { title: "Story explorer", detail: "Selesaikan 10 misi", unlocked: stamped >= 10, mark: "10" },
+    { title: "Full journey", detail: "Selesaikan semua 18 misi", unlocked: stamped >= QUESTS.length, mark: "18" },
+    { title: "Three-day rhythm", detail: "Bangun streak 3 hari", unlocked: stats.bestStreak >= 3, mark: "3D" },
+    { title: "One-week rhythm", detail: "Bangun streak 7 hari", unlocked: stats.bestStreak >= 7, mark: "7D" },
+    { title: "Review keeper", detail: "Selesaikan 10 review", unlocked: stats.reviewSessionsCompleted >= 10, mark: "10R" },
+    { title: "All-round learner", detail: "Latih keenam kemampuan", unlocked: Object.keys(SKILLS).every((key) => (skillStats[key]?.attempts || 0) > 0), mark: "6/6" },
+  ];
+  const badgeMarkup = badges.map((badge) => '<article class="sq-badge ' + (badge.unlocked ? "is-unlocked" : "is-locked") + '"><span>' +
+    (badge.unlocked ? icon("trophy") : icon("lock")) + '</span><div><strong>' + esc(badge.title) + '</strong><small>' + esc(badge.detail) +
+    '</small></div><b>' + badge.mark + '</b></article>').join("");
+  const skillMarkup = Object.entries(SKILLS).map(([key, title]) => {
+    const item = skillStats[key] ?? { attempts: 0, correct: 0 };
+    const attempts = Number(item.attempts) || 0;
+    const accuracy = attempts ? Math.round((Number(item.correct) || 0) / attempts * 100) : 0;
+    return '<li><div><strong>' + esc(title) + '</strong><small>' + attempts + ' latihan · ' + (attempts ? accuracy + '% akurasi' : 'belum dimulai') +
+      '</small></div><div class="sq-meter"><span style="width:' + Math.min(100, accuracy) + '%"></span></div></li>';
+  }).join("");
   const items = QUESTS.map((quest) => {
-    const status = completed(quest.id) ? "Terbuka" : read("checkpoint." + quest.id) ? "Sedang dilatih" : "Terkunci";
+    const status = completed(quest.id) ? "Selesai" : read("checkpoint." + quest.id) ? "Sedang dilatih" : available(quest) ? "Belum dimulai" : "Terkunci";
     return "<li><div><strong>" + esc(quest.goal) + '</strong><br><small lang="en">' + esc(quest.level + " · " + quest.title) +
       "</small></div><small>" + status + "</small></li>";
-  });
-  setContent(screen("Skill Passport", "<p>" + stamped + " dari " + QUESTS.length +
-    ' cap diperoleh dari misi yang diselesaikan.</p><ul class="passport-list">' + items.join("") + "</ul>" +
-    primary("Lanjut belajar", "#levels")), focus);
+  }).join("");
+  setContent(screen("Skill Passport", '<div class="sq-passport-summary"><div><p class="sq-kicker">YOUR PROGRESS</p><h2>' + stamped + ' / ' + QUESTS.length +
+    ' missions completed</h2><p>Streak terbaik ' + stats.bestStreak + ' hari · ' + stats.totalStudySessions + ' sesi belajar tercatat.</p></div>' +
+    '<div class="sq-passport-xp"><strong>' + xpTotal() + '</strong><span>total XP</span></div></div>' +
+    '<section class="sq-passport-section"><h2>Achievement shelf</h2><div class="sq-badge-grid">' + badgeMarkup + '</div></section>' +
+    '<section class="sq-passport-section"><h2>Skill mastery</h2><ul class="sq-passport-skills">' + skillMarkup + '</ul></section>' +
+    '<section class="sq-passport-section"><h2>Mission stamps</h2><ul class="passport-list">' + items + '</ul></section>' +
+    actions(primary("Lanjut belajar", "#levels") + quiet("Review yang jatuh tempo", "#review"))), focus);
 }
 
 function renderSettings(focus) {
-  setContent(screen("Pengaturan progres", "<p>Progres misi, hasil placement, dan jadwal review tersimpan pada browser ini.</p>" +
-    action("Reset progres English", "request-reset", "outline") +
-    '<dialog class="card screen" id="reset-dialog" aria-labelledby="reset-heading"><h2 id="reset-heading">Reset progres English?</h2>' +
-    "<p>XP, cap, hasil tes, dan jadwal review di perangkat ini akan dihapus.</p>" +
+  const stats = getStudyStats();
+  const goals = [1, 2, 3].map((goal) => '<button type="button" class="sq-goal-option" data-goal="' + goal + '" aria-pressed="' +
+    (stats.dailyGoal === goal) + '"><strong>' + goal + '</strong><span>' + (goal === 1 ? "Santai" : goal === 2 ? "Seimbang" : "Fokus") + '</span></button>').join("");
+  setContent(screen("Pengaturan progres", '<section class="sq-settings-block"><p class="sq-kicker">YOUR ROUTINE</p><h2>Target belajar harian</h2>' +
+    '<p>Pilih jumlah sesi belajar yang realistis untuk rutinitasmu. Bonus +20 XP diberikan sekali saat target tercapai.</p>' +
+    '<div class="sq-goal-options" role="group" aria-label="Pilih target harian">' + goals + '</div></section>' +
+    '<section class="sq-settings-block"><h2>Penyimpanan progres</h2><p>Progres misi, streak, XP, hasil placement, dan jadwal review tersimpan pada browser ini. Reset hanya menghapus data English Sidequest di perangkat ini.</p>' +
+    action("Reset progres English", "request-reset", "outline") + '</section>' +
+    '<dialog class="card screen sq-reset-dialog" id="reset-dialog" aria-labelledby="reset-heading"><h2 id="reset-heading">Reset progres English?</h2>' +
+    "<p>XP, cap, streak, hasil tes, dan jadwal review di perangkat ini akan dihapus.</p>" +
     '<form method="dialog"><div class="action-row"><button class="button button-outline" autofocus value="cancel">Batal</button>' +
     '<button class="button button-primary" id="confirm-reset" value="reset">Reset progres</button></div></form></dialog>'), focus);
 }
@@ -481,7 +582,10 @@ function startSprint(button) {
 root.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button) return;
-  if (button.dataset.level) {
+  if (button.dataset.goal) {
+    setDailyGoal(Number(button.dataset.goal));
+    renderSettings(true);
+  } else if (button.dataset.level) {
     level = button.dataset.level;
     persist("selectedLevel", level);
     renderHome(false);
@@ -536,4 +640,7 @@ root.addEventListener("submit", (event) => {
 
 window.addEventListener("hashchange", () => renderRoute(true));
 window.addEventListener("storage", () => updateNavigation());
+window.addEventListener("online", updateNetworkStatus);
+window.addEventListener("offline", updateNetworkStatus);
+updateNetworkStatus();
 renderRoute();
