@@ -36,14 +36,42 @@ export function distance(a, b, limit = Infinity) {
 export function matchAnswer(input, answers) {
   const key = normalize(input);
   if (!key || key.length > 256) return null;
-  const commonAliases = {};
-  const entries = answers.flatMap(a => [a.answer, ...(a.aliases || []), ...(commonAliases[normalize(a.answer)] || [])].map(word => ({ word, a, key: normalize(word) })));
-  const exact = entries.find(e => e.key === key);
-  if (exact) return { ...exact.a, correction: false };
+
+  // Keep one candidate per normalized spelling. If a spelling belongs to
+  // different canonical answers, reject it rather than awarding the wrong one.
+  const byKey = new Map();
+  for (const answer of answers) {
+    const answerKey = normalize(answer.answer);
+    for (const word of [answer.answer, ...(answer.aliases || [])]) {
+      const wordKey = normalize(word);
+      if (!wordKey) continue;
+      const prior = byKey.get(wordKey);
+      if (!prior) byKey.set(wordKey, { a: answer, key: wordKey, answerKey, ambiguous: false });
+      else if (prior.answerKey !== answerKey) prior.ambiguous = true;
+    }
+  }
+
+  const exact = byKey.get(key);
+  if (exact) return exact.ambiguous ? null : { ...exact.a, correction: false };
+
+  // One- to three-character inputs (C, Go, A, K, etc.) are exact-only.
   const allowance = key.length < 4 ? 0 : key.length < 8 ? 1 : 2;
-  const candidates = entries.map(e => ({ ...e, d: distance(key, e.key, allowance) })).filter(e => e.d <= allowance).sort((a, b) => a.d - b.d);
-  if (candidates.length && (!candidates[1] || candidates[0].d < candidates[1].d || candidates[0].a.answer === candidates[1].a.answer)) return { ...candidates[0].a, correction: true };
-  return null;
+  if (!allowance) return null;
+
+  // Deduplicate fuzzy candidates by canonical answer so several aliases for
+  // the same answer cannot create an artificial tie.
+  const bestByAnswer = new Map();
+  for (const entry of byKey.values()) {
+    if (entry.ambiguous) continue;
+    const d = distance(key, entry.key, allowance);
+    if (d > allowance) continue;
+    const prior = bestByAnswer.get(entry.answerKey);
+    if (!prior || d < prior.d) bestByAnswer.set(entry.answerKey, { ...entry, d });
+  }
+  const candidates = [...bestByAnswer.values()].sort((a, b) => a.d - b.d);
+  if (!candidates.length) return null;
+  if (candidates[1] && candidates[0].d === candidates[1].d) return null;
+  return { ...candidates[0].a, correction: true };
 }
 export function shareText(day, results) {
   const score = results.reduce((s, r) => s + r.score, 0);
