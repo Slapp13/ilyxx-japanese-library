@@ -11,6 +11,10 @@ let inviteUrl = '';
 let correctionPending = null;
 let dailySubmitting = false;
 let timerHandle = null;
+let roomServerOffset = 0;
+let partyCorrection = null;
+let reconnectTimer = null;
+let reconnectCount = 0;
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -30,19 +34,36 @@ async function api(path, options = {}) {
   return data;
 }
 function showAccount() {
-  $('account-label').textContent = me.username ? `@${me.username}` : me.displayName || 'Penyelam tamu';
-  $('profile-kind').textContent = me.guest ? 'Tamu' : 'Akun Google';
-  $('login-link').hidden = !me.guest;
-  $('logout-button').hidden = me.guest;
-  $('delete-button').hidden = me.guest;
-  $('import-history-button').hidden = me.guest;
-  $('username').value = me.username || '';
-  $('share-answers').checked = !!me.shareAnswers;
+  const profile = window.IlyxxID.get();
+  $('account-label').textContent = profile?.name || 'Penyelam tamu';
+  $('profile-kind').textContent = profile ? 'Ilyxx ID lokal' : 'Tamu';
+  $('login-link').hidden = false;
+  $('logout-button').hidden = !me;
+  $('delete-button').hidden = !me;
+  $('import-history-button').hidden = true;
+  $('username').value = me?.username || '';
+  $('share-answers').checked = !!me?.shareAnswers;
+  $('party-name').value = profile?.name || '';
+}
+async function syncLocalProfile(required = true) {
+  const profile = window.IlyxxID.get();
+  if (!profile) {
+    if (required) { window.IlyxxID.open(); throw new Error('Simpan nama Ilyxx ID terlebih dahulu.'); }
+    return null;
+  }
+  if (!me) throw new Error('Server belum terhubung. Muat ulang halaman.');
+  if (me.displayName !== profile.name) {
+    const data = await api('/profile/display-name', { method: 'POST', body: { displayName: profile.name } });
+    me.displayName = data.displayName;
+  }
+  $('party-name').value = profile.name;
+  return profile;
 }
 async function loadMe() {
   const data = await api('/me');
   csrf = data.csrf;
   me = data.player;
+  await syncLocalProfile(false);
   showAccount();
 }
 async function loadFriends() {
@@ -61,82 +82,147 @@ async function loadLeaderboard() {
 async function loadRooms() {
   const data = await api('/party/rooms');
   $('public-rooms').classList.toggle('empty', !data.rooms.length);
-  $('public-rooms').innerHTML = data.rooms.length ? data.rooms.map((r) => `<div class="list-row"><span><strong>${escapeHtml(r.code)} - ${escapeHtml(r.hostName)}</strong><small>${r.playerCount}/${r.maxPlayers} pemain · ${r.status === 'lobby' ? 'Lobi' : 'Sedang bermain'} · ${r.mode === 'rated' ? 'Berperingkat' : 'Santai'}</small></span><button class="button small primary" data-join-room="${escapeHtml(r.id)}" ${r.status !== 'lobby' ? 'disabled' : ''}>Gabung</button></div>`).join('') : 'Belum ada ruang publik.';
+  $('public-rooms').innerHTML = data.rooms.length ? data.rooms.map((r) => `<div class="list-row"><span><strong>${escapeHtml(r.code)} - ${escapeHtml(r.hostName)}</strong><small>${r.playerCount}/${r.maxPlayers} pemain · ${r.status === 'lobby' ? 'Lobi' : 'Sedang bermain'} · ${(r.gameType === 'duel' ? 'Duel 1v1' : 'Pesta') + ' / ' + (r.mode === 'rated' ? 'Berperingkat' : 'Santai')}</small></span><button class="button small primary" data-join-room="${escapeHtml(r.id)}" ${r.status !== 'lobby' ? 'disabled' : ''}>Gabung</button></div>`).join('') : 'Belum ada ruang publik.';
 }
 function renderRoom(snapshot) {
+  const previousRound = roomSnapshot?.round;
   roomSnapshot = snapshot;
+  if (Number.isFinite(snapshot.serverNow)) roomServerOffset = snapshot.serverNow - Date.now();
+  const duel = snapshot.gameType === 'duel';
+  const own = snapshot.players.find(p => p.id === me?.id);
   $('party-lobby').hidden = true;
   $('party-room').hidden = false;
   $('active-room-code').textContent = snapshot.code;
-  $('room-state').textContent = snapshot.status === 'lobby' ? 'Lobi' : snapshot.status === 'playing' ? 'Berlangsung' : 'Selesai';
-  $('party-question').textContent = snapshot.prompt?.text || (snapshot.status === 'lobby' ? 'Menunggu tuan rumah memulai permainan.' : snapshot.status === 'finished' ? 'Permainan selesai.' : 'Menunggu pertanyaan...');
-  $('party-players').innerHTML = snapshot.players.map((p) => `<div class="player-card ${p.id === snapshot.currentHolderId ? 'current' : ''} ${!p.alive ? 'dead' : ''}"><strong>${escapeHtml(p.name)}${p.id === snapshot.currentHolderId ? '  ◀ BUNTAL' : ''}</strong><small>${p.alive ? `${p.hearts} hati · ${p.score} poin` : 'Tersingkir'} · ${p.online ? 'Terhubung' : 'Terputus'}</small><small>Langka ${p.rareProgress}/100</small></div>`).join('');
-  $('party-start').hidden = !(me.id === snapshot.hostId && snapshot.status === 'lobby' && snapshot.players.length >= 2);
-  const current = snapshot.currentHolderId === me.id && snapshot.status === 'playing';
-  $('party-answer-form').hidden = !current;
-  $('party-answer').disabled = !current;
+  $('room-state').textContent = snapshot.status === 'lobby' ? (duel ? 'Lobi Duel 1v1' : 'Lobi Pesta') : snapshot.status === 'playing' ? (duel ? 'Duel - Soal ' + snapshot.round + '/7' : 'Berlangsung') : snapshot.status === 'expired' ? 'Ruang kedaluwarsa' : 'Selesai';
+  $('party-question').textContent = snapshot.status === 'finished' ? 'Permainan selesai.' : snapshot.prompt?.text || 'Menunggu pemain lain dan host memulai.';
+  if (previousRound !== snapshot.round) {
+    $('party-answer').value = '';
+    partyCorrection = null;
+  }
+  $('party-players').innerHTML = snapshot.players.map(p => {
+    const holder = !duel && p.id === snapshot.currentHolderId;
+    const classes = 'player-card' + (p.id === me?.id ? ' own' : '') + (holder ? ' current' : '') + (duel && p.answered ? ' answered' : '') + (!p.alive ? ' dead' : '');
+    const state = duel ? (p.answered ? 'Sudah menjawab' : 'Belum menjawab') : (p.alive ? p.hearts + ' hati' : 'Tersingkir');
+    return '<div class="' + classes + '"><strong>' + escapeHtml(p.name) + (p.id === me?.id ? ' (Kamu)' : '') + (holder ? ' - BUNTAL' : '') + '</strong><small>' + p.score + ' poin</small><small>' + state + ' - ' + (p.online ? 'Terhubung' : 'Terputus') + '</small></div>';
+  }).join('');
+  const ready = duel ? snapshot.players.length === 2 && snapshot.players.every(p => p.online && p.ready) : snapshot.players.length >= 2;
+  $('party-start').hidden = !(me?.id === snapshot.hostId && snapshot.status === 'lobby' && ready);
+  $('party-answer-form').querySelector('button').textContent = duel ? 'Kirim jawaban' : 'Jawab & oper';
+  $('duel-history').hidden = !duel || !(snapshot.duelHistory?.length);
+  if (duel && snapshot.duelHistory?.length) {
+    $('duel-history').innerHTML = '<h3>Hasil ronde</h3>' + snapshot.duelHistory.map(r => '<details><summary>Soal ' + r.round + ' - ' + escapeHtml(r.promptText) + '</summary>' + r.results.map(p => '<p>' + escapeHtml(p.name) + ': ' + escapeHtml(p.answer || 'Tidak menjawab') + ' - ' + p.score + ' poin</p>').join('') + '</details>').join('');
+  }
   if (snapshot.status === 'finished') {
-    const winner = snapshot.players.find((p) => p.id === snapshot.winnerId);
-    setStatus('party-live-status', winner ? `${winner.name} menjadi penyelam terakhir!` : 'Permainan selesai.');
+    const winner = snapshot.players.find(p => p.id === snapshot.winnerId);
+    setStatus('party-live-status', duel ? (winner ? winner.name + ' memenangkan duel!' : 'Duel seri!') : (winner ? winner.name + ' menjadi penyelam terakhir!' : 'Permainan selesai.'));
+    try { localStorage.removeItem('ily:selam:online:v1:room'); } catch {}
+  } else if (snapshot.status === 'lobby') {
+    setStatus('party-live-status', ready ? 'Pemain siap. Host dapat memulai.' : 'Menunggu pemain lain terhubung.');
+  } else if (duel && own?.answered) {
+    setStatus('party-live-status', 'Jawaban diterima. Menunggu ronde selesai.');
+  } else if (previousRound !== snapshot.round) {
+    setStatus('party-live-status', 'Ronde baru. Siapkan jawabanmu!');
   }
   tickFuse();
 }
 function tickFuse() {
-  if (!roomSnapshot?.fuseEndsAt || roomSnapshot.status !== 'playing') {
+  const snapshot = roomSnapshot;
+  const duel = snapshot?.gameType === 'duel';
+  const clock = Date.now() + roomServerOffset;
+  const deadline = duel ? snapshot?.roundEndsAt : snapshot?.fuseEndsAt;
+  const own = snapshot?.players.find(p => p.id === me?.id);
+  const connected = roomSocket?.readyState === WebSocket.OPEN;
+  if (!deadline || snapshot?.status !== 'playing') {
     $('fuse-timer').textContent = '--';
     $('fuse-bar').style.width = '0%';
+    $('party-answer-form').hidden = true;
+    $('party-answer').disabled = true;
     return;
   }
-  const remaining = Math.max(0, roomSnapshot.fuseEndsAt - (Date.now() + serverOffset));
-  $('fuse-timer').textContent = `${(remaining / 1000).toFixed(1)} dtk`;
-  $('fuse-bar').style.width = `${Math.min(100, remaining / 30_000 * 100)}%`;
-  $('fuse-bar').classList.toggle('low', remaining < 8_000);
+  const remaining = Math.max(0, deadline - clock);
+  const preview = duel && clock < snapshot.roundStartAt;
+  const duration = duel ? snapshot.roundMs || 25000 : 30000;
+  $('fuse-timer').textContent = preview ? 'Mulai ' + Math.max(1, Math.ceil((snapshot.roundStartAt - clock) / 1000)) : (remaining / 1000).toFixed(1) + ' dtk';
+  $('fuse-bar').style.width = Math.min(100, remaining / duration * 100) + '%';
+  $('fuse-bar').classList.toggle('low', remaining < 8000 && !preview);
+  const canAnswer = connected && remaining > 0 && (duel ? !preview && !!own && !own.answered : snapshot.currentHolderId === me?.id);
+  $('party-answer-form').hidden = duel ? !!own?.answered : !canAnswer;
+  $('party-answer').disabled = !canAnswer;
+  $('party-answer-form').querySelector('button').disabled = !canAnswer;
 }
 function closeRoom(clearSaved = true) {
-  if (roomSocket) {
-    try { roomSocket.send(JSON.stringify({ action: 'leave' })); } catch { /* no-op */ }
-    roomSocket.close();
-  }
+  clearTimeout(reconnectTimer);
+  const socket = roomSocket;
   roomSocket = null;
   roomSnapshot = null;
   activeRoomId = null;
-  if (clearSaved) { try { localStorage.removeItem('ily:selam:online:v1:room'); } catch { /* storage unavailable */ } }
+  partyCorrection = null;
+  if (socket) {
+    if (clearSaved && socket.readyState === WebSocket.OPEN) {
+      try { socket.send(JSON.stringify({ action: 'leave' })); } catch {}
+    }
+    socket.close();
+  }
+  if (clearSaved) { try { localStorage.removeItem('ily:selam:online:v1:room'); } catch {} }
   $('party-room').hidden = true;
   $('party-lobby').hidden = false;
+  $('duel-history').hidden = true;
   setStatus('party-live-status', '');
-  loadRooms().catch(() => {});
+  if (clearSaved && me) loadRooms().catch(() => {});
 }
 async function connectRoom(room) {
-  closeRoom(false);
+  closeRoom(activeRoomId !== null && activeRoomId !== room.id);
   activeRoomId = room.id;
-  try { localStorage.setItem('ily:selam:online:v1:room', JSON.stringify({ id: room.id, code: room.code })); } catch { /* storage unavailable */ }
+  reconnectCount = 0;
+  try { localStorage.setItem('ily:selam:online:v1:room', JSON.stringify({ id: room.id, code: room.code })); } catch {}
   $('party-lobby').hidden = true;
   $('party-room').hidden = false;
   $('active-room-code').textContent = room.code;
+  openRoomSocket(room);
+}
+function openRoomSocket(room) {
+  if (activeRoomId !== room.id) return;
   setStatus('party-live-status', 'Menghubungkan ke ruang...');
   const scheme = location.protocol === 'https:' ? 'wss:' : 'ws:';
-  roomSocket = new WebSocket(`${scheme}//${location.host}${API}/party/rooms/${encodeURIComponent(room.id)}/socket`);
-  roomSocket.addEventListener('open', () => setStatus('party-live-status', 'Terhubung. Tunggu pemain lain atau mulai permainan.'));
-  roomSocket.addEventListener('message', (event) => {
+  const socket = new WebSocket(scheme + '//' + location.host + API + '/party/rooms/' + encodeURIComponent(room.id) + '/socket');
+  roomSocket = socket;
+  socket.addEventListener('open', () => {
+    if (socket !== roomSocket) return;
+    setStatus('party-live-status', 'Terhubung. Menunggu status ruang.');
+  });
+  socket.addEventListener('message', (event) => {
+    if (socket !== roomSocket) return;
     let message;
     try { message = JSON.parse(event.data); } catch { return; }
-    if (message.type === 'snapshot') renderRoom(message.snapshot);
+    if (message.type === 'snapshot') { reconnectCount = 0; renderRoom(message.snapshot); }
     if (message.type === 'error' || message.type === 'rejected') setStatus('party-live-status', message.message);
     if (message.type === 'correction') {
-      correctionPending = message.answer;
+      partyCorrection = message.answer;
       $('party-answer').value = message.answer;
-      setStatus('party-live-status', `Ejaan dikoreksi menjadi "${message.answer}". Kirim lagi untuk konfirmasi.`);
+      setStatus('party-live-status', 'Ejaan dikoreksi menjadi ' + message.answer + '. Kirim lagi untuk konfirmasi.');
     }
   });
-  roomSocket.addEventListener('close', () => setStatus('party-live-status', 'Koneksi terputus. Muat ulang atau gabung kembali dengan kode ruang.'));
-  roomSocket.addEventListener('error', () => setStatus('party-live-status', 'Koneksi ruang mengalami gangguan.'));
+  socket.addEventListener('close', () => {
+    if (socket !== roomSocket || activeRoomId !== room.id) return;
+    tickFuse();
+    if (['finished', 'expired'].includes(roomSnapshot?.status)) return;
+    reconnectCount += 1;
+    if (reconnectCount > 5) {
+      setStatus('party-live-status', 'Koneksi gagal. Muat ulang untuk mencoba melanjutkan atau keluar ruang.');
+      return;
+    }
+    setStatus('party-live-status', 'Koneksi terputus. Mencoba menyambungkan kembali...');
+    reconnectTimer = setTimeout(() => openRoomSocket(room), Math.min(10000, reconnectCount * 1500));
+  });
+  socket.addEventListener('error', () => { if (socket === roomSocket) setStatus('party-live-status', 'Koneksi ruang mengalami gangguan.'); });
 }
 async function createRoom(event) {
   event.preventDefault();
   setStatus('party-status', 'Membuat ruang...');
   try {
+    await syncLocalProfile();
     const room = await api('/party/rooms', { method: 'POST', body: {
-      name: $('party-name').value, maxPlayers: Number($('party-size').value),
+      gameType: $('game-type').value, name: $('party-name').value, maxPlayers: Number($('party-size').value),
       visibility: $('party-visibility').value, mode: $('party-mode').value,
     } });
     await connectRoom(room);
@@ -146,8 +232,9 @@ async function createRoom(event) {
 async function quickMatch() {
   try {
     setStatus('party-status', 'Mencari ruang yang cocok...');
+    await syncLocalProfile();
     const room = await api('/party/match', { method: 'POST', body: {
-      name: $('party-name').value, maxPlayers: Number($('party-size').value), mode: $('party-mode').value,
+      gameType: $('game-type').value, name: $('party-name').value, maxPlayers: Number($('party-size').value), mode: $('party-mode').value,
     } });
     await connectRoom(room);
     setStatus('party-status', room.matched ? `Menemukan ruang ${room.code}.` : `Ruang ${room.code} dibuat. Menunggu pemain lain.`);
@@ -159,6 +246,7 @@ async function joinRoom(event) {
   const code = $('room-code').value.trim().toUpperCase();
   if (!code) return setStatus('party-status', 'Masukkan kode ruang.');
   try {
+    await syncLocalProfile();
     const room = await api('/party/join', { method: 'POST', body: { code, name: $('party-name').value } });
     await connectRoom(room);
     setStatus('party-status', `Bergabung ke ruang ${room.code}.`);
@@ -300,7 +388,8 @@ $('delete-button').addEventListener('click', async () => {
   catch (error) { setStatus('account-status', error.message); }
 });
 $('logout-button').addEventListener('click', async () => {
-  try { await api('/auth/logout', { method: 'POST', body: {} }); location.reload(); }
+  if (!confirm('Putus sesi daring di browser ini? Akun tanpa kata sandi tidak dapat dipulihkan hanya dengan nama.')) return;
+  try { closeRoom(true); await api('/auth/logout', { method: 'POST', body: {} }); window.IlyxxID.clear(); location.href = '../../'; }
   catch (error) { setStatus('account-status', error.message); }
 });
 $('create-room-form').addEventListener('submit', createRoom);
@@ -310,7 +399,7 @@ $('refresh-rooms').addEventListener('click', () => loadRooms().catch((e) => setS
 $('public-rooms').addEventListener('click', async (event) => {
   const button = event.target.closest('[data-join-room]');
   if (!button) return;
-  try { const room = await api('/party/join', { method: 'POST', body: { roomId: button.dataset.joinRoom, name: $('party-name').value } }); await connectRoom(room); }
+  try { await syncLocalProfile(); const room = await api('/party/join', { method: 'POST', body: { roomId: button.dataset.joinRoom, name: $('party-name').value } }); await connectRoom(room); }
   catch (error) { setStatus('party-status', error.message); }
 });
 $('party-start').addEventListener('click', () => { if (roomSocket?.readyState === WebSocket.OPEN) roomSocket.send(JSON.stringify({ action: 'start' })); });
@@ -319,11 +408,31 @@ $('party-answer-form').addEventListener('submit', (event) => {
   if (!roomSocket || roomSocket.readyState !== WebSocket.OPEN) return setStatus('party-live-status', 'Koneksi ruang belum siap.');
   const answer = $('party-answer').value.trim();
   if (!answer) return;
-  roomSocket.send(JSON.stringify({ action: 'answer', answer, confirm: correctionPending === answer }));
+  if ($('party-answer').disabled) return;
+  roomSocket.send(JSON.stringify({ action: 'answer', answer, round: roomSnapshot?.round, confirm: partyCorrection === answer }));
   $('party-answer').value = '';
-  correctionPending = null;
+  partyCorrection = null;
 });
-$('party-leave').addEventListener('click', closeRoom);
+$('party-leave').addEventListener('click', () => closeRoom(true));
+function updateGameType() {
+  const duel = $('game-type').value === 'duel';
+  if (duel) { $('party-size').value = '2'; $('party-mode').value = 'quick'; }
+  $('party-size').disabled = duel;
+  $('party-mode').disabled = duel;
+}
+$('game-type').addEventListener('change', updateGameType);
+updateGameType();
+$('copy-room-code').addEventListener('click', async () => {
+  const code = $('active-room-code').textContent;
+  const url = new URL(location.pathname, location.origin);
+  url.searchParams.set('room', code);
+  try { await navigator.clipboard.writeText(url.href); setStatus('party-live-status', 'Tautan undangan disalin.'); }
+  catch { setStatus('party-live-status', url.href); }
+});
+window.addEventListener('ilyxx:profile', () => {
+  showAccount();
+  if (me && !activeRoomId) syncLocalProfile(false).catch(error => setStatus('account-status', error.message));
+});
 $('daily-start').addEventListener('click', dailyStart);
 $('daily-resume').addEventListener('click', dailyStart);
 $('daily-answer-form').addEventListener('submit', (event) => { event.preventDefault(); void submitDaily(false); });
@@ -341,13 +450,9 @@ async function boot() {
     if (savedRoom?.id && savedRoom?.code) await connectRoom(savedRoom);
     await Promise.all([loadFriends(), loadLeaderboard(), loadRooms()]);
     const query = new URLSearchParams(location.search);
-    if (query.has('merge')) {
-      const token = query.get('merge');
-      history.replaceState({}, '', location.pathname);
-      if (confirm('Impor riwayat selam tamu dari perangkat ini ke akun Google? Hanya selam yang sudah selesai yang dipindahkan.')) {
-        const result = await api('/account/merge-guest', { method: 'POST', body: { token, confirm: true } });
-        setStatus('account-status', `${result.imported} selam tamu berhasil diimpor. Ronde berjalan dan pengaturan tetap lokal.`);
-      }
+    if (query.has('room')) {
+      $('room-code').value = query.get('room').slice(0, 4).toUpperCase();
+      setStatus('party-status', 'Kode undangan siap. Masuk Ilyxx ID dan gabung ruang.');
     }
     if (query.has('invite')) {
       const token = new URLSearchParams(location.search).get('invite');
@@ -362,5 +467,5 @@ async function boot() {
   }
   timerHandle = setInterval(() => { tickFuse(); tickDaily(); }, 200);
 }
-window.addEventListener('pagehide', () => { if (timerHandle) clearInterval(timerHandle); if (roomSocket) roomSocket.close(); });
+window.addEventListener('pagehide', () => { clearTimeout(reconnectTimer); if (timerHandle) clearInterval(timerHandle); const socket = roomSocket; roomSocket = null; activeRoomId = null; if (socket) socket.close(); });
 void boot();

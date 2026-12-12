@@ -1,0 +1,49 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "krillnesia-online",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-10-19",
+  "routes": [
+    {
+      "pattern": "ilyxx.dev/api/krillnesia/*",
+      "zone_name": "ilyxx.dev"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "0 4 * * *"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PARTY_ROOMS",
+        "class_name": "PartyRoom"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "PartyRoom"
+      ]
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "krillnesia-online",
+      "database_id": "REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_ORIGIN": "https://ilyxx.dev",
+    "APP_RETURN_URL": "https://ilyxx.dev/krillnesia/online/",
+    "PARTY_EXTRA_HEART_SCORE": "100"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

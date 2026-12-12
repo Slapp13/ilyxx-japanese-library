@@ -1,0 +1,16 @@
+{
+  "name": "krillnesia-online-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-reporter=tap",
+    "dev": "wrangler dev --config wrangler.jsonc",
+    "deploy": "wrangler deploy --config wrangler.jsonc",
+    "db:local": "wrangler d1 migrations apply krillnesia-online --local --config wrangler.jsonc",
+    "db:remote": "wrangler d1 migrations apply krillnesia-online --remote --config wrangler.jsonc"
+  },
+  "devDependencies": {
+    "wrangler": "4.151.1"
+  }
+}
