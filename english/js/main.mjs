@@ -1,6 +1,8 @@
 import { GAME_NAMES, LEVELS, PLACEMENT, QUESTS as BASE_QUESTS, SKILLS } from "./content.mjs";
 import { EXTRA_QUESTS, QUEST_PREREQUISITES } from "./course.mjs";
 import { STORIES } from "./stories.mjs";
+import {soundEnabled,setSoundEnabled,playCue} from "./feedback.mjs";
+import { getChallenges, claimChallenge } from "./challenges.mjs";
 import { SPEAKING_PROMPTS } from "./speaking.mjs";
 
 const QUESTS = [...BASE_QUESTS, ...EXTRA_QUESTS];
@@ -117,7 +119,7 @@ function updateNavigation() {
   const [current] = route();
   for (const link of document.querySelectorAll(".quest-header nav a, .sq-bottom-nav a")) {
     const tab = link.hash.slice(1);
-    const active = tab === current || tab === "home" && !["review", "passport", "settings", "shop", "stories", "story", "speaking"].includes(current);
+    const active = tab === current || (tab === "stories" && current === "story") || (tab === "home" && !["review", "passport", "settings", "shop", "stories", "story", "speaking", "challenges"].includes(current));
     if (active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
@@ -171,9 +173,9 @@ function renderHome(focus) {
     return '<article class="sq-skill-card"><div><span>' + esc(title) + '</span><strong>' + (attempts ? accuracy + '% akurasi' : 'Belum mulai') +
       '</strong></div><div class="sq-meter"><span style="width:' + progress + '%"></span></div><small>' + attempts + ' latihan tercatat</small></article>';
   }).join("");
-  const homeActions = resume && available(resume)
+  const homeActions = resume && !completed(resume.id) && available(resume)
     ? primary("Lanjutkan misi", hrefQuest(resume.id)) + quiet("Cek level", "#placement")
-    : primary("Temukan levelku", "#placement") + quiet("Quick play", hrefQuest(today.id));
+    : primary("Mulai belajar", hrefQuest(today.id)) + quiet("Cek level", "#placement");
   const dailyAction = todayDone ? quiet("Ulangi misi", hrefQuest(today.id)) : primary("Mulai daily quest", hrefQuest(today.id));
 
   setContent('<div class="sq-dashboard">' +
@@ -182,6 +184,10 @@ function renderHome(focus) {
     '<div class="sq-hero-actions">' + homeActions + '</div><div class="sq-hero-footnote">' + esc(selected.id) + ' · ' + esc(selected.description) + '</div></div>' +
     '<div class="sq-hero-art"><div class="sq-orbit sq-orbit-one"></div><div class="sq-orbit sq-orbit-two"></div>' + mascot("sq-mascot-hero") +
     '<div class="sq-floating-note"><span class="sq-floating-dot"></span><span><strong>Keep it curious</strong><small>One lesson at a time</small></span></div></div></section>' +
+    '<nav class="sq-quick-links" aria-label="Mode belajar">' + quiet("Stories", "#stories") + quiet("Speaking", "#speaking") + quiet("Review", "#review") + quiet("Toko", "#shop") + '</nav>' +
+    '<a class="sq-challenge-shortcut" href="#challenges"><span class="sq-challenge-chest" aria-hidden="true">'+icon("trophy")+'</span><span><strong>Challenges & Rewards</strong><small>'+getChallenges().filter(c=>c.complete&&!c.claimed).length+' hadiah siap diklaim</small></span><span aria-hidden="true">&#8250;</span></a>' +
+    '<section class="sq-path-section" id="levels"><div class="sq-section-heading"><div><p class="sq-kicker">YOUR LEARNING MAP</p><h2>Choose your next step</h2><p>' + esc(selected.description) + '</p></div>' +
+    '<div class="level-tabs" role="group" aria-label="Pilih tingkat belajar">' + buttons + '</div></div><div class="sq-world-grid">' + unitCards + '</div></section>' +
     '<section class="sq-stat-grid" aria-label="Ringkasan progres">' +
     '<article class="sq-stat-card"><span class="sq-stat-icon sq-icon-flame">' + icon("flame") + '</span><div><strong>' + stats.currentStreak + '</strong><span>day streak</span></div><small>Terbaik ' + stats.bestStreak + ' hari</small></article>' +
     '<article class="sq-stat-card"><span class="sq-stat-icon sq-icon-xp">' + icon("bolt") + '</span><div><strong>' + xpTotal() + '</strong><span>total XP</span></div><small>+20 XP saat target harian tercapai</small></article>' +
@@ -199,8 +205,6 @@ function renderHome(focus) {
     '<section class="sq-feature-grid" aria-label="Latihan tambahan">' +
     '<article class="sq-feature-card"><p class="sq-kicker">READING ADVENTURE</p><h2>Stories</h2><p>Masuk ke percakapan interaktif, pilih respons, dan lihat bagaimana ceritanya berkembang.</p>' + primary("Jelajahi Stories", "#stories") + '</article>' +
     '<article class="sq-feature-card"><p class="sq-kicker">SPEAK OUT LOUD</p><h2>Speaking Studio</h2><p>Latih percakapan sehari-hari dengan contoh suara, pengenalan ucapan jika tersedia, atau transkrip manual.</p>' + primary("Mulai Speaking", "#speaking") + '</article></section>' +
-    '<section class="sq-path-section" id="levels"><div class="sq-section-heading"><div><p class="sq-kicker">YOUR LEARNING MAP</p><h2>Choose your next step</h2><p>' + esc(selected.description) + '</p></div>' +
-    '<div class="level-tabs" role="group" aria-label="Pilih tingkat belajar">' + buttons + '</div></div><div class="sq-world-grid">' + unitCards + '</div></section>' +
     '<section class="sq-panel sq-mastery-panel"><div class="sq-section-heading"><div><p class="sq-kicker">SKILL TRACKER</p><h2>Skills in progress</h2><p>Latihan yang benar dan review akan memperbarui catatan kemampuanmu.</p></div>' + quiet("Buka Skill Passport", "#passport") + '</div>' +
     '<div class="sq-skill-grid">' + mastery + '</div><div class="sq-bottom-actions">' + quiet("Review yang jatuh tempo", "#review") + quiet("Pengaturan progres", "#settings") + '</div></section>' +
     '</div>', focus);
@@ -572,6 +576,13 @@ function renderPassport(focus) {
     actions(primary("Lanjut belajar", "#levels") + quiet("Review yang jatuh tempo", "#review"))), focus);
 }
 
+function renderChallenges(focus = false, message = '') {
+ const items = getChallenges();
+ const groups = [['daily','Harian'],['weekly','Mingguan'],['monthly','Bulanan']];
+ const body = '<p class="sq-challenge-intro">Selesaikan tantangan melalui aktivitas belajar. Hadiah diberikan satu kali setiap periode.</p><p role="status" aria-live="polite" class="sq-challenge-status">'+esc(message)+'</p>' + groups.map(([period,label]) => '<section class="sq-challenge-group"><h2>'+label+'</h2>'+items.filter(item=>item.period===period).map(item=>'<article class="sq-challenge-card"><span class="sq-challenge-chest" aria-hidden="true">'+icon(item.claimed?'check':'trophy')+'</span><div class="sq-challenge-copy"><h3>'+esc(item.title)+'</h3><p>'+esc(item.description)+'</p><progress value="'+item.progress+'" max="'+item.target+'" aria-label="'+esc(item.title)+'"></progress><small>'+item.progress+' / '+item.target+' · '+item.reward+' gems</small></div><button type="button" class="button '+(item.complete&&!item.claimed?'button-primary':'button-outline')+'" data-action="claim-challenge" data-challenge-id="'+esc(item.id)+'"'+(item.claimed||!item.complete?' disabled':'')+'>'+ (item.claimed?'Diklaim':item.complete?'Klaim':'Belum selesai')+'</button></article>').join('')+'</section>').join('');
+ setContent(screen('Challenges',body+actions(quiet('Kembali belajar','#home')),'Daily · Weekly · Monthly'),focus);
+}
+
 function renderShop(focus = false) {
   const economy = getEconomyStats();
   const nextHeart = economy.nextHeartAt
@@ -597,6 +608,7 @@ function renderSettings(focus) {
   setContent(screen("Pengaturan progres", '<section class="sq-settings-block"><p class="sq-kicker">YOUR ROUTINE</p><h2>Target belajar harian</h2>' +
     '<p>Pilih jumlah sesi belajar yang realistis untuk rutinitasmu. Bonus +20 XP diberikan sekali saat target tercapai.</p>' +
     '<div class="sq-goal-options" role="group" aria-label="Pilih target harian">' + goals + '</div></section>' +
+    '<section class="sq-settings-block"><h2>Suara permainan</h2><p>Efek suara ringan untuk jawaban dan hadiah.</p><button type="button" class="button button-outline" data-action="toggle-game-sound" aria-pressed="'+soundEnabled()+'">'+(soundEnabled()?'Suara aktif':'Suara nonaktif')+'</button></section>' +
     '<section class="sq-settings-block"><h2>Penyimpanan progres</h2><p>Progres misi, streak, XP, hasil placement, dan jadwal review tersimpan pada browser ini. Reset hanya menghapus data English Sidequest di perangkat ini.</p>' +
     action("Reset progres English", "request-reset", "outline") + '</section>' +
     '<dialog class="card screen sq-reset-dialog" id="reset-dialog" aria-labelledby="reset-heading"><h2 id="reset-heading">Reset progres English?</h2>' +
@@ -780,6 +792,7 @@ function renderRoute(focus = false) {
   else if (tab === "stories") renderStories(focus);
   else if (tab === "story" && STORIES.some((story) => story.id === id)) startStory(id, focus);
   else if (tab === "speaking") renderSpeaking(id, focus);
+  else if (tab === "challenges") renderChallenges(focus);
   else if (tab === "shop") renderShop(focus);
   else if (tab === "passport") renderPassport(focus);
   else if (tab === "settings") renderSettings(focus);
@@ -882,6 +895,18 @@ root.addEventListener("click", (event) => {
         break;
       }
       case "next-review": reviewFeedback = null; if (!dueReviews().length) practiceOffset += 1; reviewId = null; renderReview(true); break;
+      case "toggle-game-sound": {
+        const enabled=setSoundEnabled(!soundEnabled());
+        if(enabled) void playCue("correct");
+        renderSettings(false);
+        break;
+      }
+      case "claim-challenge": {
+        const result = claimChallenge(button.dataset.challengeId);
+        if (result.success) void playCue("reward");
+        renderChallenges(false,result.success ? "+"+result.reward+" gems berhasil diklaim!" : "Hadiah belum tersedia atau sudah diklaim.");
+        break;
+      }
       case "refill-hearts": {
         const result = refillHearts();
         renderShop(true);

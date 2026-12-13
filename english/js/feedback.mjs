@@ -1,0 +1,6 @@
+import {read,save} from './progress.mjs';
+export const CUES=Object.freeze({correct:[[587.33,0,.09],[783.99,.075,.13]],incorrect:[[293.66,0,.15],[246.94,.11,.17]],reward:[[392,0,.1],[523.25,.09,.1],[659.25,.18,.1],[880,.27,.2]],complete:[[440,0,.1],[554.37,.09,.11],[659.25,.18,.11],[880,.27,.23]]});
+let context=null;
+export function soundEnabled(){return read('soundEnabled',false)===true}
+export function setSoundEnabled(value){save('soundEnabled',value===true);return soundEnabled()}
+export async function playCue(name,AudioCtor=globalThis.AudioContext||globalThis.webkitAudioContext){if(!soundEnabled()||!Object.hasOwn(CUES,name)||!AudioCtor)return false;try{if(!context||context.state==='closed')context=new AudioCtor();if(context.state==='suspended')await context.resume();if(context.state!=='running')return false;const now=context.currentTime;for(const [freq,offset,duration] of CUES[name]){const osc=context.createOscillator();const amp=context.createGain();osc.type='sine';osc.frequency.value=freq;amp.gain.setValueAtTime(.001,now+offset);amp.gain.exponentialRampToValueAtTime(.065,now+offset+.018);amp.gain.exponentialRampToValueAtTime(.001,now+offset+duration);osc.connect(amp);amp.connect(context.destination);osc.start(now+offset);osc.stop(now+offset+duration+.015);osc.onended=()=>{osc.disconnect();amp.disconnect()};}return true}catch{return false}}

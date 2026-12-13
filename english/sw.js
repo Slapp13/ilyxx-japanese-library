@@ -1,4 +1,4 @@
-const CACHE_VERSION = "english-sidequest-v1.3.0";
+const CACHE_VERSION = "english-sidequest-v2.0.2";
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const AUDIO_CACHE = `${CACHE_VERSION}-audio`;
 const CORE_ASSETS = [
@@ -11,6 +11,8 @@ const CORE_ASSETS = [
   "./js/stories.mjs",
   "./js/speaking.mjs",
   "./js/progress.mjs",
+  "./js/challenges.mjs",
+  "./js/feedback.mjs",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
