@@ -9,10 +9,10 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <title>English Sidequest — ilyxx.dev</title>
-  <meta name="description" content="Belajar bahasa Inggris lewat 18 misi, mini-game, audio, spaced review, streak sehat, dan jalur Pre-A1 sampai A2.">
+  <meta name="description" content="Belajar bahasa Inggris lewat 36 misi, mini-game, interactive stories, speaking practice, audio, spaced review, dan jalur Pre-A1 sampai A2.">
   <link rel="canonical" href="https://ilyxx.dev/english/">
   <meta property="og:title" content="English Sidequest — ilyxx.dev">
-  <meta property="og:description" content="Belajar bahasa Inggris lewat petualangan, cerita, audio, review adaptif, dan tantangan harian.">
+  <meta property="og:description" content="Belajar bahasa Inggris lewat 36 misi, cerita interaktif, speaking practice, audio, review adaptif, dan tantangan harian.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ilyxx.dev/english/">
   <meta property="og:image" content="https://ilyxx.dev/english/icons/icon-512.png">
@@ -45,8 +45,12 @@
         <a href="#passport">Skill Passport</a>
         <a href="#settings">Pengaturan</a>
       </nav>
-      <output id="nav-streak" aria-label="Streak belajar">0 hari</output>
-      <output id="nav-xp" aria-label="Total XP">0 XP</output>
+      <div class="sq-header-resources" aria-label="Resource belajar">
+        <output id="nav-streak" aria-label="Streak belajar">0 hari</output>
+        <output id="nav-xp" aria-label="Total XP">0 XP</output>
+        <output id="nav-hearts" aria-label="Hearts">5/5</output>
+        <output id="nav-gems" aria-label="Gems">0</output>
+      </div>
     </div>
   </header>
   <p class="network-note" id="network-status" role="status" hidden>Kamu sedang offline. Misi dan audio yang pernah dibuka tetap bisa digunakan; koneksi diperlukan untuk memuat materi baru.</p>
@@ -57,7 +61,13 @@
       <noscript><p>Aktifkan JavaScript untuk membuka misi dan menyimpan progres.</p></noscript>
     </section>
   </main>
-  <p class="wrap storage-note" id="storage-note" role="status" hidden>Penyimpanan perangkat tidak tersedia. Progres sesi ini belum tersimpan.</p>
+  <nav class="sq-bottom-nav" aria-label="Navigasi utama">
+    <a href="#home" aria-label="Belajar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg><span>Belajar</span></a>
+    <a href="#review" aria-label="Latihan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Latihan</span></a>
+    <a href="#passport" aria-label="Progres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v5m-4 3h8m-7-3h6"/></svg><span>Progres</span></a>
+    <a href="#shop" aria-label="Toko"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9l4-6Z"/><path d="M2 9h20M6 3l3 6 3 12 3-12 3-6"/></svg><span>Toko</span></a>
+    <a href="#settings" aria-label="Pengaturan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 1.8Z"/></svg><span>Menu</span></a>
+  </nav>  <p class="wrap storage-note" id="storage-note" role="status" hidden>Penyimpanan perangkat tidak tersedia. Progres sesi ini belum tersimpan.</p>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <a href="../index.html" class="brand"><span>ilyxx<span class="brand-suffix">.dev</span></span></a>
@@ -66,9 +76,12 @@
     </div>
   </footer>
   <script>
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    if ("serviceWorker" in navigator && window.isSecureContext) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch((error) => {
+          console.error("English Sidequest: service worker registration failed.", error);
+          document.documentElement.dataset.serviceWorkerError = "true";
+        });
       });
     }
   </script>

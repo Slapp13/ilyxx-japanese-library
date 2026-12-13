@@ -363,3 +363,55 @@
 @media (prefers-reduced-motion: reduce) {
   .sidequest *, .sidequest *::before, .sidequest *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Mobile-first resource bar and persistent bottom navigation. */
+.sidequest .sq-header-resources { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.sidequest .sq-header-resources output { min-height: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 6px 9px; border: 1px solid var(--sq-border); border-radius: 11px; color: var(--sq-text); background: var(--sq-panel); font-size: .76rem; font-weight: 900; white-space: nowrap; }
+.sidequest #nav-hearts { color: var(--sq-coral); }
+.sidequest #nav-gems { color: var(--sq-violet); }
+.sidequest .sq-bottom-nav { display: none; }
+.sidequest .sq-bottom-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sidequest .sq-bottom-nav a { color: var(--sq-muted); }
+.sidequest .sq-bottom-nav a[aria-current="page"] { color: var(--sq-violet); background: color-mix(in srgb, var(--sq-violet) 12%, var(--sq-panel)); }
+.sidequest .sq-bottom-nav a[aria-current="page"] span { color: var(--sq-text); }
+.sidequest .sq-shop-stats { margin-block: 12px; }
+.sidequest #shop-feedback { min-height: 1.3em; margin-bottom: 0; }
+.sidequest .sq-feature-grid, .sidequest .sq-story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.sidequest .sq-feature-card, .sidequest .sq-story-card { min-width: 0; padding: 20px; border: 1px solid var(--sq-border); border-radius: 19px; background: var(--sq-panel); box-shadow: var(--sq-shadow); }
+.sidequest .sq-feature-card h2, .sidequest .sq-story-card h2 { margin: 5px 0 8px; font-family: "Space Grotesk", sans-serif; font-size: 1.35rem; }
+.sidequest .sq-feature-card p:not(.sq-kicker), .sidequest .sq-story-card p { color: var(--sq-muted); font-size: .85rem; line-height: 1.6; }
+.sidequest .sq-feature-card .button, .sidequest .sq-story-card .button { margin-top: 8px; }
+.sidequest .sq-story-meta, .sidequest .sq-speaking-meta, .sidequest .sq-story-progress { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--sq-muted); font-size: .75rem; font-weight: 800; }
+.sidequest .sq-story-dialogue, .sidequest .sq-speaking-model { margin-block: 18px; padding: 18px; border: 1px solid var(--sq-border); border-radius: 18px; background: var(--sq-panel); }
+.sidequest .sq-story-dialogue blockquote, .sidequest .sq-speaking-model blockquote { margin: 8px 0; color: var(--sq-text); font-family: "Space Grotesk", sans-serif; font-size: clamp(1.15rem, 3vw, 1.55rem); font-weight: 700; line-height: 1.45; }
+.sidequest .sq-story-translation { color: var(--sq-muted); line-height: 1.55; }
+.sidequest .sq-story-question { margin: 20px 0 12px; font-weight: 900; }
+.sidequest .sq-story-choices { display: grid; gap: 9px; }
+.sidequest .sq-story-choice { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 12px; border: 1px solid var(--sq-border); border-radius: 14px; color: var(--sq-text); background: var(--sq-panel); text-align: left; cursor: pointer; }
+.sidequest .sq-story-choice:hover { border-color: var(--sq-violet); }
+.sidequest .sq-story-choice > span { width: 30px; height: 30px; display: grid; place-items: center; flex: 0 0 30px; border-radius: 9px; color: var(--sq-violet); background: var(--sq-panel); font-weight: 900; }
+.sidequest .sq-story-choice strong { font-size: .9rem; line-height: 1.45; }
+.sidequest .sq-story-feedback, .sidequest .sq-story-finish { margin-block: 18px; padding: 18px; border: 1px solid var(--sq-border); border-radius: 16px; background: var(--sq-panel); }
+.sidequest .sq-story-feedback p, .sidequest .sq-story-finish p { color: var(--sq-muted); line-height: 1.6; }
+.sidequest .sq-speaking-controls { display: flex; flex-wrap: wrap; gap: 9px; margin-block: 12px; }
+.sidequest .sq-speaking-label { display: block; margin: 16px 0 7px; font-weight: 800; }
+.sidequest #speaking-transcript { width: 100%; min-height: 112px; padding: 12px; border: 1px solid var(--sq-border); border-radius: 13px; color: var(--sq-text); background: var(--sq-panel); font: inherit; line-height: 1.55; }
+.sidequest #speaking-transcript:focus-visible { outline: 3px solid var(--sq-focus-color); outline-offset: 3px; }
+.sidequest .sq-story-finish .action-row { margin-top: 16px; }
+@media (max-width: 600px) {
+  .sidequest .sq-feature-grid, .sidequest .sq-story-grid { grid-template-columns: minmax(0, 1fr); }
+  .sidequest .sq-feature-card, .sidequest .sq-story-card { padding: 16px; }
+}
+
+@media (max-width: 760px) {
+  .sidequest .quest-header nav { display: none; }
+  .sidequest .sq-bottom-nav { position: fixed; z-index: 50; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 7px max(10px, env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); border-top: 1px solid var(--sq-border); background: color-mix(in srgb, var(--sq-panel) 94%, transparent); backdrop-filter: blur(18px); }
+  .sidequest .sq-bottom-nav a { min-width: 0; min-height: 54px; display: grid; align-content: center; justify-items: center; gap: 3px; padding: 5px 2px; border-radius: 12px; text-decoration: none; touch-action: manipulation; }
+  .sidequest .sq-bottom-nav a span { max-width: 100%; overflow: hidden; font-size: .65rem; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+  .sidequest .quest-workspace { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .sidequest .site-footer { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 600px) {
+  .sidequest .sq-header-resources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .sidequest .sq-header-resources output { min-height: 27px; padding: 4px 6px; border-radius: 9px; font-size: .65rem; }
+}

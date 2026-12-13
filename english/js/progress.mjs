@@ -199,3 +199,71 @@ export function placementDecision(level, score) {
   if (level === "A2") return { level: score >= 2 ? "A2" : "A1" };
   return { level: "Pre-A1" };
 }
+
+
+// Additive economy API. Existing v1 progress keys and callers remain unchanged.
+export const MAX_HEARTS = 5;
+export const HEART_REGEN_MS = 4 * 60 * 60 * 1000;
+export const HEART_REFILL_GEMS = 350;
+
+function readEconomy(now = Date.now()) {
+  const stored = read("economy", null);
+  const valid = stored && typeof stored === "object" && !Array.isArray(stored);
+  const hearts = valid ? Math.max(0, Math.min(MAX_HEARTS, Math.floor(Number(stored.hearts) || 0))) : MAX_HEARTS;
+  const gems = valid ? Math.max(0, Math.floor(Number(stored.gems) || 0)) : 0;
+  const updatedAt = valid && Number.isFinite(Number(stored.updatedAt)) ? Number(stored.updatedAt) : now;
+  const state = { hearts, gems, updatedAt };
+
+  if (state.hearts < MAX_HEARTS && now >= state.updatedAt) {
+    const gained = Math.floor((now - state.updatedAt) / HEART_REGEN_MS);
+    if (gained > 0) {
+      state.hearts = Math.min(MAX_HEARTS, state.hearts + gained);
+      state.updatedAt = state.hearts === MAX_HEARTS ? now : state.updatedAt + gained * HEART_REGEN_MS;
+    }
+  }
+
+  if (!valid || state.hearts !== hearts || state.gems !== gems || state.updatedAt !== updatedAt) save("economy", state);
+  return state;
+}
+
+export function getEconomyStats(now = Date.now()) {
+  const state = readEconomy(now);
+  const nextHeartAt = state.hearts < MAX_HEARTS ? state.updatedAt + HEART_REGEN_MS : null;
+  return {
+    ...state,
+    maxHearts: MAX_HEARTS,
+    refillCost: HEART_REFILL_GEMS,
+    nextHeartAt,
+    nextHeartInMs: nextHeartAt === null ? 0 : Math.max(0, nextHeartAt - now),
+  };
+}
+
+export function spendHeart(now = Date.now()) {
+  const state = readEconomy(now);
+  if (state.hearts <= 0) return { ...getEconomyStats(now), spent: false };
+  const updatedAt = state.hearts === MAX_HEARTS ? now : state.updatedAt;
+  save("economy", { ...state, hearts: state.hearts - 1, updatedAt });
+  return { ...getEconomyStats(now), spent: true };
+}
+
+export function awardGems(amount, now = Date.now()) {
+  const awarded = Math.max(0, Math.floor(Number(amount) || 0));
+  const state = readEconomy(now);
+  if (awarded > 0) save("economy", { ...state, gems: state.gems + awarded });
+  return { ...getEconomyStats(now), awarded };
+}
+
+export function refillHearts(now = Date.now()) {
+  const state = readEconomy(now);
+  if (state.hearts === MAX_HEARTS) return { ...getEconomyStats(now), success: false, reason: "full" };
+  if (state.gems < HEART_REFILL_GEMS) return { ...getEconomyStats(now), success: false, reason: "insufficient-gems" };
+  save("economy", { hearts: MAX_HEARTS, gems: state.gems - HEART_REFILL_GEMS, updatedAt: now });
+  return { ...getEconomyStats(now), success: true, reason: null };
+}
+export function restoreHeart(now = Date.now()) {
+  const state = readEconomy(now);
+  if (state.hearts >= MAX_HEARTS) return { ...getEconomyStats(now), restored: false };
+  const hearts = state.hearts + 1;
+  save("economy", { ...state, hearts, updatedAt: hearts === MAX_HEARTS ? now : state.updatedAt });
+  return { ...getEconomyStats(now), restored: true };
+}
