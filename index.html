@@ -11,7 +11,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ilyxx.dev | Belajar bahasa dan main bersama</title>
-  <meta name="description" content="Materi JLPT N3 dalam bahasa Indonesia, latihan English Sidequest, Sky Rush, trivia Krillnesia, dan asisten Ily Sensei.">
+  <meta name="description" content="Materi JLPT N3 dalam bahasa Indonesia, latihan English Sidequest, Kabur dari Dosen, Sky Rush, trivia Krillnesia, dan asisten Ily Sensei.">
   <meta name="theme-color" content="#faf8f0">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/images/logo-icon.png">
   <link rel="apple-touch-icon" href="assets/images/logo-icon.png">
@@ -19,7 +19,7 @@
   <meta property="og:site_name" content="ilyxx.dev">
   <meta property="og:url" content="https://ilyxx.dev/">
   <meta property="og:title" content="ilyxx.dev | Belajar bahasa dan main bersama">
-  <meta property="og:description" content="Latihan JLPT N3, misi bahasa Inggris, dan dua game yang bisa kamu mainkan bareng teman.">
+  <meta property="og:description" content="Latihan JLPT N3, misi bahasa Inggris, dan game yang bisa kamu mainkan sendiri atau bareng teman.">
   <meta property="og:image" content="https://ilyxx.dev/assets/images/og-banner.png">
   <meta property="og:image:secure_url" content="https://ilyxx.dev/assets/images/og-banner.png">
   <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
   <meta property="og:locale" content="id_ID">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ilyxx.dev | Belajar bahasa dan main bersama">
-  <meta name="twitter:description" content="Latihan JLPT N3, misi bahasa Inggris, dan dua game yang bisa kamu mainkan bareng teman.">
+  <meta name="twitter:description" content="Latihan JLPT N3, misi bahasa Inggris, dan game yang bisa kamu mainkan sendiri atau bareng teman.">
   <meta name="twitter:image" content="https://ilyxx.dev/assets/images/og-banner.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,6 +47,13 @@
 
   <link rel="stylesheet" href="assets/ilyxx-id.css?v=6">
   <link rel="stylesheet" href="assets/hub/station.css?v=5">
+<style>
+.games .kabur-cover{grid-column:1/-1;background:#123243}
+.games .kabur-cover img{transform:none;object-position:60% 7%}
+.games .kabur-cover:before{background:linear-gradient(90deg,#081d32ef,transparent 79%),linear-gradient(0deg,#06192e70,transparent 55%)}
+@media(max-width:720px){.games .kabur-cover img{object-position:76% 20%}.games .kabur-cover:before{background:linear-gradient(0deg,#061d32 4%,#061d32c9 36%,transparent 85%)}}
+</style>
+<script defer src="kabur/open.js"></script>
 </head>
 <body id="home" data-welcome>
 <a class="skip" href="#main-content">Langsung ke isi utama</a>
@@ -130,7 +137,7 @@
  <div class="wrap"><div class="intro">
  <div class="kicker"><span lang="ja">ようこそ</span> <i></i> <span id="welcome">Selamat datang</span></div>
  <h1>Mau belajar<br><em>apa hari ini?</em></h1>
- <p>Coba satu soal JLPT N3 atau lanjutkan misi bahasa Inggrismu. Kalau mau rehat, ada dua game yang bisa kamu mainkan bareng teman.</p>
+ <p>Coba satu soal JLPT N3 atau lanjutkan misi bahasa Inggrismu. Kalau mau rehat, coba kabur dari dosen atau ajak teman balapan.</p>
  <div class="buttons"><a class="cta" href="#library"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q6-2 10 1 4-3 10-1V5q-5-2-10 1v14"/></svg>Pilih materi</a>
  <a class="cta outline" href="#games"><svg viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 5l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-5 4-5Z M8 9v5m-2.5-2.5h5M15 12h.2m2.5-2h.2"/></svg>Pilih game</a></div>
  </div></div>
@@ -170,6 +177,9 @@
  </section>
  <section id="games"><div class="section-head"><h2>Game</h2></div>
  <div class="games">
+ <article class="race kabur-cover"><img width="1672" height="941" loading="lazy" src="kabur/kampus.webp" alt="Mahasiswa berjaket kuning berlari di depan dosennya">
+ <div><h3>Kabur dari Dosen</h3><p>Lompati meja, hindari motor, lalu tantang temanmu buat mengalahkan rekormu.</p>
+ <div class="buttons"><a class="cta" href="kabur/" id="play-kabur" data-book-link="kabur/">Main Kabur dari Dosen <span>→</span></a></div></div></article>
  <article class="race"><img width="1152" height="648" loading="lazy" src="assets/hub/sky-rush-race.jpg" alt="Balapan burung di Teluk Biru">
  <div><h3>Sky Rush</h3><p>Terbang menembus cincin untuk menambah kecepatan. Siapa yang sampai di garis Finish duluan?</p>
  <div class="buttons"><a class="cta" href="skyrush/" data-book-link="skyrush/">Main Sky Rush <span>→</span></a><a data-book-link="skyrush/#weekly" href="skyrush/#weekly">Peringkat mingguan</a></div></div></article>
