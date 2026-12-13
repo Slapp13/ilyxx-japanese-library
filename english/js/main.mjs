@@ -24,7 +24,7 @@ const ICONS = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
 };
 const icon = (name, className = "") => '<svg class="sq-icon ' + className + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (ICONS[name] || ICONS.check) + '</svg>';
-const mascot = (className = "") => '<svg class="sq-mascot ' + className + '" viewBox="0 0 140 132" aria-hidden="true" focusable="false"><path class="sq-mascot-body" d="M18 78C13 52 28 29 54 25c5-15 17-19 27-8 25 0 43 18 43 43 0 31-21 53-54 53-28 0-47-12-52-35Z"/><path class="sq-mascot-leaf" d="M68 22C64 7 75 1 91 5c-2 12-10 19-23 17Z"/><circle class="sq-mascot-eye" cx="54" cy="65" r="4.5"/><circle class="sq-mascot-eye" cx="86" cy="65" r="4.5"/><path class="sq-mascot-mouth" d="M58 81c7 8 17 8 24 0"/><path class="sq-mascot-cheek" d="M37 76h8M95 76h8"/></svg>';
+const mascot = (className = "", mood = "coach") => '<img class="sq-mascot sq-reference-mascot ' + className + '" src="icons/reference/' + (mood === "happy" ? "celebrate.png" : mood === "practice" ? "practice.png" : "coach.png") + '" alt="" aria-hidden="true" decoding="async">';
 const xpTotal = () => QUESTS.filter(({ id }) => completed(id)).length * XP_PER_QUEST + getStudyStats().dailyBonusXP;
 let level = read("selectedLevel") || read("placement")?.start || "Pre-A1";
 let currentQuest = null;
@@ -148,12 +148,13 @@ function renderHome(focus) {
   const unitCards = unitNames.map((unit, unitIndex) => {
     const quests = QUESTS.filter((quest) => quest.level === level && quest.unit === unit);
     const unitDone = quests.filter((quest) => completed(quest.id)).length;
+    const nextId = quests.find(quest => available(quest) && !completed(quest.id))?.id;
     const nodes = quests.map((quest, index) => {
       const done = completed(quest.id);
       const locked = !available(quest);
       const inProgress = !done && Boolean(read("checkpoint." + quest.id));
       const status = done ? "Selesai" : locked ? "Terkunci" : inProgress ? "Lanjutkan" : quest.bossOf ? "Boss challenge" : "Misi cerita";
-      const nodeClass = "sq-path-node" + (done ? " is-done" : "") + (locked ? " is-locked" : "") + (inProgress ? " is-current" : "");
+      const nodeClass = "sq-path-node" + (done ? " is-done" : "") + (locked ? " is-locked" : "") + (inProgress || nextId === quest.id ? " is-current" : "");
       const body = '<span class="sq-node-icon">' + (done ? icon("check") : locked ? icon("lock") : quest.bossOf ? icon("trophy") : '<span>' + (index + 1) + '</span>') +
         '</span><span class="sq-node-copy"><strong lang="en">' + esc(quest.title) + '</strong><small>' + esc(status) + ' · ' + esc(quest.goal) +
         '</small></span><span class="sq-node-xp">' + (done ? "✓" : "50 XP") + '</span>';
@@ -178,7 +179,7 @@ function renderHome(focus) {
     : primary("Mulai belajar", hrefQuest(today.id)) + quiet("Cek level", "#placement");
   const dailyAction = todayDone ? quiet("Ulangi misi", hrefQuest(today.id)) : primary("Mulai daily quest", hrefQuest(today.id));
 
-  setContent('<div class="sq-dashboard">' +
+  setContent('<div class="sq-dashboard sq-path-first">' +
     '<section class="sq-hero"><div class="sq-hero-copy"><p class="sq-kicker">ILYXX.DEV · ENGLISH ADVENTURE</p>' +
     '<h1 tabindex="-1">Small steps.<br><em>Real fluency.</em></h1><p>Bangun kemampuan bahasa Inggris lewat misi pendek, cerita, audio, dan latihan yang terus menyesuaikan progresmu.</p>' +
     '<div class="sq-hero-actions">' + homeActions + '</div><div class="sq-hero-footnote">' + esc(selected.id) + ' · ' + esc(selected.description) + '</div></div>' +
@@ -297,7 +298,7 @@ function presentAnswer(item, info, nextKey) {
   const heartNote = !info.passed && getEconomyStats().hearts === 0 ? '<p>Hearts habis. Kamu tetap bisa belajar melalui latihan gratis atau menunggu regenerasi.</p>' : "";
   const button = !info.passed && item.type === "write" && nextKey === "quest-next" ? "Coba lagi" : "Lanjut";
   return '<div class="sq-coach ' + (info.passed ? "is-happy" : "is-helpful") + '" role="status" tabindex="-1" id="answer-feedback">' +
-    mascot("sq-mascot-coach") + '<div class="sq-coach-copy"><strong>' + coachTitle + '</strong><p>' + coachCopy + '</p>' +
+    mascot("sq-mascot-coach", info.passed ? "happy" : "coach") + '<div class="sq-coach-copy"><strong>' + coachTitle + '</strong><p>' + coachCopy + '</p>' +
     (reaction ? "<p>" + esc(reaction) + "</p>" : "") + (item.feedback ? "<p>" + esc(item.feedback) + "</p>" : "") + heartNote + matches +
     (info.dailyBonusAwarded ? '<span class="sq-bonus-pill">+20 daily bonus XP</span>' : "") + '</div></div>' + action(button, nextKey);
 }
@@ -314,7 +315,7 @@ function renderQuest(focus = false) {
         (result.dailyBonusAwarded ? '<p class="sq-reward-pill">' + icon("bolt") + ' Target harian tercapai · +20 XP</p>' : "") +
         actions(action("Ulangi Boss Battle", "restart-quest") + quiet("Kembali ke jalur", "#levels"));
     } else {
-      body = "<p>" + (result.fresh ? "Misi selesai. Kamu mendapat " + XP_PER_QUEST + " XP." : "Latihan selesai. Progres belajarmu tetap tercatat.") + "</p>" +
+      body = mascot("sq-lesson-mascot", "happy") + "<p>" + (result.fresh ? "Misi selesai. Kamu mendapat " + XP_PER_QUEST + " XP." : "Latihan selesai. Progres belajarmu tetap tercatat.") + "</p>" +
         (result.dailyBonusAwarded ? '<p class="sq-reward-pill">' + icon("bolt") + ' Target harian tercapai · +20 XP</p>' : "") +
         '<div class="note-box"><strong>Skill Passport</strong><p>' + esc(quest.goal) + "</p></div>" +
         actions(primary("Kembali ke jalur", "#levels") + quiet("Lihat Skill Passport", "#passport")) +
@@ -323,7 +324,7 @@ function renderQuest(focus = false) {
           " Beri satu koreksi yang mudah dimengerti setelah aku menjawab.") + '">Latihan percakapan dengan Ily Sensei</a></p>';
     }
   } else if (step === 0) {
-    body = bar + "<p>" + esc(quest.story) + '</p><div class="note-box"><strong>Tujuan misi</strong><p>' +
+    body = bar + mascot("sq-lesson-mascot", "practice") + "<p>" + esc(quest.story) + '</p><div class="note-box"><strong>Tujuan misi</strong><p>' +
       esc(quest.goal) + "</p></div>" + action("Mulai misi", "quest-next");
   } else if (step === 1) {
     body = bar + "<h2>Pelajari frasa</h2><p>" + esc(quest.note) + '</p><ul class="phrases">' +
@@ -340,7 +341,9 @@ function renderQuest(focus = false) {
         '</fieldset><div class="action-row"><button type="submit" class="button button-primary"' +
         (item.type === "build" ? " disabled" : "") + '>Cek jawaban</button></div></form>');
   }
-  setContent(screen(quest.title, body, label), focus);
+  const lessonHeader = '<div class="sq-lesson-top"><a class="sq-lesson-close" href="#home" aria-label="Kembali ke jalur belajar">&#215;</a>' + (result ? '<span class="sq-lesson-complete-label">Misi selesai</span>' : bar) + '<span class="sq-lesson-hearts" aria-label="Hearts">&#9829; ' + getEconomyStats().hearts + '</span></div>';
+  const lessonBody = result ? body : body.replace(bar, '');
+  setContent('<section class="card screen sq-lesson-screen' + (result ? ' sq-lesson-result' : '') + '">' + lessonHeader + '<div class="sq-lesson-content"><p class="eyebrow eyebrow-muted">' + esc(label) + '</p><h1 tabindex="-1">' + esc(quest.title) + '</h1>' + lessonBody + '</div></section>', focus);
   if (!result && feedback) root.querySelector("#answer-feedback")?.focus({ preventScroll: true });
 }
 

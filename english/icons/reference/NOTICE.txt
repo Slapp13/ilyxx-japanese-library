@@ -1,0 +1,1 @@
+Reference artwork and sound effects extracted from the user-supplied Android package. Usage permission is asserted by the project owner and has not been independently verified. English Sidequest is an independent project, not an official Duolingo service. Third-party music and font files are excluded.
