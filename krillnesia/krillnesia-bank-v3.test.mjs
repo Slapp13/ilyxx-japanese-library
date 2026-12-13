@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { BANK, V2_BANK, LEGACY_BANK, BANK_V3_RELEASE_DATE, bankForVersion, bankVersionForDate, bankVersionForRun } from './bank-active.mjs';
+import { matchAnswer, normalize } from './rules.mjs';
+import { selectPartyPrompts } from './backend/src/logic.mjs';
+test('V3 has 429 questions and 30-50 exact canonical answers per question',()=>{assert.equal(BANK.length,429);for(const q of BANK){const a=q.answers.filter(a=>!a.validFrom||a.validFrom<=BANK_V3_RELEASE_DATE);assert.ok(a.length>=30&&q.answers.length<=50,q.id);const keys=q.answers.flatMap(a=>[a.answer,...(a.aliases||[])]).map(normalize);assert.equal(new Set(keys).size,keys.length,q.id);for(const a of q.answers){for(const s of [a.answer,...(a.aliases||[])]){const m=matchAnswer(s,q.answers);assert.equal(m?.answer,a.answer,q.id+': '+s);assert.equal(m?.correction,false);}}}});
+test('cleaning supplies accept tisu and synonyms as one answer',()=>{for(const id of ['id-0105','id-0303']){const q=BANK.find(q=>q.id===id);for(const word of ['tisu','tissue','tisyu','kertas tisu','tisu kering'])assert.equal(matchAnswer(word,q.answers)?.answer.toLowerCase(),'tisu');}});
+test('V1 and V2 archives remain separate and unchanged',()=>{assert.equal(LEGACY_BANK.length,129);assert.equal(V2_BANK.length,429);assert.equal(bankForVersion(1),LEGACY_BANK);assert.equal(bankForVersion(2),V2_BANK);assert.equal(bankForVersion(3),BANK);assert.equal(bankVersionForRun({bankVersion:2}),2);assert.equal(bankVersionForRun({}),1);assert.equal(bankVersionForDate(BANK_V3_RELEASE_DATE),3);});
+test('multiplayer draws seven V3 prompts and includes expanded answers',()=>{for(let i=0;i<50;i++){const selected=selectPartyPrompts('v3-smoke-'+i,BANK_V3_RELEASE_DATE);assert.equal(selected.length,7);for(const q of selected)assert.ok(q.answers.length>=30&&q.answers.length<=50,q.id);}});

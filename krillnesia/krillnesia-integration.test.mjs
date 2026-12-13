@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ACTIVE_BANK } from './bank-active.mjs';
+import { ACTIVE_BANK, bankVersionForDate } from './bank-active.mjs';
 import { matchAnswer } from './rules.mjs';
 import { localApi, PACKS } from './local-api.mjs';
 
@@ -22,7 +22,7 @@ test('every canonical answer and registered alias is accepted by the matcher', (
 
 test('local API starts a new-bank practice game and preserves legacy archive dates', async () => {
   const fresh = await localApi('/start', { mode: 'practice' });
-  assert.equal(fresh.bankVersion, 2);
+  assert.equal(fresh.bankVersion, bankVersionForDate(fresh.date));
   assert.equal(fresh.prompts.length, 7);
   const archive = await localApi('/start', { mode: 'archive', date: '2026-12-11' });
   assert.equal(archive.bankVersion, 1);
@@ -35,7 +35,7 @@ test('local API starts a new-bank practice game and preserves legacy archive dat
 test('local API starts every themed pack from its configured categories', async () => {
   for (const pack of PACKS) {
     const run = await localApi('/start', { mode: 'pack', pack: pack.id });
-    assert.equal(run.bankVersion, 2, pack.id);
+    assert.equal(run.bankVersion, bankVersionForDate(run.date), pack.id);
     assert.equal(run.prompts.length, 7, pack.id);
     assert.ok(run.prompts.every(prompt => pack.categories.includes(prompt.category)), pack.id);
   }

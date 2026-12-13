@@ -1,9 +1,12 @@
 import { BANK as SOURCE_LEGACY_BANK, BANK_VERSION as LEGACY_BANK_VERSION } from './bank.mjs';
 import { BANK_EXTRA, BANK_EXTRA_VERSION, BANK_EXTRA_RELEASE_DATE, BANK_PATCHES } from './bank-extra.mjs';
 import { normalize } from './rules.mjs';
+import { BANK_V3, BANK_V3_RELEASE_DATE } from './bank-v3-expansion.mjs';
+export { BANK_V3_RELEASE_DATE };
 
 export const BANK_RELEASE_DATE = BANK_EXTRA_RELEASE_DATE;
-export const ACTIVE_BANK_VERSION = Math.max(LEGACY_BANK_VERSION + 1, BANK_EXTRA_VERSION);
+export const V2_BANK_VERSION = Math.max(LEGACY_BANK_VERSION + 1, BANK_EXTRA_VERSION);
+export const ACTIVE_BANK_VERSION = 3;
 
 function applyPatch(question) {
   const patch = BANK_PATCHES[question.id] || {};
@@ -39,25 +42,25 @@ function applyPatch(question) {
 }
 
 export const LEGACY_BANK = SOURCE_LEGACY_BANK;
-export const ACTIVE_BANK = [...LEGACY_BANK.map(applyPatch), ...BANK_EXTRA];
+export const V2_BANK = [...LEGACY_BANK.map(applyPatch), ...BANK_EXTRA];
+export const ACTIVE_BANK = BANK_V3;
 export const BANK = ACTIVE_BANK;
 export const BANK_VERSION = ACTIVE_BANK_VERSION;
 
 export function bankVersionForDate(date) {
-  return String(date).slice(0, 10) < BANK_RELEASE_DATE ? LEGACY_BANK_VERSION : ACTIVE_BANK_VERSION;
+  const day = String(date).slice(0, 10);
+  return day < BANK_RELEASE_DATE ? LEGACY_BANK_VERSION : day < BANK_V3_RELEASE_DATE ? V2_BANK_VERSION : ACTIVE_BANK_VERSION;
 }
 
 // Existing saved runs predate bankVersion and must remain on the legacy bank,
 // even when their calendar date equals the release date.
 export function bankVersionForRun(run) {
   const version = Number(run?.bankVersion);
-  return Number.isInteger(version) && version === ACTIVE_BANK_VERSION
-    ? ACTIVE_BANK_VERSION
-    : LEGACY_BANK_VERSION;
+  return version === ACTIVE_BANK_VERSION || version === V2_BANK_VERSION ? version : LEGACY_BANK_VERSION;
 }
 
 export function bankForVersion(version) {
-  return Number(version) === ACTIVE_BANK_VERSION ? ACTIVE_BANK : LEGACY_BANK;
+  return Number(version) === ACTIVE_BANK_VERSION ? ACTIVE_BANK : Number(version) === V2_BANK_VERSION ? V2_BANK : LEGACY_BANK;
 }
 
 export function bankForRun(run) {
@@ -72,6 +75,7 @@ export const BANK_STATS = Object.freeze({
   legacyQuestions: LEGACY_BANK.length,
   addedQuestions: BANK_EXTRA.length,
   activeQuestions: ACTIVE_BANK.length,
-  releaseDate: BANK_RELEASE_DATE,
+  releaseDate: BANK_V3_RELEASE_DATE,
+  v2ReleaseDate: BANK_RELEASE_DATE,
   version: ACTIVE_BANK_VERSION
 });
