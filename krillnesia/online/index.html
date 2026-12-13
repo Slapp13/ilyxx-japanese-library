@@ -6,11 +6,12 @@
   <meta name="theme-color" content="#050a14">
 <meta name="krillnesia-api-origin" content="https://api.ilyxx.dev">
   <title>Krillnesia Daring | ilyxx.dev</title>
-  <link rel="stylesheet" href="./style.css?v=4">
+  <link rel="stylesheet" href="./style.css?v=5">
 <link rel="stylesheet" href="../../assets/ilyxx-id.css?v=2">
+  <link rel="stylesheet" href="./arena.css?v=6">
 </head>
 <body>
-  <main class="shell">
+  <main class="shell" id="online-hub">
     <header class="topbar">
       <a class="brand" href="../">krillnesia<span>.</span><small>DARING</small></a>
       <div class="account">
@@ -111,7 +112,7 @@
         </form>
       </div>
       <p id="party-status" class="status" role="status"></p>
-      <div id="party-room" hidden>
+      <div id="party-room-home"><div id="party-room" hidden>
         <div class="room-head"><div><p class="eyebrow">KODE RUANG</p><strong id="active-room-code" class="room-code">----</strong></div><span id="room-state" class="pill">Lobi</span></div>
         <div class="fuse-wrap"><div id="fuse-bar" class="fuse-bar"></div><strong id="fuse-timer">--</strong></div>
         <h3 id="party-question" class="question">Menunggu pemain...</h3>
@@ -119,12 +120,27 @@
         <form id="party-answer-form" class="inline" hidden><input id="party-answer" maxlength="128" placeholder="Jawabanmu..."><button class="button primary">Kirim jawaban</button></form>
         <div class="inline room-actions"><button id="party-start" class="button primary" hidden>Mulai permainan</button><button id="copy-room-code" type="button" class="button ghost">Salin undangan</button><button id="party-leave" class="button danger">Keluar ruang</button></div>
         <p id="party-live-status" class="status" role="status"></p><div id="duel-history" hidden></div>
-      </div>
+      </div></div>
     </section>
 
     <footer><a href="../">krillnesia. utama</a><span>Fitur daring terpisah dari mesin selam lokal.</span><a href="./privacy.html">Privasi</a></footer>
   </main>
-  <script src="../../assets/ilyxx-id.js?v=2"></script>
-<script type="module" src="./app.mjs?v=4"></script>
+  <section id="multiplayer-arena" hidden aria-label="Arena multiplayer Krillnesia">
+  <canvas id="arena-ocean" aria-hidden="true"></canvas><div class="arena-vignette" aria-hidden="true"></div>
+  <header class="arena-header"><div class="arena-brand">krillnesia<span>.</span><small>MULTIPLAYER</small></div><div class="arena-controls"><span id="arena-connection" role="status">Menghubungkan...</span><button type="button" id="arena-mute" class="arena-control">SUARA ON</button></div></header>
+  <main class="arena-stage">
+    <div class="arena-heading"><p id="arena-match-mode" class="arena-kicker"></p><h1 id="arena-title" tabindex="-1">DUEL ONLINE</h1></div>
+    <div class="arena-hud"><div class="arena-stat pixel-frame"><small>KEDALAMAN</small><strong id="arena-depth">0m</strong></div><div class="arena-progress"><div id="arena-round-dots" aria-hidden="true"></div><span id="arena-round-label">SOAL 1 DARI 7</span></div><div id="arena-puffer" hidden><img src="../assets/puffer.svg" alt="Ikan buntal" width="64" height="48"></div></div>
+    <p id="arena-turn" class="arena-turn"></p>
+    <div id="arena-room-slot"></div>
+    <div id="arena-countdown" class="arena-countdown" hidden aria-live="polite">3</div>
+    <p id="arena-waiting" class="arena-waiting" hidden></p>
+    <div id="arena-feedback" class="arena-feedback pixel-frame" hidden role="status"><img id="arena-feedback-icon" alt="" width="50" height="50"><div><strong id="arena-feedback-title"></strong><p id="arena-feedback-detail"></p></div></div>
+    <section id="arena-result" class="arena-result pixel-frame" hidden><p id="arena-result-label" tabindex="-1"></p><h2 id="arena-result-name"></h2><strong id="arena-result-score"></strong><div class="arena-result-actions"><button type="button" id="arena-rematch" class="button primary">SELAM LAGI</button><button type="button" id="arena-back" class="button ghost">KEMBALI KE LOBI</button></div></section>
+  </main>
+  <div id="arena-mascot" aria-hidden="true"><img src="../assets/krill.svg" alt="" width="64" height="64"></div>
+</section>
+<script src="../../assets/ilyxx-id.js?v=2"></script>
+<script type="module" src="./app.mjs?v=6"></script>
 </body>
 </html>

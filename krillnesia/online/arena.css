@@ -1,0 +1,345 @@
+/* Multiplayer game screen, isolated from the community hub. */
+body.arena-active{margin:0;overflow-x:hidden;overflow-y:auto;background:#050a14;min-height:100dvh;color:#e8f1ff}
+#multiplayer-arena{--arena-panel:#091525ed;--arena-line:#34516e;--arena-accent:#4de3ff;position:relative;isolation:isolate;min-height:100dvh;width:100%;box-sizing:border-box;font-family:VT323,ui-monospace,monospace;font-size:20px;padding:0 max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow:hidden;background:#081728}
+#multiplayer-arena *,#multiplayer-arena *::before,#multiplayer-arena *::after{box-sizing:border-box}
+#arena-ocean{position:fixed;inset:0;width:100%;height:100%;z-index:-3;image-rendering:pixelated;pointer-events:none}
+.arena-vignette{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,#03101b12 10%,#02040a99 100%)}
+#arena-mascot{position:fixed;z-index:-1;pointer-events:none;opacity:.85;filter:drop-shadow(0 0 12px #ff5d8f55)}#arena-mascot img{width:100%;height:100%;image-rendering:pixelated}
+.arena-header{max-width:1240px;margin:auto;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid #8fc7e233}
+.arena-brand{font-size:clamp(30px,4vw,44px);line-height:.9;letter-spacing:.02em;text-shadow:2px 2px #07101a;color:#e8f1ff}.arena-brand span{color:#ff5d8f}.arena-brand small{display:block;color:#a5cee1;font-size:13px;letter-spacing:.26em;margin-top:8px}
+.arena-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}#arena-connection{font-size:15px;color:#8ff5bd}#arena-connection.offline{color:#ffd166}.arena-control{font:inherit;font-size:16px;min-height:44px;min-width:96px;padding:8px 12px;background:#071422e8;border:1px solid #53718a;color:#e8f1ff;cursor:pointer}
+.arena-stage{position:relative;width:min(920px,100%);margin:0 auto;display:flex;flex-direction:column;gap:13px;padding:clamp(14px,3vh,30px) 0 18px;min-width:0}
+.arena-heading{text-align:center}.arena-heading h1{font-size:clamp(30px,5vw,48px);font-weight:400;letter-spacing:.08em;line-height:1;margin:6px 0;text-shadow:2px 2px #0b1d2d,-2px 1px #ff5d8f}.arena-kicker{margin:0;color:#9cdef2;font-size:15px;letter-spacing:.2em}
+.arena-hud{display:flex;align-items:center;justify-content:center;gap:16px;min-height:74px}.arena-stat{background:#061222e8;border:2px solid #4d708d;padding:10px 20px;text-align:center;min-width:130px}.arena-stat small{display:block;font-size:14px;letter-spacing:.15em;color:#a9c0d9}.arena-stat strong{font-size:34px;font-weight:400;color:#4de3ff;line-height:1.1;white-space:nowrap}.arena-progress{text-align:center;min-width:0;color:#d5e8ff}.arena-progress span{font-size:18px;letter-spacing:.08em}#arena-round-dots{display:flex;justify-content:center;gap:7px;margin:8px 0}#arena-round-dots i{display:block;width:16px;height:10px;background:#26364b;border:1px solid #7392b0}#arena-round-dots i.active{background:#4de3ff;box-shadow:0 0 10px #4de3ff66}#arena-round-dots i.done{background:#ffd166;border-color:#ffd166}
+#arena-puffer{width:80px;height:64px;display:grid;place-items:center;filter:drop-shadow(0 0 10px #ff9f4366)}#arena-puffer img{image-rendering:pixelated}#arena-puffer.holding{animation:arena-bob 1.5s ease-in-out infinite;filter:drop-shadow(0 0 14px #ff5d8f)}
+.arena-turn{text-align:center;min-height:24px;color:#c8e8fb;margin:0;font-size:19px;overflow-wrap:anywhere}
+#arena-room-slot{min-width:0}#arena-room-slot #party-room{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}#arena-room-slot .room-head{order:0;margin:0;justify-content:center;gap:12px;color:#c8d9ed}#arena-room-slot .room-head>div{display:flex;align-items:center;gap:7px}#arena-room-slot .room-head .eyebrow{margin:0;font-size:12px;color:#a8bfd7;letter-spacing:.08em}#arena-room-slot .room-code{font-size:22px;letter-spacing:.12em}#arena-room-slot #room-state{font-size:13px}
+#arena-room-slot #party-players{order:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px}#multiplayer-arena[data-mode=duel] #party-players{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,20px)}
+.arena-player{min-width:0;background:linear-gradient(145deg,#0d2437f5,#07111ff5);border:2px solid #486580;padding:14px 16px;display:grid;gap:8px}.arena-player.own{border-color:#4de3ff;box-shadow:inset 0 0 24px #4de3ff16}.arena-player.current{border-color:#ffd166;box-shadow:inset 0 0 22px #ffd16622}.arena-player.answered{border-color:#79e4a3}.arena-player.dead{opacity:.65;filter:saturate(.25)}.arena-player-identity{display:flex;align-items:center;gap:9px;min-width:0}.arena-player-identity img{flex:none;image-rendering:pixelated}.arena-player-identity div{min-width:0}.arena-player-role{display:block;font-size:13px;color:#98b7d0;letter-spacing:.14em}.arena-player-identity strong{display:block;font-weight:400;font-size:clamp(19px,3vw,27px);overflow-wrap:anywhere}.arena-player-metrics{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px;color:#b4d1e8}.arena-player-metrics>strong{font-weight:400;font-size:clamp(25px,4vw,40px);line-height:1;color:#f0f8ff}.arena-player-metrics strong small{font-size:14px;color:#a7bdd4}.arena-player-state{font-size:15px;color:#b2c8df}.arena-hearts{color:#ff7da4;font-family:Arial,sans-serif;font-size:18px;letter-spacing:1px;white-space:nowrap}.arena-hearts i{font-style:normal;color:#9aaac0}
+#arena-room-slot #party-question{order:2;font-size:clamp(27px,5vw,43px);font-weight:400;line-height:1.15;text-align:center;max-width:none;margin:0;padding:clamp(22px,4vw,36px);border:2px solid #52718e;background:#071525ed;box-shadow:inset 0 0 30px #4de3ff09,0 12px 25px #0004;overflow-wrap:anywhere}
+#arena-room-slot .fuse-wrap{order:3;margin:0;height:49px;background:#061322ed;border:2px solid #53718d;border-radius:0}#arena-room-slot #fuse-timer{font-size:30px;color:#f3faff;font-weight:400}#arena-room-slot .fuse-bar{background:#4de3ff;opacity:.25;transition:width .15s linear}#arena-room-slot .fuse-bar.low{background:#ff5d8f;opacity:.4}.arena-urgent #arena-room-slot #fuse-timer{color:#ffb0c8}
+#arena-room-slot #party-answer-form{order:4;display:flex;gap:10px;align-items:stretch}#arena-room-slot #party-answer{font:inherit;font-size:24px;padding:12px 15px;min-height:58px;background:#050d19ed;border:2px solid #5b809b;color:#e8f1ff;border-radius:0}#arena-room-slot #party-answer-form .button{min-height:58px;padding:12px 22px;font-size:23px;letter-spacing:.04em;border:2px solid #4de3ff;border-radius:0}#arena-room-slot button:disabled,#arena-room-slot input:disabled{opacity:.55;cursor:not-allowed}
+#arena-room-slot #party-live-status{order:5;margin:0;text-align:center;min-height:24px;font-size:18px;color:#ffe19b;overflow-wrap:anywhere}#arena-room-slot .room-actions{order:7;margin:0;justify-content:center}#arena-room-slot .room-actions .button{flex:0 1 auto;font-size:16px;min-height:44px}#arena-room-slot #duel-history{order:6;margin:0;max-height:300px;overflow-y:auto;background:#061222de;padding:14px;border:1px solid #46627e}#multiplayer-arena[data-state=playing] #duel-history{display:none!important}
+.arena-countdown{position:absolute;z-index:5;top:38%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:110px;height:110px;background:#061222f5;border:3px solid #4de3ff;color:#fff;font-size:78px;line-height:1;box-shadow:0 0 0 8px #07152488,0 0 38px #4de3ff66;pointer-events:none}.arena-waiting{margin:0;text-align:center;font-size:18px;color:#d0e9fb}
+.arena-feedback{display:flex;align-items:center;justify-content:center;gap:12px;min-height:74px;padding:14px 18px;background:#061222f5;border:2px solid var(--feedback-color);color:var(--feedback-color);text-align:left}.arena-feedback img{image-rendering:pixelated;flex:none}.arena-feedback strong{font-size:28px;font-weight:400;overflow-wrap:anywhere}.arena-feedback p{margin:4px 0 0;color:#e8f1ff;font-size:19px;overflow-wrap:anywhere}.arena-pop{animation:arena-pop .28s cubic-bezier(.2,1.5,.4,1)}
+.arena-result{order:-1;text-align:center;background:#081624f2;border:2px solid #ffd166;padding:24px 18px;color:#e8f1ff}.arena-result p{margin:0;color:#ffd166;letter-spacing:.16em;font-size:20px}.arena-result h2{font-weight:400;font-size:clamp(32px,6vw,55px);line-height:1.1;margin:12px 0;overflow-wrap:anywhere}.arena-result>strong{font-size:30px;font-weight:400;color:#4de3ff}.arena-result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px}#multiplayer-arena[data-state=finished] :is(.arena-turn,.fuse-wrap,#party-question,.room-actions),#multiplayer-arena[data-state=expired] :is(.arena-turn,.fuse-wrap,#party-question,.room-actions){display:none!important}
+#multiplayer-arena :is(button,input,summary):focus-visible{outline:3px solid #ffd166;outline-offset:3px}.arena-colorblind{--arena-accent:#6de4ff}.arena-colorblind .arena-player.current{border-style:dashed}.arena-colorblind .arena-player.answered{border-style:double}
+@keyframes arena-pop{from{transform:scale(.96);opacity:.55}to{transform:scale(1);opacity:1}}@keyframes arena-bob{50%{transform:translateY(-5px)}}
+@media(max-width:620px){.arena-header{min-height:64px}.arena-controls{gap:6px}#arena-connection{font-size:12px}.arena-control{font-size:13px;min-width:70px;padding:6px}.arena-stage{gap:9px}.arena-hud{gap:9px;min-height:62px}.arena-stat{min-width:96px;padding:7px 12px}.arena-stat strong{font-size:28px}.arena-player{padding:10px 9px;gap:6px}.arena-player-identity{gap:6px}.arena-player-identity img{width:32px;height:32px}.arena-player-state{font-size:14px}#arena-room-slot #party-room{gap:10px}#arena-room-slot #party-question{padding:18px 12px}#arena-room-slot #party-answer-form{flex-direction:row;gap:6px}#arena-room-slot #party-answer{font-size:20px;min-height:52px;padding:8px}#arena-room-slot #party-answer-form .button{width:auto;min-height:52px;font-size:18px;padding:8px 10px;white-space:normal}#arena-room-slot .room-actions .button{min-width:0}.arena-countdown{width:85px;height:85px;font-size:58px}}
+@media(prefers-reduced-motion:reduce){#multiplayer-arena *,#multiplayer-arena *::before,#multiplayer-arena *::after{animation:none!important;transition:none!important}}
+.arena-low-power *{animation:none!important}
+
+/* KRILLNESIA ARENA VISUAL REFINEMENT V1 */
+
+/* Keep one authoritative round indicator and remove lobby-only status text. */
+#arena-room-slot #party-live-status {
+  display: none !important;
+}
+#arena-room-slot #room-state {
+  display: none !important;
+}
+#arena-room-slot .room-head {
+  justify-content: center;
+  min-height: 34px;
+  margin: 0;
+}
+#arena-room-slot .room-head .room-code {
+  color: var(--arena-accent);
+  font-size: 22px;
+  letter-spacing: .16em;
+}
+
+/* Compact desktop composition so the exit and invite actions remain visible. */
+@media (min-width: 621px) {
+  #multiplayer-arena .arena-header {
+    min-height: 62px;
+  }
+  #multiplayer-arena .arena-stage {
+    gap: 9px;
+    padding-top: 10px;
+    padding-bottom: 8px;
+  }
+  #multiplayer-arena .arena-heading h1 {
+    font-size: clamp(29px, 3.2vw, 40px);
+    margin: 3px 0;
+  }
+  #multiplayer-arena .arena-hud {
+    min-height: 56px;
+  }
+  #multiplayer-arena .arena-stat {
+    padding: 7px 16px;
+  }
+  #multiplayer-arena .arena-stat strong {
+    font-size: 30px;
+  }
+  #multiplayer-arena .arena-turn {
+    min-height: 19px;
+    font-size: 17px;
+  }
+  #arena-room-slot .arena-player {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  #arena-room-slot #party-question {
+    padding: 18px 24px;
+    font-size: clamp(25px, 2.6vw, 36px);
+    line-height: 1.12;
+  }
+  #arena-room-slot .fuse-wrap {
+    height: 42px;
+  }
+  #arena-room-slot #fuse-timer {
+    font-size: 26px;
+  }
+  #arena-room-slot #party-answer,
+  #arena-room-slot #party-answer-form .button {
+    min-height: 50px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  #arena-room-slot .room-actions .button {
+    min-height: 40px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+}
+
+/* Mobile-first duel layout: player cards stack, actions get full-width touch targets. */
+@media (max-width: 620px) {
+  #multiplayer-arena .arena-header {
+    min-height: 58px;
+    gap: 7px;
+  }
+  #multiplayer-arena .arena-brand {
+    font-size: 27px;
+  }
+  #multiplayer-arena .arena-brand small {
+    font-size: 11px;
+    margin-top: 5px;
+  }
+  #multiplayer-arena .arena-controls {
+    gap: 5px;
+  }
+  #multiplayer-arena #arena-connection {
+    font-size: 11px;
+  }
+  #multiplayer-arena .arena-control {
+    min-width: 66px;
+    min-height: 40px;
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  #multiplayer-arena .arena-stage {
+    gap: 8px;
+    padding-top: 10px;
+    padding-bottom: 16px;
+  }
+  #multiplayer-arena .arena-heading h1 {
+    font-size: clamp(27px, 8vw, 34px);
+    margin: 4px 0;
+  }
+  #multiplayer-arena .arena-kicker {
+    font-size: 12px;
+  }
+  #multiplayer-arena .arena-hud {
+    display: grid;
+    grid-template-columns: minmax(76px, .8fr) minmax(0, 1.4fr);
+    gap: 8px;
+    min-height: 58px;
+  }
+  #multiplayer-arena .arena-stat {
+    min-width: 0;
+    padding: 6px 8px;
+  }
+  #multiplayer-arena .arena-stat small {
+    font-size: 11px;
+  }
+  #multiplayer-arena .arena-stat strong {
+    font-size: 25px;
+  }
+  #multiplayer-arena .arena-progress {
+    min-width: 0;
+  }
+  #multiplayer-arena .arena-progress span {
+    font-size: 15px;
+  }
+  #multiplayer-arena #arena-round-dots {
+    gap: 4px;
+    margin: 5px 0;
+  }
+  #multiplayer-arena #arena-round-dots i {
+    width: 13px;
+    height: 8px;
+  }
+  #multiplayer-arena .arena-turn {
+    min-height: 18px;
+    font-size: 16px;
+  }
+  #multiplayer-arena[data-mode="duel"] #party-players {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 7px;
+  }
+  #arena-room-slot .arena-player {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 9px 11px;
+    gap: 5px 8px;
+  }
+  #arena-room-slot .arena-player-identity {
+    grid-column: 1;
+  }
+  #arena-room-slot .arena-player-metrics {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  #arena-room-slot .arena-player-metrics > strong {
+    font-size: 25px;
+  }
+  #arena-room-slot .arena-player-state {
+    grid-column: 1 / -1;
+    font-size: 13px;
+  }
+  #arena-room-slot #party-question {
+    padding: 17px 12px;
+    font-size: clamp(23px, 6.4vw, 29px);
+    line-height: 1.12;
+  }
+  #arena-room-slot .fuse-wrap {
+    height: 42px;
+  }
+  #arena-room-slot #fuse-timer {
+    font-size: 25px;
+  }
+  #arena-room-slot #party-answer-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  #arena-room-slot #party-answer {
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    font-size: 20px;
+  }
+  #arena-room-slot #party-answer-form .button {
+    width: 100%;
+    min-height: 48px;
+    font-size: 19px;
+  }
+  #arena-room-slot .room-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 7px;
+  }
+  #arena-room-slot .room-actions .button {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 7px 5px;
+    font-size: 15px;
+  }
+  #multiplayer-arena .arena-feedback {
+    min-height: 60px;
+    padding: 9px 11px;
+  }
+  #multiplayer-arena .arena-feedback strong {
+    font-size: 22px;
+  }
+  #multiplayer-arena .arena-feedback p {
+    font-size: 16px;
+  }
+}
+
+/* Extra-tight landscape/short desktop viewports. */
+@media (min-width: 621px) and (max-height: 760px) {
+  #multiplayer-arena .arena-stage {
+    gap: 6px;
+    padding-top: 6px;
+  }
+  #multiplayer-arena .arena-heading h1 {
+    font-size: 30px;
+  }
+  #arena-room-slot #party-question {
+    padding: 12px 20px;
+  }
+}
+
+/* KRILLNESIA ARENA VISUAL REFINEMENT V2 */
+/* Restore actionable server messages; the render function clears obsolete lobby copy. */
+#arena-room-slot #party-live-status:not([hidden]):not(:empty) {
+  display: block !important;
+  min-height: 0;
+  margin: 0;
+  padding: 7px 12px;
+  background: #071322f5;
+  border: 1px solid #526780;
+  color: #ffe19b;
+}
+#arena-room-slot #party-live-status:empty { display: none !important; }
+/* Keep important labels readable at any ocean depth. */
+#multiplayer-arena .arena-header {
+  background: linear-gradient(90deg,#071524e8,#071524b8);
+  padding-left: 12px;
+  padding-right: 12px;
+  border-bottom-color: #83b3cf66;
+}
+#multiplayer-arena .arena-kicker {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 10px;
+  background: #081827f5;
+  border: 1px solid #53718d;
+  color: #d7f4ff;
+  letter-spacing: .13em;
+}
+#multiplayer-arena .arena-progress {
+  padding: 5px 10px;
+  background: #081827f5;
+  border: 1px solid #53718d;
+  color: #edf7ff;
+}
+#multiplayer-arena .arena-progress span { color: #edf7ff; }
+#multiplayer-arena .arena-turn:not(:empty) {
+  align-self: center;
+  max-width: 100%;
+  padding: 4px 12px;
+  background: #081827f5;
+  color: #e7f5ff;
+  border: 1px solid #486580;
+}
+#multiplayer-arena #arena-round-dots i { border-color: #89b6cc; }
+#multiplayer-arena .arena-countdown { position: fixed; top: 50%; left: 50%; z-index: 15; }
+#multiplayer-arena #arena-mascot { opacity: .45; }
+#arena-room-slot #party-answer:disabled { opacity: 1; color: #8fa3bb; border-color: #476278; }
+#arena-room-slot #party-answer-form button:disabled { opacity: .65; }
+/* Separate the result presentation from the in-game HUD and transient feedback. */
+#multiplayer-arena:is([data-state=finished],[data-state=expired]) :is(.arena-heading,.arena-hud,#arena-feedback,#arena-countdown,#arena-waiting,#party-live-status) { display: none !important; }
+#multiplayer-arena:is([data-state=finished],[data-state=expired]) #duel-history { max-height: none; overflow: visible; }
+#multiplayer-arena:is([data-state=finished],[data-state=expired]) { background: linear-gradient(#071423,#07101b); }
+#arena-room-slot .arena-player-identity { min-width: 0; }
+#arena-room-slot .arena-player-identity strong { word-break: normal; overflow-wrap: anywhere; }
+#arena-room-slot .arena-player-metrics { min-width: 0; }
+#arena-room-slot .arena-player-metrics > strong { white-space: nowrap; }
+@media (max-width: 620px) {
+  #multiplayer-arena .arena-header { padding-left: 7px; padding-right: 7px; }
+  #multiplayer-arena[data-mode=party] .arena-hud { grid-template-columns: minmax(72px,1fr) minmax(0,1fr) 52px; }
+  #multiplayer-arena[data-mode=party] #arena-puffer { width: 52px; height: 48px; }
+  #multiplayer-arena[data-mode=party] #arena-puffer img { width: 48px; height: 36px; }
+  /* Two players get full-width horizontal cards. Larger parties get compact stacked cards. */
+  #multiplayer-arena[data-mode=party] #party-players { grid-template-columns: minmax(0,1fr); gap: 7px; }
+  #multiplayer-arena[data-mode=party] #party-players:has(> .arena-player:nth-child(3)) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #multiplayer-arena[data-mode=party] #party-players:has(> .arena-player:nth-child(3)) .arena-player { grid-template-columns: minmax(0,1fr); gap: 4px; padding: 8px; }
+  #multiplayer-arena[data-mode=party] #party-players:has(> .arena-player:nth-child(3)) .arena-player-identity { grid-column: 1; grid-row: 1; }
+  #multiplayer-arena[data-mode=party] #party-players:has(> .arena-player:nth-child(3)) .arena-player-metrics { grid-column: 1; grid-row: 2; justify-content: space-between; gap: 4px; }
+  #multiplayer-arena[data-mode=party] #party-players:has(> .arena-player:nth-child(3)) .arena-player-state { grid-column: 1; grid-row: 3; }
+  #multiplayer-arena[data-mode=party] #party-players:has(> .arena-player:nth-child(3)) .arena-hearts { font-size: 14px; letter-spacing: 0; }
+  #multiplayer-arena .arena-progress { padding: 5px 6px; }
+  #multiplayer-arena .arena-kicker { font-size: 12px; }
+  #multiplayer-arena .arena-turn { font-size: 16px; }
+}
+@media (max-width: 340px) {
+  #multiplayer-arena[data-mode=party] #party-players:has(> .arena-player:nth-child(3)) { grid-template-columns: minmax(0,1fr); }
+  #multiplayer-arena #arena-round-dots i { width: 10px; }
+}

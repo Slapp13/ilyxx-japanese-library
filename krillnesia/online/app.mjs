@@ -1,3 +1,4 @@
+import { MultiplayerArena, arenaClock } from './arena.mjs?v=5';
 const API_ORIGIN = new URL(
   document.querySelector('meta[name="krillnesia-api-origin"]')?.content || location.origin
 ).origin;
@@ -23,6 +24,8 @@ let roomListQueued = false;
 let partyCorrection = null;
 let reconnectTimer = null;
 let reconnectCount = 0;
+const arena = new MultiplayerArena();
+let pendingAnswer = null;
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -149,6 +152,7 @@ function refreshPublicRooms() {
 }
 function renderRoom(snapshot) {
   const previousRound = roomSnapshot?.round;
+  const previousSnapshot = roomSnapshot;
   roomSnapshot = snapshot;
   if (Number.isFinite(snapshot.serverNow)) roomServerOffset = snapshot.serverNow - Date.now();
   const duel = snapshot.gameType === 'duel';
@@ -158,6 +162,7 @@ function renderRoom(snapshot) {
   $('active-room-code').textContent = snapshot.code;
   $('room-state').textContent = snapshot.status === 'lobby' ? (duel ? 'Lobi Duel 1v1' : 'Lobi Pesta') : snapshot.status === 'playing' ? (duel ? 'Duel - Soal ' + snapshot.round + '/7' : 'Berlangsung') : snapshot.status === 'expired' ? 'Ruang kedaluwarsa' : 'Selesai';
   $('party-question').textContent = snapshot.status === 'finished' ? 'Permainan selesai.' : snapshot.prompt?.text || 'Menunggu pemain lain dan host memulai.';
+  if (pendingAnswer && (snapshot.round !== pendingAnswer.round || own?.answered || (!duel && snapshot.currentHolderId !== me?.id) || snapshot.status !== 'playing')) pendingAnswer = null;
   if (previousRound !== snapshot.round) {
     $('party-answer').value = '';
     partyCorrection = null;
@@ -168,7 +173,7 @@ function renderRoom(snapshot) {
     const state = duel ? (p.answered ? 'Sudah menjawab' : 'Belum menjawab') : (p.alive ? p.hearts + ' hati' : 'Tersingkir');
     return '<div class="' + classes + '"><strong>' + escapeHtml(p.name) + (p.id === me?.id ? ' (Kamu)' : '') + (holder ? ' - BUNTAL' : '') + '</strong><small>' + p.score + ' poin</small><small>' + state + ' - ' + (p.online ? 'Terhubung' : 'Terputus') + '</small></div>';
   }).join('');
-  const ready = duel ? snapshot.players.length === 2 && snapshot.players.every(p => p.online && p.ready) : snapshot.players.length >= 2;
+  const ready = snapshot.players.length >= 2 && (!duel || snapshot.players.length === 2) && snapshot.players.every(p => p.online && p.ready);
   $('party-start').hidden = !(me?.id === snapshot.hostId && snapshot.status === 'lobby' && ready);
   $('party-answer-form').querySelector('button').textContent = duel ? 'Kirim jawaban' : 'Jawab & oper';
   $('duel-history').hidden = !duel || !(snapshot.duelHistory?.length);
@@ -186,32 +191,26 @@ function renderRoom(snapshot) {
   } else if (previousRound !== snapshot.round) {
     setStatus('party-live-status', 'Ronde baru. Siapkan jawabanmu!');
   }
+  // Do not carry lobby copy into active gameplay, but retain rejection/correction messages.
+  if (snapshot.status !== 'lobby' && $('party-live-status').textContent.trim() === 'Pemain siap. Host dapat memulai.') {
+    setStatus('party-live-status', '');
+  }
+  arena.render(snapshot, me?.id);
   tickFuse();
 }
 function tickFuse() {
   const snapshot = roomSnapshot;
-  const duel = snapshot?.gameType === 'duel';
-  const clock = Date.now() + roomServerOffset;
-  const deadline = duel ? snapshot?.roundEndsAt : snapshot?.fuseEndsAt;
-  const own = snapshot?.players.find(p => p.id === me?.id);
   const connected = roomSocket?.readyState === WebSocket.OPEN;
-  if (!deadline || snapshot?.status !== 'playing') {
-    $('fuse-timer').textContent = '--';
-    $('fuse-bar').style.width = '0%';
-    $('party-answer-form').hidden = true;
-    $('party-answer').disabled = true;
-    return;
-  }
-  const remaining = Math.max(0, deadline - clock);
-  const preview = duel && clock < snapshot.roundStartAt;
-  const duration = duel ? snapshot.roundMs || 25000 : 30000;
-  $('fuse-timer').textContent = preview ? 'Mulai ' + Math.max(1, Math.ceil((snapshot.roundStartAt - clock) / 1000)) : (remaining / 1000).toFixed(1) + ' dtk';
-  $('fuse-bar').style.width = Math.min(100, remaining / duration * 100) + '%';
-  $('fuse-bar').classList.toggle('low', remaining < 8000 && !preview);
-  const canAnswer = connected && remaining > 0 && (duel ? !preview && !!own && !own.answered : snapshot.currentHolderId === me?.id);
-  $('party-answer-form').hidden = duel ? !!own?.answered : !canAnswer;
+  const clock = arenaClock(snapshot, me?.id, Date.now() + roomServerOffset, connected);
+  if (pendingAnswer && Date.now() - pendingAnswer.sentAt > 5000) pendingAnswer = null;
+  const canAnswer = clock.canAnswer && !pendingAnswer;
+  $('fuse-timer').textContent = !clock.playing ? '--' : clock.preview ? 'Mulai ' + clock.countdown : Math.ceil(clock.remaining / 1000) + ' dtk';
+  $('fuse-bar').style.width = clock.ratio * 100 + '%';
+  $('fuse-bar').classList.toggle('low', clock.playing && clock.remaining < 8000 && !clock.preview);
+  $('party-answer-form').hidden = !clock.playing || (!clock.duel && !clock.eligible) || !!(clock.duel && clock.own?.answered);
   $('party-answer').disabled = !canAnswer;
   $('party-answer-form').querySelector('button').disabled = !canAnswer;
+  arena.tick(clock, connected);
 }
 function closeRoom(clearSaved = true) {
   clearTimeout(reconnectTimer);
@@ -220,6 +219,8 @@ function closeRoom(clearSaved = true) {
   roomSnapshot = null;
   activeRoomId = null;
   partyCorrection = null;
+  pendingAnswer = null;
+  arena.exit();
   if (socket) {
     if (clearSaved && socket.readyState === WebSocket.OPEN) {
       try { socket.send(JSON.stringify({ action: 'leave' })); } catch {}
@@ -257,8 +258,10 @@ function openRoomSocket(room) {
     let message;
     try { message = JSON.parse(event.data); } catch { return; }
     if (message.type === 'snapshot') { reconnectCount = 0; renderRoom(message.snapshot); }
-    if (message.type === 'error' || message.type === 'rejected') setStatus('party-live-status', message.message);
+    if (message.type === 'error' || message.type === 'rejected') { pendingAnswer = null; setStatus('party-live-status', message.message); if (message.type === 'rejected') arena.rejected(); tickFuse(); }
     if (message.type === 'correction') {
+      pendingAnswer = null;
+      tickFuse();
       partyCorrection = message.answer;
       $('party-answer').value = message.answer;
       setStatus('party-live-status', 'Ejaan dikoreksi menjadi ' + message.answer + '. Kirim lagi untuk konfirmasi.');
@@ -266,11 +269,13 @@ function openRoomSocket(room) {
   });
   socket.addEventListener('close', () => {
     if (socket !== roomSocket || activeRoomId !== room.id) return;
+    pendingAnswer = null;
     tickFuse();
     if (['finished', 'expired'].includes(roomSnapshot?.status)) return;
     reconnectCount += 1;
     if (reconnectCount > 5) {
-      setStatus('party-live-status', 'Koneksi gagal. Kembali ke lobi; kamu bisa gabung ulang dengan kode room.');
+      setStatus('party-status', 'Koneksi gagal. Kembali ke lobi; kamu bisa gabung ulang dengan kode ruang jika masih tersedia.');
+      arena.exit();
       roomSocket = null;
       roomSnapshot = null;
       activeRoomId = null;
@@ -468,11 +473,17 @@ $('party-answer-form').addEventListener('submit', (event) => {
   const answer = $('party-answer').value.trim();
   if (!answer) return;
   if ($('party-answer').disabled) return;
+  if (pendingAnswer || !arenaClock(roomSnapshot, me?.id, Date.now() + roomServerOffset, true).canAnswer) return;
   roomSocket.send(JSON.stringify({ action: 'answer', answer, round: roomSnapshot?.round, confirm: partyCorrection === answer }));
+  pendingAnswer = { round: roomSnapshot?.round, sentAt: Date.now() };
+  arena.submitted();
   $('party-answer').value = '';
   partyCorrection = null;
+  tickFuse();
 });
-$('party-leave').addEventListener('click', () => closeRoom(true));
+$('party-leave').addEventListener('click', () => { if (roomSnapshot?.status === 'playing' && !confirm('Keluar dari pertandingan yang sedang berjalan?')) return; closeRoom(true); });
+$('arena-back').addEventListener('click', () => closeRoom(true));
+$('arena-rematch').addEventListener('click', () => { const previous = roomSnapshot; if (!previous || previous.status !== 'finished') return; closeRoom(true); $('game-type').value = previous.gameType === 'duel' ? 'duel' : 'party'; updateGameType(); if (previous.gameType !== 'duel') { $('party-size').value = String(previous.maxPlayers); $('party-mode').value = previous.mode; } $('party-visibility').value = previous.visibility; void quickMatch(); });
 function updateGameType() {
   const duel = $('game-type').value === 'duel';
   if (duel) { $('party-size').value = '2'; $('party-mode').value = 'quick'; }
@@ -512,6 +523,7 @@ async function boot() {
   }
   const savedRoom = (() => { try { return JSON.parse(localStorage.getItem('ily:selam:online:v1:room') || 'null'); } catch { return null; } })();
   if (savedRoom?.id && savedRoom?.code) await connectRoom(savedRoom);
+  else if (location.hash === '#arena') arena.exit();
 
   const results = await Promise.allSettled([loadFriends(), loadLeaderboard(), loadRooms()]);
   if (results[0].status === 'rejected') setStatus('friend-status', results[0].reason.message);
