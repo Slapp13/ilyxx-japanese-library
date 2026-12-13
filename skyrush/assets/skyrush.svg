@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 552 306" fill-rule="evenodd">
+<title>Sky Rush</title>
+<defs>
+  <linearGradient id="ice" x2="0" y2="1">
+    <stop stop-color="#fff"/><stop offset=".48" stop-color="#fff"/><stop offset=".5" stop-color="#d1f6ff"/><stop offset="1" stop-color="#74d9ff"/>
+  </linearGradient>
+  <linearGradient id="sun" x2="0" y2="1">
+    <stop stop-color="#fffca4"/><stop offset=".19" stop-color="#ffed49"/><stop offset=".52" stop-color="#ffcd0b"/><stop offset=".55" stop-color="#ffb709"/><stop offset="1" stop-color="#ff7904"/>
+  </linearGradient>
+  <path id="s" d="M93 8 Q77 0 49 0 Q3 0 3 34 Q3 58 37 64 Q58 68 56 74 Q56 84 5 71 L4 97 Q26 106 53 103 Q94 101 94 68 Q94 46 61 40 Q37 36 39 30 Q40 21 92 33Z"/>
+  <g id="sky">
+    <use xlink:href="#s"/>
+    <path d="M101 2H137V39L169 2H212L165 51L210 102H165L137 66V102H101Z"/>
+    <path d="M207 2H248L267 39L286 2H327L285 67V102H248V67Z"/>
+  </g>
+  <g id="rush">
+    <path d="M0 2H59Q101 2 101 37Q101 58 80 67L104 103H62L44 73H37V103H0ZM37 29V50H51Q64 50 64 39Q64 29 51 29Z"/>
+    <path d="M109 2H146V60Q146 76 160 76Q174 76 174 60V2H211V61Q211 105 160 105Q109 105 109 61Z"/>
+    <use xlink:href="#s" transform="translate(216 0)"/>
+    <path d="M318 2H355V37H384V2H421V103H384V68H355V103H318Z"/>
+  </g>
+  <path id="wings" d="M333 8L423 0L397 27L319 31ZM312 43L385 40L363 63H299ZM298 75H350L327 95H298Z"/>
+  <g id="shape">
+    <use xlink:href="#sky"/>
+    <use xlink:href="#rush" transform="translate(-32 102) scale(1.04 1.07)"/>
+    <use xlink:href="#wings"/>
+    <path d="M-68 33L1 29L-2 44ZM-49 58H4L-1 69ZM-76 128L-38 125V138ZM-62 151L-38 152V163Z"/>
+  </g>
+</defs>
+<g transform="translate(108 53) rotate(-6) skewX(-12)" stroke-linejoin="round">
+  <path fill="#09295b" d="M144 50L204 14L266 103H162Z"/>
+  <use xlink:href="#shape" transform="translate(0 12)" stroke="#06204c" fill="#06204c" stroke-width="24"/>
+  <use xlink:href="#shape" transform="translate(0 6)" stroke="#1470be" fill="#1470be" stroke-width="23"/>
+  <use xlink:href="#shape" stroke="#09295b" fill="#09295b" stroke-width="22"/>
+  <use xlink:href="#shape" stroke="#09295b" fill="#fff" stroke-width="5"/>
+  <use xlink:href="#sky" transform="translate(0 5)" fill="#309ce5"/>
+  <use xlink:href="#sky" stroke="#fff" stroke-width="2" fill="url(#ice)"/>
+  <use xlink:href="#wings" fill="url(#sun)"/>
+  <g transform="translate(-32 102) scale(1.04 1.07)">
+    <use xlink:href="#rush" transform="translate(0 5)" stroke="#06204c" stroke-width="12"/>
+    <use xlink:href="#rush" transform="translate(0 5)" fill="#e14a05"/>
+    <use xlink:href="#rush" stroke="#ffeb7e" stroke-width="2" fill="url(#sun)"/>
+  </g>
+</g>
+<path d="M154 34L158 52L176 56L158 60L153 81L149 60L130 56L149 52Z M414 139L418 152L432 155L418 158L414 174L410 158L396 155L410 152Z" fill="white"/>
+</svg>

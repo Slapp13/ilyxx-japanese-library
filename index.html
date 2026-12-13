@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="light">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WZNWR75Q"></script>
@@ -10,9 +10,9 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ilyxx.dev | Perpustakaan Digital Belajar Bahasa Jepang Bahasa Indonesia</title>
-  <meta name="description" content="Materi JLPT N3 dalam bahasa Indonesia, latihan English Sidequest, trivia Krillnesia, dan asisten Ily Sensei.">
-  <meta name="theme-color" content="#141417">
+  <title>ilyxx.dev · Belajar bahasa dan main bersama</title>
+  <meta name="description" content="Materi JLPT N3 dalam bahasa Indonesia, latihan English Sidequest, Sky Rush, trivia Krillnesia, dan asisten Ily Sensei.">
+  <meta name="theme-color" content="#faf8f0">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/images/logo-icon.png">
   <link rel="apple-touch-icon" href="assets/images/logo-icon.png">
   <meta property="og:type" content="website">
@@ -44,1125 +44,17 @@
       } catch (_) {}
     })();
   </script>
-  <style>
-    :root,
-    [data-theme="light"] {
-      --bg: #FAF8F5;
-      --surface: #FFFFFF;
-      --surface-subtle: #F2EFE9;
-      --surface-hover: #EAE5DC;
-      --ink: #141417;
-      --ink-secondary: #464652;
-      --ink-muted: #686878;
-      --border: #E4E0D7;
-      --border-strong: #CCC6B8;
 
-      --mori: #15803D;
-      --mori-hover: #166534;
-      --mori-soft: #ECFDF3;
-      --mori-border: #86EFAC;
-
-      --tango: #BE185D;
-      --tango-hover: #9D174D;
-      --tango-soft: #FDF2F7;
-      --tango-border: #F9A8D4;
-
-      --accent: #141417;
-      --on-accent: #FFFFFF;
-
-      --shadow-sm: 0 1px 3px rgba(20, 20, 23, 0.05);
-      --shadow-md: 0 10px 28px -6px rgba(20, 20, 23, 0.08);
-      --shadow-lg: 0 22px 48px -12px rgba(20, 20, 23, 0.14);
-
-      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-
-      --radius-sm: 4px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --t-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
-      --t-med: 260ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    [data-theme="paper"] {
-      --bg: #F3EDE0;
-      --surface: #FCF9F2;
-      --surface-subtle: #EBE2D0;
-      --surface-hover: #E1D6C0;
-      --ink: #1F1C18;
-      --ink-secondary: #51473C;
-      --ink-muted: #6E6153;
-      --border: #DDD2BE;
-      --border-strong: #C4B59B;
-
-      --mori: #166534;
-      --mori-hover: #14532D;
-      --mori-soft: #E6F4EA;
-      --mori-border: #86EFAC;
-
-      --tango: #A61B52;
-      --tango-hover: #881342;
-      --tango-soft: #F7E6EC;
-      --tango-border: #F472B6;
-
-      --accent: #1F1C18;
-      --on-accent: #FCF9F2;
-    }
-
-    [data-theme="dark"] {
-      --bg: #0E1014;
-      --surface: #161920;
-      --surface-subtle: #1D212A;
-      --surface-hover: #252A36;
-      --ink: #F3F4F6;
-      --ink-secondary: #B6BCC8;
-      --ink-muted: #8E96A6;
-      --border: #262B37;
-      --border-strong: #383F50;
-
-      --mori: #22C55E;
-      --mori-hover: #4ADE80;
-      --mori-soft: rgba(34, 197, 94, 0.14);
-      --mori-border: rgba(74, 222, 128, 0.38);
-
-      --tango: #F472B6;
-      --tango-hover: #F9A8D4;
-      --tango-soft: rgba(244, 114, 182, 0.15);
-      --tango-border: rgba(244, 114, 182, 0.38);
-
-      --accent: #F3F4F6;
-      --on-accent: #0E1014;
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 12px 32px -6px rgba(0, 0, 0, 0.55);
-      --shadow-lg: 0 24px 52px -12px rgba(0, 0, 0, 0.7);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html {
-      font-size: 16px;
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      overflow-x: clip;
-      transition: background var(--t-med), color var(--t-med);
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; color: inherit; cursor: pointer; }
-
-    :focus-visible {
-      outline: 2px solid var(--mori);
-      outline-offset: 2px;
-    }
-
-    .skip-link {
-      position: fixed;
-      top: -100px;
-      left: 16px;
-      z-index: 999;
-      padding: 10px 16px;
-      background: var(--ink);
-      color: var(--bg);
-      border-radius: var(--radius-sm);
-      font-weight: 700;
-      transition: top var(--t-fast);
-    }
-    .skip-link:focus { top: 12px; }
-
-    /* ---------- Top Navbar ---------- */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .navbar-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      height: 64px;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .brand-name {
-      font-family: var(--font-mono);
-      font-size: 1.02rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-tag {
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      font-weight: 500;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 38px;
-      padding: 0 13px;
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      transition: background var(--t-fast), color var(--t-fast);
-    }
-    .nav-item:hover {
-      background: var(--surface-subtle);
-      color: var(--ink);
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .theme-squares {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .square-mode-btn {
-      width: 36px;
-      height: 36px;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      color: var(--ink-secondary);
-      transition: border-color var(--t-fast), transform var(--t-fast);
-    }
-    .square-mode-btn[data-set-theme="light"] { background: #FFFFFF; color: #141417; }
-    .square-mode-btn[data-set-theme="paper"] { background: #F3EDE0; color: #51473C; }
-    .square-mode-btn[data-set-theme="dark"] { background: #161920; color: #F3F4F6; }
-    .square-mode-btn:hover { border-color: var(--ink); }
-    .square-mode-btn[aria-pressed="true"] {
-      border: 2px solid var(--mori);
-      box-shadow: 0 0 0 2px var(--mori-soft);
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      width: 38px;
-      height: 38px;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-    }
-
-    .mobile-nav-drawer {
-      display: none;
-      padding: 12px 20px 18px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      flex-direction: column;
-      gap: 6px;
-    }
-    .mobile-nav-drawer.is-open { display: flex; }
-
-    /* ---------- Main Container ---------- */
-    .container {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* ---------- Hero Section ---------- */
-    .hero {
-      padding: 52px 0 44px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 36px;
-    }
-
-    .hero-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .badge-free {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--mori-soft);
-      border: 1px solid var(--mori-border);
-      color: var(--mori);
-      font-size: 0.79rem;
-      font-weight: 700;
-    }
-
-    .badge-jp {
-      font-family: var(--font-jp);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-      letter-spacing: 0.04em;
-    }
-
-    .hero-title {
-      margin: 0 0 16px;
-      font-size: clamp(2rem, 4.2vw, 3.1rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-    }
-
-    .hero-sub {
-      margin: 0 0 24px;
-      max-width: 62ch;
-      font-size: clamp(1rem, 1.5vw, 1.12rem);
-      color: var(--ink-secondary);
-      line-height: 1.65;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      height: 46px;
-      padding: 0 22px;
-      border-radius: var(--radius-sm);
-      background: var(--ink);
-      color: var(--bg);
-      font-size: 0.94rem;
-      font-weight: 700;
-      transition: opacity var(--t-fast), transform var(--t-fast);
-    }
-    .btn-primary:hover {
-      opacity: 0.9;
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      height: 46px;
-      padding: 0 18px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: border-color var(--t-fast), background var(--t-fast);
-    }
-    .btn-outline:hover {
-      border-color: var(--ink);
-      background: var(--surface-subtle);
-    }
-    .btn-sensei {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: var(--radius-md);
-      background: var(--mori-soft);
-      color: var(--mori-soft-ink);
-      border: 1px solid rgba(21, 128, 61, 0.38);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: border-color var(--t-fast), background-color var(--t-fast), transform var(--t-fast);
-    }
-    .btn-sensei:hover {
-      border-color: var(--mori);
-      box-shadow: 0 0 0 1px rgba(21, 128, 61, 0.25), 0 0 18px -4px rgba(8, 145, 178, 0.22);
-      transform: translateY(-1px);
-    }
-    .sensei-panel { margin-bottom: 26px; }
-    .sensei-banner {
-      position: relative;
-      overflow: hidden;
-      padding: 22px 18px;
-      background: #0c1214;
-      color: #f6f9f8;
-    }
-    .sensei-visual {
-      position: absolute;
-      right: 2%;
-      top: 12px;
-      width: clamp(76px, 22vw, 135px);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      overflow: hidden;
-    }
-    .sensei-visual img {
-      position: absolute;
-      width: 300%;
-      max-width: none;
-      height: auto;
-      left: -188.5%;
-      top: -27.5%;
-    }
-    .sensei-label { font: 700 .68rem/1.4 var(--font-mono); color: #73eaa6; }
-    .sensei-copy h2 { margin: 12px 0 2px; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; }
-    .sensei-copy p { color: #c0d0db; line-height: 1.5; margin: 12px 0; }
-    .sensei-copy .sensei-tagline { color: #44df91; font-weight: 700; margin: 6px 0 18px; }
-    .sensei-label, .sensei-copy h2, .sensei-tagline { display: block; max-width: 68%; }
-    .sensei-topics { display: flex; flex-wrap: wrap; gap: 8px; }
-    .sensei-controls {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      max-width: 22rem;
-      margin-inline: auto;
-      padding-top: 12px;
-      text-align: center;
-    }
-    .sensei-controls > :is(button, a) {
-      min-height: 46px;
-      height: auto;
-      padding: 8px;
-      justify-content: center;
-    }
-    .sensei-topic {
-      min-height: 44px;
-      padding: 6px 10px;
-      border: 1px solid #394754;
-      border-radius: 6px;
-      background: #151b22;
-      color: #e5eff6;
-      font: 600 .84rem/1.3 var(--font-sans, sans-serif);
-    }
-    .sensei-topic:is(:hover, :focus-visible) { outline: 2px solid #6ce8a0; outline-offset: 0; }
-    @media (min-width: 48rem) and (forced-colors: none) {
-      .sensei-banner { padding: 0; aspect-ratio: 1200 / 630; }
-      .sensei-visual { inset: 0; width: 100%; aspect-ratio: auto; border-radius: 0; }
-      .sensei-visual img { position: static; width: 100%; display: block; }
-      .sensei-copy {
-        position: absolute;
-        width: 1px; height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-      }
-      /* Align native topic buttons with the four labels in the 1200 × 630 artwork. */
-      .sensei-topic {
-        position: absolute;
-        left: 6.3333%;
-        bottom: 24.6%;
-        height: 6%;
-        width: 19.1667%;
-        padding: 0;
-        color: transparent;
-        background: transparent;
-        border: 0;
-      }
-      .sensei-topic:nth-child(2) { left: 26.25%; width: 11.75%; }
-      .sensei-topic:nth-child(3) { left: 38.8333%; width: 12.25%; }
-      .sensei-topic:nth-child(4) { top: 76.83%; bottom: auto; width: 16.8333%; }
-      .sensei-topic:is(:hover, :focus-visible, :active) { background: rgb(96 245 163 / 12%); }
-    }
-    .book-jacket { display: block; }
-    .book-jacket img { display: block; width: 100%; height: auto; }
-    .book-jacket:focus-visible { outline-offset: -4px; }
-
-    .hero-notice {
-      margin: 0;
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-    }
-    .hero-notice-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Editorial Japanese Stamp Panel on Right of Hero */
-    .hero-stamp {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      width: 230px;
-      padding: 22px 20px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .stamp-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .stamp-kanji {
-      font-family: var(--font-jp);
-      font-size: 2.2rem;
-      font-weight: 800;
-      line-height: 1;
-      color: var(--ink);
-    }
-
-    .stamp-seal {
-      padding: 3px 7px;
-      border: 1.5px solid var(--tango);
-      border-radius: 3px;
-      color: var(--tango);
-      font-family: var(--font-jp);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
-    .stamp-stats {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 14px;
-      font-size: 0.8rem;
-    }
-
-    .stamp-stat-row {
-      display: flex;
-      justify-content: space-between;
-      color: var(--ink-secondary);
-    }
-    .stamp-stat-row strong {
-      font-family: var(--font-mono);
-      color: var(--ink);
-    }
-
-    /* ---------- Library Section ---------- */
-    .section-block {
-      padding: 48px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .section-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: clamp(1.4rem, 2.5vw, 1.85rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .section-sub {
-      margin: 4px 0 0;
-      font-size: 0.94rem;
-      color: var(--ink-secondary);
-    }
-
-    .library-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-    @media (max-width: 65rem) {
-      .library-grid { grid-template-columns: minmax(0, 1fr); }
-    }
-
-    .book-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: transform var(--t-med), box-shadow var(--t-med), border-color var(--t-fast);
-    }
-
-    .book-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .book-card-mori:hover { border-color: var(--mori); }
-    .book-card-tango:hover { border-color: var(--tango); }
-
-
-    .cover-main-title {
-      margin: 0;
-      font-size: 1.55rem;
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    .book-body {
-      padding: 24px 26px 26px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 18px;
-    }
-
-    .book-desc {
-      margin: 0;
-      font-size: 0.96rem;
-      color: var(--ink-secondary);
-      line-height: 1.65;
-    }
-
-    .highlights-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .highlight-item {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .hl-dot-mori { color: var(--mori); flex-shrink: 0; }
-    .hl-dot-tango { color: var(--tango); flex-shrink: 0; }
-
-    /* Live Browser Progress Box inside Book Card */
-    .book-progress-box {
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .book-progress-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 0.78rem;
-    }
-
-    .book-progress-label {
-      font-weight: 600;
-      color: var(--ink-secondary);
-    }
-
-    .book-progress-val {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .book-progress-track {
-      height: 6px;
-      border-radius: 999px;
-      background: var(--border);
-      overflow: hidden;
-    }
-
-    .book-progress-fill-mori {
-      height: 100%;
-      width: 0%;
-      background: var(--mori);
-      border-radius: 999px;
-      transition: width 300ms ease;
-    }
-
-    .book-progress-fill-tango {
-      height: 100%;
-      width: 0%;
-      background: var(--tango);
-      border-radius: 999px;
-      transition: width 300ms ease;
-    }
-
-    .book-quick-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .quick-chip {
-      padding: 4px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      transition: border-color var(--t-fast), color var(--t-fast);
-    }
-    .quick-chip:hover {
-      border-color: var(--ink);
-      color: var(--ink);
-    }
-
-    .book-footer {
-      margin-top: auto;
-      padding-top: 6px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .btn-book {
-      flex: 1;
-      height: 46px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border-radius: var(--radius-sm);
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: #FFFFFF;
-      transition: background var(--t-fast), transform var(--t-fast);
-    }
-    .btn-book:hover { transform: translateY(-1px); }
-
-    .btn-book-mori { background: #15803D; }
-    .btn-book-mori:hover { background: #166534; }
-
-    .btn-book-tango { background: #BE185D; }
-    .btn-book-tango:hover { background: #9D174D; }
-
-    /* ---------- Features Section ---------- */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .feature-card {
-      padding: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .feature-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-strong);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink);
-    }
-
-    .feature-title {
-      margin: 0;
-      font-size: 0.98rem;
-      font-weight: 700;
-    }
-
-    .feature-desc {
-      margin: 0;
-      font-size: 0.85rem;
-      color: var(--ink-secondary);
-      line-height: 1.55;
-    }
-
-    /* ---------- Footer ---------- */
-    .footer {
-      padding: 36px 0 48px;
-      color: var(--ink-muted);
-      font-size: 0.84rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-    }
-    .footer-links a:hover {
-      color: var(--ink);
-      text-decoration: underline;
-    }
-
-    /* ---------- Responsive ---------- */
-    @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-stamp { width: 100%; flex-direction: row; align-items: center; gap: 20px; }
-      .stamp-top { border-bottom: none; padding-bottom: 0; }
-      .stamp-stats { margin-top: 0; flex: 1; }
-      .library-grid { grid-template-columns: 1fr; }
-      .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 680px) {
-      .navbar-inner { padding: 0 16px; }
-      .container { padding: 0 16px; }
-      .nav-links { display: none; }
-      .mobile-menu-btn { display: inline-flex; }
-      .hero { padding: 34px 0 32px; }
-      .hero-stamp { flex-direction: column; align-items: stretch; }
-      .highlights-grid { grid-template-columns: 1fr; }
-      .features-grid { grid-template-columns: 1fr; }
-      .book-body { padding: 20px 18px; }
-    }
-
-    html { scroll-padding-top: 80px; scroll-padding-bottom: 78px; }
-    a[href], button { cursor: pointer; }
-    button:disabled { cursor: not-allowed; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--mori); outline-offset: 3px; }
-    button:active, .nav-item:active, .quick-chip:active { filter: brightness(.92); }
-    .nav-item, .square-mode-btn, .mobile-menu-btn, .quick-chip, .footer-links a, .btn-primary, .btn-sensei, .btn-outline, .btn-book { min-height: 44px; }
-    .nav-links .nav-item { padding-inline: 8px; white-space: nowrap; }
-    .navbar .brand-text { white-space: nowrap; }
-    .mobile-nav-drawer { max-height: calc(100dvh - 64px); overflow-y: auto; }
-    .footer-links a { display: inline-flex; align-items: center; }
-    @font-face {
-      font-family: KrillnesiaPixel;
-      src: url("krillnesia/assets/vt323-latin-400-normal.woff2") format("woff2");
-      font-display: swap;
-    }
-    .krillnesia-feature {
-      display: flex; align-items: center; justify-content: space-between; gap: 24px;
-      background: linear-gradient(160deg, #12374a, #0b172b 58%, #07101c);
-      border: 1px solid #43778d; color: #effaff; padding: 28px;
-      border-radius: 16px; margin-block: 28px;
-    }
-    .krillnesia-feature-copy { min-width: 0; max-width: 640px; }
-    .krillnesia-feature h2 {
-      font: 400 clamp(2.35rem, 6vw, 4rem)/1 KrillnesiaPixel, monospace;
-      margin: 8px 0 12px; text-shadow: -2px 2px #ff5d8f, 2px -2px #4de3ff;
-    }
-    .krillnesia-feature p { color: #c3dbe9; font-size: .94rem; line-height: 1.65; margin: 0 0 16px; }
-    .krill-kicker { font-size: .6875rem; letter-spacing: .16em; text-transform: uppercase; color: #78e4fc; font-weight: 700; }
-    .krill-actions, .english-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .krill-open, .krill-online {
-      display: inline-flex; align-items: center; min-height: 44px; padding: 8px 13px;
-      background: #6de4ff; color: #071321; border: 1px solid #a3f0ff; font-weight: 700; border-radius: 5px;
-    }
-    .krill-online { background: #122a3c; color: #effaff; border-color: #608699; }
-    .krill-open:hover { background: #bdf3ff; }
-    .krill-online:hover { background: #224558; }
-    .krill-open:focus-visible, .krill-online:focus-visible { outline-color: #fff; }
-    .krill-open:active, .krill-online:active { filter: brightness(.9); }
-    .krillnesia-feature-art { width: 100px; height: 100px; object-fit: contain; image-rendering: pixelated; flex: none; }
-    .english-panel {
-      padding: clamp(18px, 4vw, 28px); border: 1px solid var(--mori-border);
-      border-radius: var(--radius-lg); background: var(--surface); border-top: 3px solid var(--mori);
-    }
-    .english-panel p { max-width: 58ch; margin: 6px 0 15px; color: var(--ink-secondary); }
-    .english-actions .btn-outline { margin: 0; }
-    @media (max-width: 1180px) {
-      .nav-links { display: none; }
-      .mobile-menu-btn { display: inline-flex; min-width: 44px; }
-    }
-    @media (max-width: 600px) {
-      .krillnesia-feature { padding: 21px 16px; gap: 8px; }
-      .krillnesia-feature-art { width: 54px; height: 54px; align-self: flex-start; }
-      .square-mode-btn { width: 44px; }
-    }
-    @media (max-width: 440px) {
-      .navbar-inner { gap: 7px; padding-inline: 10px; }
-      .brand { gap: 6px; min-width: 0; }
-      .brand-tag { display: none; }
-      .nav-right, .theme-squares { gap: 4px; }
-    }
-    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-      :is(.krillnesia-feature, .sensei-panel, .book-card, .english-panel, .feature-card, .hero-stamp) {
-        transition: scale 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
-      }
-      :is(.krillnesia-feature, .sensei-panel, .book-card, .english-panel, .feature-card, .hero-stamp):is(:hover, :focus-within) {
-        scale: 1.012;
-      }
-      :is(header, main, footer) :is(a, button) {
-        transition: scale 150ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
-      }
-      :is(header, main, footer) :is(a, button):is(:hover, :focus-visible) { scale: 1.025; }
-      .book-jacket:is(:hover, :focus-visible) { scale: 1.01; }
-      .book-card:hover { transform: none; }
-    }
-    @media (hover: none), (prefers-reduced-motion: reduce) {
-      .btn-primary:hover, .btn-book:hover, .btn-sensei:hover, .book-card:hover { transform: none; }
-    }
-    :is(header, main, footer) :is(a, button):active { filter: brightness(.86); }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-  </style>
-  <style id="krillnesia-card-identity-style">
-    .krill-live-box {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(77, 227, 255, 0.24);
-      background: rgba(8, 19, 34, 0.55);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 0.82rem;
-      line-height: 1.35;
-    }
-    html[data-theme="light"] .krill-live-box {
-      background: rgba(14, 116, 144, 0.06);
-      border-color: rgba(14, 116, 144, 0.25);
-    }
-    .krill-live-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .krill-live-user {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-    .krill-live-avatar {
-      width: 22px;
-      height: 22px;
-      border-radius: 5px;
-      padding: 2px;
-      background: #050a14;
-      border: 1px solid rgba(77, 227, 255, 0.35);
-      image-rendering: pixelated;
-      flex-shrink: 0;
-    }
-    .krill-live-name {
-      font-weight: 700;
-      color: #e8f1ff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    html[data-theme="light"] .krill-live-name {
-      color: #0f172a;
-    }
-    .krill-live-handle {
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 0.72rem;
-      opacity: 0.78;
-      margin-left: 4px;
-    }
-    .krill-live-badge {
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 0.66rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-      flex-shrink: 0;
-      background: rgba(77, 227, 255, 0.14);
-      color: #4de3ff;
-      border: 1px solid rgba(77, 227, 255, 0.3);
-    }
-    html[data-theme="light"] .krill-live-badge {
-      background: rgba(14, 116, 144, 0.12);
-      color: #0e7490;
-      border-color: rgba(14, 116, 144, 0.3);
-    }
-    .krill-live-badge.is-guest {
-      background: rgba(148, 163, 184, 0.14);
-      color: #94a3b8;
-      border-color: rgba(148, 163, 184, 0.28);
-    }
-    html[data-theme="light"] .krill-live-badge.is-guest {
-      color: #475569;
-    }
-    .krill-live-stats {
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 0.72rem;
-      opacity: 0.86;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .krill-live-track {
-      width: 100%;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.2);
-      overflow: hidden;
-    }
-    .krill-live-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #4de3ff, #ffd166);
-      transition: width 0.35s ease;
-    }
-
-    /* Krillnesia profile card: independent block, never part of a CTA link. */
-    .krillnesia-feature-copy { flex: 1 1 0; min-width: 0; }
-    .krill-live-box { width: 100%; max-width: 100%; box-sizing: border-box; }
-    .krill-live-user { min-width: 0; flex-wrap: wrap; }
-    .krill-live-handle,
-    .krill-live-stats > span { overflow-wrap: anywhere; }
-
-    @media (max-width: 600px) {
-      .krillnesia-feature {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .krillnesia-feature-copy {
-        width: 100%;
-        max-width: none;
-      }
-      .krillnesia-feature-art {
-        order: -1;
-        align-self: flex-end;
-      }
-      .krill-actions {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .krill-open,
-      .krill-online {
-        width: 100%;
-        min-width: 0;
-        justify-content: center;
-        box-sizing: border-box;
-      }
-    }
-  </style>
-<link rel="stylesheet" href="assets/ilyxx-id.css?v=2">
+  <link rel="stylesheet" href="assets/ilyxx-id.css?v=2">
+  <link rel="stylesheet" href="assets/hub/station.css">
 </head>
 <body id="home">
-  <a href="#main-content" class="skip-link">Langsung ke isi utama</a>
-
-  <!-- Navbar -->
-  <header class="navbar" role="banner">
-    <div class="navbar-inner">
-      <a href="#home" class="brand" aria-label="Beranda ilyxx.dev">
-        <img src="assets/images/logo-icon.png" alt="Logo ilyxx.dev" class="brand-logo" width="36" height="36">
-        <span class="brand-text">
-          <span class="brand-name">ilyxx.dev</span>
-          <span class="brand-tag">Perpustakaan Belajar Bahasa Jepang</span>
-        </span>
-      </a>
-
-      <nav class="nav-links" aria-label="Navigasi utama">
-        <a href="#home" class="nav-item">Home</a>
-        <a href="#library" class="nav-item">Library</a>
-        <a href="nihongo-no-mori/" class="nav-item" data-book-link="nihongo-no-mori/">Nihongo no Mori N3</a>
-        <a href="n3-tango/" class="nav-item" data-book-link="n3-tango/">N3 Tango 2000</a>
-        <a href="ily-sensei/" class="nav-item" data-book-link="ily-sensei/">Ily Sensei (AI)</a>
-        <a href="#english-sidequest" class="nav-item">English</a>
-        <a href="#trivia-indonesia" class="nav-item">Krillnesia</a>
-        <a href="#fitur" class="nav-item">Fitur</a>
-      </nav>
-
-      <div class="nav-right">
-<button type="button" class="btn-outline" data-ilyxx-profile>Masuk Ilyxx ID</button>
-        <div class="theme-squares" role="group" aria-label="Pilih mode tampilan">
-          <button type="button" class="square-mode-btn" data-set-theme="light" aria-pressed="true" aria-label="Mode Light (Terang)" title="Mode Light (Terang)">
+<a class="skip" href="#main-content">Langsung ke isi utama</a>
+<header class="sitebar">
+ <div class="wrap mast">
+ <a class="wordmark" href="#home" aria-label="Beranda ilyxx.dev"><svg width="42" height="36" viewBox="0 0 48 40" aria-hidden="true"><circle fill="#ea593b" cx="29" cy="14" r="12"/><path d="m1 32 15-24 10 14 6-6 15 16H29L16 15 7 32zM15 22l-6 10h14z" fill="currentColor"/></svg>ilyxx<span>.dev</span></a>
+ <nav aria-label="Navigasi utama"><a href="#library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q6-2 10 1 4-3 10-1V5q-5-2-10 1v14"/></svg>Tempat Belajar</a><a href="#games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h10q3 0 4 5l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-5 4-5Z M8 9v5m-2.5-2.5h5M15 12h.2m2.5-2h.2"/></svg>Game</a><a href="#ai-tutor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5q0-2 2-2h14q2 0 2 2v11q0 2-2 2h-8l-6 4v-4q-2 0-2-2zM12 6l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z"/></svg>AI</a><a href="#fitur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Fitur</a></nav>
+ <div class="tools"><div class="themes"><button type="button" class="square-mode-btn" data-set-theme="light" aria-pressed="true" aria-label="Mode Light (Terang)" title="Mode Light (Terang)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           </button>
           <button type="button" class="square-mode-btn" data-set-theme="paper" aria-pressed="false" aria-label="Mode Paper (Kertas)" title="Mode Paper (Kertas)">
@@ -1172,333 +64,152 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           </button>
         </div>
-
-        <button type="button" class="mobile-menu-btn" id="btn-mobile-menu" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-nav-drawer">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Navigasi seluler">
-      <a href="#home" class="nav-item">Home</a>
-      <a href="#library" class="nav-item">Library (Koleksi Buku)</a>
-      <a href="nihongo-no-mori/" class="nav-item" data-book-link="nihongo-no-mori/">Buku 1: Nihongo no Mori N3</a>
-      <a href="n3-tango/" class="nav-item" data-book-link="n3-tango/">Buku 2: N3 Tango 2000 Bahasa Indonesia</a>
-      <a href="ily-sensei/" class="nav-item" data-book-link="ily-sensei/">Ily Sensei (AI)</a>
-      <a href="#english-sidequest" class="nav-item">English Sidequest</a>
-      <a href="#trivia-indonesia" class="nav-item">Krillnesia</a>
-      <a href="#fitur" class="nav-item">Fitur Pembelajaran</a>
-    </nav>
-  </header>
-
-  <!-- Main Content -->
-  <main id="main-content" class="container">
-    <!-- Hero Section -->
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="hero-grid">
-        <div>
-          <div class="hero-meta-row">
-            <span class="badge-free">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Gratis dan tanpa iklan</span>
-            </span>
-            <span class="badge-jp">日本語学習デジタル文庫</span>
-          </div>
-
-          <h1 id="hero-heading" class="hero-title">Belajar Bahasa Jepang, Lebih Mudah.</h1>
-          <p class="hero-sub">
-            Belajar JLPT N3 lewat Nihongo no Mori dan N3 Tango 2000, dengan penjelasan bahasa Indonesia, kuis, dan simulasi ujian.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#library" class="btn-primary">
-              <span>Jelajahi Buku</span>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
-            </a>
-            <button type="button" class="btn-sensei" data-open-sensei-popup="1">
-              <img src="assets/images/creator.webp?v=20261209f" alt="" width="22" height="22" style="border-radius:50%;object-fit:cover;border:1px solid rgba(21,128,61,0.35);" aria-hidden="true">
-              <span>Tanya Ily Sensei</span>
-            </button>
-            <a href="nihongo-no-mori/" class="btn-outline" data-book-link="nihongo-no-mori/">Buka Nihongo no Mori</a>
-            <a href="n3-tango/" class="btn-outline" data-book-link="n3-tango/">Buka N3 Tango 2000</a>
-          </div>
-
-          <div class="hero-notice">
-            <span class="hero-notice-item">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-              <span>Nyaman dibuka di HP &amp; desktop</span>
-            </span>
-            <span class="hero-notice-item">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
-              <span>Progres hafalan tersimpan otomatis di browser</span>
-            </span>
-          </div>
-        </div>
-
-        <aside class="hero-stamp" aria-label="Ringkasan koleksi">
-          <div class="stamp-top">
-            <div>
-              <div class="stamp-kanji">文庫</div>
-              <div style="font-size:0.75rem;color:var(--ink-muted);margin-top:4px;font-weight:600">Koleksi JLPT N3</div>
-            </div>
-            <span class="stamp-seal">日本語</span>
-          </div>
-          <div class="stamp-stats">
-            <div class="stamp-stat-row"><span>Buku Tersedia</span><strong>2 Edisi</strong></div>
-            <div class="stamp-stat-row"><span>Kosakata N3</span><strong>3.550+</strong></div>
-            <div class="stamp-stat-row"><span>Pola Grammar</span><strong>110 Pola</strong></div>
-            <div class="stamp-stat-row"><span>Simulasi &amp; Soal</span><strong>381+ Soal</strong></div>
-            <div class="stamp-stat-row"><span>Asisten AI</span><strong>Ily Sensei</strong></div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section-block" id="trivia-indonesia" aria-labelledby="krillnesia-heading">
-      <div class="krillnesia-feature">
-        <div class="krillnesia-feature-copy">
-          <div class="krill-kicker">Permainan Pengetahuan Indonesia</div>
-          <h2 id="krillnesia-heading">krillnesia.</h2>
-          <p>Tujuh pertanyaan, 25 detik setiap soal. Temukan jawaban yang jarang terpikir dan menyelamlah semakin dalam. Mainkan selam harian, arsip, paket tematik, atau mode tanpa batas.</p>
-          <div class="krill-actions">
-            <a class="krill-open" href="krillnesia/" data-book-link="krillnesia/">Mulai menyelam</a>
-            <a class="krill-online" href="krillnesia/online/" data-book-link="krillnesia/online/">Main daring</a>
-          </div>
-        </div>
-        <img class="krillnesia-feature-art" src="krillnesia/assets/krill.svg" alt="" width="100" height="100" loading="lazy">
-      </div>
-    </section>
-
-    <!-- Library Section -->
-    <section id="library" class="section-block" aria-labelledby="library-heading">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Koleksi Perpustakaan</div>
-          <h2 id="library-heading" class="section-title">Pilih Buku Pembelajaran</h2>
-          <p class="section-sub">Kedua buku telah diterjemahkan lengkap ke Bahasa Indonesia dan dilengkapi fitur latihan mandiri.</p>
-        </div>
-      </div>
-
-      <section class="sensei-panel" id="ai-tutor" aria-labelledby="ai-spotlight-heading">
-        <div class="sensei-banner">
-          <div class="sensei-visual">
-            <img src="assets/images/ily-sensei-mountain.png" alt="" width="1200" height="630" loading="lazy" decoding="async">
-          </div>
-          <div class="sensei-copy">
-            <span class="sensei-label">ILYXX.DEV · AI ASSISTANT</span>
-            <h2 id="ai-spotlight-heading">Ily Sensei</h2>
-            <p class="sensei-tagline" lang="en">Curiosity has no limits.</p>
-            <p>Belajar, bertanya, berkarya, dan menemukan hal baru bersama Ily Sensei untuk sains, coding, menulis, analisis gambar, dan bahasa Jepang.</p>
-          </div>
-          <div class="sensei-topics" role="group" aria-label="Mulai chat tentang topik">
-            <button class="sensei-topic" type="button" data-sensei-popup-prompt="Bantu aku memahami konsep matematika atau sains dengan contoh sehari-hari.">Pengetahuan &amp; Matematika</button>
-            <button class="sensei-topic" type="button" data-sensei-popup-prompt="Bantu aku mengembangkan ide untuk proyek coding atau tulisan.">Coding &amp; Karya</button>
-            <button class="sensei-topic" type="button" data-sensei-popup-prompt="Aku ingin membahas sebuah gambar. Bantu aku melihat detailnya setelah aku mengunggahnya.">Analisis Gambar</button>
-            <button class="sensei-topic" type="button" data-sensei-popup-prompt="Bantu aku belajar bahasa Jepang sesuai level JLPT-ku, dari N5 sampai N1.">Bahasa Jepang N5 ke N1</button>
-          </div>
-        </div>
-        <div class="sensei-controls">
-            <button type="button" class="btn-book btn-book-mori" data-open-sensei-popup="1">
-              <span>Buka chat</span>
-            </button>
-            <a href="ily-sensei/" class="btn-outline" data-book-link="ily-sensei/">
-              <span>Halaman Ily Sensei</span>
-            </a>
-        </div>
-      </section>
-
-      <div class="library-grid">
-        <!-- CARD 1: Nihongo no Mori N3 -->
-        <article class="book-card book-card-mori">
-          <a class="book-jacket" href="nihongo-no-mori/" data-book-link="nihongo-no-mori/" aria-label="Buka buku Nihongo no Mori N3">
-            <img src="assets/images/og-banner.png" alt="Lulus JLPT N3 dengan Satu Buku Ini" width="1200" height="630" loading="lazy">
-          </a>
-
-          <div class="book-body">
-            <h3 class="cover-main-title">Nihongo no Mori N3</h3>
-            <p class="book-desc">
-              Materi persiapan JLPT N3 dengan 2.164 kosakata, 110 pola grammar, latihan soal, reading, listening, dan simulasi ujian.
-            </p>
-
-            <div class="highlights-grid" aria-label="Fitur utama Nihongo no Mori N3">
-              <div class="highlight-item">
-                <svg class="hl-dot-mori" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>2.164 kosakata</span>
-              </div>
-              <div class="highlight-item">
-                <svg class="hl-dot-mori" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>110 grammar</span>
-              </div>
-              <div class="highlight-item">
-                <svg class="hl-dot-mori" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Latihan interaktif</span>
-              </div>
-              <div class="highlight-item">
-                <svg class="hl-dot-mori" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Simulasi JLPT N3</span>
-              </div>
-            </div>
-
-            <div class="book-progress-box">
-              <div class="book-progress-top">
-                <span class="book-progress-label">Progres Kosakata Anda</span>
-                <span class="book-progress-val" id="mori-prog-text">0 / 2.164 (0%)</span>
-              </div>
-              <div class="book-progress-track" aria-hidden="true">
-                <div class="book-progress-fill-mori" id="mori-prog-fill"></div>
-              </div>
-            </div>
-
-            <div class="book-quick-links" aria-label="Pintasan bab Nihongo no Mori">
-              <a href="nihongo-no-mori/?bab=vocab-list" class="quick-chip" data-book-link="nihongo-no-mori/?bab=vocab-list">Daftar Kosakata</a>
-              <a href="nihongo-no-mori/?bab=grammar-part-1" class="quick-chip" data-book-link="nihongo-no-mori/?bab=grammar-part-1">110 Tata Bahasa</a>
-              <a href="nihongo-no-mori/?bab=reading" class="quick-chip" data-book-link="nihongo-no-mori/?bab=reading">Reading (読解)</a>
-              <a href="nihongo-no-mori/?bab=listening" class="quick-chip" data-book-link="nihongo-no-mori/?bab=listening">Listening (聴解)</a>
-              <a href="nihongo-no-mori/?bab=mock-exam-1" class="quick-chip" data-book-link="nihongo-no-mori/?bab=mock-exam-1">2 Simulasi Ujian</a>
-            </div>
-
-            <div class="book-footer">
-              <a href="nihongo-no-mori/" class="btn-book btn-book-mori" data-book-link="nihongo-no-mori/">
-                <span>Mulai Belajar</span>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- CARD 2: N3 Tango 2000 Bahasa Indonesia -->
-        <article class="book-card book-card-tango">
-          <a class="book-jacket" href="n3-tango/" data-book-link="n3-tango/" aria-label="Buka buku N3 Tango 2000">
-            <img src="assets/images/tango-banner.png" alt="" width="1200" height="630" loading="lazy">
-          </a>
-
-          <div class="book-body">
-            <h3 class="cover-main-title">N3 Tango 2000 Bahasa Indonesia</h3>
-            <p class="book-desc">
-              Materi kosakata JLPT N3 dengan terjemahan Bahasa Indonesia untuk membantu proses menghafal dan memahami kata.
-            </p>
-
-            <div class="highlights-grid" aria-label="Fitur utama N3 Tango 2000 Bahasa Indonesia">
-              <div class="highlight-item">
-                <svg class="hl-dot-tango" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>1.393 kata utama &amp; 501 kata terkait</span>
-              </div>
-              <div class="highlight-item">
-                <svg class="hl-dot-tango" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>12 Chapter &amp; 60 Section tematik</span>
-              </div>
-              <div class="highlight-item">
-                <svg class="hl-dot-tango" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>8 kolom Keigo, Salam &amp; Idiom</span>
-              </div>
-              <div class="highlight-item">
-                <svg class="hl-dot-tango" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Mode Kartu, List, Lembar Merah &amp; Audio</span>
-              </div>
-            </div>
-
-            <div class="book-progress-box">
-              <div class="book-progress-top">
-                <span class="book-progress-label">Progres Kosakata Anda</span>
-                <span class="book-progress-val" id="tango-prog-text">0 / 1.393 (0%)</span>
-              </div>
-              <div class="book-progress-track" aria-hidden="true">
-                <div class="book-progress-fill-tango" id="tango-prog-fill"></div>
-              </div>
-            </div>
-
-            <div class="book-quick-links" aria-label="Pintasan bagian N3 Tango 2000">
-              <a href="n3-tango/#ch1" class="quick-chip" data-book-link="n3-tango/#ch1">Chapter 1-12</a>
-              <a href="n3-tango/#all" class="quick-chip" data-book-link="n3-tango/#all">List Semua Kosakata</a>
-              <a href="n3-tango/#bonus-comm-1" class="quick-chip" data-book-link="n3-tango/#bonus-comm-1">Kolom Keigo &amp; これも覚えよう</a>
-              <a href="n3-tango/#index" class="quick-chip" data-book-link="n3-tango/#index">Indeks 50 Bunyi (あ-わ)</a>
-            </div>
-
-            <div class="book-footer">
-              <a href="n3-tango/" class="btn-book btn-book-tango" data-book-link="n3-tango/">
-                <span>Mulai Belajar</span>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section-block english-panel" id="english-sidequest" aria-labelledby="english-heading">
-      <h2 class="section-title" id="english-heading" lang="en">English Sidequest</h2>
-      <p>Latih bahasa Inggris dari Pre-A1 sampai A2. Dengarkan percakapan, susun kalimat, dan selesaikan misi sehari-hari.</p>
-      <div class="english-actions">
-        <a class="btn-primary" href="english/" data-book-link="english/">Mulai misi</a>
-        <a class="btn-outline" href="english/#placement" data-book-link="english/#placement">Cek level</a>
-      </div>
-    </section>
-
-    <!-- Features & Platform Highlights Section -->
-    <section id="fitur" class="section-block" aria-labelledby="fitur-heading">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Pendukung Belajar</div>
-          <h2 id="fitur-heading" class="section-title">Fitur latihan dan belajar</h2>
-        </div>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-          </div>
-          <h3 class="feature-title">Furigana &amp; Lembar Merah</h3>
-          <p class="feature-desc">Tampilkan atau sembunyikan cara baca kanji (furigana) serta tutup terjemahan Indonesia untuk menguji daya ingat secara aktif.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          </div>
-          <h3 class="feature-title">Kuis, Kartu Kilat &amp; Simulasi</h3>
-          <p class="feature-desc">Latih pemahaman lewat kuis pilihan ganda, kartu kilat (flashcard), pelafalan suara Jepang, hingga paket simulasi ujian JLPT N3.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <h3 class="feature-title">Asisten AI Ily Sensei (Popup &amp; Penuh)</h3>
-          <p class="feature-desc">Tanyakan apa saja mulai dari coding, matematika, penulisan, ide kreatif, analisis multi gambar, hingga pelajaran bahasa Jepang melalui pop-up cepat atau halaman chat penuh.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3 class="feature-title">Gratis Tanpa Iklan</h3>
-          <p class="feature-desc">Seluruh materi bisa diakses langsung tanpa biaya langganan, tanpa gangguan pop-up iklan, dan tanpa kewajiban membuat akun.</p>
-        </div>
-
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="footer" role="contentinfo">
-    <div class="container footer-inner">
-      <div>
-        <strong>ilyxx.dev</strong> &middot; Perpustakaan Digital Pembelajaran Bahasa Jepang Bahasa Indonesia
-      </div>
-      <nav class="footer-links" aria-label="Tautan bawah">
-        <a href="#home">Home</a>
-        <a href="#library">Library</a>
-        <a href="nihongo-no-mori/" data-book-link="nihongo-no-mori/">Nihongo no Mori N3</a>
-        <a href="n3-tango/" data-book-link="n3-tango/">N3 Tango 2000</a>
-        <a href="ily-sensei/" data-book-link="ily-sensei/">Ily Sensei</a>
-        <a href="english/" data-book-link="english/">English Sidequest</a>
-        <a href="krillnesia/" data-book-link="krillnesia/">Krillnesia</a>
-      </nav>
-    </div>
-  </footer>
-
-  <script>
+ <button type="button" class="login" data-ilyxx-profile>Masuk Ilyxx ID</button>
+ <button id="btn-mobile-menu" aria-controls="mobile-nav-drawer" aria-label="Menu navigasi" aria-expanded="false"><svg width="23" height="18" viewBox="0 0 23 18"><path d="M1 2h21M1 9h21M1 16h21" stroke="currentColor" stroke-width="2"/></svg></button></div>
+ </div>
+ <nav id="mobile-nav-drawer" aria-label="Navigasi seluler"><a href="#library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q6-2 10 1 4-3 10-1V5q-5-2-10 1v14"/></svg>Tempat Belajar</a><a href="#games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h10q3 0 4 5l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-5 4-5Z M8 9v5m-2.5-2.5h5M15 12h.2m2.5-2h.2"/></svg>Game</a><a href="#ai-tutor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5q0-2 2-2h14q2 0 2 2v11q0 2-2 2h-8l-6 4v-4q-2 0-2-2zM12 6l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z"/></svg>AI</a><a href="#fitur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Fitur</a><div class="themes"><button type="button" class="square-mode-btn" data-set-theme="light" aria-pressed="true" aria-label="Mode Light (Terang)" title="Mode Light (Terang)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+          <button type="button" class="square-mode-btn" data-set-theme="paper" aria-pressed="false" aria-label="Mode Paper (Kertas)" title="Mode Paper (Kertas)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+          </button>
+          <button type="button" class="square-mode-btn" data-set-theme="dark" aria-pressed="false" aria-label="Mode Dark (Gelap)" title="Mode Dark (Gelap)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+        </div></nav>
+</header>
+<main id="main-content">
+ <section class="station">
+ <div class="vista"><svg class="landscape" aria-hidden="true" viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+<defs>
+ <linearGradient id="altitude" x2="0" y2="1"><stop stop-color="#89bacc"/><stop offset=".65" stop-color="#fce4b5"/><stop offset="1" stop-color="#eed2af"/></linearGradient>
+ <linearGradient id="lake" x2=".1" y2="1"><stop stop-color="#a2c4c1"/><stop offset="1" stop-color="#438290"/></linearGradient>
+ <linearGradient id="fuji" x2=".35" y2="1"><stop stop-color="#487298"/><stop offset="1" stop-color="#9ac2cf"/></linearGradient>
+ <pattern id="trainWindows" width="18" height="16" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="12" height="11" rx="2" fill="#214b62"/><path d="M11 2H6L3 12H8Z" fill="#598093"/></pattern>
+ <g id="cedar" fill="currentColor"><path d="M0 0l-6 29 4-1-10 18 6-1-11 20 8-3-13 22 9-4-13 22 23-4v21h6V98l23 5-13-22 9 3-13-22 8 3L6 45l6 1-9-18 4 1z"/></g>
+ <g id="car"><rect x="0" y="-26" width="156" height="28" rx="3" fill="#fff5d8"/><path fill="#1d4b64" d="M0-5h156v4H0z"/><rect x="12" y="-16" width="130" height="16" fill="url(#trainWindows)" transform="translate(0 -5)"/><path d="M5-21V0m144-21V0" stroke="#b7ab91" stroke-width="2"/></g>
+ <g id="arch"><path fill="#153e4b" d="M0 153V0h160v153h-13v-27a67 67 0 0 0-134 0v27z"/><path fill="#396970" d="M0 140V0h160v140h-10v-28a70 70 0 0 0-140 0v28z"/><path d="M0 16h160" stroke="#163d49" stroke-width="5"/></g>
+ <g id="fly"><path d="M0 0q8-2 14 6q6-5 14-2q-9-1-15 6Q8 3 0 0" fill="#1e4352"/></g>
+</defs>
+<rect width="960" height="520" fill="url(#altitude)"/>
+<circle cx="674" cy="142" r="88" fill="#f36944"/>
+<g fill="#fff8e2" opacity=".9">
+ <path d="M65 145h182q21-20 62-14q29-31 87-17q18-29 86-9q-53 1-50 11h110q28 0 44 13H401q-22 0-30 9h80l43 7H65"/>
+ <path d="M598 172h105q32-15 68-10q24-21 74-17q66-31 115-14v51H803l-35-5H632Z"/>
+ <path d="M761 72h101q26-27 98-18v26H720z"/>
+</g>
+<g transform="translate(390 68) rotate(-14)"><use href="#fly"/><use href="#fly" transform="translate(40 16) scale(.7)"/><use href="#fly" transform="translate(-24 28) scale(.5)"/></g>
+<path fill="url(#fuji)" d="M130 333Q375 272 493 134l37-2q103 123 371 201Z"/>
+<path fill="#3c6587" opacity=".88" d="M535 138q98 110 316 183L655 295l-84-66 34 43-67-58 16 34-37-46 14-48z"/>
+<path fill="#fffae9" d="M404 216q51-38 89-82l37-2q40 48 109 90l-61-30 7 13-35-25 8 18-22-16-7 17-12-24-12 38-6-26-38 47 22-44-28 22 8-18z"/>
+<path fill="#ccded7" d="M531 134l-5 22 14 17-7-6 17 29-1-17 34 24-6-14 50 27z"/>
+<path fill="#64969d" d="M0 368V195l80 29 37-7 86 48 68-27 46 24 52-8 38 17 41-10 40 24 52-9 47 26 16-7 43 5 129-64 36 7 101-54 48 4v175z"/>
+<path fill="#417883" d="M0 349V245l102 34 41-8 53 18 65-4 87 30 183 24 67-11 80-39 54-6 125-54 103-13v110L724 350z"/>
+<path fill="url(#lake)" d="M0 336h960v184H0z"/>
+<g stroke="#fff4ca" stroke-linecap="round" opacity=".68"><path d="M190 342h453m-387 8h272m54-4h192m-354 9h51m-103 13h93m103-9h88m-166 18h70m33 6h144m-315 35h384m-184 16h61m-220 9h114"/><path stroke-width="3" d="M508 349h85m-88 14h61m-129 19h60m103 18h58m-251 36h60"/></g>
+<path fill="#225965" d="M573 367l100-34 47-9 40-16 70-8 56-34 74-24v150z"/>
+<g class="woods" color="#205562"><use href="#cedar" transform="translate(654 316) scale(0.42)"/><use href="#cedar" transform="translate(661 304) scale(0.53)"/><use href="#cedar" transform="translate(668 328) scale(0.23)"/><use href="#cedar" transform="translate(675 296) scale(0.58)"/><use href="#cedar" transform="translate(682 314) scale(0.35)"/><use href="#cedar" transform="translate(689 312) scale(0.35)"/><use href="#cedar" transform="translate(696 291) scale(0.58)"/><use href="#cedar" transform="translate(703 319) scale(0.23)"/><use href="#cedar" transform="translate(710 290) scale(0.53)"/><use href="#cedar" transform="translate(717 299) scale(0.42)"/><use href="#cedar" transform="translate(724 307) scale(0.30)"/><use href="#cedar" transform="translate(731 279) scale(0.60)"/><use href="#cedar" transform="translate(738 307) scale(0.26)"/><use href="#cedar" transform="translate(745 286) scale(0.48)"/><use href="#cedar" transform="translate(752 284) scale(0.48)"/><use href="#cedar" transform="translate(759 302) scale(0.25)"/><use href="#cedar" transform="translate(766 270) scale(0.60)"/><use href="#cedar" transform="translate(773 294) scale(0.30)"/><use href="#cedar" transform="translate(780 282) scale(0.41)"/><use href="#cedar" transform="translate(787 270) scale(0.53)"/><use href="#cedar" transform="translate(794 294) scale(0.23)"/><use href="#cedar" transform="translate(801 262) scale(0.57)"/><use href="#cedar" transform="translate(808 280) scale(0.35)"/><use href="#cedar" transform="translate(815 278) scale(0.35)"/><use href="#cedar" transform="translate(822 257) scale(0.58)"/><use href="#cedar" transform="translate(829 284) scale(0.23)"/><use href="#cedar" transform="translate(836 257) scale(0.53)"/><use href="#cedar" transform="translate(843 265) scale(0.42)"/><use href="#cedar" transform="translate(850 273) scale(0.29)"/><use href="#cedar" transform="translate(857 245) scale(0.60)"/><use href="#cedar" transform="translate(864 273) scale(0.26)"/><use href="#cedar" transform="translate(871 252) scale(0.48)"/><use href="#cedar" transform="translate(878 250) scale(0.48)"/><use href="#cedar" transform="translate(885 268) scale(0.25)"/><use href="#cedar" transform="translate(892 236) scale(0.60)"/><use href="#cedar" transform="translate(899 260) scale(0.30)"/><use href="#cedar" transform="translate(906 248) scale(0.41)"/><use href="#cedar" transform="translate(913 235) scale(0.54)"/><use href="#cedar" transform="translate(920 260) scale(0.23)"/><use href="#cedar" transform="translate(927 228) scale(0.57)"/><use href="#cedar" transform="translate(934 246) scale(0.35)"/><use href="#cedar" transform="translate(941 244) scale(0.35)"/><use href="#cedar" transform="translate(948 222) scale(0.58)"/><use href="#cedar" transform="translate(955 250) scale(0.23)"/><use href="#cedar" transform="translate(962 223) scale(0.53)"/><use href="#cedar" transform="translate(969 231) scale(0.42)"/><use href="#cedar" transform="translate(976 239) scale(0.29)"/><use href="#cedar" transform="translate(983 211) scale(0.60)"/></g>
+<g transform="translate(205 406) rotate(-3)">
+<use href="#arch"/><use href="#arch" x="160"/><use href="#arch" x="320"/><use href="#arch" x="480"/><use href="#arch" x="640"/>
+<path d="M0 0h800" stroke="#133f51" stroke-width="10"/>
+<path d="M0-7h800" stroke="#f6c282" stroke-width="3"/>
+<g class="railcar"><g transform="translate(0 -8)"><path d="M-69-2Q-65-11-31-16q19-10 31-10V1h-69Z" fill="#fff5d8"/><path d="M-51-10l21-7 18-1-4 6z" fill="#214b62"/><use href="#car"/><use href="#car" x="158"/><use href="#car" x="316"/><path d="M474-26q24 0 36 9q30 5 32 18h-68Z" fill="#fff5d8"/></g></g>
+</g>
+<g transform="translate(838 190) rotate(4)">
+<path fill="#b04127" d="M-67 16h17l-5 211h-24Zm134 0H50l5 211h24ZM-94 52h188v13H-94z"/>
+<path stroke="#782f22" stroke-width="7" d="M-54 22l-6 190M65 22l8 190"/>
+<path fill="#e95729" d="M-119 6Q0 30 119 6l-9 19q-110 17-220-1Zm110 16h18v39H-9Z"/>
+<path fill="#123746" d="M-129-6Q-5 14 129-6l-10 14Q0 30-119 8zM-77 181h25v43h-25zm130 0h25v43H53z"/>
+</g>
+<path fill="#103d48" d="M0 351l251 8 137 68 61 15 57 42 137 36H0Zm960-11-96 22-106 76-52 10-78 57-51 15h383z"/>
+<g class="forest" color="#0f3943"><use href="#cedar" transform="translate(0 239) scale(1.25)"/><use href="#cedar" transform="translate(17 211) scale(1.66)"/><use href="#cedar" transform="translate(34 307) scale(0.63)"/><use href="#cedar" transform="translate(51 213) scale(1.80)"/><use href="#cedar" transform="translate(68 286) scale(1.04)"/><use href="#cedar" transform="translate(85 293) scale(1.03)"/><use href="#cedar" transform="translate(102 234) scale(1.80)"/><use href="#cedar" transform="translate(119 342) scale(0.63)"/><use href="#cedar" transform="translate(136 260) scale(1.65)"/><use href="#cedar" transform="translate(153 302) scale(1.25)"/><use href="#cedar" transform="translate(170 344) scale(0.84)"/><use href="#cedar" transform="translate(187 262) scale(1.87)"/><use href="#cedar" transform="translate(204 370) scale(0.71)"/><use href="#cedar" transform="translate(221 311) scale(1.46)"/><use href="#cedar" transform="translate(238 318) scale(1.47)"/><use href="#cedar" transform="translate(255 391) scale(0.70)"/><use href="#cedar" transform="translate(272 297) scale(1.87)"/><use href="#cedar" transform="translate(289 393) scale(0.85)"/><use href="#cedar" transform="translate(306 365) scale(1.25)"/><use href="#cedar" transform="translate(323 336) scale(1.66)"/><use href="#cedar" transform="translate(340 433) scale(0.63)"/><use href="#cedar" transform="translate(357 338) scale(1.79)"/><use href="#cedar" transform="translate(374 411) scale(1.04)"/><use href="#cedar" transform="translate(391 419) scale(1.03)"/><use href="#cedar" transform="translate(408 359) scale(1.80)"/><use href="#cedar" transform="translate(425 467) scale(0.63)"/><use href="#cedar" transform="translate(682 378) scale(1.65)"/><use href="#cedar" transform="translate(694 407) scale(1.26)"/><use href="#cedar" transform="translate(706 438) scale(0.84)"/><use href="#cedar" transform="translate(718 343) scale(1.87)"/><use href="#cedar" transform="translate(730 438) scale(0.71)"/><use href="#cedar" transform="translate(742 367) scale(1.46)"/><use href="#cedar" transform="translate(754 361) scale(1.47)"/><use href="#cedar" transform="translate(766 422) scale(0.70)"/><use href="#cedar" transform="translate(778 315) scale(1.87)"/><use href="#cedar" transform="translate(790 398) scale(0.85)"/><use href="#cedar" transform="translate(802 359) scale(1.24)"/><use href="#cedar" transform="translate(814 317) scale(1.66)"/><use href="#cedar" transform="translate(826 401) scale(0.63)"/><use href="#cedar" transform="translate(838 294) scale(1.79)"/><use href="#cedar" transform="translate(850 354) scale(1.04)"/><use href="#cedar" transform="translate(862 350) scale(1.03)"/><use href="#cedar" transform="translate(874 277) scale(1.80)"/><use href="#cedar" transform="translate(886 373) scale(0.63)"/><use href="#cedar" transform="translate(898 279) scale(1.65)"/><use href="#cedar" transform="translate(910 308) scale(1.26)"/><use href="#cedar" transform="translate(922 339) scale(0.84)"/><use href="#cedar" transform="translate(934 243) scale(1.87)"/><use href="#cedar" transform="translate(946 339) scale(0.71)"/><use href="#cedar" transform="translate(958 268) scale(1.46)"/><use href="#cedar" transform="translate(970 261) scale(1.48)"/><use href="#cedar" transform="translate(982 323) scale(0.70)"/></g>
+</svg>
+</div>
+ <div class="wrap"><div class="intro">
+ <div class="kicker"><span lang="ja">ようこそ</span> <i></i> <span id="welcome">Selamat datang</span></div>
+ <h1>Belajar bahasa.<br><em>Main bersama.</em></h1>
+ <p>Siapkan diri untuk JLPT N3, latih bahasa Inggrismu, atau ajak teman balapan di Sky Rush.</p>
+ <div class="buttons"><a class="cta" href="#library"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q6-2 10 1 4-3 10-1V5q-5-2-10 1v14"/></svg>Mulai belajar</a>
+ <a class="cta outline" href="#games"><svg viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 5l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-5 4-5Z M8 9v5m-2.5-2.5h5M15 12h.2m2.5-2h.2"/></svg>Pilih game</a></div>
+ </div></div>
+ </section>
+ <div class="wrap sections">
+ <section id="library">
+ <div class="section-head"><h2>Tempat belajar</h2><div class="filters" aria-label="Pilih bahasa"><button aria-pressed="true" data-lang="all">Semua</button><button aria-pressed="false" data-lang="jp">Jepang</button><button aria-pressed="false" data-lang="en">Inggris</button></div></div>
+ <div class="shelf">
+ 
+<article class="book mori" >
+  <a class="lesson" href="nihongo-no-mori/" data-book-link="nihongo-no-mori/">
+   <div class="cover" aria-hidden="true"><strong lang="ja">森</strong><small>JLPT N3</small></div>
+   <div class="topic"><span>Bahasa Jepang</span><h3>Nihongo no Mori</h3><p>Kosakata, tata bahasa, dan simulasi ujian JLPT N3.</p></div>
+  </a>
+  <div class="progress"><span>Kosakata</span><span id="mori-prog-text">0 / 2.164 (0%)</span></div><div class="meter"><i id="mori-prog-fill"></i></div>
+  <div class="cardfoot"><a data-book-link="nihongo-no-mori/" href="nihongo-no-mori/">Buka buku <span>→</span></a><details><summary>Bab</summary><div><a data-book-link="nihongo-no-mori/?bab=vocab-list" href="nihongo-no-mori/?bab=vocab-list"  data-book-link="nihongo-no-mori/?bab=vocab-list">Daftar Kosakata</a><a data-book-link="nihongo-no-mori/?bab=grammar-part-1" href="nihongo-no-mori/?bab=grammar-part-1"  data-book-link="nihongo-no-mori/?bab=grammar-part-1">110 Tata Bahasa</a><a data-book-link="nihongo-no-mori/?bab=reading" href="nihongo-no-mori/?bab=reading"  data-book-link="nihongo-no-mori/?bab=reading">Reading (読解)</a><a data-book-link="nihongo-no-mori/?bab=listening" href="nihongo-no-mori/?bab=listening"  data-book-link="nihongo-no-mori/?bab=listening">Listening (聴解)</a><a data-book-link="nihongo-no-mori/?bab=mock-exam-1" href="nihongo-no-mori/?bab=mock-exam-1"  data-book-link="nihongo-no-mori/?bab=mock-exam-1">2 Simulasi Ujian</a></div></details></div>
+</article>
+ 
+<article class="book tango" >
+  <a class="lesson" href="n3-tango/" data-book-link="n3-tango/">
+   <div class="cover" aria-hidden="true"><strong lang="ja">単語</strong><small>JLPT N3</small></div>
+   <div class="topic"><span>Bahasa Jepang</span><h3>N3 Tango 2000</h3><p>Hafalkan kosakata lewat 12 bab bertema keseharian.</p></div>
+  </a>
+  <div class="progress"><span>Kosakata</span><span id="tango-prog-text">0 / 1.393 (0%)</span></div><div class="meter"><i id="tango-prog-fill"></i></div>
+  <div class="cardfoot"><a data-book-link="n3-tango/" href="n3-tango/">Buka buku <span>→</span></a><details><summary>Bab</summary><div><a data-book-link="n3-tango/#ch1" href="n3-tango/#ch1"  data-book-link="n3-tango/#ch1">Chapter 1-12</a><a data-book-link="n3-tango/#all" href="n3-tango/#all"  data-book-link="n3-tango/#all">List Semua Kosakata</a><a data-book-link="n3-tango/#bonus-comm-1" href="n3-tango/#bonus-comm-1"  data-book-link="n3-tango/#bonus-comm-1">Kolom Keigo &amp; これも覚えよう</a><a data-book-link="n3-tango/#index" href="n3-tango/#index"  data-book-link="n3-tango/#index">Indeks 50 Bunyi (あ-わ)</a></div></details></div>
+</article>
+ 
+<article class="book english" id="english-sidequest">
+  <a class="lesson" href="english/" data-book-link="english/">
+   <div class="cover" aria-hidden="true"><strong lang="ja">Aa</strong><small>ENGLISH</small></div>
+   <div class="topic"><span>Bahasa Inggris</span><h3>English Sidequest</h3><p>Pilih misi dan berlatih sesuai kemampuanmu.</p></div>
+  </a>
+  <div class="level"><a data-book-link="english/#placement" href="english/#placement">Cek levelmu <span>↗</span></a></div>
+  <div class="cardfoot"><a data-book-link="english/" href="english/">Mulai misi <span>→</span></a></div>
+</article>
+ </div>
+ </section>
+ <section id="games"><div class="section-head"><h2>Game</h2></div>
+ <div class="games">
+ <article class="race"><img width="1152" height="648" loading="lazy" src="assets/hub/sky-rush-race.jpg" alt="Balapan burung di Teluk Biru">
+ <div><h3>Sky Rush</h3><p>Kejar cincin boost dan adu waktu dengan tiga teman di udara.</p>
+ <div class="buttons"><a class="cta" href="skyrush/" data-book-link="skyrush/">Main Sky Rush <span>→</span></a><a data-book-link="skyrush/#weekly" href="skyrush/#weekly">Peringkat mingguan</a></div></div></article>
+ <article class="krillnesia-feature" id="trivia-indonesia"><img src="krillnesia/assets/krill.svg" width="140" height="140" alt="" loading="lazy"><div class="krillnesia-feature-copy"><h3>Krillnesia</h3><p>Selami trivia Indonesia. Setiap jawaban benar membawamu lebih dalam.</p>
+ <div class="krill-actions buttons"><a class="cta" href="krillnesia/" data-book-link="krillnesia/">Mulai menyelam <span>→</span></a><a data-book-link="krillnesia/online/" href="krillnesia/online/">Main daring</a></div></div></article>
+ </div></section>
+ <section id="ai-tutor"><div class="section-head"><h2>Asisten AI</h2></div><div class="ai-box"><img loading="lazy" src="assets/images/creator.webp" alt="" width="82" height="82"><div><h3>Ily Sensei</h3><p>Punya pertanyaan? Pilih topik untuk memulai percakapan.</p><div class="topics"><button class="sensei-topic" type="button" data-sensei-popup-prompt="Bantu aku memahami konsep matematika atau sains dengan contoh sehari-hari.">Matematika & sains</button><button class="sensei-topic" type="button" data-sensei-popup-prompt="Bantu aku mengembangkan ide untuk proyek coding atau tulisan.">Coding & tulisan</button><button class="sensei-topic" type="button" data-sensei-popup-prompt="Aku ingin membahas sebuah gambar. Bantu aku melihat detailnya setelah aku mengunggahnya.">Analisis gambar</button><button class="sensei-topic" type="button" data-sensei-popup-prompt="Bantu aku belajar bahasa Jepang sesuai level JLPT-ku, dari N5 sampai N1.">Bahasa Jepang</button></div></div><div class="sensei-links"><button class="cta" data-open-sensei-popup="1">Tanya Ily Sensei</button><a data-book-link="ily-sensei/" href="ily-sensei/">Buka halaman penuh ↗</a></div></div></section>
+ <section id="fitur"><h2>Fitur &amp; bantuan</h2>
+ <details><summary>Cara membaca dan menghafal kanji</summary><p>Tampilkan furigana untuk melihat cara baca, lalu sembunyikan petunjuk dengan lembar merah dan uji ingatanmu.</p></details>
+ <details><summary>Latihan dan simulasi JLPT</summary><p>Buka Nihongo no Mori untuk berlatih membaca, menyimak, atau mengikuti salah satu dari dua simulasi ujian N3. Gunakan kartu kilat dan kuis untuk mengulang kosakata.</p></details>
+ <details><summary>Profil dan progres di perangkat ini</summary><p>Belajar dan bermain gratis tanpa iklan. Progres tersimpan di browser ini. Nama Ilyxx ID digunakan dalam game. Di Sky Rush, buka Peringkat untuk mengatur pembagian nama dan waktu Finish.</p></details>
+ </section>
+ </div>
+</main>
+<footer class="wrap"><b>ilyxx.dev</b><a href="#home">Kembali ke atas ↑</a></footer>
+<script>
+(()=>{
+ const categories=Array.from(document.querySelectorAll('.sections>section'));
+ const tabs=document.querySelectorAll('.sitebar a[href^="#"]:not(.wordmark)');
+ function currentCategory(){
+   const active=categories.filter(s=>s.getBoundingClientRect().top<innerHeight*.38).pop();
+   for(const tab of tabs) {
+     if(active && tab.hash==='#'+active.id)tab.setAttribute('aria-current','location');
+     else tab.removeAttribute('aria-current');
+   }
+ }
+ currentCategory();window.addEventListener('scroll',currentCategory,{passive:true});
+ const filters=document.querySelectorAll('[data-lang]');
+ function choose(lang){
+   filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+   document.querySelectorAll('.shelf .book').forEach(book=>book.hidden=lang!=='all'&&lang!==(book.id?'en':'jp'));
+ }
+ filters.forEach(b=>b.onclick=()=>choose(b.dataset.lang));
+ window.addEventListener('hashchange',()=>{if(location.hash==='#english-sidequest')choose('en')});
+ const hello=()=>{const p=window.IlyxxID?.get();document.getElementById('welcome').textContent=p?'Halo, '+p.name:'Selamat datang'};
+ window.addEventListener('ilyxx:profile',hello);document.addEventListener('DOMContentLoaded',hello);
+ document.querySelectorAll('.book details').forEach(el=>el.addEventListener('toggle',()=>{if(el.open)document.querySelectorAll('.book details').forEach(other=>{if(other!==el)other.open=false})}));
+ document.addEventListener('click',e=>document.querySelectorAll('.book details[open]').forEach(el=>{if(!el.contains(e.target))el.open=false}));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.book details[open]').forEach(el=>el.open=false)});
+})();
+</script>
+<script>
     (function () {
       "use strict";
 

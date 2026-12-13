@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#075994">
+  <meta name="description" content="Balap burung 3D di tiga lintasan. Kejar cincin, hindari rintangan, dan main bersama hingga empat pemain.">
+  <title>Sky Rush · ilyxx.dev</title>
+  <link rel="icon" href="assets/skyrush.svg">
+  <link rel="stylesheet" href="sky.css">
+  <script defer src="assets/three.min.js"></script>
+  <script defer src="flight.js"></script>
+  <script defer src="valley.js"></script>
+  <script defer src="islands.js"></script>
+  <script defer src="effects.js"></script>
+  <script defer src="world.js"></script>
+  <script defer src="assets/peerjs.min.js"></script>
+  <script defer src="online.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="../assets/ilyxx-id.js"></script>
+  <script defer src="weekly.js"></script>
+  <script defer src="race.js"></script>
+</head>
+<body data-state="menu">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="cog" viewBox="0 0 24 24"><path d="m10 2 4 0 .6 2.5 2 .8 2.2-1.2 2 3.4-1.8 2v4.9l1.8 2-2 3.4-2.2-1.2-2 .8L14 22h-4l-.6-2.6-2-.8-2.2 1.2-2-3.4 1.8-2V9.5l-1.8-2 2-3.4 2.2 1.2 2-.8Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+    <symbol id="musicNote" viewBox="0 0 24 24"><path d="M9 17V6l12-3v13M9 10l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5" fill="currentColor"/><ellipse cx="18" cy="16" rx="3" ry="2.5" fill="currentColor"/></symbol>
+    <symbol id="feather" viewBox="0 0 24 24"><path d="M5 19C4 10 11 3 22 2l-3 8-5 1 3 2c-3 5-8 5-12 6Zm-3 3L14 9"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6l1 8q1 4 8 8 7-4 8-8l1-8Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="m16 10 5 5m0-5-5 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+    <symbol id="players" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-3a7 6 0 0 1 14 0v3zm14-18a4 4 0 0 1 0 8m2 2a6 6 0 0 1 4 6v2"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4Q5 1 8 3L21 11Q22 12 21 13L8 21Q5 23 5 20Z" fill="currentColor"/></symbol>
+    <symbol id="gamepad" viewBox="0 0 24 24"><path d="M8 6h8q4-1 5 5l1 6c0 3-3 4-5 1l-2-2H9l-2 2c-2 3-5 2-5-1l1-6q1-6 5-5zM6 11h4m-2-2v4m7-1h.1m2.2-2.3h.1"/></symbol>
+    <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 6m11-6h4q0 7-5 6m-5 4v5m-4 1h8"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22Q4 14 4 9a8 8 0 0 1 16 0q0 5-8 13z"/><circle cx="12" cy="9" r="2.8"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M6 5h3v14H6zM15 5h3v14h-3z" fill="currentColor"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M4 21V4h16v11H4"/><path fill="currentColor" stroke="none" d="M4 4h5v5H4zm5 5h6v6H9zm6-5h5v5h-5z"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M10 2h4m-2 7v4l3 2m3-8 2-2"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 3 14h8l-1 8 11-13h-8Z" fill="currentColor"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 6M4 5v6h6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <audio id="song" preload="none"></audio>
+  <main>
+    <section id="menu" aria-label="Menu utama">
+      <canvas id="scenery" aria-hidden="true"></canvas>
+      <div id="breeze" aria-hidden="true"></div>
+      <svg id="swift" viewBox="0 0 920 680" aria-hidden="true">
+        <circle cx="411" cy="307" r="238" stroke="#fffde3" opacity=".58" stroke-width="2"/>
+        <circle cx="411" cy="307" r="223" fill="var(--disc)"/>
+        <g fill="#fff7cd"><path d="M456 137q67-11 117-4l-52 4zm-284 85q179-31 240-8q-89-11-240 8zm180 196 199-4-188 9z"/>
+          <path id="glint" transform="translate(239 423)" d="M0-12Q2-2 8 0Q2 2 0 12Q-2 2-8 0Q-2-2 0-12"/>
+          <use href="#glint" x="101" y="-321"/><use href="#glint" x="575" y="-124"/><use href="#glint" x="-77" y="6"/>
+        </g>
+        <g class="windStrokes" opacity=".65" fill="none" stroke="#fffbe8" stroke-width="3">
+          <path d="M178 129Q62 191 54 271M156 150Q92 209 99 240M699 65Q793 27 896 40M655 550q114 55 219 39"/>
+        </g>
+        <g class="flightArt" fill="var(--quill)">
+          <g class="farWing">
+          <path d="M304 322Q214 255 160 206Q113 166 95 88Q133 139 194 162Q160 135 138 61Q218 156 283 167Q267 154 237 106Q314 167 388 186Q451 204 493 346Z"/>
+          <path fill="var(--blueInk)" d="M183 157Q330 190 398 230L266 244Q213 213 183 157"/>
+          <path fill="var(--skyInk)" d="M136 125Q194 171 259 177L211 179ZM236 138Q277 168 344 179L289 185Z"/>
+          </g>
+          <g class="tail">
+          <path d="M474 368Q623 393 848 435Q790 463 637 445Q739 505 825 553Q630 529 464 436Z"/>
+          <path fill="var(--blueInk)" d="M480 377Q691 404 805 441Q675 433 566 417Q658 457 791 538L506 435Z"/>
+          <path fill="var(--skyInk)" d="M533 384L756 429 575 404 693 475 513 410Z"/>
+          </g>
+          <path d="M390 278Q492 263 648 417Q604 441 529 461Q314 496 219 360Z"/>
+          <path fill="#f5a459" d="M264 372Q367 428 582 444Q415 519 264 372"/>
+          <path fill="#fff1cb" d="M235 327L364 329Q352 418 499 456Q284 469 223 351Z"/>
+          <!-- Head and crest -->
+          <path fill="var(--blueInk)" d="M175 329Q191 229 273 225Q348 226 398 203Q378 229 353 241Q417 234 446 220Q425 252 374 278L336 382Q200 404 175 329"/>
+          <path fill="var(--skyInk)" d="M177 320Q194 230 274 225Q329 224 398 203Q345 249 261 252Q197 265 177 320"/>
+          <path fill="var(--quill)" d="M182 332Q204 283 244 278Q298 284 351 262L310 312Q272 330 204 343Z"/>
+          <path fill="#fff5d8" d="M200 346Q237 335 265 319Q294 296 344 296L313 320 344 316 304 346 332 342 286 393Q236 388 200 346Z"/>
+          <path fill="#cc672c" d="M184 305L42 389 219 346Z"/>
+          <path fill="#ffb953" d="M184 305L42 389 204 331Z"/>
+          <path d="M43 389L211 330 217 335Z"/>
+          <g class="eye"><circle cx="235" cy="302" r="21" fill="#ffeabb"/><circle cx="235" cy="302" r="17" fill="#112b38"/>
+          <circle cx="229" cy="295" r="5.4" fill="white"/></g>
+          <path fill="var(--skyInk)" d="M278 265q21-17 60-15l-32 13zM278 279l28-8-14 8z"/>
+          <!-- Cloth follows the turn -->
+          <path fill="#983c31" d="M286 399Q346 352 370 258L410 282 331 420Z"/>
+          <path fill="var(--scarf)" d="M278 394Q337 334 349 286Q358 264 386 263Q373 355 322 414L285 404Z"/>
+          <g class="ribbon">
+          <path fill="var(--scarf)" d="M335 384Q419 397 510 466Q638 540 758 475Q701 545 602 534L632 552Q549 544 458 468Q394 415 324 409Z"/>
+          <path fill="#963e30" opacity=".63" d="M350 395Q466 451 510 504Q477 482 433 458L477 493Q370 445 318 409Z"/>
+          </g>
+          <path fill="#ffd080" d="M337 366L352 375 340 391 323 382Z"/>
+          <g class="nearWing">
+          <path d="M362 365Q394 219 516 155Q623 97 839 25Q803 70 734 113L861 72Q827 117 729 160L855 130Q820 175 708 214L816 192Q766 239 674 267L768 248Q712 295 622 315L685 313Q637 355 514 375Q411 393 362 365Z"/>
+          <path fill="var(--blueInk)" d="M372 358Q520 136 807 44L559 198 812 95 570 236 790 155 554 283 737 223 525 326 691 279 563 339 621 335Q478 400 372 358"/>
+          <path fill="var(--skyInk)" d="M359 355Q380 189 564 133L839 25Q762 72 657 123Q461 217 359 355Z"/>
+          <path fill="var(--blueInk)" d="M353 353Q384 201 542 149Q600 129 665 112L581 175 634 151 555 218 590 203 537 253 562 253 452 350 380 369Z"/>
+          <path fill="var(--quill)" d="M392 339Q474 193 638 130L547 210 612 180 517 262 579 232 487 305 548 285Q449 364 392 339Z"/>
+          <path fill="var(--skyInk)" d="M351 336Q395 201 582 154L484 221 549 193 457 269 504 241 448 297 475 283 412 345 369 357Z"/>
+          <path fill="#f8edcf" d="M356 323Q393 225 523 181Q429 242 407 291L431 275 394 331 381 327 372 356 352 354Z"/>
+          <path fill="var(--blueInk)" d="M341 355Q356 308 401 268L381 315 413 293 402 321 436 307 410 344 454 335Q371 398 341 355"/>
+          <path fill="#fffcde" d="M474 222l20-11-21 21zM456 243l18-8-16 18zM461 266l19-12-17 22z"/>
+          </g>
+        </g>
+      </svg>
+      <div class="hero">
+        <h1>Sky <span>Rush</span></h1>
+        <div class="actions">
+          <button id="multi" class="bar primary"><svg><use href="#players"/></svg>Multiplayer</button>
+          <button id="start" class="bar secondary"><svg><use href="#play"/></svg>Balap Solo</button>
+          <div class="utilities">
+            <button id="skins"><svg><use href="#feather"/></svg>Skin</button>
+            <button id="how"><svg><use href="#gamepad"/></svg>Cara Main</button>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <button id="maps" aria-label="Pilih lintasan"><svg><use href="#pin"/></svg><span id="mapName">Lembah Aruna</span><em>2,4 km</em><span class="chev"></span></button>
+        <button id="leaders"><svg><use href="#cup"/></svg><span>Peringkat</span><small>Rekor terbaik</small><b id="record">--:--.--</b></button>
+      </footer>
+    </section>
+    <section id="course" aria-label="Lintasan balap" hidden>
+      <canvas id="view" aria-label="Balap burung tiga dimensi"></canvas>
+      <div id="wind"></div><div id="impact"></div>
+      <div id="celebrate"><div id="confetti"></div><h2>Finish!</h2><span id="flightTime"></span>
+        <button id="skip">Lihat hasil <span class="chev"></span></button>
+      </div>
+      <canvas hidden id="mapSlide" aria-hidden="true"></canvas>
+      <section id="showcase" hidden aria-label="Koleksi">
+        <button class="round" id="backMenu" aria-label="Kembali ke menu"><svg><use href="#back"/></svg></button>
+        <h2 id="heading"></h2>
+        <button class="round" id="prev" aria-label="Sebelumnya"><span class="chev"></span></button>
+        <button class="round" id="next" aria-label="Berikutnya"><span class="chev"></span></button>
+        <div class="pick">
+          <div id="optionsList"></div>
+          <h3 id="pickName"></h3><span id="trait"></span><p id="description"></p>
+          <button id="select" class="bar primary"></button>
+        </div>
+      </section>
+      <div id="hud">
+        <div class="rank"><b id="position">1</b><span id="fieldSize">/ 4</span></div>
+        <div class="distance">
+          <div class="rail"><div id="progress"></div><i></i><i></i><i></i><b id="you"></b></div>
+          <svg><use href="#flag"/></svg>
+          <div class="stats"><span><svg><use href="#time"/></svg><b id="clock">00:00.00</b></span><span id="meters">0 / 2.400 m</span></div>
+        </div>
+        <div class="velocity">
+          <div class="speed"><b id="speed">0</b> km/j</div>
+          <div class="boost-bar"><div id="charge"></div></div>
+          <div class="gates"><span class="coin"></span><span id="earned">0</span><i></i><span id="hits">0 / 28</span></div>
+        </div>
+        <button id="dash" aria-label="Boost manual" disabled><svg><use href="#bolt"/></svg><span class="desktop">Spasi</span><b id="chargeText">0 / 5</b></button>
+        <div id="stick" aria-label="Analog arah terbang"><div id="knob"></div></div>
+        <div id="tags"><b hidden></b><b hidden></b><b hidden></b></div>
+        <div id="target" hidden><i></i></div>
+        <div id="pulse" hidden><svg><use href="#bolt"/></svg><b>Boost!</b></div>
+        <div id="guard" hidden><svg><use href="#shield"/></svg>Perisai</div>
+        <div id="danger" hidden>Hindari!</div>
+        <div id="count" role="status"></div>
+      </div>
+    </section>
+    <div id="top">
+      <a href="../index.html" class="home" aria-label="Kembali ke beranda ilyxx.dev"><svg><use href="#back"/></svg>ilyxx.dev</a>
+      <div class="options">
+        <div id="purse" aria-label="Koin"><span class="coin"></span><span id="wallet">0</span></div>
+        <button id="settingsBtn" class="round" aria-label="Pengaturan"><svg><use href="#cog"/></svg></button>
+        <button id="music" class="round" aria-label="Matikan musik"><svg><use href="#musicNote"/></svg></button>
+        <button id="sound" class="round" aria-label="Matikan suara"><svg><use href="#audio"/></svg></button>
+        <button id="full" class="round" aria-label="Layar penuh" hidden><svg><use href="#expand"/></svg></button>
+        <button id="pauseKey" class="round" aria-label="Jeda" hidden><svg><use href="#pause"/></svg></button>
+      </div>
+    </div>
+    <dialog id="settings" aria-labelledby="settingsTitle">
+      <h2 id="settingsTitle">Pengaturan</h2>
+      <label>Bahasa<select id="language"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select></label>
+      <label>Grafis<select id="quality"><option value="auto">Otomatis</option><option value="eco">Hemat daya</option><option value="high">Tinggi</option></select></label>
+      <label class="mix">Musik<input type="range" min="0" max="100" step="1" id="bgm"><output for="bgm" id="bgmVol"></output></label>
+      <label class="mix">Efek suara<input type="range" min="0" max="100" step="1" id="sfx"><output for="sfx" id="sfxVol"></output></label>
+      <label class="songs">Lagu<select id="playlist">
+        <option value="auto">Putar semua</option>
+        <option value="adventure" data-file="assets/adventure.mp3">Call to Adventure</option>
+        <option value="journey" data-file="assets/journey.mp3">Epic Journey</option>
+        <option value="pursuit" data-file="assets/pursuit.mp3">Determined Pursuit</option>
+        <option value="pure-raceway" data-file="assets/pure-raceway.mp3">Pure Raceway</option>
+      </select></label>
+      <div class="now"><svg><use href="#musicNote"/></svg><span id="nowPlaying"></span><button id="nextSong" aria-label="Lagu berikutnya"><svg viewBox="0 0 24 24"><path fill="currentColor" d="m5 5 10 7-10 7Z"/><path d="M19 5v14"/></svg></button></div>
+      <label>Kurangi gerakan<input type="checkbox" id="reduced"></label>
+      <label class="touch">Layar mendatar otomatis<input type="checkbox" id="landscape"></label>
+      <button class="bar primary" id="done">Selesai</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpTitle">
+      <button class="round dismiss" aria-label="Tutup"><svg><use href="#close"/></svg></button>
+      <h2 id="helpTitle">Cara Main</h2>
+      <p>Burung maju otomatis. Arahkan bidikan putih ke tengah cincin. Makin dekat ke pusat, makin kencang!</p>
+      <div class="guide">
+        <svg><use href="#gamepad"/></svg>
+        <p class="desktop">Pakai <strong>W A S D</strong> atau <strong>tombol panah</strong> untuk bergerak ke kiri, kanan, atas, dan bawah.</p>
+        <p class="touch">Geser <strong>analog di kiri bawah</strong> ke arah yang kamu tuju. Lepaskan untuk terbang lurus.</p>
+      </div>
+      <div class="legend">
+        <span><i class="gold"></i>Boost</span><span><i class="gold"></i>Turbo</span>
+        <span><i class="gold"></i>4 koin</span><span><i class="gold"></i>Perisai 1×</span>
+      </div>
+      <p>Hindari <strong>tanda silang merah</strong>. Tabrakan memutus kombo dan memperlambatmu selama 1,35 detik. Perisai menahan satu benturan.</p>
+      <p>Lewati lima cincin untuk mengisi boost tambahan. <strong class="desktop">Tekan Spasi</strong><strong class="touch">Ketuk tombol petir di kanan</strong> saat penuh.</p>
+      <p>Setiap cincin memberi 1 koin, kecuali ungu yang memberi 4. Capai garis Finish untuk menyimpan koin dan dapat bonus 5 koin.</p>
+      <div class="guide"><svg><use href="#pause"/></svg><p>Jeda<span class="desktop"> atau <strong>Esc</strong></span> hanya untuk solo. Saat main bersama, balapan terus berjalan.</p></div>
+      <details class="credit"><summary>Kredit musik</summary>
+        <p><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300022" target="_blank" rel="noopener">Call to Adventure</a> — Kevin MacLeod (incompetech.com)<br>
+        <a href="https://opengameart.org/content/epic-journey" target="_blank" rel="noopener">Epic Journey</a> — tcarisland<br>
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · MP3 80 kbps · <span>Volume disesuaikan</span></p>
+        <p><a href="https://opengameart.org/content/determined-pursuit-epic-orchestra-loop" target="_blank" rel="noopener">Determined Pursuit</a> — Emma_MA<br>
+        <a href="https://opengameart.org/content/pure-raceway" target="_blank" rel="noopener">Pure Raceway</a> — MintoDog · CC0</p>
+      </details>
+      <button id="understood" class="bar primary">Mengerti</button>
+    </dialog>
+    <dialog id="weekly" aria-labelledby="rankTitle"><button class="round dismiss" aria-label="Tutup"><svg><use href="#close"/></svg></button><h2 id="rankTitle">Peringkat mingguan</h2><p id="rankPeriod"></p><select aria-label="Lintasan" id="rankTrack"></select><div id="rankStatus" role="status"></div><ol id="rankList"></ol><p id="rankNotice"></p><label id="shareChoice"><input type="checkbox" id="rankShare"> <span>Bagikan nama Ilyxx ID dan waktu Finish ke peringkat global</span></label><button class="bar primary" id="rankClose">Selesai</button></dialog>
+    <dialog id="connect" aria-labelledby="connectTitle">
+      <button class="round dismiss" aria-label="Tutup"><svg><use href="#close"/></svg></button>
+      <h2 id="connectTitle">Multiplayer</h2>
+      <p>Balapan daring untuk 2–4 pemain</p>
+      <label><span id="pilotLabel">Nama pemain</span><input id="nickname" maxlength="24" autocomplete="off" placeholder="Opsional" spellcheck="false"></label>
+      <div class="choices"><label>Lintasan<select id="onlineMap"></select></label><label>Skin<select id="onlineSkin"></select></label></div>
+      <button class="bar primary" id="publicPlay"><svg><use href="#players"/></svg>Main Publik</button>
+      <p id="quickInfo">Cari lawan otomatis tanpa kode</p>
+      <div class="separator">Ruang privat</div>
+      <button class="bar secondary" id="createRoom">Buat Ruang Privat</button>
+      <label>Kode ruang<span class="joinFields">
+        <input id="codeEntry" maxlength="6" autocomplete="off" placeholder="6 karakter" spellcheck="false" autocapitalize="characters">
+        <button id="joinRoom">Gabung</button>
+      </span></label>
+      <p class="hint" id="netMessage" role="status"></p>
+      <p class="privacy">Gunakan nama panggilan. Bagikan kode hanya ke teman. Koneksi WebRTC melalui PeerJS dapat memperlihatkan alamat IP ke sesama pemain.</p>
+    </dialog>
+    <dialog id="lobby" aria-labelledby="roomTitle">
+      <h2 id="roomTitle">Ruang Balap</h2>
+      <p id="lobbyMap"></p>
+      <div class="choices"><label><span id="voting">Lintasan</span><select id="courseChoice"></select></label><label>Skin<select id="skinChoice"></select></label></div>
+      <p class="voteHelp" id="mapRule"></p>
+      <div id="publicInfo" hidden><span></span><b id="playerCount"></b> pemain</div>
+      <div class="room-code">Kode ruang <b id="codeText"></b></div>
+      <div class="copy"><button id="copyCode">Salin kode</button><button id="copyURL">Salin tautan</button></div>
+      <div class="list" id="members"></div>
+      <div id="searchLine" hidden></div>
+      <p class="hint" id="roomMessage" role="status"></p>
+      <button id="ready" class="bar primary" disabled>Siap</button>
+      <button class="link leaveRoom">Keluar ruang</button>
+    </dialog>
+    <dialog id="leave" aria-labelledby="leaveTitle">
+      <h2 id="leaveTitle">Keluar balapan?</h2>
+      <p id="leaveMessage"></p>
+      <button id="stay" class="bar primary">Tetap Balap</button>
+      <button class="link leaveRoom">Keluar ruang</button>
+    </dialog>
+    <dialog id="podium" aria-labelledby="netTitle">
+      <svg class="cup"><use href="#cup"/></svg>
+      <h2 id="netTitle">Finish!</h2>
+      <div class="list" id="standings"></div>
+      <p class="hint" id="finishStatus" role="status">Menunggu pemain lain…</p>
+      <div id="onlinePrize" class="prize"></div>
+      <button id="returnLobby" class="bar primary" hidden>Ke Ruang Balap</button>
+      <button class="link leaveRoom">Keluar ruang</button>
+    </dialog>
+    <dialog id="paused" aria-labelledby="pauseTitle">
+      <h2 id="pauseTitle">Jeda</h2>
+      <button class="round" id="pauseSettings" aria-label="Pengaturan"><svg><use href="#cog"/></svg></button>
+      <button id="resume" class="bar primary"><svg><use href="#play"/></svg>Lanjutkan</button>
+      <button id="retry" class="bar secondary"><svg><use href="#restart"/></svg>Ulangi Balap</button>
+      <button class="link menuKey">Menu utama</button>
+    </dialog>
+    <dialog id="result" aria-labelledby="resultTitle">
+      <svg class="cup"><use href="#cup"/></svg>
+      <h2 id="resultTitle">Finish!</h2>
+      <div class="score"><b id="total"></b><span id="best"></span></div>
+      <div class="details"><span>Cincin <b id="collected"></b></span><span>Kombo terbaik <b id="combo"></b></span></div>
+      <div id="soloPrize" class="prize"></div>
+      <button id="again" class="bar primary"><svg><use href="#restart"/></svg>Balap Lagi</button>
+      <button class="link menuKey">Menu utama</button>
+    </dialog>
+    <dialog id="errorBox" aria-label="Gangguan tampilan">
+      <h2>Belum bisa terbang</h2>
+      <p id="problem"></p>
+      <button class="bar primary dismiss">Kembali</button>
+    </dialog>
+  </main>
+</body>
+</html>
