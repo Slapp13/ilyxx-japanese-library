@@ -49,3 +49,13 @@ input,select{width:100%;background:#050d19;border:1px solid #36516f;color:#e8f1f
   line-height: 1.05;
   white-space: normal;
 }
+
+/* Shared Ilyxx ID summary and live public-room discovery. */
+.identity-summary{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+.identity-head{display:flex;align-items:center;gap:12px;min-width:0}
+.identity-head img{width:48px;height:48px;flex:none;padding:4px;image-rendering:pixelated;background:#071322;border:1px solid #34516e;border-radius:8px}
+.identity-head strong{display:block;color:#e8f1ff;font-size:24px;font-weight:400;overflow-wrap:anywhere}
+.identity-head small{display:block;color:#91a6c5;font-size:15px;overflow-wrap:anywhere}
+.identity-summary .button{align-self:flex-start}
+#room-discovery-note{display:block;margin-top:8px;font-size:13px}
+@media(max-width:420px){.identity-summary .button{width:100%}}

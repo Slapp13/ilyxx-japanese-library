@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#050a14">
 <meta name="krillnesia-api-origin" content="https://api.ilyxx.dev">
   <title>Krillnesia Daring | ilyxx.dev</title>
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
 <link rel="stylesheet" href="../../assets/ilyxx-id.css?v=2">
 </head>
 <body>
@@ -14,9 +14,7 @@
     <header class="topbar">
       <a class="brand" href="../">krillnesia<span>.</span><small>DARING</small></a>
       <div class="account">
-        <span id="account-label">Menyambungkan...</span>
-        <button id="login-link" class="button ghost" type="button" data-ilyxx-profile>Masuk Ilyxx ID</button>
-        <button id="logout-button" class="button ghost" hidden>Keluar</button>
+        <span id="account-label">Memuat profil...</span>
       </div>
     </header>
 
@@ -33,18 +31,21 @@
     <section class="grid two">
       <article class="panel" id="profil">
         <div class="section-head"><div><p class="eyebrow">IDENTITAS</p><h2>Profil penyelam</h2></div><span id="profile-kind" class="pill">Tamu</span></div>
-        <form id="username-form" class="stack">
-          <label for="username">Nama pengguna</label>
-          <div class="inline"><input id="username" name="username" minlength="3" maxlength="20" placeholder="nama_penyelam" autocomplete="username"><button class="button primary">Simpan</button></div>
-          <small>3-20 karakter: huruf kecil, angka, atau garis bawah.</small>
-        </form>
+        <div id="identity-summary" class="identity-summary">
+          <div class="identity-head">
+            <img id="identity-avatar" src="../assets/krill.svg" alt="" width="48" height="48">
+            <div><strong id="display-name">Memuat profil...</strong><small id="username">Username disiapkan otomatis</small></div>
+          </div>
+          <p class="muted">Nama dan avatar mengikuti Ilyxx ID dari beranda. Tidak perlu login lagi di sini. Browser tanpa profil tetap bisa bermain sebagai penyelam tamu.</p>
+          <a class="button ghost" href="../../">Kelola Ilyxx ID di beranda</a>
+        </div>
         <label class="toggle-row"><span><strong>Bagikan jawaban harian kepada teman</strong><small>Teman hanya melihat jawaban setelah mereka menyelesaikan selam harian sendiri.</small></span><input id="share-answers" type="checkbox" checked></label>
         <p id="profile-status" class="status" role="status"></p>
       </article>
 
       <article class="panel">
         <div class="section-head"><div><p class="eyebrow">DATA AKUN</p><h2>Riwayat dan privasi</h2></div></div>
-        <p class="muted">Gunakan Ilyxx ID lokal tanpa email atau kata sandi. Identitas daring terikat pada sesi browser ini. Nama saja tidak memulihkan akun di perangkat lain.</p>
+        <p class="muted">Profil Ilyxx ID dibaca otomatis dari beranda. Sesi permainan daring dibuat otomatis untuk browser ini; perangkat lain mendapat sesi dan identitas tamu sendiri jika belum memiliki profil lokal.</p>
         <div class="stack actions">
           <button id="export-button" class="button ghost">Ekspor data akun</button>
           <button id="import-history-button" class="button ghost" hidden>Impor riwayat lokal</button>
@@ -95,7 +96,7 @@
         <form id="create-room-form" class="stack">
           <h3>Buat ruang</h3>
 <label for="game-type">Mode multiplayer</label><select id="game-type"><option value="duel" selected>Duel Online 1v1</option><option value="party">Pesta Ikan Buntal</option></select>
-          <label for="party-name">Nama di ruang</label><input id="party-name" maxlength="24" placeholder="Masuk Ilyxx ID" readonly>
+          <label for="party-name">Nama di ruang</label><input id="party-name" maxlength="24" placeholder="Diambil otomatis dari profil" readonly>
           <label for="party-size">Jumlah pemain</label><select id="party-size"><option value="2">1 lawan 1</option><option value="3">3 pemain</option><option value="4">4 pemain</option><option value="5">5 pemain</option><option value="6" selected>6 pemain</option><option value="8">8 pemain</option><option value="9">9 pemain</option><option value="10">10 pemain</option></select>
           <label for="party-visibility">Visibilitas ruang</label><select id="party-visibility"><option value="public">Publik - tampil di daftar</option><option value="private">Pribadi - kode undangan</option></select>
           <label for="party-mode">Jenis permainan</label><select id="party-mode"><option value="quick">Santai - tanpa rating</option><option value="rated">Berperingkat</option></select>
@@ -106,7 +107,7 @@
           <label for="room-code">Kode ruang</label><input id="room-code" maxlength="4" placeholder="ABCD" autocapitalize="characters">
           <button class="button ghost">Gabung ruang</button>
           <button id="quick-match" type="button" class="button primary">Cari permainan cepat</button>
-          <div class="subsection"><div class="section-head"><h3>Ruang publik</h3><button id="refresh-rooms" type="button" class="button ghost small">Muat ulang</button></div><div id="public-rooms" class="list empty">Memuat ruang...</div></div>
+          <div class="subsection"><div class="section-head"><h3>Ruang publik</h3><button id="refresh-rooms" type="button" class="button ghost small">Muat ulang</button></div><div id="public-rooms" class="list empty">Memuat ruang...</div><small id="room-discovery-note" class="muted">Daftar ruang diperbarui otomatis setiap 5 detik.</small></div>
         </form>
       </div>
       <p id="party-status" class="status" role="status"></p>
@@ -124,6 +125,6 @@
     <footer><a href="../">krillnesia. utama</a><span>Fitur daring terpisah dari mesin selam lokal.</span><a href="./privacy.html">Privasi</a></footer>
   </main>
   <script src="../../assets/ilyxx-id.js?v=2"></script>
-<script type="module" src="./app.mjs?v=3"></script>
+<script type="module" src="./app.mjs?v=4"></script>
 </body>
 </html>

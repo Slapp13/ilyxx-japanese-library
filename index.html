@@ -1098,6 +1098,39 @@
       background: linear-gradient(90deg, #4de3ff, #ffd166);
       transition: width 0.35s ease;
     }
+
+    /* Krillnesia profile card: independent block, never part of a CTA link. */
+    .krillnesia-feature-copy { flex: 1 1 0; min-width: 0; }
+    .krill-live-box { width: 100%; max-width: 100%; box-sizing: border-box; }
+    .krill-live-user { min-width: 0; flex-wrap: wrap; }
+    .krill-live-handle,
+    .krill-live-stats > span { overflow-wrap: anywhere; }
+
+    @media (max-width: 600px) {
+      .krillnesia-feature {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .krillnesia-feature-copy {
+        width: 100%;
+        max-width: none;
+      }
+      .krillnesia-feature-art {
+        order: -1;
+        align-self: flex-end;
+      }
+      .krill-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .krill-open,
+      .krill-online {
+        width: 100%;
+        min-width: 0;
+        justify-content: center;
+        box-sizing: border-box;
+      }
+    }
   </style>
 <link rel="stylesheet" href="assets/ilyxx-id.css?v=2">
 </head>
@@ -1633,14 +1666,16 @@
       }
 
       function findKrillnesiaCard() {
-        var links = document.querySelectorAll('a[href^="krillnesia/"], a[data-book-link^="krillnesia/"]');
-        for (var i = 0; i < links.length; i++) {
-          var link = links[i];
-          if (link.closest("footer, nav")) continue;
-          var card = link.closest("article, .book-card, .project-card, .library-card, [class*='card']");
-          return { card: card || link, link: link };
-        }
-        return null;
+        var feature = document.querySelector(".krillnesia-feature");
+        if (!feature) return null;
+
+        var copy = feature.querySelector(".krillnesia-feature-copy");
+        var actions = copy && copy.querySelector(".krill-actions");
+        if (!copy || !actions) return null;
+
+        // The profile panel belongs in the feature copy, before the CTA row.
+        // Never append it to the anchor: that makes the profile a nested link.
+        return { card: copy, link: actions };
       }
 
       function renderKrillnesiaCard() {
@@ -1717,11 +1752,12 @@
           box.appendChild(statsRow);
           box.appendChild(track);
 
-          if (found.card === found.link) {
-            found.link.appendChild(box);
-          } else {
-            found.card.insertBefore(box, found.link);
-          }
+
+        }
+
+        // Also repair an already-created card if it was placed inside the CTA.
+        if (found.card && found.link && box.parentElement !== found.card) {
+          found.card.insertBefore(box, found.link);
         }
 
         document.getElementById("krill-live-avatar").src = "krillnesia/assets/" + avatarFile;

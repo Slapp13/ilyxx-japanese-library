@@ -687,7 +687,7 @@ async function apiHandler(request, env) {
   if (path === '/party/rooms' && request.method === 'GET') {
     const rooms = await env.DB.prepare(
       `SELECT id,code,host_name AS hostName,visibility,mode,game_type AS gameType,max_players AS maxPlayers,player_count AS playerCount,status,created_at AS createdAt
-       FROM party_rooms WHERE visibility='public' AND status IN ('lobby','playing') AND expires_at>? ORDER BY created_at DESC LIMIT 50`,
+       FROM party_rooms WHERE visibility='public' AND status='lobby' AND player_count<max_players AND expires_at>? ORDER BY created_at DESC LIMIT 50`,
     ).bind(now()).all();
     return json({ rooms: rooms.results || [], supportedSizes: PARTY_SIZES });
   }

@@ -261,6 +261,23 @@ test('SQLite-backed Worker integration: sessions, CSRF, friends, daily scoring, 
     const publicParty = await r.json();
     assert.equal(publicParty.gameType, 'party');
 
+    // A second browser can discover and join a public room without an invite code.
+    let publicList = await (await call('/party/rooms', { cookie: b.cookie })).json();
+    assert.equal(publicList.rooms.some(item => item.id === publicParty.id), true);
+    r = await call('/party/join', { method: 'POST', cookie: b.cookie, csrf: b.csrf, body: { roomId: publicParty.id } });
+    assert.equal(r.status, 200, await r.clone().text());
+    assert.equal(DB.prepare('SELECT player_count FROM party_rooms WHERE id=?').bind(publicParty.id).first().player_count, 2);
+    publicList = await (await call('/party/rooms', { cookie: a.cookie })).json();
+    assert.equal(publicList.rooms.some(item => item.id === publicParty.id), false, 'full public rooms are no longer advertised');
+
+    // Public room codes work as an alternate join path.
+    r = await call('/party/rooms', { method: 'POST', cookie: a.cookie, csrf: a.csrf, body: { gameType: 'party', maxPlayers: 3, mode: 'quick', visibility: 'public' } });
+    assert.equal(r.status, 201, await r.clone().text());
+    const publicCodeRoom = await r.json();
+    r = await call('/party/join', { method: 'POST', cookie: c.cookie, csrf: c.csrf, body: { code: publicCodeRoom.code } });
+    assert.equal(r.status, 200, await r.clone().text());
+    assert.equal(DB.prepare('SELECT player_count FROM party_rooms WHERE id=?').bind(publicCodeRoom.id).first().player_count, 2);
+
     // Duel matchmaking must not place players in ordinary party rooms.
     r = await call('/party/match', { method: 'POST', cookie: a.cookie, csrf: a.csrf, body: { gameType: 'duel', maxPlayers: 10, mode: 'rated' } });
     assert.equal(r.status, 201, await r.clone().text());
@@ -281,8 +298,8 @@ test('SQLite-backed Worker integration: sessions, CSRF, friends, daily scoring, 
     assert.equal(duelIndex.player_count, 2);
     assert.equal(duelIndex.max_players, 2);
     const publicRooms = await (await call('/party/rooms', { cookie: a.cookie })).json();
-    assert.equal(publicRooms.rooms.find(item => item.id === duel.id).gameType, 'duel');
-    assert.equal(publicRooms.rooms.find(item => item.id === publicParty.id).gameType, 'party');
+    assert.equal(publicRooms.rooms.some(item => item.id === duel.id), false, 'full duel room is no longer advertised');
+    assert.equal(publicRooms.rooms.find(item => item.id === publicCodeRoom.id).gameType, 'party');
 
     // Worker + Durable Object integration: independent simultaneous answers.
     const duelEntry = doInstances.get(duel.id);

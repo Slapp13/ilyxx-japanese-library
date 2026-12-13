@@ -17,6 +17,9 @@ let correctionPending = null;
 let dailySubmitting = false;
 let timerHandle = null;
 let roomServerOffset = 0;
+let roomRefreshHandle = null;
+let roomListLoading = false;
+let roomListQueued = false;
 let partyCorrection = null;
 let reconnectTimer = null;
 let reconnectCount = 0;
@@ -35,40 +38,74 @@ async function api(path, options = {}) {
   });
   const type = response.headers.get('content-type') || '';
   const data = type.includes('application/json') ? await response.json() : null;
-  if (!response.ok) throw new Error(data?.error || `Permintaan gagal (${response.status}).`);
+  if (!response.ok) {
+    const error = new Error(data?.error || `Permintaan gagal (${response.status}).`);
+    error.status = response.status;
+    throw error;
+  }
   return data;
 }
+function guestDisplayName() {
+  const suffix = String(me?.id || '').replace(/[^a-z0-9]/gi, '').slice(-4).toUpperCase();
+  return suffix ? `Penyelam ${suffix}` : 'Penyelam tamu';
+}
 function showAccount() {
-  const profile = window.IlyxxID.get();
-  $('account-label').textContent = profile?.name || 'Penyelam tamu';
-  $('profile-kind').textContent = profile ? 'Ilyxx ID lokal' : 'Tamu';
-  $('login-link').hidden = false;
-  $('logout-button').hidden = !me;
+  const profile = window.IlyxxID?.get?.() || null;
+  const displayName = profile?.name || me?.displayName || guestDisplayName();
+  const avatar = ['krill', 'schooler', 'rare', 'deepcut', 'evil'].includes(profile?.avatar) ? profile.avatar : 'krill';
+  $('account-label').textContent = displayName;
+  $('profile-kind').textContent = profile ? 'Ilyxx ID dari beranda' : 'Penyelam tamu';
+  $('identity-avatar').src = `../assets/${avatar}.svg`;
+  $('display-name').textContent = displayName;
+  $('username').textContent = me?.username ? '@' + me.username : 'Username disiapkan otomatis';
   $('delete-button').hidden = !me;
   $('import-history-button').hidden = true;
-  $('username').value = me?.username || '';
   $('share-answers').checked = !!me?.shareAnswers;
-  $('party-name').value = profile?.name || '';
+  $('party-name').value = displayName;
 }
-async function syncLocalProfile(required = true) {
-  const profile = window.IlyxxID.get();
-  if (!profile) {
-    if (required) { window.IlyxxID.open(); throw new Error('Simpan nama Ilyxx ID terlebih dahulu.'); }
-    return null;
+async function ensureUsername(profile) {
+  if (me?.username) return me.username;
+  const raw = profile?.handle || profile?.name || me?.displayName || 'penyelam';
+  const baseValue = String(raw).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 20);
+  const base = baseValue.length >= 3 ? baseValue : 'penyelam';
+  const suffix = String(me?.id || 'guest').replace(/[^a-z0-9]/gi, '').slice(-5).toLowerCase().padStart(5, '0');
+  const candidates = [...new Set([base, `${base.slice(0, 14)}_${suffix}`, `penyelam_${suffix}`])];
+  for (const username of candidates) {
+    try {
+      const data = await api('/profile/username', { method: 'POST', body: { username } });
+      me.username = data.username;
+      return me.username;
+    } catch (error) {
+      if (error.status === 409 || /sudah dipakai|tidak tersedia/i.test(error.message)) continue;
+      throw error;
+    }
   }
-  if (!me) throw new Error('Server belum terhubung. Muat ulang halaman.');
-  if (me.displayName !== profile.name) {
-    const data = await api('/profile/display-name', { method: 'POST', body: { displayName: profile.name } });
+  throw new Error('Username otomatis tidak tersedia. Coba muat ulang halaman.');
+}
+async function syncLocalProfile() {
+  if (!me) throw new Error('Sesi server belum siap. Muat ulang halaman.');
+  const profile = window.IlyxxID?.get?.() || null;
+  const displayName = profile?.name || (me.kind === 'guest' ? guestDisplayName() : me.displayName || 'Penyelam');
+  if (me.displayName !== displayName) {
+    const data = await api('/profile/display-name', { method: 'POST', body: { displayName } });
     me.displayName = data.displayName;
   }
-  $('party-name').value = profile.name;
-  return profile;
+  if (!me.username) {
+    try { await ensureUsername(profile); }
+    catch (error) { setStatus('profile-status', error.message); }
+  }
+  $('party-name').value = me.displayName || displayName;
+  showAccount();
+  return profile || { name: me.displayName || displayName };
 }
 async function loadMe() {
   const data = await api('/me');
   csrf = data.csrf;
   me = data.player;
-  await syncLocalProfile(false);
+  showAccount();
+  try { await syncLocalProfile(); }
+  catch (error) { setStatus('profile-status', error.message); }
   showAccount();
 }
 async function loadFriends() {
@@ -84,10 +121,31 @@ async function loadLeaderboard() {
   $('leaderboard').classList.toggle('empty', !rows.length);
   $('leaderboard').innerHTML = rows.length ? rows.map((r, i) => `<div class="list-row"><span><strong>${i + 1}. ${escapeHtml(r.username ? '@' + r.username : r.displayName || 'Penyelam')}</strong><small>${r.own ? 'Kamu' : 'Teman'}</small></span><strong>${r.score} poin${r.imported ? ' · impor' : ''}</strong></div>`).join('') : 'Belum ada skor harian kompetitif.';
 }
-async function loadRooms() {
-  const data = await api('/party/rooms');
-  $('public-rooms').classList.toggle('empty', !data.rooms.length);
-  $('public-rooms').innerHTML = data.rooms.length ? data.rooms.map((r) => `<div class="list-row"><span><strong>${escapeHtml(r.code)} - ${escapeHtml(r.hostName)}</strong><small>${r.playerCount}/${r.maxPlayers} pemain · ${r.status === 'lobby' ? 'Lobi' : 'Sedang bermain'} · ${(r.gameType === 'duel' ? 'Duel 1v1' : 'Pesta') + ' / ' + (r.mode === 'rated' ? 'Berperingkat' : 'Santai')}</small></span><button class="button small primary" data-join-room="${escapeHtml(r.id)}" ${r.status !== 'lobby' ? 'disabled' : ''}>Gabung</button></div>`).join('') : 'Belum ada ruang publik.';
+async function loadRooms({ quiet = false } = {}) {
+  if (roomListLoading) { roomListQueued = true; return; }
+  roomListLoading = true;
+  try {
+    const data = await api('/party/rooms');
+    const rooms = Array.isArray(data.rooms) ? data.rooms : [];
+    $('public-rooms').classList.toggle('empty', !rooms.length);
+    $('public-rooms').innerHTML = rooms.length ? rooms.map((r) => `<div class="list-row"><span><strong>${escapeHtml(r.code)} - ${escapeHtml(r.hostName)}</strong><small>${r.playerCount}/${r.maxPlayers} pemain · Lobi · ${(r.gameType === 'duel' ? 'Duel 1v1' : 'Pesta') + ' / ' + (r.mode === 'rated' ? 'Berperingkat' : 'Santai')}</small></span><button type="button" class="button small primary" data-join-room="${escapeHtml(r.id)}">Gabung</button></div>`).join('') : 'Belum ada ruang publik yang bisa dimasuki.';
+    const note = $('room-discovery-note');
+    if (note) note.textContent = `${rooms.length} ruang tersedia · diperbarui ${new Date().toLocaleTimeString('id-ID')}`;
+  } catch (error) {
+    if (!quiet) throw error;
+    const note = $('room-discovery-note');
+    if (note) note.textContent = 'Gagal memperbarui daftar. Tekan Muat ulang untuk mencoba lagi.';
+  } finally {
+    roomListLoading = false;
+    if (roomListQueued) {
+      roomListQueued = false;
+      Promise.resolve().then(() => loadRooms({ quiet: true }));
+    }
+  }
+}
+function refreshPublicRooms() {
+  if (!me || activeRoomId || document.visibilityState === 'hidden' || navigator.onLine === false) return;
+  void loadRooms({ quiet: true });
 }
 function renderRoom(snapshot) {
   const previousRound = roomSnapshot?.round;
@@ -212,7 +270,14 @@ function openRoomSocket(room) {
     if (['finished', 'expired'].includes(roomSnapshot?.status)) return;
     reconnectCount += 1;
     if (reconnectCount > 5) {
-      setStatus('party-live-status', 'Koneksi gagal. Muat ulang untuk mencoba melanjutkan atau keluar ruang.');
+      setStatus('party-live-status', 'Koneksi gagal. Kembali ke lobi; kamu bisa gabung ulang dengan kode room.');
+      roomSocket = null;
+      roomSnapshot = null;
+      activeRoomId = null;
+      try { localStorage.removeItem('ily:selam:online:v1:room'); } catch {}
+      $('party-room').hidden = true;
+      $('party-lobby').hidden = false;
+      void loadRooms({ quiet: true });
       return;
     }
     setStatus('party-live-status', 'Koneksi terputus. Mencoba menyambungkan kembali...');
@@ -329,13 +394,7 @@ async function submitDaily(timeout = false) {
   finally { dailySubmitting = false; }
 }
 
-$('username-form').addEventListener('submit', async (event) => {
-  event.preventDefault();
-  try {
-    const data = await api('/profile/username', { method: 'POST', body: { username: $('username').value } });
-    me.username = data.username; showAccount(); setStatus('profile-status', 'Nama pengguna tersimpan.');
-  } catch (error) { setStatus('profile-status', error.message); }
-});
+
 $('share-answers').addEventListener('change', async () => {
   try { const data = await api('/profile/share-answers', { method: 'POST', body: { enabled: $('share-answers').checked } }); me.shareAnswers = data.shareAnswers; setStatus('profile-status', 'Pengaturan berbagi diperbarui.'); }
   catch (error) { setStatus('profile-status', error.message); $('share-answers').checked = !!me.shareAnswers; }
@@ -391,11 +450,7 @@ $('delete-button').addEventListener('click', async () => {
   try { await api('/account/delete', { method: 'POST', body: { confirm: confirmText } }); location.reload(); }
   catch (error) { setStatus('account-status', error.message); }
 });
-$('logout-button').addEventListener('click', async () => {
-  if (!confirm('Putus sesi daring di browser ini? Akun tanpa kata sandi tidak dapat dipulihkan hanya dengan nama.')) return;
-  try { closeRoom(true); await api('/auth/logout', { method: 'POST', body: {} }); window.IlyxxID.clear(); location.href = '../../'; }
-  catch (error) { setStatus('account-status', error.message); }
-});
+
 $('create-room-form').addEventListener('submit', createRoom);
 $('join-room-form').addEventListener('submit', joinRoom);
 $('quick-match').addEventListener('click', quickMatch);
@@ -435,7 +490,7 @@ $('copy-room-code').addEventListener('click', async () => {
 });
 window.addEventListener('ilyxx:profile', () => {
   showAccount();
-  if (me && !activeRoomId) syncLocalProfile(false).catch(error => setStatus('account-status', error.message));
+  if (me && !activeRoomId) syncLocalProfile().catch(error => setStatus('profile-status', error.message));
 });
 $('daily-start').addEventListener('click', dailyStart);
 $('daily-resume').addEventListener('click', dailyStart);
@@ -450,26 +505,46 @@ $('daily-results').addEventListener('click', (event) => { if (event.target.close
 async function boot() {
   try {
     await loadMe();
-    const savedRoom = (() => { try { return JSON.parse(localStorage.getItem('ily:selam:online:v1:room') || 'null'); } catch { return null; } })();
-    if (savedRoom?.id && savedRoom?.code) await connectRoom(savedRoom);
-    await Promise.all([loadFriends(), loadLeaderboard(), loadRooms()]);
-    const query = new URLSearchParams(location.search);
-    if (query.has('room')) {
-      $('room-code').value = query.get('room').slice(0, 4).toUpperCase();
-      setStatus('party-status', 'Kode undangan siap. Masuk Ilyxx ID dan gabung ruang.');
-    }
-    if (query.has('invite')) {
-      const token = new URLSearchParams(location.search).get('invite');
-      await api('/friends/redeem', { method: 'POST', body: { token } });
-      history.replaceState({}, '', location.pathname);
-      setStatus('friend-status', 'Permintaan pertemanan dari undangan terkirim.');
-    }
-    try { dailyRun = await api('/daily/state'); renderDaily(); } catch { /* no competitive daily run yet */ }
   } catch (error) {
     $('account-label').textContent = 'Server belum terhubung';
     setStatus('account-status', error.message);
+    return;
   }
+  const savedRoom = (() => { try { return JSON.parse(localStorage.getItem('ily:selam:online:v1:room') || 'null'); } catch { return null; } })();
+  if (savedRoom?.id && savedRoom?.code) await connectRoom(savedRoom);
+
+  const results = await Promise.allSettled([loadFriends(), loadLeaderboard(), loadRooms()]);
+  if (results[0].status === 'rejected') setStatus('friend-status', results[0].reason.message);
+  if (results[1].status === 'rejected') setStatus('account-status', results[1].reason.message);
+  if (results[2].status === 'rejected') setStatus('party-status', results[2].reason.message);
+
+  const query = new URLSearchParams(location.search);
+  if (query.has('room')) {
+    $('room-code').value = query.get('room').slice(0, 4).toUpperCase();
+    setStatus('party-status', 'Kode undangan siap. Identitas diambil otomatis; tekan Gabung ruang.');
+  }
+  if (query.has('invite')) {
+    const token = query.get('invite');
+    try {
+      await api('/friends/redeem', { method: 'POST', body: { token } });
+      history.replaceState({}, '', location.pathname);
+      setStatus('friend-status', 'Permintaan pertemanan dari undangan terkirim.');
+    } catch (error) { setStatus('friend-status', error.message); }
+  }
+  try { dailyRun = await api('/daily/state'); renderDaily(); } catch { /* no competitive daily run yet */ }
   timerHandle = setInterval(() => { tickFuse(); tickDaily(); }, 200);
+  roomRefreshHandle = setInterval(refreshPublicRooms, 5000);
 }
-window.addEventListener('pagehide', () => { clearTimeout(reconnectTimer); if (timerHandle) clearInterval(timerHandle); const socket = roomSocket; roomSocket = null; activeRoomId = null; if (socket) socket.close(); });
+window.addEventListener('focus', refreshPublicRooms);
+window.addEventListener('online', refreshPublicRooms);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshPublicRooms(); });
+window.addEventListener('pagehide', () => {
+  clearTimeout(reconnectTimer);
+  if (timerHandle) clearInterval(timerHandle);
+  if (roomRefreshHandle) clearInterval(roomRefreshHandle);
+  const socket = roomSocket;
+  roomSocket = null;
+  activeRoomId = null;
+  if (socket) socket.close();
+});
 void boot();
