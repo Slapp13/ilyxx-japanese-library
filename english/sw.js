@@ -1,4 +1,4 @@
-const CACHE_VERSION = "english-sidequest-v2.0.2";
+const CACHE_VERSION = "english-sidequest-v2.2.0";
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const AUDIO_CACHE = `${CACHE_VERSION}-audio`;
 const CORE_ASSETS = [
@@ -16,6 +16,16 @@ const CORE_ASSETS = [
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
+  "./icons/reference/celebrate.png",
+  "./icons/reference/coach.png",
+  "./icons/reference/complete.mp3",
+  "./icons/reference/correct.mp3",
+  "./icons/reference/eddy.png",
+  "./icons/reference/incorrect.mp3",
+  "./icons/reference/lily.png",
+  "./icons/reference/oscar.png",
+  "./icons/reference/practice.png",
+  "./icons/reference/reward.mp3",
 ];
 const OPTIONAL_SHARED_ASSETS = [
   "../assets/ily-sensei-core.js?v=20261210a",
