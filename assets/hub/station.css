@@ -234,6 +234,7 @@ footer.wrap {
 }
 .vista {
   width: 73%;
+  overflow: hidden;
   position: absolute;
   right: 0;
   inset-block: 0;
@@ -262,21 +263,6 @@ footer.wrap {
 }
 [data-theme='dark'] .landscape {
   filter: brightness(0.72) saturate(0.86);
-}
-.railcar {
-  animation: rail 27s linear infinite;
-  transform: translateX(130px);
-}
-@keyframes rail {
-  from {
-    transform: translateX(660px);
-  }
-  to {
-    transform: translateX(-600px);
-  }
-}
-.railcar {
-  animation-delay: -11s;
 }
 .intro {
   width: 52%;
@@ -877,9 +863,7 @@ footer.wrap {
   html {
     scroll-behavior: auto;
   }
-  .railcar {
-    animation: none;
-  }
+
   .cta,
   .cover {
     transition: none;
@@ -959,5 +943,432 @@ footer.wrap {
   }
   .mast nav a svg {
     display: none;
+  }
+}
+
+/* Station controls and phone layout */
+body {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+#train-toggle:not([hidden]) {
+  display: grid;
+  z-index: 2;
+  place-items: center;
+  position: absolute;
+  right: max(14px, 2vw);
+  bottom: 14px;
+  border-radius: 50%;
+  color: #fff9e6;
+  width: 38px;
+  height: 38px;
+  background: #103845cc;
+  border: 1px solid #fff6;
+}
+#train-toggle[data-paused='true'] .playing,
+#train-toggle[data-paused='false'] .stopped {
+  display: none;
+}
+#train-toggle:hover {
+  background: #123d4c;
+}
+.kicker #welcome {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 15px;
+}
+.topic,
+.krill-live-user,
+.ai-box > div {
+  min-width: 0;
+}
+.topic p,
+.games p,
+.intro p,
+.ai-box p,
+#fitur p {
+  text-wrap: pretty;
+}
+.book .level a,
+.cardfoot a,
+.cardfoot summary,
+.topics button,
+.sensei-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+.cardfoot summary:after {
+  content: '⌄';
+  margin-left: 8px;
+}
+.cardfoot .quick-chip,
+.book details a {
+  display: block;
+}
+.book:has(details[open]) {
+  z-index: 3;
+}
+.krill-live-top,
+.krill-live-stats {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.krill-live-badge {
+  font-size: 11px;
+  letter-spacing: 0.035em;
+}
+.krill-live-name {
+  max-width: 15ch;
+}
+#home .login[data-claimed='true'] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 175px;
+  padding: 4px 13px 4px 6px;
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+}
+.login span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.login img {
+  border-radius: 50%;
+  width: 29px;
+  height: 29px;
+  background: #d2ecec;
+}
+#home .station .wrap {
+  pointer-events: none;
+}
+#home .intro {
+  pointer-events: auto;
+}
+@media (max-width: 710px) {
+  #train-toggle:not([hidden]) {
+    left: 14px;
+    right: auto;
+    width: 42px;
+    height: 42px;
+  }
+}
+@media (min-width: 1400px) {
+  .vista {
+    width: min(74%, 1190px);
+  }
+  .station {
+    min-height: min(37vw, 600px);
+    display: flex;
+    align-items: center;
+  }
+}
+@media (max-width: 1050px) and (min-width: 711px) {
+  .intro p {
+    max-width: 86%;
+    line-height: 1.56;
+  }
+  .intro .buttons {
+    gap: 9px;
+  }
+  .intro .cta {
+    padding: 0 11px;
+  }
+  .vista:after {
+    background: linear-gradient(
+      90deg,
+      var(--veil) 11%,
+      color-mix(in srgb, var(--veil) 82%, transparent) 26%,
+      transparent 64%
+    );
+  }
+}
+@media (max-width: 880px) {
+  #home .login[data-claimed='true'] {
+    max-width: 37vw;
+  }
+  .mast nav a {
+    min-height: 42px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .mast nav a[aria-current] {
+    box-shadow: inset 0 -2px var(--red);
+  }
+  .sitebar .mast nav a svg {
+    width: 17px;
+    height: 17px;
+  }
+  #mobile-nav-drawer.is-open {
+    max-height: calc(100dvh - 106px);
+    overflow-y: auto;
+  }
+  .mast .login {
+    min-height: 40px;
+  }
+  #home #sensei-fab:not([hidden]) {
+    width: 46px;
+    height: 46px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    right: 10px;
+    padding: 4px;
+    gap: 0;
+    justify-content: center;
+  }
+  #home #sensei-fab span:last-child {
+    display: none;
+  }
+  #home #sensei-fab .sensei-fab-badge {
+    height: 34px;
+    width: 34px;
+  }
+  .games article {
+    align-items: end;
+  }
+  .sitebar #btn-mobile-menu {
+    width: 40px;
+  }
+  .ai-box {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 16px;
+  }
+  .ai-box > img {
+    width: 60px;
+    height: 60px;
+    align-self: start;
+  }
+  .ai-box .sensei-links {
+    grid-column: 1/-1;
+    justify-content: start;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .ai-box .topics {
+    gap: 4px 16px;
+  }
+}
+@media (max-width: 710px) {
+  .wrap {
+    width: calc(100% - clamp(32px, 10vw, 64px));
+  }
+  .intro {
+    padding-top: clamp(24px, 6.6vw, 36px);
+  }
+  .intro h1 {
+    font-size: clamp(42px, 12.4vw, 66px);
+    letter-spacing: -0.045em;
+    line-height: 1.01;
+    margin: 12px 0 16px;
+  }
+  .intro p {
+    font-size: clamp(14px, 3.95vw, 17px);
+    line-height: 1.56;
+    max-width: 34em;
+  }
+  .kicker #welcome {
+    font-size: 14px;
+  }
+  .station {
+    padding-bottom: 49vw;
+  }
+  .station .buttons {
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+  .station .cta {
+    min-height: 46px;
+    font-size: 14px;
+    padding: 0 16px;
+  }
+  .station .cta svg {
+    width: 18px;
+    height: 18px;
+  }
+  .topics button {
+    font-size: 13px;
+  }
+  .sections > section {
+    margin: 30px 0 42px;
+  }
+  .section-head h2,
+  #fitur h2 {
+    font-size: clamp(30px, 8.4vw, 38px);
+  }
+  .filters button {
+    font-size: 14px;
+    min-height: 40px;
+    padding: 7px 15px;
+  }
+  .shelf,
+  .games {
+    gap: 14px;
+  }
+  .book {
+    padding: clamp(16px, 5vw, 24px);
+    border-radius: 15px;
+  }
+  .lesson {
+    gap: clamp(14px, 4vw, 22px);
+    align-items: center;
+  }
+  .lesson .cover {
+    width: clamp(62px, 18.8vw, 92px);
+  }
+  .lesson h3 {
+    font-size: clamp(18px, 5.1vw, 22px);
+    margin: 3px 0 6px;
+    line-height: 1.22;
+  }
+  .topic > span {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  .topic p,
+  .ai-box p,
+  .games p,
+  #fitur p {
+    font-size: 14px;
+    line-height: 1.52;
+  }
+  .cardfoot {
+    margin-top: 16px;
+    padding-top: 10px;
+  }
+  .cardfoot summary {
+    font-size: 14px;
+  }
+  .progress,
+  .krill-live-stats {
+    font-size: 12px;
+  }
+  .games h3 {
+    font-size: 32px;
+  }
+  .games .buttons {
+    gap: 8px 14px;
+    margin-top: 18px;
+  }
+  .games .buttons a {
+    font-size: 13px;
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .games article {
+    padding: 20px;
+  }
+  .games .race {
+    min-height: 345px;
+  }
+  .games .krillnesia-feature {
+    min-height: 315px;
+  }
+  .games .krillnesia-feature > img {
+    width: 72px;
+    height: 70px;
+    right: 14px;
+  }
+  .games .race img {
+    transform: scale(1.32);
+    object-position: 55% center;
+  }
+  .krill-live-user {
+    max-width: 60%;
+  }
+  .ai-box {
+    padding: 20px;
+    grid-template-columns: 50px 1fr;
+    gap: 14px;
+  }
+  .ai-box h3 {
+    font-size: 27px;
+    margin-top: 0;
+  }
+  .ai-box > img {
+    width: 49px;
+    height: 49px;
+  }
+  .ai-box .topics {
+    margin-left: -64px;
+    margin-top: 18px;
+    border-top: 1px solid var(--edge);
+    padding-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .ai-box .topics button {
+    text-align: left;
+  }
+  .sensei-links .cta {
+    padding: 0 13px;
+    font-size: 13px;
+  }
+  .ai-box .sensei-links {
+    gap: 6px 12px;
+    font-size: 12px;
+  }
+  #fitur summary {
+    line-height: 1.55;
+  }
+  footer.wrap {
+    padding-right: 52px;
+  }
+}
+@media (max-width: 380px) {
+  .station .buttons {
+    gap: 8px;
+  }
+  .station .cta {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .sitebar .mast nav a {
+    font-size: 12px;
+  }
+  .sitebar .mast nav a svg {
+    display: block;
+    width: 14px;
+  }
+  .lesson .cover {
+    width: 59px;
+  }
+  .topic > span {
+    font-size: 10px;
+  }
+  .topic p {
+    font-size: 13px;
+  }
+  .games .buttons {
+    gap: 4px 12px;
+  }
+  .games .buttons a {
+    font-size: 12px;
+  }
+  .games .buttons .cta {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 345px) {
+  .mast .login {
+    padding: 0 8px;
+  }
+  .station .cta {
+    font-size: 12px;
+  }
+  .sitebar .mast nav a svg {
+    display: none;
+  }
+  .lesson {
+    gap: 13px;
+  }
+  .ai-box .topics {
+    display: flex;
+  }
+  .games article {
+    padding: 16px;
   }
 }

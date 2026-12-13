@@ -74,6 +74,7 @@
   let photoFrame,
     photoKey = '';
   function backdrop(map) {
+    S.weekly.track(map);
     const track = S.maps[map],
       panel = $('menu');
     const theme = track.menu || {};
@@ -351,11 +352,22 @@
   detectTouch();
   coarse.addEventListener?.('change', detectTouch);
   const stick = $('stick'),
-    knob = $('knob');
+    knob = $('knob'),
+    course = $('course');
+  const localX = (e) => (S.rotated ? e.clientY : e.clientX);
+  const localY = (e) => (S.rotated ? innerWidth - e.clientX : e.clientY);
+  let originX = 0,
+    originY = 0,
+    radius = 0;
   function resetStick() {
+    const active = pointer;
     pointer = null;
+    if (active !== null && course.hasPointerCapture(active)) course.releasePointerCapture(active);
     stickX = stickY = 0;
     knob.style.transform = '';
+    stick.classList.remove('held');
+    stick.style.removeProperty('left');
+    stick.style.removeProperty('top');
   }
   function release() {
     dashRequest = false;
@@ -364,44 +376,52 @@
   }
   function drag(e) {
     if (e.pointerId !== pointer) return;
-    const b = stick.getBoundingClientRect(),
-      r = b.width * 0.34;
-    let x = (e.clientX - b.x - b.width / 2) / r,
-      y = (e.clientY - b.y - b.height / 2) / r;
-    const n = Math.max(1, Math.hypot(x, y));
-    if (S.rotated) [x, y] = [y, -x];
-    x /= n;
-    y /= n;
-    knob.style.transform = 'translate(' + x * r + 'px,' + y * r + 'px)';
-    [stickX, stickY] = S.analog(x, -y);
+    const x = localX(e) - originX,
+      y = localY(e) - originY;
+    const length = Math.max(radius, Math.hypot(x, y));
+    knob.style.transform = 'translate3d(' + (x * radius) / length + 'px,' + (y * radius) / length + 'px,0)';
+    [stickX, stickY] = S.analog(x / length, -y / length);
   }
-  stick.addEventListener('pointerdown', (e) => {
-    if (pointer !== null) return;
+  course.addEventListener('pointerdown', (e) => {
+    if (
+      !body.classList.contains('mobile') ||
+      !['count', 'run'].includes(state) ||
+      pointer !== null ||
+      e.target.closest('button') ||
+      e.button !== 0 ||
+      localX(e) > course.clientWidth / 2
+    )
+      return;
     e.preventDefault();
     pointer = e.pointerId;
-    stick.setPointerCapture(pointer);
+    course.setPointerCapture(pointer);
+    originX = localX(e);
+    originY = localY(e);
+    radius = Math.max(1, stick.offsetWidth * 0.34);
+    stick.style.left = originX + 'px';
+    stick.style.top = originY + 'px';
+    stick.classList.add('held');
     drag(e);
   });
-  stick.addEventListener('pointermove', drag);
+  course.addEventListener('pointermove', drag);
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
-    stick.addEventListener(type, (e) => {
+    course.addEventListener(type, (e) => {
       if (e.pointerId === pointer) resetStick();
     });
+
   const preferences = (S.preferences = {
     quality: ['auto', 'eco', 'high'].includes(read('quality')) ? read('quality') : 'auto',
     reduced: read('reduced') === 'on',
     landscape: read('landscape') !== 'off',
   });
   body.classList.toggle('reduced', preferences.reduced);
-  let inRace = false,
-    autoFull = false,
+  let autoFull = false,
     requested = false,
     locked = false;
   // Some browsers cannot lock orientation. Rotate the entire playfield, including
   // controls, and transform input back into the same logical landscape space.
   function rotation() {
-    const rotated =
-      inRace && preferences.landscape && body.classList.contains('mobile') && innerHeight > innerWidth;
+    const rotated = preferences.landscape && body.classList.contains('mobile') && innerHeight > innerWidth;
     if (rotated !== S.rotated) {
       S.rotated = rotated;
       body.classList.toggle('turned', rotated);
@@ -412,7 +432,12 @@
     if (!preferences.landscape || !body.classList.contains('mobile') || requested) return;
     requested = true;
     try {
-      if (!document.fullscreenElement && document.fullscreenEnabled && screen.orientation?.lock) {
+      if (
+        navigator.userActivation?.isActive &&
+        !document.fullscreenElement &&
+        document.fullscreenEnabled &&
+        screen.orientation?.lock
+      ) {
         await document.documentElement.requestFullscreen();
         autoFull = true;
       }
@@ -421,9 +446,11 @@
         locked = true;
       }
     } catch {
-      /* CSS handles unlocked portrait windows. */
+      // Some devices allow fullscreen but only support the CSS landscape view.
+      // Avoid exiting and entering fullscreen again on every tap.
+      if (!autoFull) requested = false;
     }
-    if (!requested) restorePhone();
+    if (!preferences.landscape) restorePhone();
   }
   function restorePhone() {
     requested = false;
@@ -436,6 +463,17 @@
     if (autoFull && document.fullscreenElement) document.exitFullscreen().catch(() => {});
     autoFull = false;
   }
+  rotation();
+  turnPhone();
+  window.addEventListener('pageshow', rotation);
+  document.addEventListener(
+    'click',
+    (e) => {
+      if (!e.target.closest('.home,#full,dialog') && body.classList.contains('mobile') && !locked)
+        turnPhone();
+    },
+    { passive: true },
+  );
   function settings() {
     audio.paint();
     paintMusic();
@@ -488,11 +526,11 @@
   $('landscape').onchange = (e) => {
     preferences.landscape = e.target.checked;
     save('landscape', preferences.landscape ? 'on' : 'off');
-    if (inRace) {
-      if (preferences.landscape) turnPhone();
-      else restorePhone();
-      rotation();
-    }
+    if (preferences.landscape) turnPhone();
+    else restorePhone();
+    rotation();
+    world?.resize();
+    if (state === 'menu') backdrop(profile.map);
   };
   $('done').onclick = () => $('settings').close();
   $('settings').onclose = () => {
@@ -568,14 +606,16 @@
     if (name !== 'preview') endTransition();
     body.dataset.state = state = name;
     const wasTurned = S.rotated;
-    inRace = !['menu', 'preview'].includes(name);
     rotation();
     if (wasTurned !== S.rotated) world?.resize();
     $('showcase').hidden = name !== 'preview';
     music();
     $('course').hidden = name === 'menu';
     $('menu').hidden = name !== 'menu';
-    if (name === 'menu') backdrop(profile.map);
+    if (name === 'menu') {
+      backdrop(profile.map);
+      S.weekly.showMenu(profile.map);
+    } else S.weekly.hideMenu();
     icon($('pauseKey'), room ? 'close' : 'pause', room ? 'Keluar balapan' : 'Jeda');
     $('pauseKey').hidden = name !== 'count' && name !== 'run';
   }
@@ -597,7 +637,6 @@
     stop();
     closeBox();
     mode('menu');
-    restorePhone();
     $('multi').focus({ preventScroll: true });
   }
   let cursor = 0,
@@ -779,12 +818,12 @@
   let swipe;
   $('showcase').addEventListener('pointerdown', (e) => {
     if (!e.target.closest('button') && e.isPrimary) {
-      swipe = { x: e.clientX, id: e.pointerId };
+      swipe = { x: localX(e), id: e.pointerId };
       $('showcase').setPointerCapture(e.pointerId);
     }
   });
   $('showcase').addEventListener('pointerup', (e) => {
-    if (swipe?.id === e.pointerId && Math.abs(e.clientX - swipe.x) > 44) cycle(e.clientX < swipe.x ? 1 : -1);
+    if (swipe?.id === e.pointerId && Math.abs(localX(e) - swipe.x) > 44) cycle(localX(e) < swipe.x ? 1 : -1);
     swipe = null;
   });
   function animate(el, style) {
@@ -1048,12 +1087,13 @@
     nickname = $('nickname');
   function syncName() {
     const player = window.IlyxxID?.get();
-    nickname.readOnly = !!player;
-    nickname.value = player?.name || read('pilot') || '';
+    nickname.readOnly = true;
+    nickname.value = player?.name || '';
     label($('pilotLabel'), player ? 'Ilyxx ID' : 'Nama pemain');
   }
   syncName();
   window.addEventListener('ilyxx:profile', syncName);
+  S.weekly.showMenu(profile.map);
   $('leaders').onclick = () => S.weekly.open(profile.map);
   $('rankClose').onclick = () => $('weekly').close();
   function pending(value, message = '') {
@@ -1147,11 +1187,6 @@
   }
   function connect(host, auto = false) {
     if (room) return;
-    if (!nickname.value.trim() && auto) {
-      const birds = ['Elang', 'Kutilang', 'Nuri', 'Merpati', 'Rajawali', 'Jalak', 'Kenari', 'Walet'];
-      nickname.value =
-        birds[Math.floor(Math.random() * birds.length)] + ' ' + (10 + Math.floor(Math.random() * 90));
-    }
     const name = nickname.value.trim(),
       code = roomCode.value.toUpperCase().trim();
     if (!name) {
@@ -1164,7 +1199,6 @@
       roomCode.focus();
       return;
     }
-    if (!nickname.readOnly) save('pilot', name);
     turnPhone();
     unlock();
     if (auto) {
@@ -1454,7 +1488,6 @@
     if (!$('connect').open && room?.phase === 'connecting') {
       room.close();
       room = null;
-      restorePhone();
     }
   };
   $('publicPlay').onclick = () => connect(true, true);
@@ -1496,9 +1529,40 @@
       openOnline('Ada undangan balap. Isi nama lalu tekan Gabung.');
     }
   }
-  window.addEventListener('hashchange', invite);
-  invite();
-  if (location.hash === '#weekly' && !document.querySelector('dialog[open]')) S.weekly.open(profile.map);
+  const setup = $('pilotSetup');
+  function enterGame() {
+    if (!window.IlyxxID.get()) {
+      if (!setup.open) {
+        $('pilotName').value = '';
+        $('pilotError').textContent = '';
+        setup.showModal();
+      }
+      return;
+    }
+    if (setup.open) setup.close();
+    syncName();
+    if (document.querySelector('dialog[open]')) return;
+    if (location.hash === '#weekly') S.weekly.open(profile.map);
+    else invite();
+  }
+  setup.oncancel = (e) => e.preventDefault();
+  $('pilotForm').onsubmit = (e) => {
+    e.preventDefault();
+    try {
+      window.IlyxxID.save($('pilotName').value);
+    } catch (err) {
+      $('pilotError').textContent =
+        err.name === 'Error'
+          ? both(err.message, 'Enter a nickname of 2 to 24 characters.')
+          : both('Izinkan browser menyimpan data situs.', 'Allow site storage in your browser.');
+    }
+  };
+  window.addEventListener('hashchange', enterGame);
+  window.addEventListener('pageshow', () => {
+    if (!window.IlyxxID.get()) enterGame();
+  });
+  window.addEventListener('ilyxx:profile', enterGame);
+  enterGame();
   // Reuse the three labels. Separate near-overlapping racers in screen space
   // without querying DOM layout on each frame.
   const anchors = Array.from(tags, () => ({ x: 0, y: 0, w: 0, active: false }));

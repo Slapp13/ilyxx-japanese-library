@@ -7,7 +7,7 @@
   <meta name="description" content="Balap burung 3D di tiga lintasan. Kejar cincin, hindari rintangan, dan main bersama hingga empat pemain.">
   <title>Sky Rush · ilyxx.dev</title>
   <link rel="icon" href="assets/skyrush.svg">
-  <link rel="stylesheet" href="sky.css">
+  <link rel="stylesheet" href="sky.css?v=6">
   <script defer src="assets/three.min.js"></script>
   <script defer src="flight.js"></script>
   <script defer src="valley.js"></script>
@@ -15,13 +15,14 @@
   <script defer src="effects.js"></script>
   <script defer src="world.js"></script>
   <script defer src="assets/peerjs.min.js"></script>
-  <script defer src="online.js"></script>
-  <script defer src="language.js"></script>
-  <script defer src="../assets/ilyxx-id.js"></script>
-  <script defer src="weekly.js"></script>
-  <script defer src="race.js"></script>
+  <script defer src="online.js?v=6"></script>
+  <script defer src="language.js?v=6"></script>
+  <script defer src="../assets/ilyxx-id.js?v=6"></script>
+  <script defer src="weekly.js?v=6"></script>
+  <script defer src="race.js?v=6"></script>
 </head>
 <body data-state="menu">
+  <script>try { if (matchMedia("(pointer:coarse) and (orientation:portrait)").matches && localStorage.getItem("ilyxx:skyrush:v1:landscape")!=="off") document.body.classList.add("mobile","turned"); } catch {}</script>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="cog" viewBox="0 0 24 24"><path d="m10 2 4 0 .6 2.5 2 .8 2.2-1.2 2 3.4-1.8 2v4.9l1.8 2-2 3.4-2.2-1.2-2 .8L14 22h-4l-.6-2.6-2-.8-2.2 1.2-2-3.4 1.8-2V9.5l-1.8-2 2-3.4 2.2 1.2 2-.8Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
     <symbol id="musicNote" viewBox="0 0 24 24"><path d="M9 17V6l12-3v13M9 10l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5" fill="currentColor"/><ellipse cx="18" cy="16" rx="3" ry="2.5" fill="currentColor"/></symbol>
@@ -118,8 +119,13 @@
       </div>
       <footer>
         <button id="maps" aria-label="Pilih lintasan"><svg><use href="#pin"/></svg><span id="mapName">Lembah Aruna</span><em>2,4 km</em><span class="chev"></span></button>
-        <button id="leaders"><svg><use href="#cup"/></svg><span>Peringkat</span><small>Rekor terbaik</small><b id="record">--:--.--</b></button>
+        <div class="personal"><span>Rekor terbaik</span><b id="record">--:--.--</b></div>
       </footer>
+      <section id="weekStandings" aria-label="Peringkat mingguan">
+        <button id="leaders" aria-haspopup="dialog"><svg><use href="#cup"/></svg><span>Peringkat mingguan</span><i class="chev"></i></button>
+        <div class="boardMeta"><span id="boardTrack"></span><span id="boardSource"></span></div>
+        <ol id="topThree" aria-live="polite"></ol>
+      </section>
     </section>
     <section id="course" aria-label="Lintasan balap" hidden>
       <canvas id="view" aria-label="Balap burung tiga dimensi"></canvas>
@@ -197,7 +203,7 @@
       <div class="guide">
         <svg><use href="#gamepad"/></svg>
         <p class="desktop">Pakai <strong>W A S D</strong> atau <strong>tombol panah</strong> untuk bergerak ke kiri, kanan, atas, dan bawah.</p>
-        <p class="touch">Geser <strong>analog di kiri bawah</strong> ke arah yang kamu tuju. Lepaskan untuk terbang lurus.</p>
+        <p class="touch">Sentuh <strong>sisi kiri layar</strong> lalu geser untuk mengarahkan burung. Lepaskan untuk terbang lurus.</p>
       </div>
       <div class="legend">
         <span><i class="gold"></i>Boost</span><span><i class="gold"></i>Turbo</span>
@@ -216,12 +222,21 @@
       </details>
       <button id="understood" class="bar primary">Mengerti</button>
     </dialog>
-    <dialog id="weekly" aria-labelledby="rankTitle"><button class="round dismiss" aria-label="Tutup"><svg><use href="#close"/></svg></button><h2 id="rankTitle">Peringkat mingguan</h2><p id="rankPeriod"></p><select aria-label="Lintasan" id="rankTrack"></select><div id="rankStatus" role="status"></div><ol id="rankList"></ol><p id="rankNotice"></p><label id="shareChoice"><input type="checkbox" id="rankShare"> <span>Bagikan nama Ilyxx ID dan waktu Finish ke peringkat global</span></label><button class="bar primary" id="rankClose">Selesai</button></dialog>
+    <dialog id="pilotSetup" aria-labelledby="pilotTitle">
+      <form id="pilotForm">
+        <h2 id="pilotTitle">Mau dipanggil siapa?</h2>
+        <p>Nama dan waktu terbaikmu akan terlihat di peringkat global.</p>
+        <label>Nama panggilan<input id="pilotName" maxlength="24" autocomplete="nickname" required></label>
+        <p id="pilotError" role="alert"></p>
+        <button type="submit" class="bar primary">Pakai nama ini</button>
+      </form>
+    </dialog>
+    <dialog id="weekly" aria-labelledby="rankTitle"><button class="round dismiss" aria-label="Tutup"><svg><use href="#close"/></svg></button><h2 id="rankTitle">Peringkat mingguan</h2><p id="rankPeriod"></p><strong id="rankTrack"></strong><div id="rankStatus" role="status"></div><ol id="rankList"></ol><p id="rankNotice"></p><button class="bar primary" id="rankClose">Selesai</button></dialog>
     <dialog id="connect" aria-labelledby="connectTitle">
       <button class="round dismiss" aria-label="Tutup"><svg><use href="#close"/></svg></button>
       <h2 id="connectTitle">Multiplayer</h2>
       <p>Balapan daring untuk 2–4 pemain</p>
-      <label><span id="pilotLabel">Nama pemain</span><input id="nickname" maxlength="24" autocomplete="off" placeholder="Opsional" spellcheck="false"></label>
+      <label><span id="pilotLabel">Nama pemain</span><input id="nickname" maxlength="24" autocomplete="off" readonly spellcheck="false"></label>
       <div class="choices"><label>Lintasan<select id="onlineMap"></select></label><label>Skin<select id="onlineSkin"></select></label></div>
       <button class="bar primary" id="publicPlay"><svg><use href="#players"/></svg>Main Publik</button>
       <p id="quickInfo">Cari lawan otomatis tanpa kode</p>

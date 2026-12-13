@@ -68,9 +68,10 @@
     atau: 'or',
     'tombol panah': 'arrow keys',
     'untuk bergerak ke kiri, kanan, atas, dan bawah.': 'to move left, right, up and down.',
-    Geser: 'Drag the',
-    'analog di kiri bawah': 'bottom-left joystick',
-    'ke arah yang kamu tuju. Lepaskan untuk terbang lurus.': 'to steer. Release it to fly straight.',
+    Sentuh: 'Touch the',
+    'sisi kiri layar': 'left side of the screen',
+    'lalu geser untuk mengarahkan burung. Lepaskan untuk terbang lurus.':
+      'and drag to steer. Release to fly straight.',
     '4 koin': '4 coins',
     'Perisai 1×': 'Shield 1×',
     Hindari: 'Dodge',
@@ -194,8 +195,11 @@
     'Kamu tidak terdaftar di ruang ini.': 'You are not in this room.',
   };
   Object.assign(english, {
-    'Bagikan nama Ilyxx ID dan waktu Finish ke peringkat global':
-      'Share my Ilyxx ID name and Finish time globally',
+    'Mau dipanggil siapa?': 'What should we call you?',
+    'Nama dan waktu terbaikmu akan terlihat di peringkat global.':
+      'Your nickname and best time will appear on the global leaderboard.',
+    'Nama panggilan': 'Nickname',
+    'Pakai nama ini': 'Use this name',
     Peringkat: 'Rankings',
     'Peringkat mingguan': 'Weekly rankings',
   });

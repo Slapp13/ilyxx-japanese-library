@@ -23,6 +23,63 @@
         c.close();
       }
   }
+  // Keep the simulation authoritative. Only the birds used for drawing follow this timeline.
+  // Each snapshot is timestamped by the simulation tick, never by its network arrival time.
+  class RemoteFlight {
+    constructor(player) {
+      this.history = [{ ...player, at: 0 }];
+      this.delay = 0.12;
+      this.lag = 0.045;
+      this.jitter = 0.01;
+      this.cursor = 0;
+    }
+    add(player, tick, age) {
+      const at = tick / rate;
+      const frames = this.history;
+      if (at <= frames[frames.length - 1].at) return;
+      const offset = S.clamp(age - at, 0, 0.38);
+      this.jitter = S.mix(this.jitter, Math.abs(offset - this.lag), 0.16);
+      this.lag = S.mix(this.lag, offset, 0.12);
+      const { x, y, s, vx, vy, speed, boost, dash } = player;
+      frames.push({ at, x, y, s, vx, vy, speed, boost: Math.max(boost, dash || 0) });
+      if (frames.length > 16) frames.shift();
+    }
+    draw(out, p, age, dt) {
+      const frames = this.history;
+      const latest = frames[frames.length - 1];
+      const desired = S.clamp(this.lag + 2 * this.jitter + 0.062, 0.085, 0.29);
+      this.delay = S.decay(this.delay, desired, 2.8, dt);
+      const t = (this.cursor = Math.max(this.cursor, age - this.delay));
+      while (frames.length > 2 && frames[1].at <= t) frames.shift();
+      const a = frames[0],
+        b = frames[1] || a;
+      const span = b.at - a.at;
+      const k = span ? S.clamp((t - a.at) / span, 0, 1) : 1;
+      const extra = S.clamp(t - b.at, 0, 0.095);
+      // Hermite interpolation keeps the direction continuous across steering packets.
+      const weight = k * k * (3 - 2 * k);
+      const h0 = k * (1 - k) * (1 - k) * Math.min(span, 0.12);
+      const h1 = -k * k * (1 - k) * Math.min(span, 0.12) + extra;
+      const x = S.mix(a.x, b.x, weight) + a.vx * h0 + b.vx * h1;
+      const y = S.mix(a.y, b.y, weight) + a.vy * h0 + b.vy * h1;
+      out.x = S.decay(out.x, S.clamp(x, -9.3, 9.3), 37, dt);
+      out.y = S.decay(out.y, S.clamp(y, 2, 12), 37, dt);
+      out.vx = S.decay(out.vx, S.mix(a.vx, b.vx, k), 23, dt);
+      out.vy = S.decay(out.vy, S.mix(a.vy, b.vy, k), 23, dt);
+      out.boost = (k < 0.5 ? a : b).boost;
+      out.speed = S.decay(out.speed, latest.speed, 24, dt);
+      // Project forward to the local tick so two birds at equal speed stay side by side.
+      // Stop predicting during long stalls and blend back as data resumes.
+      const gap = age - latest.at;
+      const target = latest.s + latest.speed * S.clamp(gap, 0, 0.28);
+      const advance = out.speed * dt * S.clamp((0.29 - gap) / 0.1, 0, 1);
+      const next = S.decay(out.s + advance, target, 10, dt);
+      out.s = p.time ? S.length : S.clamp(next, out.s, S.length);
+      out.left = p.left;
+      out.time = p.time;
+    }
+  }
+
   class Room {
     constructor(name, invite, notify, auto = false, options = {}) {
       this.map = S.safeId(S.maps, options.map);
@@ -362,6 +419,7 @@
         const r = new S.Race(p.id, this.map, p.skin);
         r.player.name = p.name;
         r.tick = 0;
+        if (p.id !== this.id) r.motion = new RemoteFlight(r.player);
         this.pilots.set(p.id, r);
       }
       this.local = this.pilots.get(this.id);
@@ -456,6 +514,7 @@
         r.step(1 / rate, a[j] / 100, a[j + 1] / 100, undefined, a[j + 2] === 1);
         r.tick++;
       }
+      r.motion?.add(r.player, r.tick, (now() - this.launch) / 1000);
       // Keep publishing at racing speed when the host is already on the podium.
       if (r.player.time || this.local.player.time) this.publish(!!r.player.time);
     }
@@ -516,6 +575,13 @@
             Number.isFinite,
           ) ||
           (row.time !== null && !Number.isFinite(row.time)) ||
+          !Number.isInteger(row.tick) ||
+          row.tick < 0 ||
+          row.tick > 5900 ||
+          row.speed < 0 ||
+          row.speed > 75 ||
+          Math.abs(row.vx) > 15 ||
+          Math.abs(row.vy) > 11 ||
           row.s < 0 ||
           row.s > S.length ||
           Math.abs(row.x) > 10 ||
@@ -525,8 +591,11 @@
           return;
         if (row.id !== this.id) {
           const r = this.pilots.get(row.id);
+          if (row.tick < r.tick) continue;
+          r.tick = row.tick;
           for (const k of ['x', 'y', 's', 'vx', 'vy', 'speed', 'boost', 'time', 'left']) r.player[k] = row[k];
           r.hits = row.hits;
+          r.motion.add(r.player, row.tick, (now() - this.launch) / 1000);
         }
       }
       this.rank(rows);
@@ -547,18 +616,10 @@
       }
     }
     smooth(dt) {
-      const age = Math.max(0, (now() - this.launch) / 1000);
+      const age = this.local.tick / rate;
       for (const rival of this.local.rivals) {
-        const p = this.pilots.get(rival.id).player;
-        const lead = p.speed > 0 ? S.clamp(age - this.pilots.get(rival.id).elapsed + 0.04, 0, 0.16) : 0;
-        const ahead = this.host
-          ? lead
-          : Math.min(0.13, 0.035 + (this.minLag === Infinity ? 0 : this.minLag * 0.001));
-        for (const key of ['vx', 'vy', 'boost', 'speed', 'time', 'left']) rival[key] = p[key];
-        const predicted = Math.min(S.length, p.s + p.speed * ahead);
-        rival.s = p.time ? S.length : S.decay(rival.s, predicted, 23, dt);
-        rival.x = S.decay(rival.x, p.x, 22, dt);
-        rival.y = S.decay(rival.y, p.y, 22, dt);
+        const remote = this.pilots.get(rival.id);
+        remote.motion.draw(rival, remote.player, age, dt);
       }
     }
   }

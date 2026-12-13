@@ -8,8 +8,7 @@
     monday = 4 * 86400000 - 7 * 3600000;
   const season = (now = Date.now()) => Math.floor((now - monday) / week) * week + monday;
   const prefix = 'ilyxx:skyrush:weekly:';
-  const board = $('weekly'),
-    selector = $('rankTrack');
+  const board = $('weekly');
   const endpoint =
     location.protocol === 'file:'
       ? ''
@@ -72,7 +71,7 @@
     store('track:' + map, JSON.stringify({ week: season(), rows: rows.slice(0, 100) }));
   }
   async function query(map, payload) {
-    if (!endpoint || !share.checked) throw Error('local');
+    if (!endpoint) throw Error('local');
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 4000);
     try {
@@ -105,19 +104,13 @@
     }
     return { id: 'id:' + handle, name, token };
   }
-  const share = $('rankShare');
-  share.checked = read('share') !== 'off';
-  share.onchange = () => {
-    store('share', share.checked ? 'on' : 'off');
-    reload();
-  };
   function begin(race) {
     const pilot = profile();
     race.runner =
       pilot && (!race.online || race.player.name === pilot.name)
         ? pilot
         : { id: 'guest:' + (race.player.name || ''), name: race.player.name || both('Tamu', 'Guest') };
-    if (race.runner.token && share.checked && endpoint)
+    if (race.runner.token && endpoint)
       race.ticket = query(race.map, { action: 'start', token: race.runner.token }).catch(() => null);
   }
   function finish(race) {
@@ -127,10 +120,16 @@
       ms = Math.floor(race.player.time * 100) * 10;
     remember(map, [{ id, name, ms }]);
     // Guests and opponents stay on this device. Never submit another person's time.
-    if (race.ticket && share.checked && profile()?.id === id) {
+    if (race.ticket && profile()?.id === id) {
       const week = season();
       race.ticket
         .then((result) => result && query(map, { name, token, ms, week, ticket: result.ticket }))
+        .then((saved) => {
+          if (saved && active && selected === map) {
+            inflight = null;
+            refresh();
+          }
+        })
         .catch(() => {});
     }
   }
@@ -147,24 +146,22 @@
         }),
     );
   }
-  function display(rows, global) {
-    const me = profile()?.id;
-    $('rankStatus').textContent = global
-      ? both('Global · Waktu tercepat', 'Global · Fastest times')
-      : both('Di perangkat ini · Waktu tercepat', 'On this device · Fastest times');
-    $('rankNotice').textContent = global
-      ? both(
-          'Nama Ilyxx ID dan waktu terbaik tampil di papan global. Tamu hanya tercatat di perangkat ini.',
-          'Your Ilyxx ID name and best time appear globally. Guest times stay on this device.',
-        )
-      : both(
-          'Hasil balapan di perangkat ini, termasuk lawan multiplayer.',
-          'Results on this device, including multiplayer opponents.',
-        );
-    const list = $('rankList');
+  // One dataset drives both the compact standings and the full weekly results.
+  let selected = -1,
+    active = false,
+    locale,
+    last = null,
+    inflight = null;
+  function fill(list, rows, global) {
     list.replaceChildren();
-    if (!rows.length)
-      list.textContent = both('Belum ada yang mencapai Finish minggu ini.', 'No Finish times this week yet.');
+    const me = global ? null : profile()?.id;
+    if (!rows.length) {
+      const item = document.createElement('li');
+      item.className = 'empty';
+      item.textContent = both('Belum ada waktu Finish minggu ini.', 'No Finish times this week yet.');
+      list.append(item);
+      return;
+    }
     let rank = 1;
     rows.forEach((row, i) => {
       if (i && row.ms !== rows[i - 1].ms) rank = i + 1;
@@ -172,18 +169,35 @@
         place = document.createElement('b'),
         who = document.createElement('span'),
         clock = document.createElement('time');
-      place.textContent = String(rank);
+      place.textContent = rank;
       who.textContent = nameOf(row.name);
+      who.dir = 'auto';
+      who.title = who.textContent;
       clock.textContent = time(row.ms);
-      if (!global && row.id === me) li.className = 'mine';
+      if (me && row.id === me) li.className = 'mine';
       li.append(place, who, clock);
       list.append(li);
     });
   }
-  async function refresh() {
-    const turn = ++seq,
-      map = Number(selector.value),
-      start = (displayedWeek = season());
+  function render(rows, global) {
+    last = { rows, global };
+    $('boardSource').textContent = global ? 'Global' : both('Lokal', 'Local');
+    $('rankStatus').textContent = global
+      ? both('Global · Waktu tercepat', 'Global · Fastest times')
+      : both('Di perangkat ini · Waktu tercepat', 'On this device · Fastest times');
+    $('rankNotice').textContent = global
+      ? both(
+          'Nama dan waktu terbaik tiap pemain tampil di peringkat mingguan.',
+          'Weekly rankings show each player’s name and best time.',
+        )
+      : both(
+          'Peringkat global belum terhubung. Ini hasil balapan di perangkat ini, termasuk lawan multiplayer.',
+          'Global rankings unavailable. Showing races saved here, including multiplayer opponents.',
+        );
+    fill($('topThree'), rows.slice(0, 3), global);
+    fill($('rankList'), rows, global);
+  }
+  function captions(map, start) {
     const fmt = new Intl.DateTimeFormat(document.documentElement.lang, {
       timeZone: 'Asia/Jakarta',
       day: 'numeric',
@@ -194,37 +208,82 @@
       ' – ' +
       fmt.format(start + week - 1) +
       both(' · Reset Senin 00.00 WIB', ' · Resets Monday 00:00 WIB');
-    $('rankList').replaceChildren();
-    $('rankNotice').textContent = '';
-    $('rankStatus').textContent = both('Memuat peringkat…', 'Loading rankings…');
+    $('rankTrack').textContent = $('boardTrack').textContent = t(S.maps[map].name);
+  }
+  async function refresh() {
+    clearTimeout(refreshTimer);
+    const turn = ++seq;
+    if (!active || document.hidden || selected < 0) return;
+    const map = selected,
+      start = season();
+    if (start !== displayedWeek) last = null;
+    displayedWeek = start;
+    captions(map, start);
+    if (!last) {
+      $('rankNotice').textContent = '';
+      $('rankList').replaceChildren();
+      $('boardSource').textContent = '';
+      const loading = both('Memuat peringkat…', 'Loading rankings…');
+      $('rankStatus').textContent = loading;
+      const item = document.createElement('li');
+      item.className = 'empty';
+      item.textContent = loading;
+      $('topThree').replaceChildren(item);
+    } else render(last.rows, last.global);
     try {
-      const data = await query(map);
+      if (!inflight || inflight.map !== map || inflight.week !== start) {
+        const entry = { map, week: start };
+        entry.promise = query(map).finally(() => {
+          if (inflight === entry) inflight = null;
+        });
+        inflight = entry;
+      }
+      const data = await inflight.promise;
       if (turn !== seq) return;
-      if (data.week !== start || !Array.isArray(data.rows)) throw Error('stale');
-      display(data.rows.filter(valid).slice(0, 100), true);
+      if (data.week !== start || !Array.isArray(data.rows)) throw Error('offline');
+      render(
+        data.rows
+          .filter(valid)
+          .sort((a, b) => a.ms - b.ms)
+          .slice(0, 100),
+        true,
+      );
     } catch {
-      if (turn === seq) display(rowsFor(map), false);
+      if (turn === seq) render(rowsFor(map), false);
     }
-    if (turn === seq && board.open)
+    if (turn === seq && active)
       refreshTimer = setTimeout(refresh, Math.max(100, Math.min(60000, start + week - Date.now() + 10)));
   }
-  function reload() {
-    clearTimeout(refreshTimer);
+  function track(map) {
+    const changed = map !== selected;
+    const nextLocale = document.documentElement.lang;
+    if (changed) last = null;
+    selected = map;
+    if (active && (changed || locale !== nextLocale || season() !== displayedWeek)) refresh();
+    locale = nextLocale;
+  }
+  function showMenu(map) {
+    if (active) {
+      track(map);
+      return;
+    }
+    track(map);
+    active = true;
     refresh();
   }
-  selector.onchange = reload;
-  board.onclose = () => {
+  function hideMenu() {
+    active = false;
     seq++;
     clearTimeout(refreshTimer);
-  };
-  document.addEventListener('visibilitychange', () => {
-    if (board.open && !document.hidden && displayedWeek !== season()) reload();
-  });
-  function open(map) {
-    selector.replaceChildren(...S.maps.map((item, i) => new Option(t(item.name), i)));
-    selector.value = String(map);
-    board.showModal();
-    reload();
   }
-  S.weekly = { begin, finish, opponents, open, season };
+  function open(map) {
+    showMenu(map);
+    if (!board.open) board.showModal();
+  }
+  document.addEventListener('visibilitychange', refresh);
+  window.addEventListener('online', refresh);
+  window.addEventListener('storage', (e) => {
+    if (e.key === prefix + 'track:' + selected && active && !last?.global) refresh();
+  });
+  S.weekly = { begin, finish, opponents, open, season, track, showMenu, hideMenu };
 })();
