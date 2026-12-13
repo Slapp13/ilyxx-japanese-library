@@ -33,176 +33,29 @@ export function distance(a, b, limit = Infinity) {
   }
   return row[b.length];
 }
-// Answer matcher V4: exact aliases first, then safe contextual short forms,
-// then a unique typo suggestion. All results keep the original answer and tier.
-const SHORT_PREFIX = /^(?:taman nasional|bandar udara|rumah adat|alat musik|samudra|laut|selat|teluk|sungai|danau|gunung|pegunungan|pulau|kepulauan|benua|gurun|provinsi|kabupaten|kota|candi|kerajaan|kesultanan|stasiun|pelabuhan|bandara|universitas|institut|museum|suku|aksara|bahasa|tarian|tari|algoritma)\s+/;
-const SHORT_SUFFIX = /\s+(?:search|sort|sorting|algorithm)$/;
-const GENERIC_SHORT = new Set(('utara selatan barat timur tengah tenggara baratlaut timurlaut besar kecil baru lama utama umum khusus dasar lanjut pertama kedua ketiga satu dua tiga empat lima enam tujuh delapan sembilan sepuluh jenis tipe alat bahan kelas tingkat metode sistem model teknik proses cabang ilmu negara kota pulau laut samudra sungai danau gunung taman nasional bahasa pencarian search sort sorting algorithm algoritma raya indonesia internasional nasional').split(' '));
-const SPELLING_EQUIVALENTS = new Map([
-  ['samudera','samudra'], ['sumatra','sumatera'],
-  ['tiongkok','cina'],
-]);
-// Curated equivalents are enabled only when their canonical target is in the
-// current answer set. They are not independent answers or extra points.
-const COMMON_FORMS = [
-  ['Samudra Hindia','Indian Ocean','Hindia Ocean'],
-  ['Samudra Pasifik','Pacific Ocean','Pacific'],
-  ['Samudra Atlantik','Atlantic Ocean','Atlantic'],
-  ['Samudra Arktik','Arctic Ocean','Arctic'],
-  ['Samudra Selatan','Southern Ocean','Antarctic Ocean','Samudra Antarktika'],
-  ['Laut Mediterania','Mediterranean Sea','Mediterania','Mediterranean'],
-  ['Laut Cina Selatan','South China Sea','Laut China Selatan'],
-  ['Laut Cina Timur','East China Sea','Laut China Timur'],
-  ['Laut Merah','Red Sea'], ['Laut Hitam','Black Sea'],
-  ['Laut Kuning','Yellow Sea'], ['Laut Arab','Arabian Sea'],
-  ['Laut Utara','North Sea'], ['Laut Karibia','Caribbean Sea'],
-  ['Laut Jepang','Sea of Japan','Japan Sea'], ['Laut Bering','Bering Sea'],
-  ['Laut Baltik','Baltic Sea'], ['Laut Koral','Coral Sea'],
-  ['Laut Filipina','Philippine Sea'], ['Laut Jawa','Java Sea'],
-  ['Laut Timor','Timor Sea'], ['Laut Andaman','Andaman Sea'],
-  ['DKI Jakarta','Jakarta','DKI'], ['DI Yogyakarta','Jogja','Jogjakarta','Yogya','DIY'],
-  ['Kepulauan Bangka Belitung','Bangka Belitung','Babel'],
-  ['Kepulauan Riau','Kepri'], ['Nusa Tenggara Barat','NTB'], ['Nusa Tenggara Timur','NTT'],
-  ['Amerika Serikat','USA','US','United States','United States of America'],
-  ['Britania Raya','United Kingdom','UK'], ['Korea Selatan','Korsel','South Korea'],
-  ['Korea Utara','Korut','North Korea'], ['Uni Emirat Arab','UEA','UAE'],
-  ['Papua Nugini','Papua New Guinea','PNG'], ['Selandia Baru','New Zealand'],
-  ['Jawa Barat','Jabar','Provinsi Jawa Barat'], ['Jawa Tengah','Jateng','Provinsi Jawa Tengah'],
-  ['Jawa Timur','Jatim','Provinsi Jawa Timur'], ['Sumatera Utara','Sumut','Sumatra Utara'],
-  ['Sumatera Barat','Sumbar','Sumatra Barat'], ['Sumatera Selatan','Sumsel','Sumatra Selatan'],
-  ['Kalimantan Barat','Kalbar'], ['Kalimantan Timur','Kaltim'], ['Kalimantan Tengah','Kalteng'],
-  ['Kalimantan Selatan','Kalsel'], ['Kalimantan Utara','Kaltara'],
-  ['Sulawesi Selatan','Sulsel'], ['Sulawesi Utara','Sulut'], ['Sulawesi Tenggara','Sultra'],
-  ['Sulawesi Tengah','Sulteng'], ['Sulawesi Barat','Sulbar'],
-  ['Vacuum Cleaner','Penyedot Debu','Vakum','Vacuum'],
-  ['Tisu','Tissue','Tisyu','Kertas Tisu','Tisu Kering'],
-  ['Serokan','Pengki','Cikrak','Dustpan'], ['Spons','Spon','Sponge'],
-  ['Kain mikrofiber','Kain microfiber','Lap microfiber','Lap mikrofiber'],
-  ['Lap','Kain lap','Kain perca'], ['Pel','Mop','Kain pel'],
-  ['Sikat toilet','Sikat WC'], ['Sapu','Sapu lantai','Broom'],
-  ['Linear search','Pencarian linear','Linear'], ['Binary search','Pencarian biner','Biner','Binary'],
-  ['Depth-first search','DFS'], ['Breadth-first search','BFS'],
-  ['A-star search','A star'], ['Bubble sort','Bubble'],
-  ['Quick sort','Quicksort'], ['Merge sort','Mergesort'],
-];
-function answerWords(value) {
-  return String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-    .replace(/c\+\+/g,'cplusplus').replace(/c#/g,'csharp').replace(/&/g,' dan ')
-    .replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
-}
-function equivalentWords(value) {
-  return answerWords(value).split(' ').map(word=>SPELLING_EQUIVALENTS.get(word)||word).join(' ');
-}
-function unwrapAnswer(value) {
-  let s=String(value).trim();
-  // Strip only a small set of harmless wrappers, never words like "bukan".
-  for(let i=0;i<2;i++) s=s.replace(/^(?:menurut saya|kalau menurut saya|jawaban saya(?: adalah)?|jawabannya(?: adalah)?|saya jawab|saya pilih|yang saya tahu|adalah)\s+/i,'').trim();
-  return s.replace(/\s+(?:saja|aja|doang)[.!?]*$/i,'').trim();
-}
-function safeShort(value) {
-  const k=normalize(value);
-  return k.length>=4 && !/^\d+$/.test(k) && !GENERIC_SHORT.has(k) && !GENERIC_SHORT.has(value);
-}
-function insertCandidate(map,key,entry) {
-  if(!key)return;
-  const prior=map.get(key);
-  if(!prior)map.set(key,{...entry,key,ambiguous:!!entry.ambiguous});
-  else if(prior.answerKey!==entry.answerKey||entry.ambiguous)prior.ambiguous=true;
-}
-// Optimal string alignment: one swapped pair counts as one typo, e.g. hindai.
-function typoDistance(a,b,limit) {
-  if(Math.abs(a.length-b.length)>limit)return limit+1;
-  let prevPrev=null,prev=Array.from({length:b.length+1},(_,j)=>j);
-  for(let i=1;i<=a.length;i++) {
-    const row=[i];
-    for(let j=1;j<=b.length;j++) {
-      row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
-      if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])row[j]=Math.min(row[j],prevPrev[j-2]+1);
-    }
-    prevPrev=prev;prev=row;
-  }
-  return prev[b.length];
-}
-export function matchAnswer(input, answers) {
-  const key=normalize(input);
-  if(!key||key.length>256||!Array.isArray(answers))return null;
-  const exact=new Map();
-  for(const answer of answers) {
-    const answerKey=normalize(answer.answer);
-    if(!answerKey)continue;
-    for(const word of [answer.answer,...(answer.aliases||[])]) {
-      const k=normalize(word);
-      insertCandidate(exact,k,{a:answer,answerKey,ambiguous:false});
-    }
-  }
-  const hit=exact.get(key);
-  if(hit)return hit.ambiguous?null:{...hit.a,correction:false};
-  // Wrapper removal is conservative; do not convert a sentence mentioning
-  // a correct answer, a negated answer, or a list of answers into a hit.
-  const clean=unwrapAnswer(input);
-  const cleanKey=normalize(clean);
-  if(!cleanKey||/^(?:bukan|tidak|jangan|not)\b/i.test(clean))return null;
-  const cleanHit=exact.get(cleanKey);
-  if(cleanHit)return cleanHit.ambiguous?null:{...cleanHit.a,correction:false};
-  const inferred=new Map();
-  for(const answer of answers) {
-    const answerKey=normalize(answer.answer);
-    if(!answerKey)continue;
-    const entry={a:answer,answerKey,ambiguous:false};
-    for(const word of [answer.answer,...(answer.aliases||[])]) {
-      const w=equivalentWords(word);
-      if(!w)continue;
-      if(normalize(w)!==normalize(word))insertCandidate(inferred,normalize(w),entry);
-      const withoutPrefix=w.replace(SHORT_PREFIX,'');
-      const withoutSuffix=w.replace(SHORT_SUFFIX,'');
-      for(const form of [withoutPrefix,withoutSuffix]) {
-        if(form!==w&&safeShort(form))insertCandidate(inferred,normalize(form),entry);
-      }
-    }
-  }
-  // Merge curated equivalent groups only if they resolve to one canonical
-  // answer in this question. Conflicts are never silently assigned a score.
-  for(const group of COMMON_FORMS) {
-    const owners=new Map();
-    for(const form of group) {
-      const candidate=exact.get(normalize(form));
-      if(candidate)owners.set(candidate.answerKey,candidate);
-    }
-    if(owners.size!==1)continue;
-    const entry=owners.values().next().value;
-    if(entry.ambiguous)continue;
-    for(const form of group)if(normalize(form).length>=2)insertCandidate(inferred,normalize(form),entry);
-  }
-  const equivalentKey=normalize(equivalentWords(clean));
-  // Exact registered input always takes priority over inferred shorthand.
-  const equivalentHit=exact.get(equivalentKey);
-  const inferredHit=inferred.get(equivalentKey);
-  if(equivalentHit||inferredHit) {
-    if(equivalentHit?.ambiguous||inferredHit?.ambiguous)return null;
-    if(equivalentHit&&inferredHit&&equivalentHit.answerKey!==inferredHit.answerKey)return null;
-    return {...(equivalentHit||inferredHit).a,correction:false};
-  }
-  // Numeric answers and very short tokens never use edit distance (e.g. 42
-  // must not autocorrect to 43, B12 must not autocorrect to B2).
-  const fuzzyKey=equivalentKey;
-  if(fuzzyKey.length<4||/\d/.test(fuzzyKey)||GENERIC_SHORT.has(fuzzyKey))return null;
-  const allowance=fuzzyKey.length<8?1:fuzzyKey.length<14?2:3;
-  const combined=new Map(exact);
-  for(const [k,entry] of inferred) {
-    if(!combined.has(k))combined.set(k,entry);
-    else if(combined.get(k).answerKey!==entry.answerKey||entry.ambiguous)combined.delete(k);
-  }
-  const best=new Map();
-  for(const entry of combined.values()) {
-    if(entry.ambiguous||/\d/.test(entry.key)||entry.key.length<4)continue;
-    const d=typoDistance(fuzzyKey,entry.key,allowance);
-    if(d>allowance||d/Math.max(fuzzyKey.length,entry.key.length)>.26)continue;
-    const prior=best.get(entry.answerKey);
-    if(!prior||d<prior.d)best.set(entry.answerKey,{...entry,d});
-  }
-  const candidates=[...best.values()].sort((a,b)=>a.d-b.d);
-  if(!candidates.length||candidates[1]?.d===candidates[0].d)return null;
-  return {...candidates[0].a,correction:true};
+// Smart Answer Matcher V5: contextual equivalence and adaptive typo matching.
+export function matchAnswer(input,answers,context={}){
+ const raw=String(input??'');const key=normalize(raw);if(!key||raw.length>256||!Array.isArray(answers))return null;
+ const words=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const add=(map,s,a)=>{const k=normalize(s);if(!k)return;const id=normalize(a.answer);const old=map.get(k);if(!old)map.set(k,{a,id,k,ambiguous:false});else if(old.id!==id)old.ambiguous=true;};
+ const exact=new Map();for(const a of answers)for(const s of [a.answer,...(a.aliases||[])])add(exact,s,a);
+ const result=(e,correction=false)=>e&&!e.ambiguous?{...e.a,correction}:null;
+ if(exact.has(key))return result(exact.get(key));
+ if(/\b(?:bukan|tidak|nggak|enggak|gak|atau|maupun|versus)\b/i.test(raw)||/[,;|/]/.test(raw))return null;
+ const cleaned=words(raw).replace(/^(?:(?:jawaban(?: saya| aku| ku)?(?: adalah| yaitu)?|menurut saya|menurutku|kayaknya|mungkin|saya pilih|aku pilih|itu|adalah)\s+)+/,'').replace(/\s+(?:aja|saja|dong|deh|nih|lah|kayaknya|mungkin|banget)$/,'');const k=normalize(cleaned);if(!k)return null;if(exact.has(k))return result(exact.get(k));
+ const generic=new Set(('jenis tipe nama macam bentuk ukuran warna bahan alat barang benda sistem metode teknik model proses bagian kelompok kelas tingkat utama umum khusus dasar lanjut kecil besar baru lama muda tua pertama kedua ketiga utara selatan barat timur tengah tenggara raya indonesia nasional internasional dunia asia eropa amerika afrika lokal tradisional modern merah putih hitam kuning hijau biru wangi susu air tanah ikan padi beras nasi ayam sapi daging buah sayur pohon tanaman kota negara pulau laut samudra gunung sungai danau selat teluk provinsi kabupaten bahasa tari tarian musik lagu film buku search sort sorting algorithm algoritma universitas institut sekolah bank kerajaan taman nomor satu dua tiga empat lima enam tujuh delapan sembilan sepuluh').split(' '));
+ const descriptors=['taman nasional','bandar udara','rumah adat','alat musik','bahasa pemrograman','satuan ukur','mata uang','samudra','samudera','laut','selat','teluk','sungai','danau','gunung','pegunungan','pulau','kepulauan','benua','gurun','provinsi','kabupaten','kota','candi','kerajaan','kesultanan','stasiun','pelabuhan','bandara','universitas','institut','museum','suku','aksara','bahasa','tarian','tari','algoritma','beras','padi','nasi','soto','ikan','buah','sayur','pohon','tanaman','bunga','burung','lagu','film','buku','novel','vitamin','mineral','planet','satelit','dolar','kereta api','kereta','maskapai','jalan','jembatan','monumen','benteng','pantai','air terjun','alat','kue','roti','kopi','teh','keju','saus','sambal','sup','mie','mi','profesor','jenderal','pangeran','raden ajeng','raden','dokter','presiden'];
+ const ctx=' '+words(typeof context==='string'?context:[context?.text,context?.question,context?.prompt,context?.category].filter(x=>typeof x==='string').join(' '))+' ';
+ const active=new Set(descriptors.filter(d=>ctx.includes(' '+d+' ')||answers.filter(a=>words(a.answer).startsWith(d+' ')).length>=2));
+ for(const group of [['beras','padi'],['samudra','samudera'],['bandar udara','bandara'],['tarian','tari'],['mie','mi']])if(group.some(d=>active.has(d)))for(const d of group)active.add(d);
+ const distinct=s=>{const w=words(s);return normalize(w).length>=4&&!/\d/.test(w)&&!generic.has(w)&&!w.split(' ').every(t=>generic.has(t));};
+ const inferred=new Map();
+ const groups=[['Rojolele','Rojo Lele','Raja Lele','Rajalele','Lele','Beras Lele','Beras Rojolele','Beras Raja Lele','Padi Lele','Padi Rojolele','Padi Raja Lele'],['Samudra Hindia','Indian Ocean','Hindia'],['Samudra Pasifik','Pacific Ocean','Pasifik','Pacific'],['Samudra Atlantik','Atlantic Ocean','Atlantik','Atlantic'],['Samudra Arktik','Arctic Ocean','Arktik','Arctic'],['Samudra Selatan','Southern Ocean','Antarctic Ocean','Samudra Antarktika'],['Laut Mediterania','Mediterranean Sea','Mediterania','Mediterranean'],['Laut Cina Selatan','South China Sea','Laut China Selatan','Laut Tiongkok Selatan'],['Laut Cina Timur','East China Sea','Laut China Timur','Laut Tiongkok Timur'],['Tisu','Tissue','Tisyu','Kertas Tisu'],['Sepak Bola','Football','Soccer','Sepakbola'],['Bulu Tangkis','Bulutangkis','Badminton'],['Bola Basket','Basketball','Basket'],['Bola Voli','Volleyball','Voli'],['Tenis Meja','Table Tennis','Ping Pong'],['Singkong','Ubi Kayu','Ketela Pohon','Cassava'],['Jagung','Corn','Maize'],['Kedelai','Soybean','Kacang Kedelai'],['Kelapa Sawit','Oil Palm','Sawit'],['Kakao','Cacao','Cocoa'],['Telepon Genggam','HP','Handphone','Ponsel','Smartphone'],['Komputer Jinjing','Laptop','Notebook'],['Tetikus','Mouse'],['Papan Ketik','Keyboard'],['Mobil','Automobil','Car'],['Sepeda Motor','Motor','Motorcycle'],['Matahari','Sun','Surya'],['Bumi','Earth'],['Bulan','Moon'],['Karbon Dioksida','Carbon Dioxide','CO2'],['Oksigen','Oxygen'],['Hidrogen','Hydrogen'],['Air','Water','H2O'],['Natrium','Sodium'],['Kalium','Potassium'],['Besi','Iron'],['Emas','Gold'],['Perak','Silver'],['Tembaga','Copper'],['Timah','Tin'],['Raksa','Merkuri','Mercury'],['Soekarno','Sukarno','Bung Karno'],['Mohammad Hatta','Mohammed Hatta','Bung Hatta','Muhammad Hatta'],['Raden Ajeng Kartini','RA Kartini','R A Kartini','Kartini'],['Universitas Gadjah Mada','UGM','Gadjah Mada'],['Universitas Indonesia','UI'],['Institut Teknologi Bandung','ITB'],['Universitas Padjadjaran','UNPAD'],['Yogyakarta','Jogjakarta','Jogja','Yogya'],['Tiongkok','Cina','China'],['Amerika Serikat','USA','US','United States','United States of America'],['Britania Raya','United Kingdom','UK'],['Pantai Gading','Ivory Coast'],['Korea Selatan','South Korea','Korsel'],['Korea Utara','North Korea','Korut'],['Papua Nugini','Papua New Guinea','PNG'],['Timor Leste','East Timor'],['Jepang','Japan'],['Jerman','Germany'],['Belanda','Netherlands'],['Prancis','Perancis','France'],['Spanyol','Spain'],['Italia','Italy'],['Mesir','Egypt'],['Brasil','Brazil'],['Rusia','Russia'],['Sumatera','Sumatra'],['Kalimantan','Borneo'],['Mentik Wangi','Menthik Wangi'],['Mentik Susu','Menthik Susu'],['JavaScript','Java Script','JS'],['Kecerdasan Buatan','Artificial Intelligence','AI'],['Realitas Virtual','Virtual Reality','VR'],['Realitas Tertambah','Augmented Reality','AR']];
+ for(const group of groups){const matches=new Map();for(const s of group){const e=exact.get(normalize(s));if(e&&!e.ambiguous)matches.set(e.id,e.a);}if(matches.size===1){const a=matches.values().next().value;for(const s of group)add(inferred,s,a);}}
+ for(const a of answers)for(const alias of [a.answer,...(a.aliases||[])]){const w=words(alias);if(!w||/\d/.test(w))continue;const tokens=w.split(' ');for(const d of descriptors){if(w.startsWith(d+' ')&&distinct(w.slice(d.length+1)))add(inferred,w.slice(d.length+1),a);if(w.endsWith(' '+d)&&distinct(w.slice(0,-d.length-1)))add(inferred,w.slice(0,-d.length-1),a);}for(const d of active){if(!w.startsWith(d+' ')&&distinct(w)&&!descriptors.some(other=>w.startsWith(other+' ')))add(inferred,d+' '+w,a);}if(tokens.length>=2){for(const t of tokens.filter(distinct))if(t.length>=5||tokens.some(x=>descriptors.includes(x)))add(inferred,t,a);if(tokens.length>=3){for(let i=0;i<tokens.length-1;i++){const pair=tokens.slice(i,i+2).join(' ');if(distinct(pair))add(inferred,pair,a);}}const initials=tokens.map(t=>t[0]).join('');if(initials.length>=3&&initials.length<=6)add(inferred,initials,a);}for(const [from,to] of [['samudera','samudra'],['sumatera','sumatra'],['tiongkok','cina'],['china','cina'],['menthik','mentik'],['dj','j'],['tj','c'],['oe','u']]){if(w.includes(from))add(inferred,w.replaceAll(from,to),a);if(from.length>=4&&w.includes(to))add(inferred,w.replaceAll(to,from),a);}}
+ if(inferred.has(k))return result(inferred.get(k));if(k.length<4||/\d/.test(k)||generic.has(cleaned)||/\b(?:dan|and)\b/.test(cleaned))return null;if(descriptors.some(d=>cleaned.startsWith(d+' ')&&!active.has(d)))return null;
+ function edit(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let prev=Array.from({length:b.length+1},(_,i)=>i),before=null;for(let i=1;i<=a.length;i++){const row=[i];for(let j=1;j<=b.length;j++){row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])row[j]=Math.min(row[j],before[j-2]+1);}before=prev;prev=row;}return prev[b.length];}
+ const candidates=new Map(exact);for(const [s,e] of inferred)if(!candidates.has(s))candidates.set(s,e);const limit=k.length<7?1:k.length<12?2:k.length<20?3:4;const best=new Map();for(const e of candidates.values()){if(e.k.length<4||/\d/.test(e.k))continue;const d=edit(k,e.k,limit);if(d>limit||d/Math.max(k.length,e.k.length)>.28)continue;const prior=best.get(e.id);if(!prior||d<prior.d||(d===prior.d&&prior.ambiguous&&!e.ambiguous))best.set(e.id,{...e,d});}const ranked=[...best.values()].sort((a,b)=>a.d-b.d);if(!ranked.length||ranked[0].ambiguous||ranked[1]?.d===ranked[0].d)return null;return result(ranked[0],true);
 }
 export function shareText(day, results) {
   const score = results.reduce((s, r) => s + r.score, 0);
