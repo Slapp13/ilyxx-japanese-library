@@ -581,7 +581,7 @@ async function apiHandler(request, env) {
     const raw = String(body.answer || '').trim().slice(0, 256);
     const late = stamp > run.round_start + ROUND_MS;
     const timely = !late || (body.timeout === true && stamp <= run.round_start + ROUND_MS + 1500);
-    const match = raw && timely ? matchAnswer(raw, prompt.answers) : null;
+    const match = raw && timely ? matchAnswer(raw, prompt.answers, prompt) : null;
     if (!match && raw && !late && body.timeout !== true) return json({ rejected: true, message: 'Jawaban belum cocok. Coba lagi!' });
     if (match?.correction && body.confirm !== true && !late && body.timeout !== true) return json({ correction: match.answer, original: raw });
     const result = {

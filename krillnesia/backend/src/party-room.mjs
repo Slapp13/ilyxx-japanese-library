@@ -239,7 +239,7 @@ export class PartyRoom {
         const prompt = room.prompts[room.promptIndex];
         const raw = String(input.answer || '').trim().slice(0, 128);
         if (!raw) return this.send(socket, { type: 'error', message: 'Masukkan jawaban terlebih dahulu.' });
-        const match = matchAnswer(raw, prompt.answers);
+        const match = matchAnswer(raw, prompt.answers, prompt);
         if (!match) return this.send(socket, { type: 'rejected', message: 'Jawaban belum cocok. Coba lagi!' });
         if (match.correction && input.confirm !== true) {
           return this.send(socket, { type: 'correction', original: raw, answer: match.answer });
@@ -397,7 +397,7 @@ export class PartyRoom {
     const prompt = room.prompts[room.promptIndex];
     const raw = String(input.answer || '').trim().slice(0, 128);
     if (!raw) return this.send(socket, { type: 'error', message: 'Masukkan jawaban terlebih dahulu.' });
-    const match = matchAnswer(raw, prompt.answers);
+    const match = matchAnswer(raw, prompt.answers, prompt);
     if (!match) return this.send(socket, { type: 'rejected', message: 'Jawaban belum cocok. Coba lagi!' });
     if (match.correction && input.confirm !== true) {
       return this.send(socket, { type: 'correction', original: raw, answer: match.answer });
