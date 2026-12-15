@@ -208,7 +208,7 @@
       yaw = 0,
       bankRate = 0;
     function update(p, t, dt, player, racing, reduced) {
-      const boost = p.boost > 0 || p.dash > 0;
+      const boost = p.boost > 0 || p.dash > 0 || p.skill?.speedTime > 0;
       const offset = p.s - player.s;
       const mine = id === player.id;
       obj.visible = shade.visible = !p.left && (mine || (offset > -4 && offset < 140));
@@ -258,6 +258,24 @@
         tip.rotation.z = -0.08 + Math.sin(phase - 0.92) * flap * 0.95 - 0.13 * sweep;
         tip.rotation.y = -0.07 - 0.46 * sweep + 0.3 * flap * Math.cos(phase - 0.65);
       }
+      if (p.skill?.phase || obj.userData.mist) {
+        const mist = !!p.skill?.phase;
+        if (mist !== obj.userData.mist) {
+          obj.userData.mist = mist;
+          if (!obj.userData.fogMat)
+            obj.userData.fogMat = new THREE.MeshBasicMaterial({
+              side: THREE.DoubleSide,
+              vertexColors: true,
+              transparent: true,
+              opacity: 0.37,
+              depthWrite: false,
+            });
+          obj.traverse((o) => {
+            if (o.material === mat || o.material === obj.userData.fogMat)
+              o.material = mist ? obj.userData.fogMat : mat;
+          });
+        }
+      }
       decoration?.update(t + id * 0.54, boost, reduced);
       cloth.rotation.x = Math.sin(t * 13 + id) * 0.072;
       cloth.rotation.y = Math.sin(t * 8) * 0.089 + yaw * 0.87;
@@ -266,6 +284,7 @@
       shade.material.opacity = 0.37 - p.y * 0.018;
     }
     function dispose() {
+      obj.userData.fogMat?.dispose();
       obj.traverse((o) => o.geometry?.dispose());
       shade.geometry.dispose();
       shade.material.dispose();
@@ -695,9 +714,11 @@
         mine.obj.rotation.z += TAU * u * u * (3 - 2 * u);
         mine.obj.rotation.x += 0.24 * Math.sin(4 * flyout);
       }
+      if (race.arena && !this.skills) this.skills = new S.SkillEffects(this);
+      this.skills?.draw(race, !preview && !flyout);
       this.trails.update(
         mine,
-        !this.motion.matches && (p.boost > 0 || p.dash > 0),
+        !this.motion.matches && (p.boost > 0 || p.dash > 0 || p.skill?.speedTime > 0),
         p.dash > 0 ? { color: '#fff6ba' } : S.ringset[p.type ?? 0],
         dt,
       );
@@ -708,6 +729,9 @@
         const shape = obj.children[0];
         shape.scale.setScalar(p.lastHit === i ? 1 + clamp(-gap / 6, 0, 1) ** 2 * 2.1 : 1);
         if (obj.visible) {
+          obj.scale.setScalar(
+            (g.r / S.radius) * (p.skill?.bloom && i >= p.next && i < p.next + p.skill.bloom ? 1.4 : 1),
+          );
           shape.children[1].rotation.z = this.t * (g.type === 1 ? 2.4 : 1.2);
           shape.children[2].material.opacity = 0.83 + 0.13 * Math.cos(this.t * 5);
         }
@@ -718,7 +742,7 @@
         const pt = this.aim.set(river(g.s) + p.x, p.y, -g.s).project(cam);
         aimEl.style.left = (pt.x * 0.5 + 0.5) * this.width + 'px';
         aimEl.style.top = (0.5 - pt.y * 0.5) * this.height + 'px';
-        aimEl.classList.toggle('lock', Math.hypot(p.x - g.x, p.y - g.y) <= g.r);
+        aimEl.classList.toggle('lock', Math.hypot(p.x - g.x, p.y - g.y) <= g.r * (p.skill?.bloom ? 1.4 : 1));
       }
       const mesh = this.sparks,
         age = this.sparkTime;

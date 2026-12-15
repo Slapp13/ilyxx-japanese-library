@@ -9,17 +9,22 @@
   <link rel="icon" href="assets/skyrush.svg">
   <link rel="stylesheet" href="sky.css?v=6">
   <script defer src="assets/three.min.js"></script>
-  <script defer src="flight.js"></script>
+  <link rel="stylesheet" href="skills.css">
+  <script defer src="flight.js?v=7"></script>
+  <script defer src="skills.js"></script>
+  <script defer src="skill-effects.js"></script>
   <script defer src="valley.js"></script>
   <script defer src="islands.js"></script>
   <script defer src="effects.js"></script>
-  <script defer src="world.js"></script>
+  <script defer src="world.js?v=7"></script>
   <script defer src="assets/peerjs.min.js"></script>
-  <script defer src="online.js?v=6"></script>
+  <script defer src="online.js?v=7"></script>
   <script defer src="language.js?v=6"></script>
   <script defer src="../assets/ilyxx-id.js?v=6"></script>
   <script defer src="weekly.js?v=6"></script>
-  <script defer src="race.js?v=6"></script>
+  <script defer src="assets/sfx.js?v=1"></script>
+  <script defer src="skill-ui.js?v=8"></script>
+  <script defer src="race.js?v=8"></script>
 </head>
 <body data-state="menu">
   <script>try { if (matchMedia("(pointer:coarse) and (orientation:portrait)").matches && localStorage.getItem("ilyxx:skyrush:v1:landscape")!=="off") document.body.classList.add("mobile","turned"); } catch {}</script>
@@ -157,6 +162,11 @@
           <div class="boost-bar"><div id="charge"></div></div>
           <div class="gates"><span class="coin"></span><span id="earned">0</span><i></i><span id="hits">0 / 28</span></div>
         </div>
+        <div id="kit" hidden>
+          <button id="ability" aria-label="Gunakan skill"><span id="skillGlyph"></span><b id="skillKey" class="desktop">E</b></button>
+          <div id="skillReadout"><strong id="skillTitle"></strong><span id="skillTip"></span></div>
+          <div id="skillAlert" hidden role="status"></div>
+        </div>
         <button id="dash" aria-label="Boost manual" disabled><svg><use href="#bolt"/></svg><span class="desktop">Spasi</span><b id="chargeText">0 / 5</b></button>
         <div id="stick" aria-label="Analog arah terbang"><div id="knob"></div></div>
         <div id="tags"><b hidden></b><b hidden></b><b hidden></b></div>
@@ -196,6 +206,19 @@
       <label class="touch">Layar mendatar otomatis<input type="checkbox" id="landscape"></label>
       <button class="bar primary" id="done">Selesai</button>
     </dialog>
+    <dialog id="raceMode" aria-labelledby="chooseMode">
+      <button class="round dismiss" aria-label="Tutup"><svg><use href="#close"/></svg></button>
+      <h2 id="chooseMode">Balap Solo</h2>
+      <div class="modeCards">
+        <button id="playSkills"><span class="skillMedal"></span><span><strong>Adu Skill</strong><small id="battleInfo"></small></span><b>›</b></button>
+        <button id="playClassic"><svg><use href="#cup"/></svg><span><strong>Klasik</strong><small id="classicInfo"></small></span><b>›</b></button>
+      </div>
+      <p id="controlsInfo"></p>
+      <details id="training"><summary id="trainTitle"></summary>
+        <div><select id="trainingList" aria-label="Skill"></select><button id="trainGo"></button></div>
+        <p id="trainInfo"></p>
+      </details>
+    </dialog>
     <dialog id="help" aria-labelledby="helpTitle">
       <button class="round dismiss" aria-label="Tutup"><svg><use href="#close"/></svg></button>
       <h2 id="helpTitle">Cara Main</h2>
@@ -205,6 +228,7 @@
         <p class="desktop">Pakai <strong>W A S D</strong> atau <strong>tombol panah</strong> untuk bergerak ke kiri, kanan, atas, dan bawah.</p>
         <p class="touch">Sentuh <strong>sisi kiri layar</strong> lalu geser untuk mengarahkan burung. Lepaskan untuk terbang lurus.</p>
       </div>
+      <p id="helpSkills"></p>
       <div class="legend">
         <span><i class="gold"></i>Boost</span><span><i class="gold"></i>Turbo</span>
         <span><i class="gold"></i>4 koin</span><span><i class="gold"></i>Perisai 1×</span>
@@ -237,7 +261,7 @@
       <h2 id="connectTitle">Multiplayer</h2>
       <p>Balapan daring untuk 2–4 pemain</p>
       <label><span id="pilotLabel">Nama pemain</span><input id="nickname" maxlength="24" autocomplete="off" readonly spellcheck="false"></label>
-      <div class="choices"><label>Lintasan<select id="onlineMap"></select></label><label>Skin<select id="onlineSkin"></select></label></div>
+      <div class="choices"><label>Lintasan<select id="onlineMap"></select></label><label>Skin<select id="onlineSkin"></select></label><label class="modeLabel">Mode<select id="onlineMode"><option value="1">Adu Skill</option><option value="0">Klasik</option></select></label></div>
       <button class="bar primary" id="publicPlay"><svg><use href="#players"/></svg>Main Publik</button>
       <p id="quickInfo">Cari lawan otomatis tanpa kode</p>
       <div class="separator">Ruang privat</div>
@@ -252,7 +276,7 @@
     <dialog id="lobby" aria-labelledby="roomTitle">
       <h2 id="roomTitle">Ruang Balap</h2>
       <p id="lobbyMap"></p>
-      <div class="choices"><label><span id="voting">Lintasan</span><select id="courseChoice"></select></label><label>Skin<select id="skinChoice"></select></label></div>
+      <div class="choices"><label><span id="voting">Lintasan</span><select id="courseChoice"></select></label><label>Skin<select id="skinChoice"></select></label><label class="modeLabel">Mode<select id="modeChoice"><option value="1">Adu Skill</option><option value="0">Klasik</option></select></label></div>
       <p class="voteHelp" id="mapRule"></p>
       <div id="publicInfo" hidden><span></span><b id="playerCount"></b> pemain</div>
       <div class="room-code">Kode ruang <b id="codeText"></b></div>

@@ -4,7 +4,7 @@
   'use strict';
   const S = window.SkyRush,
     now = () => performance.now();
-  const prefix = 'ilyxx-skyrush-3-',
+  const prefix = 'ilyxx-skyrush-4-',
     alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const token = (n) =>
     Array.from(crypto.getRandomValues(new Uint8Array(n)), (v) => alphabet[v % alphabet.length]).join('');
@@ -85,6 +85,7 @@
       this.map = S.safeId(S.maps, options.map);
       this.skin = S.safeId(S.skins, options.skin);
       this.revision = 0;
+      this.abilities = options.abilities === true;
       this.public = auto;
       this.until = 0;
       this.released = false;
@@ -96,7 +97,7 @@
       this.notify = notify;
       this.id = this.host ? 0 : null;
       this.people = this.host
-        ? [{ id: 0, name: this.name, skin: this.skin, vote: this.map, ready: true }]
+        ? [{ id: 0, name: this.name, skin: this.skin, vote: this.map, modeVote: this.abilities, ready: true }]
         : [];
       this.phase = 'connecting';
       this.clients = new Map();
@@ -124,7 +125,13 @@
         }
         const c = (this.server = peer.connect(prefix + this.code, { serialization: 'json', reliable: true }));
         c.on('open', () => {
-          send(c, { type: 'join', name: this.name, skin: this.skin, vote: this.map });
+          send(c, {
+            type: 'join',
+            name: this.name,
+            skin: this.skin,
+            vote: this.map,
+            modeVote: this.abilities,
+          });
           this.ping();
         });
         c.on('data', (packet) => this.fromHost(packet));
@@ -266,6 +273,7 @@
             name: nameOf(m.name),
             skin: S.safeId(S.skins, m.skin),
             vote: S.safeId(S.maps, m.vote),
+            modeVote: m.modeVote === true,
             ready: this.public,
           });
           send(c, { type: 'welcome', id });
@@ -307,7 +315,15 @@
     applyChoice(id, field, value) {
       const who = this.people.find((p) => p.id === id);
       if (!who || !this.host || this.phase !== 'lobby') return;
-      if (field === 'skin' && S.safeId(S.skins, value) === value) {
+      if (field === 'abilities' && typeof value === 'boolean') {
+        if (this.public) who.modeVote = value;
+        else {
+          if (id !== 0 || this.abilities === value) return;
+          this.abilities = value;
+          this.revision++;
+          for (const person of this.people) person.ready = person.id === 0;
+        }
+      } else if (field === 'skin' && S.safeId(S.skins, value) === value) {
         if (who.skin === value) return;
         who.skin = value;
       } else if (field === 'map' && S.safeId(S.maps, value) === value) {
@@ -326,6 +342,7 @@
     }
     roster() {
       if (this.public) {
+        this.abilities = this.people.filter((p) => p.modeVote).length > this.people.length / 2;
         // One public queue. The host's vote breaks a tie.
         const votes = S.maps.map((_, n) => this.people.filter((p) => p.vote === n).length);
         const high = Math.max(...votes);
@@ -336,6 +353,7 @@
       }
       this.broadcast({
         type: 'lobby',
+        abilities: this.abilities,
         revision: this.revision,
         map: this.map,
         people: this.people,
@@ -372,12 +390,14 @@
       ) {
         if (this.public) this.until = m.wait > 0 && Number.isFinite(m.wait) ? now() + m.wait : 0;
         this.map = S.safeId(S.maps, m.map);
+        this.abilities = m.abilities === true;
         this.revision = m.revision;
         this.people = m.people.map((p) => ({
           id: p.id,
           name: nameOf(p.name),
           skin: S.safeId(S.skins, p.skin),
           vote: S.safeId(S.maps, p.vote),
+          modeVote: p.modeVote === true,
           ready: p.ready === true,
         }));
         if (!this.people.some((p) => p.id === this.id))
@@ -422,6 +442,9 @@
         if (p.id !== this.id) r.motion = new RemoteFlight(r.player);
         this.pilots.set(p.id, r);
       }
+      if (this.abilities) new S.Arena([...this.pilots.values()], this.host);
+      this.wantSkill = 0;
+      this.commands = [];
       this.local = this.pilots.get(this.id);
       this.position = 1;
       this.waiting = false;
@@ -466,7 +489,7 @@
       this.notify('go');
     }
     // Input is sent in small ordered batches. Neither guest coordinates nor guest scores are accepted.
-    advance(x, y, onGate, dash = false) {
+    advance(x, y, onGate, dash = false, skill = 0) {
       if (this.phase !== 'racing') return;
       const t = (this.lastFrame = now()),
         r = this.local;
@@ -474,13 +497,17 @@
       const a = Math.round(x * 100),
         b = Math.round(y * 100);
       if (dash) this.wantDash = true;
+      if (skill && this.abilities) this.wantSkill = skill;
       while (r.tick < upto && !r.player.time) {
         const fire = this.wantDash;
         this.wantDash = false;
-        r.step(1 / rate, a / 100, b / 100, onGate, fire);
+        const command = this.wantSkill;
+        this.wantSkill = 0;
+        r.step(1 / rate, a / 100, b / 100, onGate, fire, command);
         r.tick++;
         if (!this.host) {
-          this.pending.push(a, b, fire ? 1 : 0);
+          this.pending.push(a, b, Number(fire) + command * 2);
+          if (this.abilities) this.commands.push({ tick: r.tick, a, b, fire, command });
           if (this.pending.length >= 9 || r.player.time) {
             send(this.server, { type: 'input', seq: this.sequence, tick: r.tick, axes: this.pending });
             this.pending = [];
@@ -488,7 +515,7 @@
         }
       }
       if (this.host) this.publish(false);
-      else if (r.player.time && !this.waiting) {
+      else if (!this.abilities && r.player.time && !this.waiting) {
         this.waiting = true;
         this.notify('waiting', this.rows());
       }
@@ -509,9 +536,9 @@
         return;
       if (m.tick > ((now() - this.launch) * rate) / 1000 + rate) return;
       for (let j = 0; j < a.length; j += 3) {
-        if (a[j + 2] !== 0 && a[j + 2] !== 1) return;
+        if (a[j + 2] < 0 || a[j + 2] > (this.abilities ? 5 : 1)) return;
         if (a[j] ** 2 + a[j + 1] ** 2 > 10150) return;
-        r.step(1 / rate, a[j] / 100, a[j + 1] / 100, undefined, a[j + 2] === 1);
+        r.step(1 / rate, a[j] / 100, a[j + 1] / 100, undefined, Boolean(a[j + 2] & 1), a[j + 2] >> 1);
         r.tick++;
       }
       r.motion?.add(r.player, r.tick, (now() - this.launch) / 1000);
@@ -534,6 +561,25 @@
           hits: r.hits,
           left: !!p.left,
           tick: r.tick,
+          kit: this.abilities
+            ? {
+                state: p.skill,
+                flight: [
+                  p.boost,
+                  p.dash || 0,
+                  p.slow,
+                  p.hazard,
+                  p.next,
+                  p.type ?? 0,
+                  p.topSpeed || 0,
+                  p.duration || 0,
+                  p.lastHit ?? -1,
+                  !!p.shield,
+                  p.energy,
+                ],
+                stats: [r.elapsed, r.coins, r.chain, r.peak, r.dashes, r.crashes],
+              }
+            : undefined,
         };
       });
     }
@@ -564,6 +610,35 @@
         this.roster();
       }
     }
+    // A guest predicts steering immediately. Rewind to the last host-confirmed
+    // frame and replay only unacknowledged controls, without firing UI events.
+    restore(row) {
+      const r = this.pilots.get(row.id),
+        p = r.player,
+        kit = row.kit;
+      p.skill = kit.state;
+      if (r === this.local) {
+        for (const field of ['x', 'y', 's', 'vx', 'vy', 'speed', 'time', 'left']) p[field] = row[field];
+        r.hits = row.hits;
+        [
+          p.boost,
+          p.dash,
+          p.slow,
+          p.hazard,
+          p.next,
+          p.type,
+          p.topSpeed,
+          p.duration,
+          p.lastHit,
+          p.shield,
+          p.energy,
+        ] = kit.flight;
+        [r.elapsed, r.coins, r.chain, r.peak, r.dashes, r.crashes] = kit.stats;
+        while (this.commands.length && this.commands[0].tick <= row.tick) this.commands.shift();
+        for (const input of this.commands)
+          r.step(1 / rate, input.a / 100, input.b / 100, undefined, input.fire, input.command);
+      } else p.energy = kit.flight[10];
+    }
     receive(rows, final) {
       if (rows.length !== this.pilots.size || new Set(rows.map((row) => row?.id)).size !== rows.length)
         return;
@@ -589,6 +664,22 @@
           row.y > 13
         )
           return;
+        if (this.abilities) {
+          const kit = row.kit;
+          if (
+            !Array.isArray(kit?.state?.locks) ||
+            !Array.isArray(kit.state.fields) ||
+            !Array.isArray(kit.flight) ||
+            !Array.isArray(kit.stats) ||
+            kit.flight.length !== 11 ||
+            kit.stats.length !== 6 ||
+            !Number.isInteger(kit.state.slot) ||
+            kit.state.slot < 0 ||
+            kit.state.slot > 30
+          )
+            return;
+          this.restore(row);
+        }
         if (row.id !== this.id) {
           const r = this.pilots.get(row.id);
           if (row.tick < r.tick) continue;
@@ -607,7 +698,10 @@
         if (this.public) clearInterval(this.timer);
         this.waiting = false;
         this.notify('final', rows);
-      } else if (this.local.player.time) {
+      } else if (
+        this.local.player.time &&
+        (!this.abilities || rows.find((row) => row.id === this.id)?.time)
+      ) {
         this.waiting = true;
         if (!this.lastResult || now() - this.lastResult > 250) {
           this.lastResult = now();
@@ -620,6 +714,7 @@
       for (const rival of this.local.rivals) {
         const remote = this.pilots.get(rival.id);
         remote.motion.draw(rival, remote.player, age, dt);
+        if (this.abilities) rival.skill = remote.player.skill;
       }
     }
   }

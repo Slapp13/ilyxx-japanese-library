@@ -145,7 +145,11 @@
   function pay() {
     if (race.paid || !race.player.time) return;
     race.paid = true;
-    S.weekly.finish(race);
+    if (race.arena?.practice) {
+      label($('soloPrize'), both('Latihan', 'Practice'));
+      return;
+    }
+    if (!race.arena) S.weekly.finish(race);
     profile.seconds += race.player.time;
     profile.coins += race.coins + 5;
     const saved = storeProfile();
@@ -250,54 +254,117 @@
               this.bus = null;
             }
           }
-          const buffer = c.createBuffer(1, c.sampleRate * 2, c.sampleRate),
-            data = buffer.getChannelData(0);
-          for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-          const noise = c.createBufferSource(),
-            filter = (this.filter = c.createBiquadFilter()),
-            wind = (this.wind = c.createGain());
-          noise.buffer = buffer;
-          noise.loop = true;
-          wind.gain.value = 0;
-          filter.type = 'lowpass';
-          noise.connect(filter).connect(wind).connect(gain);
-          noise.start();
         }
         this.ctx.resume().catch(() => {});
-        this.gain.gain.setTargetAtTime(this.enabled ? sfxVol * 0.0035 : 0, this.ctx.currentTime, 0.02);
+        if (this.enabled) this.loadClips();
+        this.sync();
       } catch {
         this.enabled = false;
         this.paint();
       }
     }
-    note(f, offset = 0, len = 0.2, wave = 'sine', end = f) {
-      if (!this.ctx || !this.enabled) return;
-      const c = this.ctx,
-        t = c.currentTime + offset,
-        osc = c.createOscillator(),
-        env = c.createGain();
-      osc.type = wave;
-      osc.frequency.setValueAtTime(f, t);
-      osc.frequency.exponentialRampToValueAtTime(end, t + len);
-      env.gain.setValueAtTime(0.001, t);
-      env.gain.exponentialRampToValueAtTime(0.48, t + 0.014);
-      env.gain.exponentialRampToValueAtTime(0.001, t + len);
-      osc.connect(env).connect(this.gain);
-      osc.start(t);
-      osc.stop(t + len + 0.05);
+    // All cues share one decoded buffer. The MP3 ships with the game, including in file:// previews.
+    loadClips() {
+      const bank = S.sfx;
+      if (!bank || this.buffer || this.loading) return;
+      this.loading = true;
+      let data;
+      if (Uint8Array.fromBase64) data = Uint8Array.fromBase64(bank.mp3);
+      else {
+        const raw = atob(bank.mp3);
+        data = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) data[i] = raw.charCodeAt(i);
+      }
+      // Keep the clips at their native 32 kHz (~6 MiB even on 96 kHz devices).
+      const decoder = window.OfflineAudioContext ? new OfflineAudioContext(1, 1, 32000) : this.ctx;
+      decoder.decodeAudioData(
+        data.buffer,
+        (buffer) => {
+          this.loading = false;
+          this.buffer = buffer;
+          bank.mp3 = '';
+          this.air(this.speed || 0);
+          const cue = this.pending;
+          this.pending = null;
+          if (cue && performance.now() - cue.time < 450) this.play(cue.name);
+        },
+        (err) => {
+          this.loading = false;
+          this.pending = null;
+          console.warn('Sky Rush SFX', err);
+        },
+      );
     }
-    air(speed) {
-      if (!this.wind) return;
+    sync() {
+      if (!this.ctx) return;
+      const audible = this.enabled && !document.hidden;
+      this.gain.gain.setTargetAtTime(audible ? sfxVol * 0.008 : 0, this.ctx.currentTime, 0.016);
+      if (!audible) this.pending = null;
+      this.air(this.speed || 0);
+    }
+    play(name) {
+      if (!this.ctx || !this.enabled || document.hidden || !S.sfx?.clips[name]) return;
+      if (!this.buffer) {
+        this.pending = { name, time: performance.now() };
+        return;
+      }
       const now = this.ctx.currentTime;
-      this.wind.gain.setTargetAtTime(speed * 0.008, now, 0.08);
-      this.filter.frequency.setTargetAtTime(280 + speed * 23, now, 0.15);
+      // A corrected network snapshot can report the same event twice in adjacent frames.
+      if (this.last[name] > now - 0.085 || this.voices >= 6) return;
+      this.last[name] = now;
+      const [offset, duration] = S.sfx.clips[name];
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.buffer;
+      src.connect(this.gain);
+      this.voices++;
+      src.onended = () => {
+        this.voices--;
+        src.disconnect();
+      };
+      src.start(now, offset, duration);
+    }
+    last = Object.create(null);
+    voices = 0;
+    air(speed) {
+      this.speed = speed;
+      if (!this.buffer) return;
+      const c = this.ctx;
+      if (!speed || !this.enabled || document.hidden) {
+        if (!this.wind) return;
+        const { source, level } = this.wind;
+        this.wind = null;
+        level.gain.setTargetAtTime(0, c.currentTime, 0.028);
+        source.stop(c.currentTime + 0.17);
+        return;
+      }
+      if (!this.wind) {
+        const [start, length] = S.sfx.clips.wind;
+        const source = c.createBufferSource(),
+          level = c.createGain();
+        level.gain.value = 0;
+        source.buffer = this.buffer;
+        source.loop = true;
+        source.loopStart = start;
+        source.loopEnd = start + length;
+        source.connect(level).connect(this.gain);
+        source.onended = () => {
+          source.disconnect();
+          level.disconnect();
+        };
+        source.start(c.currentTime, start);
+        this.wind = { source, level, volume: 0 };
+      }
+      const volume = Math.min(0.76, speed * 0.0095);
+      if (Math.abs(volume - this.wind.volume) < 0.012) return;
+      this.wind.volume = volume;
+      this.wind.level.gain.setTargetAtTime(volume, c.currentTime, 0.095);
     }
     toggle() {
       this.enabled = !this.enabled;
       if (this.enabled) {
         this.start();
-        this.note(784);
-      } else if (this.ctx) this.gain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.016);
+        this.play('test');
+      } else this.sync();
       save('audio', this.enabled ? 'on' : 'off');
       this.paint();
     }
@@ -369,7 +436,16 @@
     stick.style.removeProperty('left');
     stick.style.removeProperty('top');
   }
+  const skillControls = S.skillUI.setup(
+    () => race,
+    () => state === 'run' && !document.querySelector('dialog[open]'),
+    audio,
+  );
+  let soloSkills = false,
+    practiceSkill = 0;
+  S.skillUI.refresh();
   function release() {
+    skillControls.reset();
     dashRequest = false;
     keys.clear();
     resetStick();
@@ -486,6 +562,7 @@
   $('settingsBtn').onclick = $('pauseSettings').onclick = settings;
   $('language').onchange = (e) => {
     setLanguage(e.target.value);
+    S.skillUI.refresh();
     save('language', e.target.value);
     displayProfile();
     audio.paint();
@@ -508,7 +585,7 @@
     audio.start();
     audio.paint();
   };
-  $('sfx').onchange = () => audio.note(660, 0, 0.15);
+  $('sfx').onchange = () => audio.play('test');
   $('bgm').oninput = () => {
     const value = $('bgm').valueAsNumber;
     musicOn = value > 0;
@@ -768,7 +845,7 @@
       animate($('pickName'), 'slide');
       animate(canvas, 'reveal');
     }
-    audio.note(494 + cursor * 48, 0, 0.085);
+    audio.play('pick');
   }
   function showroom(ms) {
     if (state !== 'preview' || ms - showTime < 32) return;
@@ -812,7 +889,7 @@
       profile.skin = cursor;
     } else profile.map = cursor;
     storeProfile();
-    audio.note(880, 0, 0.24, 'triangle');
+    audio.play('select');
     menu();
   };
   let swipe;
@@ -850,18 +927,19 @@
       }
       world.reset();
       race = new S.Race(null, profile.map, profile.skin);
+      if (soloSkills) new S.Arena([race], true, practiceSkill);
       world.configure(race);
       packet = null;
       remaining = 3;
       boostFlash = 0;
-      S.weekly.begin(race);
+      if (!race.arena) S.weekly.begin(race);
       mode('count');
       $('pulse').hidden = true;
       $('wind').classList.remove('active');
       $('count').textContent = '3';
       $('start').blur();
       draw(0);
-      audio.note(494);
+      audio.play('count');
       world.renderer.setAnimationLoop(frame);
     } catch (e) {
       console.error(e);
@@ -900,14 +978,14 @@
     $('total').textContent = timeString(race.elapsed);
     $('collected').textContent = race.hits + ' / ' + S.rings.length;
     $('combo').textContent = '×' + race.peak;
-    if (!record || race.elapsed < record) {
+    if (race.arena) {
+      label($('best'), race.arena.practice ? both('Latihan', 'Practice') : S.skillUI.modeName(true));
+    } else if (!record || race.elapsed < record) {
       record = race.elapsed;
       $('record').textContent = timeString(record);
       label($('best'), save(bestKey(race.map), record) ? 'Rekor baru!' : 'Rekor sesi ini');
     } else $('best').textContent = t('Rekor terbaik') + ' ' + timeString(record);
-    (first ? [523, 659, 784, 1047, 1319] : [392, 494, 587, 784]).forEach((f, i) =>
-      audio.note(f, i * 0.1, 0.43, 'triangle'),
-    );
+    audio.play(first ? 'win' : 'result');
     show('result', 'again');
   }
   function gate(hit, gate, event) {
@@ -937,17 +1015,17 @@
     p.hidden = false;
     animate(p, 'pop');
     animate($('impact'), 'burst');
-    if (crash) {
-      audio.note(166, 0, 0.4, 'sawtooth', 46);
-      return;
-    }
-    const f = dash ? 392 : blocked ? 800 : [523, 659, 880, 740][gate.type];
-    audio.note(f, 0, 0.19, 'triangle', f * 2);
-    audio.note(f * 1.5, 0.08, 0.23);
-    audio.note(f * 2, 0.155, dash ? 0.5 : 0.3, 'sine', dash ? 1760 : f * 2);
+    if (crash) audio.play(race.crashes % 2 ? 'crash' : 'crash2');
+    else audio.play(dash ? 'dash' : blocked ? 'block' : 'ring' + gate.type);
   }
   function dash() {
-    if (state === 'run' && race.energy === S.energyCost && !race.player.slow && !race.player.dash)
+    if (
+      state === 'run' &&
+      race.energy === S.energyCost &&
+      !race.player.skill?.sealed &&
+      !race.player.slow &&
+      !race.player.dash
+    )
       dashRequest = true;
   }
   $('dash').onpointerdown = (e) => {
@@ -961,7 +1039,7 @@
     $('wind').classList.toggle('active', p.boost > 0 || p.dash > 0);
     $('wind').classList.toggle('hyper', p.dash > 0);
     $('guard').hidden = !p.shield;
-    const ready = race.energy === S.energyCost && !p.slow && !p.dash;
+    const ready = race.energy === S.energyCost && !p.skill?.sealed && !p.slow && !p.dash;
     $('dash').disabled = !ready;
     label($('chargeText'), p.dash ? 'BOOST' : race.energy + ' / ' + S.energyCost);
     $('dash').style.setProperty('--fuel', (race.energy * 100) / S.energyCost + '%');
@@ -982,7 +1060,7 @@
     flight = 0.001;
     label($('flightTime'), timeString(race.player.time));
     $('skip').focus({ preventScroll: true });
-    audio.note(659, 0, 0.58, 'triangle', 1318);
+    audio.play('finish');
     world.burst('#ffe34c');
   }
   function complete() {
@@ -1038,6 +1116,7 @@
       }
     });
     boostHud(p);
+    skillControls.draw(race);
     $('hud').classList.toggle('launch', p.s < 20);
     $('pulse').hidden = boostFlash <= 0;
     if (state === 'run') audio.air(p.speed);
@@ -1061,7 +1140,7 @@
       if (now !== last) {
         label($('count'), now || 'GO!');
         animate($('count'), 'tick');
-        audio.note(now ? 494 : 988, 0, now ? 0.2 : 0.55);
+        audio.play(now ? 'count' : 'go');
         if (!now) mode('run');
       }
     } else {
@@ -1070,9 +1149,9 @@
       const activate = dashRequest;
       dashRequest = false;
       if (room) {
-        room.advance(x, y, gate, activate);
+        room.advance(x, y, gate, activate, skillControls.take());
         if (state !== 'run') return;
-      } else race.step(dt, x, y, gate, activate);
+      } else race.step(dt, x, y, gate, activate, skillControls.take());
       if (race.elapsed > 0.6) label($('count'), '');
     }
     draw(dt);
@@ -1105,6 +1184,7 @@
       'codeEntry',
       'onlineMap',
       'onlineSkin',
+      'onlineMode',
     ])
       $(id).disabled = value;
     label($('netMessage'), message);
@@ -1134,6 +1214,7 @@
       storeProfile();
     }
   };
+  $('modeChoice').onchange = (e) => room?.choose('abilities', e.target.value === '1');
   $('courseChoice').onchange = (e) => {
     if (!room || (!room.host && !room.public)) return;
     profile.map = Number(e.target.value);
@@ -1175,7 +1256,10 @@
       show('connect');
     }
     pending(true, 'Mencari ruang publik…');
-    const candidate = new S.Room(nickname.value, asHost ? null : 'public', onlineEvent, true, profile);
+    const candidate = new S.Room(nickname.value, asHost ? null : 'public', onlineEvent, true, {
+      ...profile,
+      abilities: $('onlineMode').value === '1',
+    });
     room = candidate;
     try {
       candidate.connect();
@@ -1208,7 +1292,10 @@
     }
     pending(true, host ? 'Membuat ruang…' : 'Menyambungkan ke ruang…');
     try {
-      room = new S.Room(name, host ? null : code, onlineEvent, false, profile);
+      room = new S.Room(name, host ? null : code, onlineEvent, false, {
+        ...profile,
+        abilities: $('onlineMode').value === '1',
+      });
       room.connect();
     } catch (e) {
       console.error(e);
@@ -1239,17 +1326,25 @@
     const quick = room.public;
     choices('courseChoice', 'skinChoice', quick ? me.vote : room.map, me.skin);
     $('courseChoice').disabled = !quick && !room.host;
+    $('modeChoice').disabled = !quick && !room.host;
+    $('modeChoice').value = (quick ? me.modeVote : room.abilities) ? '1' : '0';
     label($('voting'), quick ? 'Pilihanmu' : 'Lintasan');
     label(
       $('mapRule'),
       quick
-        ? 'Suara terbanyak menang. Jika seri, pilihan host diutamakan.'
+        ? both(
+            'Seri mode memilih Klasik. Seri lintasan mengikuti host.',
+            'Mode ties use Classic. Host breaks track ties.',
+          )
         : room.host
-          ? 'Ganti lintasan untuk meminta pemain bersiap lagi.'
-          : 'Host memilih lintasan.',
+          ? both(
+              'Ganti mode atau lintasan untuk meminta pemain bersiap lagi.',
+              'Changing mode or track resets readiness.',
+            )
+          : both('Host memilih mode dan lintasan.', 'Host selects mode and track.'),
     );
     backdrop(room.map);
-    label($('lobbyMap'), t(S.maps[room.map].name) + ' · ' + t('2,4 km'));
+    label($('lobbyMap'), t(S.maps[room.map].name) + ' · ' + S.skillUI.modeName(room.abilities));
     $('lobby').querySelector('.room-code').hidden = quick;
     $('lobby').querySelector('.copy').hidden = quick;
     $('publicInfo').hidden = $('searchLine').hidden = !quick;
@@ -1260,7 +1355,16 @@
     label($('codeText'), quick ? '' : room.code);
     $('members').replaceChildren(
       ...people.map((p) =>
-        row(p, quick ? t(S.maps[p.vote].name) : p.id === 0 ? 'Host' : p.ready ? 'Siap' : 'Belum siap'),
+        row(
+          p,
+          quick
+            ? t(S.maps[p.vote].name) + ' · ' + S.skillUI.modeName(p.modeVote)
+            : p.id === 0
+              ? 'Host'
+              : p.ready
+                ? 'Siap'
+                : 'Belum siap',
+        ),
       ),
     );
     if (quick) {
@@ -1354,7 +1458,7 @@
           a.id - b.id,
       );
     const own = ranked.find((r) => r.id === room.id);
-    if (final) S.weekly.opponents(race, room, rows);
+    if (final && !race.arena) S.weekly.opponents(race, room, rows);
     const tied = (p, q) => p.time && q.time && timeString(p.time) === timeString(q.time);
     const place = (p) => 1 + ranked.findIndex((r) => r === p || tied(r, p));
     const myPlace = place(own);
@@ -1397,11 +1501,9 @@
       );
       label($('finishStatus'), both('Cincinmu ', 'Your rings ') + own.hits + ' / ' + S.rings.length);
       $('returnLobby').focus({ preventScroll: true });
-      (myPlace === 1 ? [523, 659, 784, 1047] : [392, 494, 587]).forEach((f, i) =>
-        audio.note(f, i * 0.12, 0.46, 'triangle'),
-      );
+      audio.play(own.time && myPlace === 1 ? 'win' : 'result');
       const best = bestTime(race.map);
-      if (own.time && race.player.time && (!best || race.player.time < best)) {
+      if (!race.arena && own.time && race.player.time && (!best || race.player.time < best)) {
         save(bestKey(race.map), race.player.time);
         displayProfile();
       }
@@ -1445,10 +1547,10 @@
         mode('menu');
         break;
       case 'go':
-        S.weekly.begin(race);
+        if (!race.arena) S.weekly.begin(race);
         mode('count');
         label($('count'), '3');
-        audio.note(494);
+        audio.play('count');
         world.renderer.setAnimationLoop(frame);
         break;
       case 'waiting':
@@ -1610,7 +1712,20 @@
       label(tag, r.name);
     }
   }
-  $('start').onclick = $('again').onclick = $('retry').onclick = start;
+  $('start').onclick = () => {
+    audio.start();
+    audio.play('pick');
+    show('raceMode', 'playSkills');
+  };
+  function solo(abilities, practice = 0) {
+    soloSkills = abilities;
+    practiceSkill = practice;
+    start();
+  }
+  $('playSkills').onclick = () => solo(true);
+  $('playClassic').onclick = () => solo(false);
+  $('trainGo').onclick = () => solo(true, Number($('trainingList').value));
+  $('again').onclick = $('retry').onclick = start;
   $('how').onclick = () => {
     unlock();
     show('help', 'understood');
@@ -1633,6 +1748,7 @@
     pause(false);
   });
   document.addEventListener('visibilitychange', () => {
+    audio.sync();
     music();
     if (!document.hidden && state === 'menu') backdrop(room?.phase === 'lobby' ? room.map : profile.map);
     if (document.hidden) {

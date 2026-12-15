@@ -199,12 +199,12 @@
       this.rings = courses[this.map].rings;
       this.obstacles = courses[this.map].obstacles;
       this.coins = 0;
-      this.energy = 0;
       this.dashes = 0;
       this.crashes = 0;
       this.online = slot !== null;
       this.player = {
         id: 0,
+        energy: 0,
         skin: safeId(skins, skin),
         slow: 0,
         hazard: 0,
@@ -236,6 +236,12 @@
       this.chain = 0;
       this.peak = 0;
     }
+    get energy() {
+      return this.player.energy;
+    }
+    set energy(value) {
+      this.player.energy = value;
+    }
     get position() {
       const p = this.player;
       return (
@@ -248,10 +254,11 @@
         }).length
       );
     }
-    step(dt, steerX, steerY, onGate, activate = false) {
+    step(dt, steerX, steerY, onGate, activate = false, command = 0) {
       if (this.player.time !== null) return;
       const p = this.player;
-      if (activate && this.energy === energyCost && p.slow <= 0 && !p.dash) {
+      if (command && this.arena) this.arena.use(p, command, steerX);
+      if (activate && !p.skill?.sealed && this.energy === energyCost && p.slow <= 0 && !p.dash) {
         this.energy = 0;
         this.dashes++;
         p.dash = 1.95;
@@ -262,11 +269,12 @@
       for (let k = 0; k < n && p.time === null; k++) {
         const h = dt / n;
         p.vx = decay(p.vx, steerX * 13.8, steerX ? 10 : 15, h);
-        p.vy = decay(p.vy, steerY * 10, steerY ? 10 : 15, h);
+        p.vy = decay(p.vy, steerY * (steerY > 0 && p.skill?.heavy ? 4.5 : 10), steerY ? 10 : 15, h);
         p.x = clamp(p.x + p.vx * h, -9.3, 9.3);
         p.y = clamp(p.y + p.vy * h, 2, 12);
         if (Math.abs(p.x) >= 9.3) p.vx = 0;
         if (p.y === 12 || p.y === 2) p.vy = 0;
+        this.arena?.tick(p, h, steerX, steerY);
         this.move(p, h, cruise, onGate);
         if (!this.online)
           for (const r of this.rivals) {
@@ -277,12 +285,19 @@
             t = t * t * (3 - 2 * t);
             const x = mix(a.x, b.x, t),
               y = mix(a.y, b.y, t);
-            r.vx = (x - r.x) / h;
-            r.vy = (y - r.y) / h;
-            r.x = x;
-            r.y = y;
+            if (this.arena) {
+              this.arena.steerBot(r, x, y, h);
+              this.arena.tick(r, h, 0, 0);
+            } else {
+              r.vx = (x - r.x) / h;
+              r.vy = (y - r.y) / h;
+              r.x = x;
+              r.y = y;
+            }
             const base = 32.1 - r.id * 0.36 + 1.4 * Math.sin(r.s * 0.011 + r.id * 2) + (r.s < 50 ? 2.5 : 0);
-            this.move(r, h, base);
+            const trainer = this.arena?.practice;
+            const lagging = trainer >= 26 && trainer <= 28 && r.id === 3;
+            this.move(r, h, lagging && r.s < 180 ? 13 : base);
           }
         this.elapsed = p.time ?? this.elapsed + h;
       }
@@ -292,21 +307,39 @@
       p.boost = Math.max(0, p.boost - h);
       p.dash = Math.max(0, (p.dash || 0) - h);
       p.slow = Math.max(0, p.slow - h);
-      const target = p.slow > 0 ? 13 : p.dash > 0 ? (p.boost ? 72 : 64) : p.boost > 0 ? p.topSpeed : base;
-      p.speed = decay(p.speed, target, p.boost + p.dash > 0 ? 10 : p.speed < base ? 2.8 : 4.8, h);
+      const skill = p.skill;
+      let target = p.slow > 0 ? 13 : p.dash > 0 ? (p.boost ? 72 : 64) : p.boost > 0 ? p.topSpeed : base;
+      if (skill && !p.slow) {
+        if (skill.speedTime) target = Math.max(target, skill.speed);
+        if (skill.headwind) target *= 0.76;
+      }
+      p.speed = decay(
+        p.speed,
+        target,
+        p.boost + p.dash > 0 || skill?.speedTime ? 10 : p.speed < base ? 2.8 : 4.8,
+        h,
+      );
       p.s += p.speed * h;
       while (p.hazard < this.obstacles.length && p.s >= this.obstacles[p.hazard].s) {
         const hazard = this.obstacles[p.hazard++];
-        if (Math.hypot(hazard.x - p.x, hazard.y - p.y) > hazard.r) continue;
+        if (skill?.phase || Math.hypot(hazard.x - p.x, hazard.y - p.y) > hazard.r) continue;
         const blocked = !!p.shield;
         p.shield = false;
         if (!blocked) {
           p.boost = 0;
-          p.slow = 1.35;
+          const recover = skill?.recover > 0;
+          if (skill) {
+            skill.speedTime = 0;
+            if (recover) {
+              skill.recover = 0;
+              skill.roll = 0.5;
+            }
+          }
+          p.slow = recover ? 0.25 : 1.35;
           p.dash = 0;
           p.speed = 14;
           if (p === this.player) {
-            this.chain = 0;
+            if (!recover) this.chain = 0;
             this.crashes++;
           }
         }
@@ -316,20 +349,21 @@
       if (gate && p.s >= gate.s) {
         p.next++;
         const dist = Math.hypot(gate.x - p.x, gate.y - p.y);
-        const hit = dist <= gate.r;
+        const hit = !skill?.phase && dist <= gate.r * (skill?.bloom ? 1.4 : 1);
         if (hit) {
           const kind = ringset[gate.type];
           p.lastHit = p.next - 1;
           p.boost = p.duration = kind.duration;
           p.type = gate.type;
           if (gate.type === 3) p.shield = true;
-          p.topSpeed = kind.speed + (p.next === 1 ? 0 : 4 * (1 - dist / gate.r));
+          p.topSpeed = kind.speed + (p.next === 1 ? 0 : 4 * Math.max(0, 1 - dist / gate.r));
         }
+        this.arena?.gate(p, hit, dist, gate);
         if (p === this.player) {
           if (hit) {
             this.hits++;
             this.coins += ringset[gate.type].coins;
-            this.energy = Math.min(energyCost, this.energy + 1);
+            if (!this.arena) this.energy = Math.min(energyCost, this.energy + 1);
           }
           this.chain = hit ? this.chain + 1 : 0;
           this.peak = Math.max(this.peak, this.chain);
@@ -339,6 +373,7 @@
       if (p.s >= length) {
         p.time = this.elapsed + (h * (length - old)) / (p.s - old);
         p.s = length;
+        if (p.skill) p.skill.fields.length = 0;
       }
     }
   }
