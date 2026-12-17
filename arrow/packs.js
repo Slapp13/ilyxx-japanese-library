@@ -1,0 +1,1 @@
+const PACKS={"main": {"count": 3983, "chunk": 64}, "daily": {"count": 646, "chunk": 64}, "rush": {"count": 223, "chunk": 64}};

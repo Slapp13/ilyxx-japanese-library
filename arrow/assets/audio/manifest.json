@@ -1,0 +1,109 @@
+{
+  "decoded": [
+    {
+      "name": "TapAlt",
+      "file": "assets/audio/TapAlt.flac",
+      "duration": 0.043520833333333335,
+      "channels": 1,
+      "sample_rate": 48000,
+      "bytes": 10101
+    },
+    {
+      "name": "LevelIncrease",
+      "file": "assets/audio/LevelIncrease.flac",
+      "duration": 0.34530612244897957,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bytes": 17145
+    },
+    {
+      "name": "Music_02",
+      "file": "assets/audio/Music_02.flac",
+      "duration": 87.9480625,
+      "channels": 2,
+      "sample_rate": 48000,
+      "bytes": 5820714
+    },
+    {
+      "name": "pop-plastic",
+      "file": "assets/audio/pop-plastic.flac",
+      "duration": 0.3245124716553288,
+      "channels": 2,
+      "sample_rate": 44100,
+      "bytes": 21284
+    },
+    {
+      "name": "Mistake",
+      "file": "assets/audio/Mistake.flac",
+      "duration": 1.5209977324263038,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bytes": 33166
+    },
+    {
+      "name": "Tap",
+      "file": "assets/audio/Tap.flac",
+      "duration": 0.2015419501133787,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bytes": 15101
+    },
+    {
+      "name": "Music_01",
+      "file": "assets/audio/Music_01.flac",
+      "duration": 89.40708333333333,
+      "channels": 2,
+      "sample_rate": 48000,
+      "bytes": 5961848
+    },
+    {
+      "name": "Music_04",
+      "file": "assets/audio/Music_04.flac",
+      "duration": 84.84,
+      "channels": 2,
+      "sample_rate": 48000,
+      "bytes": 5365114
+    },
+    {
+      "name": "Hint Appear",
+      "file": "assets/audio/Hint_Appear.flac",
+      "duration": 1.6861678004535148,
+      "channels": 2,
+      "sample_rate": 44100,
+      "bytes": 57458
+    },
+    {
+      "name": "Complete",
+      "file": "assets/audio/Complete.flac",
+      "duration": 5.100907029478458,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bytes": 189298
+    },
+    {
+      "name": "Music_03",
+      "file": "assets/audio/Music_03.flac",
+      "duration": 89.40708333333333,
+      "channels": 2,
+      "sample_rate": 48000,
+      "bytes": 2967330
+    },
+    {
+      "name": "Arrow",
+      "file": "assets/audio/Arrow.flac",
+      "duration": 0.5224489795918368,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bytes": 18065
+    },
+    {
+      "name": "LevelFail",
+      "file": "assets/audio/LevelFail.flac",
+      "duration": 2.666689342403628,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bytes": 82889
+    }
+  ],
+  "errors": []
+}

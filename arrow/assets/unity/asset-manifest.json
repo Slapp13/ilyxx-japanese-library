@@ -1,0 +1,3185 @@
+{
+  "schema_version": 1,
+  "source": "Unity APK extraction; original files preserved",
+  "backup": "_backups/pre-unity-import-20261217-125030",
+  "counts": {
+    "sprite": 391,
+    "animation": 15,
+    "font": 8,
+    "audio-original": 26,
+    "audio-wav": 13
+  },
+  "assets": [
+    {
+      "kind": "sprite",
+      "name": "AccountIcon_359.png",
+      "path": "assets/unity/sprites/AccountIcon_359.png",
+      "bytes": 4678,
+      "sha256": "9c7cf48810254386d376eb2e9a025dabfc96fa8b1f945901092a4a12d0615366"
+    },
+    {
+      "kind": "sprite",
+      "name": "Alert_436.png",
+      "path": "assets/unity/sprites/Alert_436.png",
+      "bytes": 107,
+      "sha256": "974f5781adf3cfbe7fa30051f4c90d6d1555fbe0119edd9c4f8324362dfc6671"
+    },
+    {
+      "kind": "sprite",
+      "name": "AppleIcon_395.png",
+      "path": "assets/unity/sprites/AppleIcon_395.png",
+      "bytes": 10472,
+      "sha256": "1fa0b7a20857d5cb23c44ecea23a336d641caf57406340e549e50c90f8a7f43e"
+    },
+    {
+      "kind": "sprite",
+      "name": "ArrowEnd_300.png",
+      "path": "assets/unity/sprites/ArrowEnd_300.png",
+      "bytes": 5993,
+      "sha256": "42769bcff41b648666dfad4c2819be937c3343b83c1fb2f2ba0559f9e02e0dbf"
+    },
+    {
+      "kind": "sprite",
+      "name": "ArrowEnd_335.png",
+      "path": "assets/unity/sprites/ArrowEnd_335.png",
+      "bytes": 5993,
+      "sha256": "42769bcff41b648666dfad4c2819be937c3343b83c1fb2f2ba0559f9e02e0dbf"
+    },
+    {
+      "kind": "sprite",
+      "name": "ArrowHead_414.png",
+      "path": "assets/unity/sprites/ArrowHead_414.png",
+      "bytes": 3032,
+      "sha256": "2f132f26231fcf6e9ec4a9a2fd5e5c433be18e42e3f9b6edef446f532f2b138e"
+    },
+    {
+      "kind": "sprite",
+      "name": "ArrowIcon_425.png",
+      "path": "assets/unity/sprites/ArrowIcon_425.png",
+      "bytes": 3753,
+      "sha256": "d40250ad1b08e63aa8f9979f9ad44fdd6795eab745a4372f1e493ffec95781d6"
+    },
+    {
+      "kind": "sprite",
+      "name": "AwardEmptyAdd_370.png",
+      "path": "assets/unity/sprites/AwardEmptyAdd_370.png",
+      "bytes": 696,
+      "sha256": "917234e05ff6687070194e6daad42d17a19614a89a4d349de3164ccf1c61bb7a"
+    },
+    {
+      "kind": "sprite",
+      "name": "AwardEmptyPic_371.png",
+      "path": "assets/unity/sprites/AwardEmptyPic_371.png",
+      "bytes": 3137,
+      "sha256": "58a841e56e18c3c0edd92dd43c252882285a128e31f02d9f3c7417fe28722fee"
+    },
+    {
+      "kind": "sprite",
+      "name": "AwardsIcon_332.png",
+      "path": "assets/unity/sprites/AwardsIcon_332.png",
+      "bytes": 6220,
+      "sha256": "7068e54521dde79a441c494718503bfd64b69b24ba3250eae46ef1c8cb9d4847"
+    },
+    {
+      "kind": "sprite",
+      "name": "Background_295.png",
+      "path": "assets/unity/sprites/Background_295.png",
+      "bytes": 649,
+      "sha256": "46e2a8c6759bf24681f9f3f6073973ca65ac95e8d1ed8b8e025137819857fb2d"
+    },
+    {
+      "kind": "sprite",
+      "name": "BackIcon_440.png",
+      "path": "assets/unity/sprites/BackIcon_440.png",
+      "bytes": 3646,
+      "sha256": "0e593c62dcae8f27708afd6f2ec889bbacc4ca12c1688c4e7aa90a4c39e0ce9d"
+    },
+    {
+      "kind": "sprite",
+      "name": "Basebranches01_432.png",
+      "path": "assets/unity/sprites/Basebranches01_432.png",
+      "bytes": 133160,
+      "sha256": "fa62ee7f01b778293fad25c98743c2eb0c9946a5667778803df8f414c843202f"
+    },
+    {
+      "kind": "sprite",
+      "name": "Basebranches02_410.png",
+      "path": "assets/unity/sprites/Basebranches02_410.png",
+      "bytes": 115925,
+      "sha256": "f0706a50e6f81a3ff1f694ef7b8ba99e46a4a75c0677dc7aaa73297cdc510af8"
+    },
+    {
+      "kind": "sprite",
+      "name": "Basebranches03_375.png",
+      "path": "assets/unity/sprites/Basebranches03_375.png",
+      "bytes": 77709,
+      "sha256": "a943b0add72f1dbc32d5211b3f277100b8c26c8c77b7ee9efd09e03dbeb7f470"
+    },
+    {
+      "kind": "sprite",
+      "name": "Basebranches04_326.png",
+      "path": "assets/unity/sprites/Basebranches04_326.png",
+      "bytes": 94952,
+      "sha256": "d737861cfe47055978577af0ac71b13542c66e7060f62b0551c38fe8a2c8ee76"
+    },
+    {
+      "kind": "sprite",
+      "name": "BgPic_Snow_Bottom_413.png",
+      "path": "assets/unity/sprites/BgPic_Snow_Bottom_413.png",
+      "bytes": 62786,
+      "sha256": "a2dfc942a00de9f0d1524eb50f13928d87564d8abc1a691523e8211b649386a5"
+    },
+    {
+      "kind": "sprite",
+      "name": "BgPic_Snow_Bubble01_351.png",
+      "path": "assets/unity/sprites/BgPic_Snow_Bubble01_351.png",
+      "bytes": 7515,
+      "sha256": "b96e4c36a962c9e20972fc6298cefb4da9c3c2766891cbf72c0068784fffc653"
+    },
+    {
+      "kind": "sprite",
+      "name": "BgPic_Snow_Bubble02_409.png",
+      "path": "assets/unity/sprites/BgPic_Snow_Bubble02_409.png",
+      "bytes": 14903,
+      "sha256": "0dbf10bfe49ef7ff3cfe59cc614709de83bf220a35d6bfdc0184470dd136b357"
+    },
+    {
+      "kind": "sprite",
+      "name": "BgPic_Snow_Bubble03_378.png",
+      "path": "assets/unity/sprites/BgPic_Snow_Bubble03_378.png",
+      "bytes": 20378,
+      "sha256": "0b2f6cb969773c85b6528566742a38d30074ed150a2522292b009c5b2caa4a0d"
+    },
+    {
+      "kind": "sprite",
+      "name": "BgPic_Snow_Bubble04_323.png",
+      "path": "assets/unity/sprites/BgPic_Snow_Bubble04_323.png",
+      "bytes": 9050,
+      "sha256": "0e95f59c64ba0da1afd8e7918716c3674e9979a7043eefe3da0228f069b233c6"
+    },
+    {
+      "kind": "sprite",
+      "name": "BgPic_Snow_Button_405.png",
+      "path": "assets/unity/sprites/BgPic_Snow_Button_405.png",
+      "bytes": 31586,
+      "sha256": "c4c5924c0eed83184106dce912fb46019dd1c037c1311f28f2ae90e26a561829"
+    },
+    {
+      "kind": "sprite",
+      "name": "BgPic_SnowShadow_Bottom_407.png",
+      "path": "assets/unity/sprites/BgPic_SnowShadow_Bottom_407.png",
+      "bytes": 13907,
+      "sha256": "aa0e09b733e919405a60bddfd6a231ad3ff76d0e0c391273bc1d5bc856583f14"
+    },
+    {
+      "kind": "sprite",
+      "name": "BgPic_SnowShadow_Bubble01_299.png",
+      "path": "assets/unity/sprites/BgPic_SnowShadow_Bubble01_299.png",
+      "bytes": 4413,
+      "sha256": "1a1808caca7997818192571ccfb22eda90111e81a7c328515b712116c31a5a72"
+    },
+    {
+      "kind": "sprite",
+      "name": "BgPic_SnowShadow_Bubble02_324.png",
+      "path": "assets/unity/sprites/BgPic_SnowShadow_Bubble02_324.png",
+      "bytes": 7935,
+      "sha256": "6a29d561cadc82b7edaebd25d1a7c4143560fbe36a9ca2ebdc6d3b660a492f0e"
+    },
+    {
+      "kind": "sprite",
+      "name": "BgPic_SnowShadow_Bubble03_369.png",
+      "path": "assets/unity/sprites/BgPic_SnowShadow_Bubble03_369.png",
+      "bytes": 11234,
+      "sha256": "643a2d9f4765e5f25c7072e2d170298056061e233e565feb12431659d204078f"
+    },
+    {
+      "kind": "sprite",
+      "name": "BgPic_SnowShadow_Bubble04_437.png",
+      "path": "assets/unity/sprites/BgPic_SnowShadow_Bubble04_437.png",
+      "bytes": 5387,
+      "sha256": "5f8645b7d01120423566d44a2cc252dc3c78616fe2eb1b66a783fe3905793aa2"
+    },
+    {
+      "kind": "sprite",
+      "name": "BgPic_SnowShadow_Button_399.png",
+      "path": "assets/unity/sprites/BgPic_SnowShadow_Button_399.png",
+      "bytes": 3675,
+      "sha256": "795de1a888ff9768a54f2225897bf0850da32c7e0e41918dd0dccb671fb6cd18"
+    },
+    {
+      "kind": "sprite",
+      "name": "Button_330.png",
+      "path": "assets/unity/sprites/Button_330.png",
+      "bytes": 239,
+      "sha256": "551e5a527ccf5db3a5d9c89b80150d50a5190fb48c2fe5c46dcaddb2e79c55d5"
+    },
+    {
+      "kind": "sprite",
+      "name": "Button_pressed_310.png",
+      "path": "assets/unity/sprites/Button_pressed_310.png",
+      "bytes": 307,
+      "sha256": "e16f5986516f59b04eb29f7b72114e1e3d17152684d7cdc546854a716bb1c5f4"
+    },
+    {
+      "kind": "sprite",
+      "name": "ChallangeIcon_393.png",
+      "path": "assets/unity/sprites/ChallangeIcon_393.png",
+      "bytes": 4917,
+      "sha256": "2a9fae48264db8c70e7c27f2ba1ece146f13482d1c7e2b7197eb503bf90f59bd"
+    },
+    {
+      "kind": "sprite",
+      "name": "ChallengeDotIcon_380.png",
+      "path": "assets/unity/sprites/ChallengeDotIcon_380.png",
+      "bytes": 4953,
+      "sha256": "28eeccaf1005ca6cb73246b5395d5ac773dc5f08f480057674a0b4d99888229f"
+    },
+    {
+      "kind": "sprite",
+      "name": "Checkmark_293.png",
+      "path": "assets/unity/sprites/Checkmark_293.png",
+      "bytes": 713,
+      "sha256": "78052549b2b206cd109d6253a63853306cd44d320b704ff2bdd879398e306161"
+    },
+    {
+      "kind": "sprite",
+      "name": "CheckmarkAwardIcon_373.png",
+      "path": "assets/unity/sprites/CheckmarkAwardIcon_373.png",
+      "bytes": 3010,
+      "sha256": "610aacd1ef237495a909e92acca97718b7767bec59274f65e40470fc4ae7c9ff"
+    },
+    {
+      "kind": "sprite",
+      "name": "CheckMarkIcon_348.png",
+      "path": "assets/unity/sprites/CheckMarkIcon_348.png",
+      "bytes": 2529,
+      "sha256": "35d0a694950a75189db79a4a08fe72bd5295b942b83b0142583afe67e79cee40"
+    },
+    {
+      "kind": "sprite",
+      "name": "Circle_344.png",
+      "path": "assets/unity/sprites/Circle_344.png",
+      "bytes": 1090,
+      "sha256": "056f4193cfb1768ee023e8d624d55802066a56c7e7aa5719e496f54f29bbe28f"
+    },
+    {
+      "kind": "sprite",
+      "name": "Circle_438.png",
+      "path": "assets/unity/sprites/Circle_438.png",
+      "bytes": 9792,
+      "sha256": "35a20e5316b14b93b73fe6e1c9226df6b7c8261a29789506889940cbb43943d1"
+    },
+    {
+      "kind": "sprite",
+      "name": "Circle_DottedOutline_306.png",
+      "path": "assets/unity/sprites/Circle_DottedOutline_306.png",
+      "bytes": 6308,
+      "sha256": "77150f776ce36dab5c7b036695d26d0997752a809bfc12694bb383d6c426c447"
+    },
+    {
+      "kind": "sprite",
+      "name": "Circle_Filled_311.png",
+      "path": "assets/unity/sprites/Circle_Filled_311.png",
+      "bytes": 9822,
+      "sha256": "e6c1508f756186b0f034ddfc2d49a2fc3cba201b99193a3f234674cc7f81ca2a"
+    },
+    {
+      "kind": "sprite",
+      "name": "Circle_Filled_Shadow_83px_362.png",
+      "path": "assets/unity/sprites/Circle_Filled_Shadow_83px_362.png",
+      "bytes": 5368,
+      "sha256": "c7c33d636b997f46c92dad8ea9cb02675f0a4a645e7367caa40f844d376e0ee2"
+    },
+    {
+      "kind": "sprite",
+      "name": "Circle_Outline_360.png",
+      "path": "assets/unity/sprites/Circle_Outline_360.png",
+      "bytes": 10579,
+      "sha256": "35d7ae6bdd3b679d7a82e8b54b668a426ff214418782cec20377dd401f679042"
+    },
+    {
+      "kind": "sprite",
+      "name": "close-50_368.png",
+      "path": "assets/unity/sprites/close-50_368.png",
+      "bytes": 972,
+      "sha256": "e5f4bc83b5586826bcf48314e937b87e6c36f457baaa3377f1884e2d2691d519"
+    },
+    {
+      "kind": "sprite",
+      "name": "ClothIcon_321.png",
+      "path": "assets/unity/sprites/ClothIcon_321.png",
+      "bytes": 3410,
+      "sha256": "6b5965ca33513d510fd9e95cb0a8ebe15cfc4e1c93e203dcff7a782384fcc6ce"
+    },
+    {
+      "kind": "sprite",
+      "name": "collapse-32_307.png",
+      "path": "assets/unity/sprites/collapse-32_307.png",
+      "bytes": 218,
+      "sha256": "29eb1d17c3a810b6c9ece2c2d3e2fa347ca6c2c41804c63ccda9dfe6faee539c"
+    },
+    {
+      "kind": "sprite",
+      "name": "console-64_390.png",
+      "path": "assets/unity/sprites/console-64_390.png",
+      "bytes": 568,
+      "sha256": "ba89c0abec5842041b14d2fb01dee4a55f756d9c89ae79df3bde7bc51f7dde3e"
+    },
+    {
+      "kind": "sprite",
+      "name": "CounterBackground-Outline_363.png",
+      "path": "assets/unity/sprites/CounterBackground-Outline_363.png",
+      "bytes": 1551,
+      "sha256": "167a7430f7007eb6e703d69549e02c5830452ca339d5fc5fc8bcdefe38a115da"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_0_-68703886569470948.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_0_-68703886569470948.png",
+      "bytes": 6732,
+      "sha256": "ec70b88a311e552b86b06a09bb9f90cab60c4264cf0adc493c2ba0e1bfbbf886"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_100_8229740161607107612.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_100_8229740161607107612.png",
+      "bytes": 3468,
+      "sha256": "6a8ca197fc61226bf4de00e21d8f7f8bf009d6a2288d788eacaf27f75e63c72d"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_101_-6706004362502503396.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_101_-6706004362502503396.png",
+      "bytes": 4797,
+      "sha256": "5af34a66eaff1e834b662c94fca210f9402ece66171d661380853435f140872a"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_102_2511999373913588764.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_102_2511999373913588764.png",
+      "bytes": 5688,
+      "sha256": "5a5414438b52e119ec5837ef703dbde9daa0c367ed523009435da72bc615c752"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_103_-6550167788838157284.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_103_-6550167788838157284.png",
+      "bytes": 4999,
+      "sha256": "02dec5ad2621f64c8076ff0f89584d129b9aa4edebe4fcd0b415e285044b5c98"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_104_4924315634882085916.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_104_4924315634882085916.png",
+      "bytes": 5280,
+      "sha256": "d37d5f6dadf9908a02c4a3b472ad6883b27bcd286a1932b51273c70ac7c4d99d"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_105_2564349800042693660.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_105_2564349800042693660.png",
+      "bytes": 6314,
+      "sha256": "77465fda4f342fe8ee99593f1fd8afdedec1849d016b8274842ce036a0d4646f"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_106_2583579957869380636.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_106_2583579957869380636.png",
+      "bytes": 4903,
+      "sha256": "cd44ee8116f3874fbf172b3ced88db4ae169f96e9fdf1165679fb34255f7f4f3"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_107_-1451303286586309604.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_107_-1451303286586309604.png",
+      "bytes": 5235,
+      "sha256": "605f815b995213526e8024b04b5543fc2b9a433464c4bed2f98cfff8a65076c6"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_108_4892686043970438172.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_108_4892686043970438172.png",
+      "bytes": 7097,
+      "sha256": "1db73e2591dd41b762196a774b0b4466b5585a775e420f069fcf33e28f5a6302"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_109_-1403097240960990180.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_109_-1403097240960990180.png",
+      "bytes": 5114,
+      "sha256": "3f16b5213489cc3c2bb200eafea7cdce8731f2a6ae6dbca502f54f30719a6091"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_10_-408134074606844900.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_10_-408134074606844900.png",
+      "bytes": 3685,
+      "sha256": "a480af095b6449474c0d38f2de56756c962b82439f3be0cf35bd03ce765db531"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_110_-8440549178093632484.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_110_-8440549178093632484.png",
+      "bytes": 6952,
+      "sha256": "82c41f9b37173ef938ea7cc8cf1d108d8a2d517e0d188f38400d53ae3a9b0c2e"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_111_-2385371058622790628.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_111_-2385371058622790628.png",
+      "bytes": 4538,
+      "sha256": "3b31a6764647c0d6fb4ddc355d151fb71caebf629b2a4232f6d4333fb66c9d22"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_112_-1300420894065982436.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_112_-1300420894065982436.png",
+      "bytes": 4039,
+      "sha256": "db6963b4c797394e30a656ddf9b508386561bb1f50a08f004fb6894d74329a4d"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_113_-3593788923113208804.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_113_-3593788923113208804.png",
+      "bytes": 3831,
+      "sha256": "f2959624c5efb512360dec063cfafd4b6af4e677000878f84b400f7a875cd70e"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_114_-6256483902117739492.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_114_-6256483902117739492.png",
+      "bytes": 3049,
+      "sha256": "e1c9a9546da2e79fe718a0de9db46aefa7f7e4bdfcefba1feb4087951c63b4e9"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_115_557997804140528668.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_115_557997804140528668.png",
+      "bytes": 4257,
+      "sha256": "f518f768b69883b438046e5572c8e8e07c978b00bcbc6acf1d7bd7b8d6395147"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_116_263081172006962204.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_116_263081172006962204.png",
+      "bytes": 3174,
+      "sha256": "ace5ca2975fbe00531e1af1845121ec1d7b199560d4709a696c4fd1166f199c1"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_117_7740009355811324956.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_117_7740009355811324956.png",
+      "bytes": 5071,
+      "sha256": "6f1d8e465ab571c41adc1334a2ffa9f1b30314926aaab9c7adc4f94b8e6f3bd4"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_118_-1806532450811018212.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_118_-1806532450811018212.png",
+      "bytes": 4639,
+      "sha256": "2a1c959b34b205144b34e83d79e697a46622ca9a45b85a925ad41a435b600e56"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_119_6852125920623625244.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_119_6852125920623625244.png",
+      "bytes": 5229,
+      "sha256": "ea7a35f0ffeb31ccf90051ac44dff446925b9d0bf1f89eacc78e974db9be715a"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_11_-8516092124815916004.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_11_-8516092124815916004.png",
+      "bytes": 3067,
+      "sha256": "8a4e7a7f57790d01dd41e0bae3db6c76706b0182aa3d49df6979e9a5003fb36c"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_120_3389258273737245724.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_120_3389258273737245724.png",
+      "bytes": 4868,
+      "sha256": "c46202764fe41ca8b933946341942006ec8fdc86f0d5b02914c63fd328884df9"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_121_-6367910994355518436.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_121_-6367910994355518436.png",
+      "bytes": 5289,
+      "sha256": "f50aaa3b65f96ed210de3be9a09b9849102107bc28570ba74dfb52d222ae9980"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_122_-545097746359745508.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_122_-545097746359745508.png",
+      "bytes": 4045,
+      "sha256": "65274dbafa099736fb698f83f406f433e9646819d33a2aec1646987c940ff961"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_123_6551690587910145052.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_123_6551690587910145052.png",
+      "bytes": 4411,
+      "sha256": "497665da1c1d6b69847f13a4a3264c0f479c984642e615f6871d602c7bdbe83e"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_124_6544259681252443164.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_124_6544259681252443164.png",
+      "bytes": 4483,
+      "sha256": "44af5a7b7cc0db3011edd084a896c39a4a8d2e005e78e389e6ffd92fe408780f"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_125_5186798562163459100.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_125_5186798562163459100.png",
+      "bytes": 2580,
+      "sha256": "c00015a580101e415aa03c021e006d106575deff66b252a90faf07b0423caccf"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_126_-2473219718212713444.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_126_-2473219718212713444.png",
+      "bytes": 3483,
+      "sha256": "7ca941484a85832691e27c3dfeb184ba76f8d29f5531c1e3d0d31ee127fc3a6a"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_127_6572376850116346908.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_127_6572376850116346908.png",
+      "bytes": 5673,
+      "sha256": "43df977924c025d406c61fa06aab5193f4ef861f2aaa825510e4e6c9ba7f769e"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_128_-5496330432575142884.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_128_-5496330432575142884.png",
+      "bytes": 4501,
+      "sha256": "cf9ab89df5c4cdadb813d4bc64f506aca5ca24f3fb615144822135d9266e6bc0"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_129_7700716258550711324.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_129_7700716258550711324.png",
+      "bytes": 3639,
+      "sha256": "0576c187c2124c369970fa20c94d03f2cd12669ed639014ec67df15448c9f14d"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_12_-1502488740294523876.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_12_-1502488740294523876.png",
+      "bytes": 3605,
+      "sha256": "108213ca62c1f058f6b796fb673d86af8c355f03d5142ca84382d1a76de8100b"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_130_8237099376152380444.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_130_8237099376152380444.png",
+      "bytes": 3519,
+      "sha256": "ece8cbccc34c185eab5e5e4987a6845dcfb18270be8c5c9e66a7c05fd4a9520b"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_131_-8137854711770741732.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_131_-8137854711770741732.png",
+      "bytes": 3386,
+      "sha256": "cd03b908687034be6303d7d9480a9cc2ca8719fdc3c65244fcf92ada3500a52d"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_132_2420914079829623836.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_132_2420914079829623836.png",
+      "bytes": 4966,
+      "sha256": "cc98d1fe2377cd8c3906f5555a88bbb848f4f60aac975729d3c0b856b4f384dd"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_133_6808080837394531356.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_133_6808080837394531356.png",
+      "bytes": 5261,
+      "sha256": "69d730174f21863862218e73dae20f6c0e6d18f2a8a20f9cf70e5512a6709d0a"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_134_-2750543743342377956.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_134_-2750543743342377956.png",
+      "bytes": 3565,
+      "sha256": "df457f8fa4420f40324946e3f7f787d7cc852c0bcbab3ac340061f7c08934d96"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_135_-1080097460878474212.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_135_-1080097460878474212.png",
+      "bytes": 4171,
+      "sha256": "680e092095aac6ea4bc4454394cd6e8e93e43cf9dbb17c9c2c2e513334b49225"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_136_6475606488963646492.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_136_6475606488963646492.png",
+      "bytes": 3627,
+      "sha256": "964a39d183880013bbae3f8e40bc5ac0c964e2096dfedb75a868fb8f30006c26"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_137_-6115901985061632996.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_137_-6115901985061632996.png",
+      "bytes": 4367,
+      "sha256": "ead784822bac94cfc70516bb3fa7c32aed4afc4853b7ad775f477681c7611839"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_138_-7597633631433620452.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_138_-7597633631433620452.png",
+      "bytes": 4054,
+      "sha256": "1bc9c09f64b7daa911cd2b6ed2ffaa615368ff092bd11875e8a45823e0003db6"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_139_-5118921613914045412.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_139_-5118921613914045412.png",
+      "bytes": 4658,
+      "sha256": "42ca7f5ea463c1f2d5cadf1475189370ad817383146f1f5016887bd54ead7747"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_13_6480995738459800604.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_13_6480995738459800604.png",
+      "bytes": 6284,
+      "sha256": "624e60d2dd7176d6f3df7704af06c38f3b4700e909ba3cb2b887adcf44b274c4"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_140_3509573295501181980.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_140_3509573295501181980.png",
+      "bytes": 4496,
+      "sha256": "9862c7a3fa65bdf5e51c8575572a9be8abc03ed46a4e265fa1aa1c301cfbe1b5"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_141_-5242655546485865444.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_141_-5242655546485865444.png",
+      "bytes": 4964,
+      "sha256": "3ceea6bc5efeff6e96a0f6825972642d75e5173e9045c07292dad3893a640254"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_142_-8613564678589807588.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_142_-8613564678589807588.png",
+      "bytes": 4452,
+      "sha256": "f9b44df54cef4fb9c0ded7219910a033e5e80369832b1433d97e89b22b20b578"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_143_-8491844640772160484.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_143_-8491844640772160484.png",
+      "bytes": 3409,
+      "sha256": "a06ca7859b73750e362b63f669c09ff43c2bb744510650a070bbd06e375ae022"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_144_-5467795980696255460.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_144_-5467795980696255460.png",
+      "bytes": 3230,
+      "sha256": "9febaa6762622646b6477d35689d03dcb0afaeaa0e2536c7f9ac3a0cc6ee8378"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_145_-3573238180066786276.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_145_-3573238180066786276.png",
+      "bytes": 4822,
+      "sha256": "584e1c917922dbee2956b8a61a1f056f5f1cc406b1010ef561a706a6a33a47c8"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_146_-6769024252973186020.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_146_-6769024252973186020.png",
+      "bytes": 5563,
+      "sha256": "c343e6298c83088eb4e075089d32feedb0afa3adb17cb134471cd20a7dc76376"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_147_-9060995925077621732.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_147_-9060995925077621732.png",
+      "bytes": 4571,
+      "sha256": "a078e7c936679aebd135cb2b49100b7f04879a396a54fef77e8bc8139101ab74"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_148_7401232477346825244.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_148_7401232477346825244.png",
+      "bytes": 4271,
+      "sha256": "fd6279345ea99af1950979db45423c93f7ac5b44c85fd40c288857bc361816be"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_149_-62585740999818212.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_149_-62585740999818212.png",
+      "bytes": 4037,
+      "sha256": "1165c5c98f3a160d5e03f89bb3b1a623577a6cf5c3d24715f57a1159acf3ce09"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_14_-8763217196540263396.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_14_-8763217196540263396.png",
+      "bytes": 4317,
+      "sha256": "9ff8388a871159819e145b105ae96c525f32f2df4f7c0f749a8629f57f664f79"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_150_-5453384967945157604.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_150_-5453384967945157604.png",
+      "bytes": 4314,
+      "sha256": "36a72cfd4c6a14dd5a00f6713b788992466758b8d58c1c228ca70dc7e2e06833"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_151_2339815345189979164.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_151_2339815345189979164.png",
+      "bytes": 4177,
+      "sha256": "e8ad67f811d4a544880ca5dcacb2e440a87caa021ed5e6eb0cb5b75df2fce5e0"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_152_7869589857950139420.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_152_7869589857950139420.png",
+      "bytes": 5431,
+      "sha256": "db57ba7ce4cef3212026b21b96112a220ad35e6348810e24b2a76006773d2502"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_153_2013030470935807004.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_153_2013030470935807004.png",
+      "bytes": 6442,
+      "sha256": "ae914df36f037a4e11325311fa518000b8fc351fc25f1cf1c75c74bb57320a83"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_154_-6834775551606815716.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_154_-6834775551606815716.png",
+      "bytes": 3786,
+      "sha256": "5ef1ba5d332da1e33cdf0aed9eebc53b75b249f54c72234a77eb1c3dc107771d"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_155_5508020351012537372.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_155_5508020351012537372.png",
+      "bytes": 4423,
+      "sha256": "71006c8db4a7deca502f547aae0375438030316d2e5a51516ddc9d1da9021536"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_156_-664238409273998308.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_156_-664238409273998308.png",
+      "bytes": 4333,
+      "sha256": "a322a68643f2096575261dd20a1a4697e3acca44896ce1f1cc638a1cd8d451c3"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_157_8401743293590570012.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_157_8401743293590570012.png",
+      "bytes": 5296,
+      "sha256": "405e9c58a3f84a8bf8b08da69c404a1bb7e9f380262d9a460ac4bc1f3ecbfa2e"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_158_5810703090605589532.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_158_5810703090605589532.png",
+      "bytes": 3860,
+      "sha256": "c6f0334d0e7496702ea3053c0ca291982b873c406c30544a4b12863e21d09720"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_159_-5799317705109634020.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_159_-5799317705109634020.png",
+      "bytes": 4253,
+      "sha256": "80c985a2c306356d1d00a3c14ad4d862dec90b938ea1ae57153f2b5191823fcd"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_15_-8097471955148897252.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_15_-8097471955148897252.png",
+      "bytes": 4773,
+      "sha256": "27802445886a5167726a3ccfc849c8f75bf57ba6327bee2732a3c4577c3a717f"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_160_6885642701236438044.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_160_6885642701236438044.png",
+      "bytes": 4556,
+      "sha256": "7623aabb349cc300182fcba089b98860211fabb383a1b609a8d8f8f5bd235803"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_161_-8438129224204188644.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_161_-8438129224204188644.png",
+      "bytes": 3725,
+      "sha256": "328e9d312bb8b5546ac9597d27cc2a0289373687178d7845744aa7df0223b237"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_162_7731156297127396380.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_162_7731156297127396380.png",
+      "bytes": 3582,
+      "sha256": "0a37a6e016d97869c84d7b1107e7d643b7192d54f1bbd3377d183f1173e8bd08"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_163_3485413384881996828.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_163_3485413384881996828.png",
+      "bytes": 5152,
+      "sha256": "440664586d30deea0c2581dc963fd1018f077aa3e19377a9fc6f368fcdf032f3"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_164_3992833224328315932.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_164_3992833224328315932.png",
+      "bytes": 5662,
+      "sha256": "0ce4a83989645ed04de28aa1bf075366b590be8fea152bd2c0a62ada607b0afe"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_165_893459513070814236.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_165_893459513070814236.png",
+      "bytes": 4740,
+      "sha256": "4c02221ca7c7270cb3653e9704c9591cf721cdf09ab1a2234263caefb324d08f"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_166_-585339218349423588.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_166_-585339218349423588.png",
+      "bytes": 3964,
+      "sha256": "d27c7fd64bb0274be4747fe048cbd987537be5d056b4ed682e2d0be0bd408b79"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_167_-8790157467191442404.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_167_-8790157467191442404.png",
+      "bytes": 5690,
+      "sha256": "080888b213f5a326855698ecccee7e70c292d6221824ffedef1863ce230c3948"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_168_-1874027559789820900.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_168_-1874027559789820900.png",
+      "bytes": 4989,
+      "sha256": "068359f344432b21822f732e5d2e5dd1b064f9d0739dccd09a69af9cf5dcbec4"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_169_6000581439893111836.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_169_6000581439893111836.png",
+      "bytes": 5186,
+      "sha256": "607be581dc38db241ca6eb15692e1f3c7adf0d2c54b0a7db38d7f530f4f199a7"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_16_4986973247846188060.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_16_4986973247846188060.png",
+      "bytes": 4408,
+      "sha256": "d5852df2716465e4a922139b416ebcb0021bacf8c0f7df11cbc6e36af8ea293a"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_170_-7949008712949005284.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_170_-7949008712949005284.png",
+      "bytes": 4431,
+      "sha256": "b810894b84b47563ec770651c40cdcf5b45408715340ae0f0da6f644a4452e18"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_171_3732667568236495900.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_171_3732667568236495900.png",
+      "bytes": 4047,
+      "sha256": "7ba0572daa8a5f81e68213eb3803a92e144a233e67c85817361a06ee77ea0998"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_172_-2520298917478956004.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_172_-2520298917478956004.png",
+      "bytes": 3752,
+      "sha256": "43ad307c8258a6beda1f1b250f877a2adb98fb6de509cd6ee47933ff232c4357"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_173_-3966095440940596196.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_173_-3966095440940596196.png",
+      "bytes": 4860,
+      "sha256": "037111f0cdc1dc2e11989f63ef0ce4828f0b4f7d9e1882849f60a1cc8ea9dcce"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_174_7666521313792853020.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_174_7666521313792853020.png",
+      "bytes": 4186,
+      "sha256": "a2de00e9efca8164c75c73dd9c9c9dcddc2c92f1df16281b3ca43a548b107433"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_175_7386704836836754460.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_175_7386704836836754460.png",
+      "bytes": 5150,
+      "sha256": "539286d8236f42da1a04a6d2e44daef79ca1b9e4532badf63d06bcf9abc25fb3"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_176_4980194824164443164.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_176_4980194824164443164.png",
+      "bytes": 3629,
+      "sha256": "d1e13de048a865e562e5c6cfaed1750efb193833884311f582f3590c0ed1b273"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_177_2996704623335801884.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_177_2996704623335801884.png",
+      "bytes": 5031,
+      "sha256": "fe7882430d9f90b4fcc116844a7542dad36bc39ae009e4504b4176d4a83cc206"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_178_-863423038636063716.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_178_-863423038636063716.png",
+      "bytes": 5472,
+      "sha256": "11735d73df0c9222076122e8b8fcf2e51c229c686236234e4fe6998950c55784"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_179_2962360568953340956.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_179_2962360568953340956.png",
+      "bytes": 4588,
+      "sha256": "4fbd3b44b87f536a20cce5074bd31f9d0d9f6ab6e83039fc38dcd3bc576e2fce"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_17_-1789476797422009316.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_17_-1789476797422009316.png",
+      "bytes": 3061,
+      "sha256": "6e64847f4dcd0f33c1aced7e45d075ba4b52b141aacc93f2cde2a4489146599e"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_180_-5131425534690163684.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_180_-5131425534690163684.png",
+      "bytes": 6517,
+      "sha256": "12bcb62344e5048ebdabd3421391204e7f2f056aef5fcb94a222b975e83786a5"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_181_-2618894248621931492.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_181_-2618894248621931492.png",
+      "bytes": 4965,
+      "sha256": "e50be6756dbdd14490aa651b02e5bfb235963a547d3bcacb7bdaeaa39d1e7e16"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_182_2031100099817014300.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_182_2031100099817014300.png",
+      "bytes": 6090,
+      "sha256": "c2e8765a4c9d9d33a7bc4e24fd38223e413e9ea34e9aae5d745d28bcacbfd2c5"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_183_1176423827752125468.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_183_1176423827752125468.png",
+      "bytes": 4497,
+      "sha256": "dfa41a94195346583a803555c92bc631a0dcb9283bc388de99aa96cc48f5e091"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_184_6625308487134643228.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_184_6625308487134643228.png",
+      "bytes": 3600,
+      "sha256": "0ed55f1e8687f3bb8e18fd1b373a79b1c1d9143c967ccb559e391c72b986d410"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_185_-887535203997219812.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_185_-887535203997219812.png",
+      "bytes": 4270,
+      "sha256": "7f053dbb231367cbf99fa91db6d40a5cbe99130a9eb90f62b368eeeab6e940ac"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_186_-7058204488092318692.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_186_-7058204488092318692.png",
+      "bytes": 3054,
+      "sha256": "ab7a6e56117de92171d3451f472e9fe2539128478183f8b0b23eda90cf02500b"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_187_-2637223409521294308.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_187_-2637223409521294308.png",
+      "bytes": 3661,
+      "sha256": "6217b8e75dbab8fe8712c130af265e31d45dc84b8e459200f27ed097ef2fcd8c"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_188_431429105706304540.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_188_431429105706304540.png",
+      "bytes": 3755,
+      "sha256": "ce6a37b4a2fea6d9e5b264bd0aeefb8a26b0fab15ee5b6b1a75c26e26369092c"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_189_9015339139939468316.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_189_9015339139939468316.png",
+      "bytes": 4045,
+      "sha256": "cca01fbb8b2191f91544c8f43d2d10a334744da1f015010aeea864542ff409de"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_18_-3860089568686472164.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_18_-3860089568686472164.png",
+      "bytes": 3955,
+      "sha256": "806acf98dc0c20adb10bef95f40d3f532c803627836e7bf2ca2e17a0f6e823b3"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_190_-7330124151670406116.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_190_-7330124151670406116.png",
+      "bytes": 4867,
+      "sha256": "d4ee7bd15d0e75b60f22e2f31dd3a42ba98d19bd3b61b3427d1ddb533bc0a010"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_191_-253579631983950820.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_191_-253579631983950820.png",
+      "bytes": 3743,
+      "sha256": "efed2b277e5dd6a61117c41be235c2a7c7545ffe335598e4f9db5d3100115691"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_192_2401302370334639132.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_192_2401302370334639132.png",
+      "bytes": 4147,
+      "sha256": "25e38d9871a12664f231b84162ab0cee0f063030f08a15ba752d7288b9c7b92f"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_193_-1978976297690561508.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_193_-1978976297690561508.png",
+      "bytes": 4971,
+      "sha256": "0d81740a67c4eb6352219d5bc9b92a2cd790a685f4a1f24e449a5c1c706e7516"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_194_6900960234902422556.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_194_6900960234902422556.png",
+      "bytes": 6415,
+      "sha256": "53f7baeae9e5055d5c9773031ac72559fe04b368f1314427ff672fc92f843ae3"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_195_-1378711193275562980.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_195_-1378711193275562980.png",
+      "bytes": 6095,
+      "sha256": "98a9df6a8a3085f65924808b81a9dc6874e19845eed13526bcf41962811a8e51"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_196_6566359430998754332.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_196_6566359430998754332.png",
+      "bytes": 3516,
+      "sha256": "2cbe0cd695c71fa6c3673ab55bdb8799c0415df9dae8e8579737c68de3ab61e4"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_197_-5563164115804257252.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_197_-5563164115804257252.png",
+      "bytes": 4250,
+      "sha256": "b262a6a84ab86b85313237a17c5f9e89859c295d3eac54db8b0e12dbfbc0e0ab"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_198_-9131077337055788004.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_198_-9131077337055788004.png",
+      "bytes": 4347,
+      "sha256": "11c073b55b60abde44d99383efa5e1c5bcac8aa1e40cc704cee71eb06bf8fe96"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_199_-4908554379227462628.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_199_-4908554379227462628.png",
+      "bytes": 3510,
+      "sha256": "345ce8c60b382d8d2d4f852598c18ea8106d18f93c8aba0d362951fc21e00580"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_19_-2616088038608042980.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_19_-2616088038608042980.png",
+      "bytes": 3678,
+      "sha256": "5430b4c075f40abbf423f2ece7c87ec5c5b97dd21095811f8686c19ebac1efff"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_1_-7773421979698691044.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_1_-7773421979698691044.png",
+      "bytes": 5798,
+      "sha256": "fa9c8273ff160c53139fd967ca878c728010c7a56d959479f5913fb120c0de5a"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_200_4833156771771417628.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_200_4833156771771417628.png",
+      "bytes": 4743,
+      "sha256": "1ff18f72015c9355e4fd5346023c86028c420bb7fc08a04b0c62ac435c065c71"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_201_-4113520937453976548.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_201_-4113520937453976548.png",
+      "bytes": 4581,
+      "sha256": "161e35f33eb52a131a4527f8f951907fafd40407a82b60eec245820f716f497e"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_202_2435427866588120092.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_202_2435427866588120092.png",
+      "bytes": 4163,
+      "sha256": "237ac56fa0ca0275b252fce5cb7b227c5629a484dc2c0db244c1466699942a21"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_203_2336575289243042844.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_203_2336575289243042844.png",
+      "bytes": 4906,
+      "sha256": "9838b411ce8a715d3ad1554b3ddc694794aa3953a48cce49f877f972bf93ae0b"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_204_-8319084669656464356.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_204_-8319084669656464356.png",
+      "bytes": 6322,
+      "sha256": "a46fc500e363191f36b041e38a28242c1a7a82dd5384fc5d8a34db8416f29a8b"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_205_-2539249725574118372.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_205_-2539249725574118372.png",
+      "bytes": 4703,
+      "sha256": "0a5bf3c6d71f7b26dd561e23c4e405cbd0bf627319e2ce7e16ffed33fc6ca12b"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_20_-1881240407845665764.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_20_-1881240407845665764.png",
+      "bytes": 3448,
+      "sha256": "ee346d7e0789df7384b63ac8c735f1da0350b44cc7f9794c0a8c557d88e2fa03"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_21_-1355033474771024868.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_21_-1355033474771024868.png",
+      "bytes": 2840,
+      "sha256": "c0c989d74acf8036824c7c009fe94291286f0872f4086d9e98c531a1ebebbbb4"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_22_-5200199231158909924.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_22_-5200199231158909924.png",
+      "bytes": 3807,
+      "sha256": "c1a22fb908846009bdc66e7860606c3e7857f1100cb64bb98291c39096ca8fd2"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_23_-3026940996555668452.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_23_-3026940996555668452.png",
+      "bytes": 4254,
+      "sha256": "a3acc89343d71d20ae8b954acc27f2f11acb6c5026439c2a90f4df6df5d4c8df"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_24_-1523335907757095908.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_24_-1523335907757095908.png",
+      "bytes": 3277,
+      "sha256": "4f37028ce9a5e8ddd251f9640372cb791eb5b3b64144b92e33a1e298fc985b0d"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_25_146122238300488732.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_25_146122238300488732.png",
+      "bytes": 5313,
+      "sha256": "b7888665a9ba22b31e8bfc63b698ea2513808437f782411ccc84276b7c021563"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_26_-6193771167546571748.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_26_-6193771167546571748.png",
+      "bytes": 4510,
+      "sha256": "152203eaaeaa1fc0b1b31f4b406e9e1dc66c601fc05732cdbeb496de19892db1"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_27_-6910816352042056676.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_27_-6910816352042056676.png",
+      "bytes": 4854,
+      "sha256": "0d5f253779a1ebdc1507cb43e08aee88ef48524a668561f7e9fdebede4ee9d62"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_28_7973446790353093660.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_28_7973446790353093660.png",
+      "bytes": 2989,
+      "sha256": "3061653f9268c2f1d66d7d90d36c380696e6fc710499cd57226c85387e8e8588"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_29_4281812795039646748.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_29_4281812795039646748.png",
+      "bytes": 3073,
+      "sha256": "93bfc26b297e47679d61d5c9b926149a1c21149c70dd7bbc3b9c43b0ab3c531d"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_2_-9100093283243555812.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_2_-9100093283243555812.png",
+      "bytes": 4056,
+      "sha256": "fc2d0e9d0118a31500b0793a15cadb0479664977635475518bef7b275f8de3be"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_30_-6989008133480807396.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_30_-6989008133480807396.png",
+      "bytes": 3860,
+      "sha256": "c34e05dd7551350f4f5669989323458dc55f5d5fcb1c5a57f1ecdf36fab85202"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_31_-2530205396644101092.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_31_-2530205396644101092.png",
+      "bytes": 3924,
+      "sha256": "c0b39d58b7a9b9a3686d803cd600f7f6da3d0c02791a96b52bc8ae6061c88428"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_32_-6536661508275272676.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_32_-6536661508275272676.png",
+      "bytes": 3723,
+      "sha256": "f65b00639979a435623e1cff5093a68bf28d1b8997022e809f737159bce2c8ac"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_33_4660244737670874140.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_33_4660244737670874140.png",
+      "bytes": 3581,
+      "sha256": "d42404a29baf2f09c3d4c7ed53327305962a62b435d7164cfc5fe42ce354272f"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_34_2232554211597059100.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_34_2232554211597059100.png",
+      "bytes": 3599,
+      "sha256": "890da7bf5a452f569fe8bdd710169fe6b1859416cb96f2582c712090f7230486"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_35_-6290460307855539172.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_35_-6290460307855539172.png",
+      "bytes": 4695,
+      "sha256": "b6a2c0e04104b876235c372928c92492fe269398ed27a36dc971e7352180b24a"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_36_-4626899837555407844.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_36_-4626899837555407844.png",
+      "bytes": 3032,
+      "sha256": "ced336fba23b4a602c43c3f1ae575d22cd29cc09da55292f2b128afaa52d84a8"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_37_-675593449811442660.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_37_-675593449811442660.png",
+      "bytes": 3034,
+      "sha256": "65cf11d506c7dd5ae913d1f7cdc8fbfc2fc90ae86d29aaa154b2de9fb1d663f8"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_38_5599533912966071324.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_38_5599533912966071324.png",
+      "bytes": 4820,
+      "sha256": "53d5bb21034a2366e035aedb4356aaaa3ac890f70ad555839befc4b91fa2fdae"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_39_-3969539035278113764.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_39_-3969539035278113764.png",
+      "bytes": 4197,
+      "sha256": "18b5619ec5f09bf6212c2cb54f4b5abacdacf128f615679e833cbc1ea8b84bbb"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_3_5968736114907448348.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_3_5968736114907448348.png",
+      "bytes": 3636,
+      "sha256": "4e72817de3c83820ea9fe61759d77f9fca69df9503ce9fc79850099f2c62a36d"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_40_2156851419953792028.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_40_2156851419953792028.png",
+      "bytes": 4181,
+      "sha256": "c4ebbcd0ad6b00e9a0c7e4599a4a2118b3aac0e7627afef7daff269779f72ff4"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_41_-9047621076491336676.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_41_-9047621076491336676.png",
+      "bytes": 3553,
+      "sha256": "57345add1d4ff351196745adfd0f87a290f29ff081f9469ae3b38912ec096e26"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_42_7519079524504077340.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_42_7519079524504077340.png",
+      "bytes": 3463,
+      "sha256": "9efd38a8f0a0491e0a76846c0fc1cc212517a46bb0c928cee3f1ec0d2ff35893"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_43_7369200987400930332.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_43_7369200987400930332.png",
+      "bytes": 3534,
+      "sha256": "94500509972b46ce9feba29c8ef816f2f92c14381a0cf93126521af4faa64c25"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_44_-7643520683307465700.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_44_-7643520683307465700.png",
+      "bytes": 2890,
+      "sha256": "1d08eb08321dcb16ecd06cc03e59bfbcb2f6d582120bcefb9c7a22034f53ed3e"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_45_9038666906590544924.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_45_9038666906590544924.png",
+      "bytes": 3183,
+      "sha256": "87ce8fc2174b719927bec1e02ca322b69d3f6b41bf607d96760db7afb0a34186"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_46_5117481098317300764.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_46_5117481098317300764.png",
+      "bytes": 3977,
+      "sha256": "0951c97f3ceba7d558bc9173947f5214cdfa3c2099ea700add8fdad226dcf108"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_47_7573247728588719132.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_47_7573247728588719132.png",
+      "bytes": 4002,
+      "sha256": "799b5deb498437d43cb88b8f7e33acf70205b6835d22c40893cdd97584d1dff2"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_48_-1437553894821624804.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_48_-1437553894821624804.png",
+      "bytes": 4470,
+      "sha256": "ede3028de622136a86201cd0cdc708e7185319d974a666627f94af4bb25fbd5d"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_49_-525975935422069732.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_49_-525975935422069732.png",
+      "bytes": 3403,
+      "sha256": "19b7ce898f71cc7e05e89e7291b720c3cc3031449c8de18939ed06322b25a26b"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_4_-278409814747675620.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_4_-278409814747675620.png",
+      "bytes": 5790,
+      "sha256": "5065ee18f799aa445fc15351557037fd1a286b447a957932a49bdd0e9bfde89c"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_50_5957184905547383836.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_50_5957184905547383836.png",
+      "bytes": 5060,
+      "sha256": "8cba6889c59037db5fb49a662c4fe35160e3044c0012352bd63bc6ce5cfd591d"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_51_661159127146660892.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_51_661159127146660892.png",
+      "bytes": 7414,
+      "sha256": "81f34a9c352fb2f31dfd00d1f2f86c45fecdbedf9198ab00d6d3e96d4ca419ab"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_52_-5122261382439730148.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_52_-5122261382439730148.png",
+      "bytes": 5940,
+      "sha256": "7bb34effa696c000dd3ccf7e7ec9fb57d234c2996ea30480c732d73f08d6b8f2"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_53_-3245959600996514788.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_53_-3245959600996514788.png",
+      "bytes": 5577,
+      "sha256": "1cd1058a31fbd0b0738894604d5715e3fe96f655b83e583f08251f867e1db6f3"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_54_-7703918665031449572.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_54_-7703918665031449572.png",
+      "bytes": 6254,
+      "sha256": "52973f8b7e2d3fcf5fb19fbe601e56dbd040e043c7d77aef172450d99606eb24"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_55_440601962653778972.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_55_440601962653778972.png",
+      "bytes": 5005,
+      "sha256": "d78842418f8a827586aa08dbf16eadfc1401c125fa6e8a80303cae9257559dfd"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_56_-7888186964925774820.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_56_-7888186964925774820.png",
+      "bytes": 5719,
+      "sha256": "3f0efa9bd806f099e59916888373156856a7b078c76f9146716dccbc380938d9"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_57_-6206650936337857508.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_57_-6206650936337857508.png",
+      "bytes": 3502,
+      "sha256": "50be1b0c0cd79797914e7134604802cb907951b16d23cada96ea01f17ccd4acb"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_58_-7596854292627422180.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_58_-7596854292627422180.png",
+      "bytes": 4574,
+      "sha256": "4513887b9d4b4d53f8c7dc9c6fe9baa71c2bedf36020cc39ce41852e7ebdc1f3"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_59_2001493472916243484.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_59_2001493472916243484.png",
+      "bytes": 4704,
+      "sha256": "271aee14f8c198d479987df144d7773a947d92ce715ce54292115e2f4eed62ff"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_5_7672360351742985244.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_5_7672360351742985244.png",
+      "bytes": 6387,
+      "sha256": "6517f55992fcf4671690f6114af437295dcd91f212e8446e6f3b5263279b36fa"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_60_1803081240317887516.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_60_1803081240317887516.png",
+      "bytes": 4739,
+      "sha256": "173d2f87d286ed0e3ee7564961bca5ba480377a14bb07741da40415153e1772c"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_61_-8531763296724089828.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_61_-8531763296724089828.png",
+      "bytes": 4010,
+      "sha256": "1e8e20f2cb7b001b9d50e62592b8034df948b2e190ccadd47e7ee6c688d9adf0"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_62_-1822923285057600484.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_62_-1822923285057600484.png",
+      "bytes": 5136,
+      "sha256": "f9a62f51fe4927d05bb8acfcdccb2fe6834b83242dbcb4ffb4d393640bb9da8c"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_63_-3996361420612926436.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_63_-3996361420612926436.png",
+      "bytes": 4561,
+      "sha256": "c85867d9ede415d3ee0515a5bed87ffcd5f44980fc5ab2f8f6d5b42905724642"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_64_-3566198096980769764.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_64_-3566198096980769764.png",
+      "bytes": 4915,
+      "sha256": "eb30cc66bd6c956a619f0b49e62101282121182a9ef4ac428d9c2514591aad4b"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_65_-7897518967075273700.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_65_-7897518967075273700.png",
+      "bytes": 5275,
+      "sha256": "55284778c1e2cfedeb056da90a9cb0d849252b071bbb6412583374fea26f65d2"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_66_7258859105524417564.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_66_7258859105524417564.png",
+      "bytes": 3597,
+      "sha256": "0d2361fe79dd19f3f90efa0f9ea12068aaca4f7173f5088a6a1d064d7e76bd12"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_67_-3599557422770650084.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_67_-3599557422770650084.png",
+      "bytes": 5283,
+      "sha256": "8bfa8069588931e8e2bb0f14a32ae641f610695388381115c4866833701ab484"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_68_3901173485868516380.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_68_3901173485868516380.png",
+      "bytes": 5773,
+      "sha256": "e57b1ab0600194370b777a8bda7208a781a37fcabc80e109d4f885dc517ba156"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_69_-4268803809985985508.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_69_-4268803809985985508.png",
+      "bytes": 3326,
+      "sha256": "e9c13e933c4dfaa973ac7bed00cc74526b513672a6eb2d68e0c21aea469b4ac6"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_6_2834557118533108764.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_6_2834557118533108764.png",
+      "bytes": 5314,
+      "sha256": "7a49ab938932eef8b84dfaffc17fb031f5b86a473cf031d2370a4bc06c6a12c8"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_70_-1794915528325888996.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_70_-1794915528325888996.png",
+      "bytes": 4378,
+      "sha256": "ae843f415341ce27f1158a3b461bd34c19af4183f847b381182ea2c2747f33ed"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_71_8352170115099821084.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_71_8352170115099821084.png",
+      "bytes": 4236,
+      "sha256": "79534936b9129496b436086c35051f493c27f5013c64a8b9c458f4f63cb06173"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_72_-1397194512683989988.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_72_-1397194512683989988.png",
+      "bytes": 5160,
+      "sha256": "35e62c6650212af00e709475e02f4d7c32027268a2116cf38da8609ff793febb"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_73_-702292624395631588.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_73_-702292624395631588.png",
+      "bytes": 4572,
+      "sha256": "b916abf7a239757888da15d36ce6b0af11e06ce1c8d44dfd22ff852c0cf9e64a"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_74_-833190119162870756.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_74_-833190119162870756.png",
+      "bytes": 3663,
+      "sha256": "dbdfa665ab08d23a1a9852e7532c5724cd94a7ed0dc4698bfebdec88340226d6"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_75_-277328364310461412.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_75_-277328364310461412.png",
+      "bytes": 5080,
+      "sha256": "a3f329cb36c69b92d802bd7baf0a5e2bc76eb344429d5f6a8d010bee81640566"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_76_-7324147538122669028.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_76_-7324147538122669028.png",
+      "bytes": 5712,
+      "sha256": "f3a7c0401a374a7b0b58eaec3e829f91073406c6f0574ddcc2a999a20cb9bc19"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_77_8887703336254604316.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_77_8887703336254604316.png",
+      "bytes": 4411,
+      "sha256": "bef6767592cd659c4343bd0954c3683b6f78304c17b3b862631874691cd1580a"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_78_-4927663691998657508.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_78_-4927663691998657508.png",
+      "bytes": 4160,
+      "sha256": "b5c4a4599127046842d36318c1c67fdac887683f0b9c4392524b5c8ac9224f0e"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_79_-4114282130523257828.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_79_-4114282130523257828.png",
+      "bytes": 4544,
+      "sha256": "fe39052eaac3300bf4748986369f01b8acc30373558d4d6a32b13aa356271531"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_7_-3596712632379276260.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_7_-3596712632379276260.png",
+      "bytes": 6400,
+      "sha256": "38fd7ec7cb0ff8df6e0e21dbc830efa705b626bab9bf605efc6826a02a562e07"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_80_8578277953923613724.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_80_8578277953923613724.png",
+      "bytes": 4707,
+      "sha256": "17ce1edd16f787b819af08b5f921b02249cd04b448e8089ed158db34dbc8652c"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_81_1331731020874482716.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_81_1331731020874482716.png",
+      "bytes": 6208,
+      "sha256": "e698d36ce2239e4f0c8042238a84d8d1060550a233a80cd36e9fdbfa8ec861f9"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_82_5921841337915442204.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_82_5921841337915442204.png",
+      "bytes": 4834,
+      "sha256": "77d858f3e8607baa0ab393c6ee179b4af7f1cc2481fdc21b0f028e67b200ee1b"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_83_-1350753346568944612.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_83_-1350753346568944612.png",
+      "bytes": 3469,
+      "sha256": "dbf726e6ee2171ab33efbdd6a156b02d3a8e3f451dc5d72c0aa48f4df924b364"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_84_-7226101707741756388.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_84_-7226101707741756388.png",
+      "bytes": 4828,
+      "sha256": "9803075f968af7b68737d0c81401d865d6fb0d3897ea5332eaaceb1007b10e28"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_85_5750864063701222428.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_85_5750864063701222428.png",
+      "bytes": 6256,
+      "sha256": "ecbe576e1bb818fb4b51c2478b3a71846c26c8a76cf822e9133359c4b3341cb7"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_86_1183817334513763356.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_86_1183817334513763356.png",
+      "bytes": 5220,
+      "sha256": "aaea125984356a823bcf33e045201c5223b1c660c39c65bb511a5ca55f25a387"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_87_3145442349345506332.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_87_3145442349345506332.png",
+      "bytes": 6674,
+      "sha256": "5abb7acfe41a3e83f15f310ba67074c2a4477d5de153f24170b821f457f2a9d4"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_88_-5790710583905516516.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_88_-5790710583905516516.png",
+      "bytes": 4478,
+      "sha256": "a10eaba69fa2597544938bc6f7e9431ca46e3758482fbc53a31df96c0a8374b4"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_89_6560506478323270684.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_89_6560506478323270684.png",
+      "bytes": 4421,
+      "sha256": "f0b3f7c2b8c480d56e4f2a8e7815d6f3d7461980fd3864174cc8f3afdb783668"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_8_4421065749400224796.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_8_4421065749400224796.png",
+      "bytes": 2853,
+      "sha256": "35c609f682e4cb9f6d1f6121d088bb26c3b0d5f9eab598b7f952da9f2d3f612d"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_90_-1778131066143079396.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_90_-1778131066143079396.png",
+      "bytes": 5400,
+      "sha256": "764023fc2c51e1e0fd9b9a4c97505988e4b602c8f3a24e4e99b752739b4e7c68"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_91_-7060830917324864484.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_91_-7060830917324864484.png",
+      "bytes": 3431,
+      "sha256": "a62b325b78ce00ba22c6bf58ce9ae23dfde33d34209b8020b4f0c4ebf1608b94"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_92_2599423806948803612.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_92_2599423806948803612.png",
+      "bytes": 4769,
+      "sha256": "826fd966ab1e86ce645b15b603a3739a2ef5d453a6dcaa1a020c86dbc9797804"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_93_-4383831229082794980.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_93_-4383831229082794980.png",
+      "bytes": 5023,
+      "sha256": "ec4391fe21272400508df01e8b5fab0c02ab065e7693dc52ee89318b42c2122f"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_94_-6297347134805474276.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_94_-6297347134805474276.png",
+      "bytes": 4484,
+      "sha256": "23f18ab7ac41c412911d8818e3e70573a6d78de3c525be4a55495998bf018226"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_95_-6343913494611852260.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_95_-6343913494611852260.png",
+      "bytes": 5434,
+      "sha256": "b20196e2816c18f5010e094f65b3a70099fdb30280f5f1159608752505b8a4df"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_96_1044883949223379996.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_96_1044883949223379996.png",
+      "bytes": 4933,
+      "sha256": "98eb0238be08356d69263ea1ad5ace2f821b1adfc7872bd62f0f6893659b6978"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_97_476141952012157980.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_97_476141952012157980.png",
+      "bytes": 4684,
+      "sha256": "cb32e4789aef62f23b89a3354eac12078d539998ef971911613f266691613709"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_98_567314287020704796.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_98_567314287020704796.png",
+      "bytes": 6702,
+      "sha256": "b639aa0583aba7f3bb60f6953a9d12b24a0ef05a88a44221d81449500bd05e23"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_99_-2593703700934589412.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_99_-2593703700934589412.png",
+      "bytes": 5637,
+      "sha256": "ce95f86fb1545998a5f3d78889741207e8a4c6ce25d31753d203bfaa30069c76"
+    },
+    {
+      "kind": "sprite",
+      "name": "CountryFlagIcons_9_2728036882192565276.png",
+      "path": "assets/unity/sprites/CountryFlagIcons_9_2728036882192565276.png",
+      "bytes": 3476,
+      "sha256": "ef6039e1c6a8291ec8c911bdb2dfb4642b9be985d38880807e85763ca0d0d7e4"
+    },
+    {
+      "kind": "sprite",
+      "name": "DailyStreakOff_325.png",
+      "path": "assets/unity/sprites/DailyStreakOff_325.png",
+      "bytes": 76756,
+      "sha256": "8a9a94fcfcf86e16dbd7cdc7e20a20d7d18e416e68ec06e2553ed3edb2600557"
+    },
+    {
+      "kind": "sprite",
+      "name": "DailyStreakOn_401.png",
+      "path": "assets/unity/sprites/DailyStreakOn_401.png",
+      "bytes": 71448,
+      "sha256": "9f307683664facbdf97ed7018b0460dcb7c3af144d565aec76e7f38cf9887704"
+    },
+    {
+      "kind": "sprite",
+      "name": "DarkModeIcon_345.png",
+      "path": "assets/unity/sprites/DarkModeIcon_345.png",
+      "bytes": 3551,
+      "sha256": "7b885a8b16c4c6324e2dd73a6b0b522450e07dee4ae072826f935a42ad5c5568"
+    },
+    {
+      "kind": "sprite",
+      "name": "defaultIcon_430.png",
+      "path": "assets/unity/sprites/defaultIcon_430.png",
+      "bytes": 2715,
+      "sha256": "0cca2b1a43bd1e98384592d9088c26755cf4584e3671a926aff954bf0ee47930"
+    },
+    {
+      "kind": "sprite",
+      "name": "DmgOverlay_354.png",
+      "path": "assets/unity/sprites/DmgOverlay_354.png",
+      "bytes": 15601,
+      "sha256": "f0ba79e022144933579637356488b907cd393f2dd7b2f2d8074797be6a0721dd"
+    },
+    {
+      "kind": "sprite",
+      "name": "down-50_327.png",
+      "path": "assets/unity/sprites/down-50_327.png",
+      "bytes": 325,
+      "sha256": "5ecd23a4d8ebedb9ae80864d02cdf54e19ffc0f64b9c696887f222fed50fc2a7"
+    },
+    {
+      "kind": "sprite",
+      "name": "Ellipse_424.png",
+      "path": "assets/unity/sprites/Ellipse_424.png",
+      "bytes": 649,
+      "sha256": "7b41d181fe4ea546a44eb1b51299c6b8f49d94d935016bbd9dda4b4610a7d048"
+    },
+    {
+      "kind": "sprite",
+      "name": "FaceIcon_400.png",
+      "path": "assets/unity/sprites/FaceIcon_400.png",
+      "bytes": 4236,
+      "sha256": "f54a13c318b57d62069941373e8ca1cebef3d84b36c7e0b56937597ff012e8f7"
+    },
+    {
+      "kind": "sprite",
+      "name": "Filter-50_320.png",
+      "path": "assets/unity/sprites/Filter-50_320.png",
+      "bytes": 556,
+      "sha256": "0d9251bd644428f63915fa3427a529b9430def0d702db8d1ee03484c4e50e4bc"
+    },
+    {
+      "kind": "sprite",
+      "name": "FingerHovering_305.png",
+      "path": "assets/unity/sprites/FingerHovering_305.png",
+      "bytes": 25265,
+      "sha256": "38fbb11a076f1b60793a361d05742647b2e47c9adac143cb6ba3bf83eaff9191"
+    },
+    {
+      "kind": "sprite",
+      "name": "FingerPressing_431.png",
+      "path": "assets/unity/sprites/FingerPressing_431.png",
+      "bytes": 22730,
+      "sha256": "f98ab74e85789c86e974efb66716de01dcb3485b3e4c426d9022e4a2d971f793"
+    },
+    {
+      "kind": "sprite",
+      "name": "footer_lodyas_352.png",
+      "path": "assets/unity/sprites/footer_lodyas_352.png",
+      "bytes": 4585,
+      "sha256": "236a17cd94188ac446b75d062612a4908ca60ac7a0cca30413813cae13d2573d"
+    },
+    {
+      "kind": "sprite",
+      "name": "FreezeShapeIcon_379.png",
+      "path": "assets/unity/sprites/FreezeShapeIcon_379.png",
+      "bytes": 4499,
+      "sha256": "2bd2836c98c1292cb952712db825d9820fb98d7819e4e02d170a54936394802d"
+    },
+    {
+      "kind": "sprite",
+      "name": "FreezeSnowflakeIcon_434.png",
+      "path": "assets/unity/sprites/FreezeSnowflakeIcon_434.png",
+      "bytes": 4277,
+      "sha256": "a9e580193f0268463ddac8a6484c72975d7ac213ca7103107372e7e4eb6a83d4"
+    },
+    {
+      "kind": "sprite",
+      "name": "GameLogo_a_44.png",
+      "path": "assets/unity/sprites/GameLogo_a_44.png",
+      "bytes": 1478,
+      "sha256": "558c110e26d55235023fecb31391de5c663ceabf677fe9d6c2989fa50ba39d15"
+    },
+    {
+      "kind": "sprite",
+      "name": "GameLogo_arrow1_51.png",
+      "path": "assets/unity/sprites/GameLogo_arrow1_51.png",
+      "bytes": 329,
+      "sha256": "94af0901874f15a94a8627b95cd41c92b7c85ee828364beea0813200f8630355"
+    },
+    {
+      "kind": "sprite",
+      "name": "GameLogo_arrow2_49.png",
+      "path": "assets/unity/sprites/GameLogo_arrow2_49.png",
+      "bytes": 859,
+      "sha256": "d65aea996e260cd81f70657b3b9baa2c7841fd8feeb3ed45235bf1e66f87d2eb"
+    },
+    {
+      "kind": "sprite",
+      "name": "GameLogo_mask_45.png",
+      "path": "assets/unity/sprites/GameLogo_mask_45.png",
+      "bytes": 8698,
+      "sha256": "52ba69efdf85df5b5fc61280f4c920ee6596812db0704f08b151dac0b88fd895"
+    },
+    {
+      "kind": "sprite",
+      "name": "GameLogo_o_47.png",
+      "path": "assets/unity/sprites/GameLogo_o_47.png",
+      "bytes": 3818,
+      "sha256": "b61dfdfe130741b9f839d3d4e5bff8bb2f001c2c70fc4c171e7b4f3547d4a7b0"
+    },
+    {
+      "kind": "sprite",
+      "name": "GameLogo_r_46.png",
+      "path": "assets/unity/sprites/GameLogo_r_46.png",
+      "bytes": 1787,
+      "sha256": "10e07c1f4589e8f8b7a53cfde844fb2185fa2cef203506b517a3531615bf7a39"
+    },
+    {
+      "kind": "sprite",
+      "name": "GameLogo_s_50.png",
+      "path": "assets/unity/sprites/GameLogo_s_50.png",
+      "bytes": 3995,
+      "sha256": "278d7065054f2356080f6415b6a334497e44b4acdc030732919d328bab8e28dc"
+    },
+    {
+      "kind": "sprite",
+      "name": "GameLogo_w_48.png",
+      "path": "assets/unity/sprites/GameLogo_w_48.png",
+      "bytes": 4168,
+      "sha256": "7b7f0369f6825b5f2797763fe81ca9e2eb2c659475adc113e7860acb928a1c10"
+    },
+    {
+      "kind": "sprite",
+      "name": "GoogleIcon_358.png",
+      "path": "assets/unity/sprites/GoogleIcon_358.png",
+      "bytes": 6758,
+      "sha256": "a49a715048aa0d0c60c801fa724f78ce6b85d6fc65e64803be17e081da6e649b"
+    },
+    {
+      "kind": "sprite",
+      "name": "GridIcon_337.png",
+      "path": "assets/unity/sprites/GridIcon_337.png",
+      "bytes": 3896,
+      "sha256": "1c3420283b85d12fba6ddb9f2ce8cbfbada0dd5f46d43522054a4c60e9868f91"
+    },
+    {
+      "kind": "sprite",
+      "name": "HairstyleIcon_364.png",
+      "path": "assets/unity/sprites/HairstyleIcon_364.png",
+      "bytes": 5031,
+      "sha256": "320d47e2754ac2314343f8e9c9e09cf97c1a5c1698506e8ae120acf2c8261946"
+    },
+    {
+      "kind": "sprite",
+      "name": "Heart_441.png",
+      "path": "assets/unity/sprites/Heart_441.png",
+      "bytes": 4812,
+      "sha256": "d95a76d2edcccdf51576165e72e3e18e3236aa00af56eb23918bf7f00d0f7a05"
+    },
+    {
+      "kind": "sprite",
+      "name": "heart_monitor-64_394.png",
+      "path": "assets/unity/sprites/heart_monitor-64_394.png",
+      "bytes": 897,
+      "sha256": "630c56832b690f0f988259fd4cf27b9580c5e10c3a246e00615d9aa0ead1965c"
+    },
+    {
+      "kind": "sprite",
+      "name": "HintIcon_301.png",
+      "path": "assets/unity/sprites/HintIcon_301.png",
+      "bytes": 4517,
+      "sha256": "64dd816a3e308b3e76673b7aab15e8b950e8fbef8427502efe4b73e9325fb30c"
+    },
+    {
+      "kind": "sprite",
+      "name": "HomeIcon_357.png",
+      "path": "assets/unity/sprites/HomeIcon_357.png",
+      "bytes": 3005,
+      "sha256": "ba9f32922aedf4849a094c64cc7298c9e8fcda0da5abda8aff2857bdab1d7d0a"
+    },
+    {
+      "kind": "sprite",
+      "name": "IconChallengeLevel01_Light_333.png",
+      "path": "assets/unity/sprites/IconChallengeLevel01_Light_333.png",
+      "bytes": 53661,
+      "sha256": "ff6a767b2984e14b2479eceae31cdd97cf8d3fd5fcc2d58f2d779f0fa53fb753"
+    },
+    {
+      "kind": "sprite",
+      "name": "IconChallengeLevel01_White_304.png",
+      "path": "assets/unity/sprites/IconChallengeLevel01_White_304.png",
+      "bytes": 46499,
+      "sha256": "9bcb80aea493ed1484ca1ef95c352e7ed1277bc2ee5199d023911fa6b4fff5cb"
+    },
+    {
+      "kind": "sprite",
+      "name": "IconChallengeLevel02_Light_429.png",
+      "path": "assets/unity/sprites/IconChallengeLevel02_Light_429.png",
+      "bytes": 44138,
+      "sha256": "b3176a99ac4dafcf780a705e2c7176dabe1c1be1437dcdfd222c43d520616f8d"
+    },
+    {
+      "kind": "sprite",
+      "name": "IconChallengeLevel02_White_398.png",
+      "path": "assets/unity/sprites/IconChallengeLevel02_White_398.png",
+      "bytes": 34309,
+      "sha256": "163a2ee939aa8e9a3d2fe8ca1cbc3a2475adcc3957df2d52112c11425723fceb"
+    },
+    {
+      "kind": "sprite",
+      "name": "IconGetGiftCloth_365.png",
+      "path": "assets/unity/sprites/IconGetGiftCloth_365.png",
+      "bytes": 42049,
+      "sha256": "a8b9a8cd494e269aacc0040976ef511db88e699a1507a6067da729c9a61ed925"
+    },
+    {
+      "kind": "sprite",
+      "name": "IconGetGiftHat_338.png",
+      "path": "assets/unity/sprites/IconGetGiftHat_338.png",
+      "bytes": 18300,
+      "sha256": "55132fac5afc8271205049e095800393463c3749b32e93b9a01d8b6d0e5d5e45"
+    },
+    {
+      "kind": "sprite",
+      "name": "IconsantaHat_318.png",
+      "path": "assets/unity/sprites/IconsantaHat_318.png",
+      "bytes": 6232,
+      "sha256": "e0a94b1a31ea6ba345da2353b92a5afc279b3ddf55acb28485dc8b9681148402"
+    },
+    {
+      "kind": "sprite",
+      "name": "info-64_339.png",
+      "path": "assets/unity/sprites/info-64_339.png",
+      "bytes": 1227,
+      "sha256": "c2d940dc3411a6deaa346a4f15ffb232c4d890a3055eb5d5f79b0a43778435b3"
+    },
+    {
+      "kind": "sprite",
+      "name": "InfoIcon_421.png",
+      "path": "assets/unity/sprites/InfoIcon_421.png",
+      "bytes": 6912,
+      "sha256": "32a128491c2f2d8f43cfe56539db06bae34e80cafb98e03fcd97a4b5e6ec1efe"
+    },
+    {
+      "kind": "sprite",
+      "name": "InlineSprites_0_291.png",
+      "path": "assets/unity/sprites/InlineSprites_0_291.png",
+      "bytes": 4490,
+      "sha256": "b5165ed4c8f57ee1d6d7e18b4ee038fc953708a3d15422b08d943c22bbe37f9b"
+    },
+    {
+      "kind": "sprite",
+      "name": "InlineSprites_1_289.png",
+      "path": "assets/unity/sprites/InlineSprites_1_289.png",
+      "bytes": 7192,
+      "sha256": "b3b52e90163a0c043b5c2bda9b6a1b5985b3e2e3dd83f8d09c7569133d3de60e"
+    },
+    {
+      "kind": "sprite",
+      "name": "InlineSprites_2_290.png",
+      "path": "assets/unity/sprites/InlineSprites_2_290.png",
+      "bytes": 3992,
+      "sha256": "45cdf76ee9777ad8bc22dc82620f92bd174ea2722f6e2ae724d7c1d033c3e80f"
+    },
+    {
+      "kind": "sprite",
+      "name": "InlineSprites_3_447.png",
+      "path": "assets/unity/sprites/InlineSprites_3_447.png",
+      "bytes": 3638,
+      "sha256": "49b4ae5cb14b227d7efc36692d52f11fecd284a21d7b1e2879a8c0263821ace0"
+    },
+    {
+      "kind": "sprite",
+      "name": "InlineSprites_4_446.png",
+      "path": "assets/unity/sprites/InlineSprites_4_446.png",
+      "bytes": 6987,
+      "sha256": "c31f83b799a71ef33097d5b3437438c835a0550d58e88dd181dbafb26d3bb957"
+    },
+    {
+      "kind": "sprite",
+      "name": "InlineSprites_5_442.png",
+      "path": "assets/unity/sprites/InlineSprites_5_442.png",
+      "bytes": 3134,
+      "sha256": "3c6f2bdf08fab68f64c6d7954f7498cc8dda1d0e621d0f00f88464e9741f7478"
+    },
+    {
+      "kind": "sprite",
+      "name": "InlineSprites_6_443.png",
+      "path": "assets/unity/sprites/InlineSprites_6_443.png",
+      "bytes": 3085,
+      "sha256": "20117a381fb8d964facf04818efa4e7a2b200b57b9b674444c8c5463fdc2c0c0"
+    },
+    {
+      "kind": "sprite",
+      "name": "InlineSprites_7_286.png",
+      "path": "assets/unity/sprites/InlineSprites_7_286.png",
+      "bytes": 7740,
+      "sha256": "fcdadf15c81f1c277b2ec4c741fb58f2df6b93ddabf98d38735e77a451c6194a"
+    },
+    {
+      "kind": "sprite",
+      "name": "InlineSprites_8_288.png",
+      "path": "assets/unity/sprites/InlineSprites_8_288.png",
+      "bytes": 3782,
+      "sha256": "91d380a28cc84397e331c52d2e3ba448dc1be6f9594a41a7a570bfe18e32e911"
+    },
+    {
+      "kind": "sprite",
+      "name": "InlineSprites_9_444.png",
+      "path": "assets/unity/sprites/InlineSprites_9_444.png",
+      "bytes": 4067,
+      "sha256": "f71d15ef7a59d5fed3861ce868fde8d2da71c00d25fd5d8ff2bd73bfee24fe24"
+    },
+    {
+      "kind": "sprite",
+      "name": "LanguageIcon_388.png",
+      "path": "assets/unity/sprites/LanguageIcon_388.png",
+      "bytes": 6730,
+      "sha256": "d07958289e06fd37ac8b17fe2e1f815f50114e4888a7c15532393737c4b904c6"
+    },
+    {
+      "kind": "sprite",
+      "name": "League_Bronze_0_3320097760139736324.png",
+      "path": "assets/unity/sprites/League_Bronze_0_3320097760139736324.png",
+      "bytes": 159213,
+      "sha256": "14135d02f83c933b6d97026083caa1b3aaeb17789d5f76dda5d99dd645de98a6"
+    },
+    {
+      "kind": "sprite",
+      "name": "League_Diamond_7_-7285839468899404540.png",
+      "path": "assets/unity/sprites/League_Diamond_7_-7285839468899404540.png",
+      "bytes": 199081,
+      "sha256": "ede8247856b2c553f661704b127988e0aadbc686bcaf7bc8adbb84a9d908da12"
+    },
+    {
+      "kind": "sprite",
+      "name": "League_Emerald_3_-4055178847606737660.png",
+      "path": "assets/unity/sprites/League_Emerald_3_-4055178847606737660.png",
+      "bytes": 179808,
+      "sha256": "dde56c1ca0bfe9182c1ad08e143a2e6c9de861b70788a2479071ae7859d44b07"
+    },
+    {
+      "kind": "sprite",
+      "name": "League_Gold_2_7329075156047557892.png",
+      "path": "assets/unity/sprites/League_Gold_2_7329075156047557892.png",
+      "bytes": 156312,
+      "sha256": "3a02ce31fc3243fa8b2227788c88d89e556a7a115ec23ffe9607bc74f1e87279"
+    },
+    {
+      "kind": "sprite",
+      "name": "League_Onyx_6_7340810977129002244.png",
+      "path": "assets/unity/sprites/League_Onyx_6_7340810977129002244.png",
+      "bytes": 140254,
+      "sha256": "16cd32c38c710271d14b659dbb38693665664bdd06e457882fd3da70f13b61c4"
+    },
+    {
+      "kind": "sprite",
+      "name": "League_Pearl_5_-7325657814524758780.png",
+      "path": "assets/unity/sprites/League_Pearl_5_-7325657814524758780.png",
+      "bytes": 109508,
+      "sha256": "440356153ffad7eb0026771df290a024e63a9149615c55c362fe6a77b1fab66e"
+    },
+    {
+      "kind": "sprite",
+      "name": "League_Ruby_4_5175023085320008964.png",
+      "path": "assets/unity/sprites/League_Ruby_4_5175023085320008964.png",
+      "bytes": 178841,
+      "sha256": "161e484477a0b1661b14b63df8926314ae14d3a5e12adff0d7fa415672795fcf"
+    },
+    {
+      "kind": "sprite",
+      "name": "League_Silver_1_3914527608911361284.png",
+      "path": "assets/unity/sprites/League_Silver_1_3914527608911361284.png",
+      "bytes": 147495,
+      "sha256": "1df6c54b8074aff966686e979a1cf47b7ab39dfc65cb65e440b99e678e9ad988"
+    },
+    {
+      "kind": "sprite",
+      "name": "loading_2x_396.png",
+      "path": "assets/unity/sprites/loading_2x_396.png",
+      "bytes": 2154,
+      "sha256": "6ee2b0e6792fe16fcb908477ca01e81d6523e9763a584bcca95f10ad48248ca6"
+    },
+    {
+      "kind": "sprite",
+      "name": "LockIcon_426.png",
+      "path": "assets/unity/sprites/LockIcon_426.png",
+      "bytes": 3222,
+      "sha256": "40188115a5347771706d3d357bf6b0c94b6d0934f1429dfbad2259fd2dc9d423"
+    },
+    {
+      "kind": "sprite",
+      "name": "Logo_2x_313.png",
+      "path": "assets/unity/sprites/Logo_2x_313.png",
+      "bytes": 2095,
+      "sha256": "4acb57d6fe44572e5f4f85389b05e4936cc0ee926bdb735235b1abdc7053dc22"
+    },
+    {
+      "kind": "sprite",
+      "name": "Medal_Bronze_-3831680423380912892.png",
+      "path": "assets/unity/sprites/Medal_Bronze_-3831680423380912892.png",
+      "bytes": 141612,
+      "sha256": "2219e5d07466b9883b35077f587a8113781a28323fe18d78046f0c4508b4307f"
+    },
+    {
+      "kind": "sprite",
+      "name": "Medal_Bronze_Small_8154617609255056644.png",
+      "path": "assets/unity/sprites/Medal_Bronze_Small_8154617609255056644.png",
+      "bytes": 15740,
+      "sha256": "d09bf6f96fab6f9c726aa32a0c1b0a392c6fe23a69092deaa1bce10e5e670275"
+    },
+    {
+      "kind": "sprite",
+      "name": "Medal_Gold_8078354003386299652.png",
+      "path": "assets/unity/sprites/Medal_Gold_8078354003386299652.png",
+      "bytes": 137608,
+      "sha256": "dc3ceadba6354bb52bdb4af5d036eff95cddb1ada45a23fcff6bd64208f76625"
+    },
+    {
+      "kind": "sprite",
+      "name": "Medal_Gold_Small_5645711106881025284.png",
+      "path": "assets/unity/sprites/Medal_Gold_Small_5645711106881025284.png",
+      "bytes": 15742,
+      "sha256": "8d67ee58e7e5c49b1819609bd9009326a5f0028e5958a99ff42752d5dd24cf4c"
+    },
+    {
+      "kind": "sprite",
+      "name": "Medal_Silver_-9022287889406561020.png",
+      "path": "assets/unity/sprites/Medal_Silver_-9022287889406561020.png",
+      "bytes": 129200,
+      "sha256": "9a26c2774f1993a40a6f76f0324df13cac114ba4c377ae570a18e546d1d81f67"
+    },
+    {
+      "kind": "sprite",
+      "name": "Medal_Silver_Small_-2852459256558455548.png",
+      "path": "assets/unity/sprites/Medal_Silver_Small_-2852459256558455548.png",
+      "bytes": 14367,
+      "sha256": "3b93b264bc877cdb25f42a80e04c4fefecde8146d26ee0538139a0d8ce991fb3"
+    },
+    {
+      "kind": "sprite",
+      "name": "menu-32_322.png",
+      "path": "assets/unity/sprites/menu-32_322.png",
+      "bytes": 145,
+      "sha256": "96edc509b6193091af94359eabc22eaec4b5751fda8ed4be8682253848f4f732"
+    },
+    {
+      "kind": "sprite",
+      "name": "menu-50_336.png",
+      "path": "assets/unity/sprites/menu-50_336.png",
+      "bytes": 132,
+      "sha256": "208160aadf81905055b75f4f7c499664a57ad6e7c450f361a910502114784879"
+    },
+    {
+      "kind": "sprite",
+      "name": "MusicIcon_315.png",
+      "path": "assets/unity/sprites/MusicIcon_315.png",
+      "bytes": 3895,
+      "sha256": "ed6e7c5902bb51f62baf118b230b4879f32e202cc909808d8ba8737da6b80299"
+    },
+    {
+      "kind": "sprite",
+      "name": "NativeRefreshRateIcon_404.png",
+      "path": "assets/unity/sprites/NativeRefreshRateIcon_404.png",
+      "bytes": 1715,
+      "sha256": "e2835eeb0a37cf7e89d6ced2096f89098bdad518290371d4b71210e8bace5d9b"
+    },
+    {
+      "kind": "sprite",
+      "name": "NoAdsIcon_391.png",
+      "path": "assets/unity/sprites/NoAdsIcon_391.png",
+      "bytes": 3466,
+      "sha256": "bb41db0e779f8b3e0efdb745fc996b1b7f3ed62c5e79d88843137beffc81338f"
+    },
+    {
+      "kind": "sprite",
+      "name": "NumberButton_Fill_2x_349.png",
+      "path": "assets/unity/sprites/NumberButton_Fill_2x_349.png",
+      "bytes": 2469,
+      "sha256": "399e2835d6390b53af57347da2625705c0b5efa8d032093b27f9c4847c4afd92"
+    },
+    {
+      "kind": "sprite",
+      "name": "NumberButton_Outline_2x_329.png",
+      "path": "assets/unity/sprites/NumberButton_Outline_2x_329.png",
+      "bytes": 3562,
+      "sha256": "40601ded9d196ae02bbf0c2011be9a5b3a42a07cf34768288e3959c4f84f8cf8"
+    },
+    {
+      "kind": "sprite",
+      "name": "OuterCirlce_2_287.png",
+      "path": "assets/unity/sprites/OuterCirlce_2_287.png",
+      "bytes": 2169,
+      "sha256": "b5a53238105a22b1ad8d95c83c627fb47423956d277760bca1b670247f9a5c7a"
+    },
+    {
+      "kind": "sprite",
+      "name": "OuterCirlce_3_292.png",
+      "path": "assets/unity/sprites/OuterCirlce_3_292.png",
+      "bytes": 2083,
+      "sha256": "b12df52d5ce15809fcc77266cbb91a13efb2f06c5d0bd8293e936707b5c3302d"
+    },
+    {
+      "kind": "sprite",
+      "name": "outline-64_355.png",
+      "path": "assets/unity/sprites/outline-64_355.png",
+      "bytes": 572,
+      "sha256": "3ed21634e8259270195c68b759603d18c48b3544cc5de2d7cade8d484601880e"
+    },
+    {
+      "kind": "sprite",
+      "name": "pan-swipe_422.png",
+      "path": "assets/unity/sprites/pan-swipe_422.png",
+      "bytes": 559,
+      "sha256": "8d0278390077f441f37de8e38285baf14688097db83fa248f2c4ae448eefa754"
+    },
+    {
+      "kind": "sprite",
+      "name": "pin-50_316.png",
+      "path": "assets/unity/sprites/pin-50_316.png",
+      "bytes": 800,
+      "sha256": "dd02201e161245ef2eb3d4868fca09541f530f27541bc823c649fd982cdd47c2"
+    },
+    {
+      "kind": "sprite",
+      "name": "PinDot_Fill_2x_381.png",
+      "path": "assets/unity/sprites/PinDot_Fill_2x_381.png",
+      "bytes": 431,
+      "sha256": "168baa01bfe7166017e60e5c8f7b7bc770f4ab68fc41458bfd0f6e47fba98004"
+    },
+    {
+      "kind": "sprite",
+      "name": "PinDot_Outline_2x_411.png",
+      "path": "assets/unity/sprites/PinDot_Outline_2x_411.png",
+      "bytes": 598,
+      "sha256": "4f36f5778274367a08b9cb0b67827d8db466ff0b2c16b39b8b549612586d0b85"
+    },
+    {
+      "kind": "sprite",
+      "name": "PlayGamesIcon_372.png",
+      "path": "assets/unity/sprites/PlayGamesIcon_372.png",
+      "bytes": 10995,
+      "sha256": "8dd1d9a0e84fb807f4d2250274122ded91f0022d9727fec2b8bba99bb78f9fbd"
+    },
+    {
+      "kind": "sprite",
+      "name": "PlusIcon_340.png",
+      "path": "assets/unity/sprites/PlusIcon_340.png",
+      "bytes": 889,
+      "sha256": "381393cd2e821dc199381351cda941247400371248ffae9119e79e56af42a152"
+    },
+    {
+      "kind": "sprite",
+      "name": "PrivacyIcon_420.png",
+      "path": "assets/unity/sprites/PrivacyIcon_420.png",
+      "bytes": 2492,
+      "sha256": "6435631eec9efd42c14bba81639f8dd7d2a4b21ad27eae9db356574cc143be59"
+    },
+    {
+      "kind": "sprite",
+      "name": "ProfileIcon_302.png",
+      "path": "assets/unity/sprites/ProfileIcon_302.png",
+      "bytes": 3441,
+      "sha256": "dc142ee2ffedcdb744214e7aaf86f7bed9d9a50113e994d96be56ae2c66fef0b"
+    },
+    {
+      "kind": "sprite",
+      "name": "QuitIcon_428.png",
+      "path": "assets/unity/sprites/QuitIcon_428.png",
+      "bytes": 3161,
+      "sha256": "a697c068f1361fe1ade1c3880d9875a8de21906f5ae561d8477a7d74270cfd0a"
+    },
+    {
+      "kind": "sprite",
+      "name": "RaceClock_317.png",
+      "path": "assets/unity/sprites/RaceClock_317.png",
+      "bytes": 2312,
+      "sha256": "42cd419d8566f9b2ee75fcf7543b881f0784353d01dbf369d159943eadc806fb"
+    },
+    {
+      "kind": "sprite",
+      "name": "RaceMedalBronze_412.png",
+      "path": "assets/unity/sprites/RaceMedalBronze_412.png",
+      "bytes": 84683,
+      "sha256": "95d40f27acf09467334fba1c1051160a57d3bbf59a741e79ea8b78e2453e55d4"
+    },
+    {
+      "kind": "sprite",
+      "name": "RaceMedalGold_406.png",
+      "path": "assets/unity/sprites/RaceMedalGold_406.png",
+      "bytes": 122992,
+      "sha256": "64b040e2d2db6fed849a3e309da81a5910555d72748cf13253b0fa1a69d75539"
+    },
+    {
+      "kind": "sprite",
+      "name": "RaceMedalSilver_297.png",
+      "path": "assets/unity/sprites/RaceMedalSilver_297.png",
+      "bytes": 114715,
+      "sha256": "2cadb46b6e6a93e8f25c219df9212834dcc070e07bc6a94111131ab706a5a926"
+    },
+    {
+      "kind": "sprite",
+      "name": "RacePlanet_361.png",
+      "path": "assets/unity/sprites/RacePlanet_361.png",
+      "bytes": 100481,
+      "sha256": "14136eec3d71d9344dd4e9383fcfa013cc793a2087935397f57e03642ccff54c"
+    },
+    {
+      "kind": "sprite",
+      "name": "RaceSettlementFail_408.png",
+      "path": "assets/unity/sprites/RaceSettlementFail_408.png",
+      "bytes": 166782,
+      "sha256": "761e83ec5bbe36b118eabb5f23b8f294a15d7fa7ca733f20424d429429995792"
+    },
+    {
+      "kind": "sprite",
+      "name": "RandomIcon_402.png",
+      "path": "assets/unity/sprites/RandomIcon_402.png",
+      "bytes": 4944,
+      "sha256": "abb45a362cafad53e7ce483d568780dd9674d542ceed29ed8d19d3eb8ab46f27"
+    },
+    {
+      "kind": "sprite",
+      "name": "RateUsIcon_309.png",
+      "path": "assets/unity/sprites/RateUsIcon_309.png",
+      "bytes": 3164,
+      "sha256": "1363e4ed0c2ed10a79d6a003dbb485a5fc52a6bc341392374b9962f0e1e91948"
+    },
+    {
+      "kind": "sprite",
+      "name": "Rect_Filled_314.png",
+      "path": "assets/unity/sprites/Rect_Filled_314.png",
+      "bytes": 390,
+      "sha256": "8d349688908058ccc7166eafeb5053d149c88648057947b7ece38d15165ebe6c"
+    },
+    {
+      "kind": "sprite",
+      "name": "Rect_Rounded_Filled_416.png",
+      "path": "assets/unity/sprites/Rect_Rounded_Filled_416.png",
+      "bytes": 9822,
+      "sha256": "e6c1508f756186b0f034ddfc2d49a2fc3cba201b99193a3f234674cc7f81ca2a"
+    },
+    {
+      "kind": "sprite",
+      "name": "Rect_Rounded_Filled_Outline_346.png",
+      "path": "assets/unity/sprites/Rect_Rounded_Filled_Outline_346.png",
+      "bytes": 14499,
+      "sha256": "d69f9e197aba11cd177b3dd818587bc8ccec08a69dc209d14c7e646c3a7587bb"
+    },
+    {
+      "kind": "sprite",
+      "name": "Rect_Rounded_Outline_374.png",
+      "path": "assets/unity/sprites/Rect_Rounded_Outline_374.png",
+      "bytes": 12211,
+      "sha256": "49ebb8dad3dcde4f27413b8a885ef56499a1db8bf9755e43b1f321613d60b982"
+    },
+    {
+      "kind": "sprite",
+      "name": "Rect_Rounded_Outline_White_334.png",
+      "path": "assets/unity/sprites/Rect_Rounded_Outline_White_334.png",
+      "bytes": 9889,
+      "sha256": "82348311f0631f48881c253f2d8742de657ee903dae6aac3d9ce1dbfb80b5376"
+    },
+    {
+      "kind": "sprite",
+      "name": "refresh-50_377.png",
+      "path": "assets/unity/sprites/refresh-50_377.png",
+      "bytes": 585,
+      "sha256": "cb9ae741d53975a21242b20bd32e3344b2bfba9d0dd86c3dbed62b92204f9370"
+    },
+    {
+      "kind": "sprite",
+      "name": "RestoreIcon_419.png",
+      "path": "assets/unity/sprites/RestoreIcon_419.png",
+      "bytes": 4023,
+      "sha256": "3bd1e1ec51899090bcdb8d0961f9e2231b43532b404b865f14a0a9ccdea8cc75"
+    },
+    {
+      "kind": "sprite",
+      "name": "RetryIcon_433.png",
+      "path": "assets/unity/sprites/RetryIcon_433.png",
+      "bytes": 5202,
+      "sha256": "965e13a9b585091d88c736e682fab5f7dc327e2e993b35be80aca4f7c9de5ee7"
+    },
+    {
+      "kind": "sprite",
+      "name": "RoundButton_328.png",
+      "path": "assets/unity/sprites/RoundButton_328.png",
+      "bytes": 918,
+      "sha256": "4bea219477d0a6b87178e1c462e7e133cbb7067e24239455653befa085a87087"
+    },
+    {
+      "kind": "sprite",
+      "name": "RoundButton_pressed_435.png",
+      "path": "assets/unity/sprites/RoundButton_pressed_435.png",
+      "bytes": 686,
+      "sha256": "2321f6287182bc8bbfb620a437b0f99431fe2d37cfe2b941143e38be61d5864b"
+    },
+    {
+      "kind": "sprite",
+      "name": "RoundedCorner-2px_2x_383.png",
+      "path": "assets/unity/sprites/RoundedCorner-2px_2x_383.png",
+      "bytes": 293,
+      "sha256": "6cec0281800c5e34b761da5032594956f5605f12b6664793b37fb2d94246a411"
+    },
+    {
+      "kind": "sprite",
+      "name": "RoundedCorner-5px_2x_382.png",
+      "path": "assets/unity/sprites/RoundedCorner-5px_2x_382.png",
+      "bytes": 456,
+      "sha256": "9f51a5a2ac910b7538e4759823446c1c60506447f903355eb6d11a563abc5089"
+    },
+    {
+      "kind": "sprite",
+      "name": "SettingsIcon_308.png",
+      "path": "assets/unity/sprites/SettingsIcon_308.png",
+      "bytes": 5272,
+      "sha256": "fb73cee0cb300f53722909d44956b25609778464b62a17dd0a60e764a0bc159b"
+    },
+    {
+      "kind": "sprite",
+      "name": "SimpleButton_319.png",
+      "path": "assets/unity/sprites/SimpleButton_319.png",
+      "bytes": 52975,
+      "sha256": "7082c1def7e217b2605772060b637ef58ed6c7eea9d19d9e9d3f0932ac01cce7"
+    },
+    {
+      "kind": "sprite",
+      "name": "SimpleLineButton_347.png",
+      "path": "assets/unity/sprites/SimpleLineButton_347.png",
+      "bytes": 19370,
+      "sha256": "e4236dfc29f5c54832c89eef3c9807295a1df90611c4d14db703a68e356d7e96"
+    },
+    {
+      "kind": "sprite",
+      "name": "SimpleLineOutline_331.png",
+      "path": "assets/unity/sprites/SimpleLineOutline_331.png",
+      "bytes": 18884,
+      "sha256": "29a31d5d3758fc593c238a57299b5534921f5119b67c4b4dc11ae25ce330c0db"
+    },
+    {
+      "kind": "sprite",
+      "name": "SkincolorIcon_342.png",
+      "path": "assets/unity/sprites/SkincolorIcon_342.png",
+      "bytes": 4989,
+      "sha256": "6d550faa35cb1eac1ed7cc698d118e8804b6dafe43f58da7e943ff48b8a3d96f"
+    },
+    {
+      "kind": "sprite",
+      "name": "SoundIcon_397.png",
+      "path": "assets/unity/sprites/SoundIcon_397.png",
+      "bytes": 3519,
+      "sha256": "3ed91e131ca2ba91623a71faece5e9e4ec040a95ef4f572756fac01bea436a3a"
+    },
+    {
+      "kind": "sprite",
+      "name": "spider-64_415.png",
+      "path": "assets/unity/sprites/spider-64_415.png",
+      "bytes": 1380,
+      "sha256": "e51baba92125bc48d63fd95ff6135d2c6fa94ac2ec09e9b601415a65301759f9"
+    },
+    {
+      "kind": "sprite",
+      "name": "Spinner_385.png",
+      "path": "assets/unity/sprites/Spinner_385.png",
+      "bytes": 5738,
+      "sha256": "2b41fd5226376fd9f28a53c3280ba9dde0873110590ce8dba6650d55c5ea26d6"
+    },
+    {
+      "kind": "sprite",
+      "name": "Square_448.png",
+      "path": "assets/unity/sprites/Square_448.png",
+      "bytes": 855,
+      "sha256": "5bd07bc0bd6890f6509ad8927e5351f0e837a15987a55f9bf7a7296ae1218830"
+    },
+    {
+      "kind": "sprite",
+      "name": "Star_423.png",
+      "path": "assets/unity/sprites/Star_423.png",
+      "bytes": 4880,
+      "sha256": "1da8f02acdef64a710e5873c2790863be57e2b174fbb92fa0ce2a7369e5c008a"
+    },
+    {
+      "kind": "sprite",
+      "name": "stompy_white_128_341.png",
+      "path": "assets/unity/sprites/stompy_white_128_341.png",
+      "bytes": 7915,
+      "sha256": "3b15ae8e8b437b0170ce4a3370e8de3cd126b14dd899b2270e07158b87ff444e"
+    },
+    {
+      "kind": "sprite",
+      "name": "TargetIcon_386.png",
+      "path": "assets/unity/sprites/TargetIcon_386.png",
+      "bytes": 5048,
+      "sha256": "813a641467ce28aaa5a1b1c32da66f069d222cbd6be61568d33df4639192aa2c"
+    },
+    {
+      "kind": "sprite",
+      "name": "TermsIcon_350.png",
+      "path": "assets/unity/sprites/TermsIcon_350.png",
+      "bytes": 4981,
+      "sha256": "917b9b5a7747b4ab7c2c2fe6d9f87fa2e5717638ce7001201b7f6683bb04f5dc"
+    },
+    {
+      "kind": "sprite",
+      "name": "ThunderIcon_439.png",
+      "path": "assets/unity/sprites/ThunderIcon_439.png",
+      "bytes": 27275,
+      "sha256": "1433a8898f735836b69bdfdd0e90f6f614d7a83a1e667016e62ad91216e42855"
+    },
+    {
+      "kind": "sprite",
+      "name": "ToggleContainer_366.png",
+      "path": "assets/unity/sprites/ToggleContainer_366.png",
+      "bytes": 42384,
+      "sha256": "183f635a8532e846952b2c93d7f97ddbed2ba85e0956910dd7eb7255180675f1"
+    },
+    {
+      "kind": "sprite",
+      "name": "trash2-32_367.png",
+      "path": "assets/unity/sprites/trash2-32_367.png",
+      "bytes": 348,
+      "sha256": "1b9ec96c596b9fc10bc1026d9fbba1de8d3e83fff31f012a2601e4895ad36b1f"
+    },
+    {
+      "kind": "sprite",
+      "name": "trash2-50_389.png",
+      "path": "assets/unity/sprites/trash2-50_389.png",
+      "bytes": 1140,
+      "sha256": "16418e8a3012d56f93fa710c560261a34151b3f8737048a551ee590f6db98b9a"
+    },
+    {
+      "kind": "sprite",
+      "name": "TrophyGoldIcons_2_Christmas_384.png",
+      "path": "assets/unity/sprites/TrophyGoldIcons_2_Christmas_384.png",
+      "bytes": 45619,
+      "sha256": "45cf9fc90db0e6076446b65fadd433ae00e2fb598915b1fab6f0cd24eb98538b"
+    },
+    {
+      "kind": "sprite",
+      "name": "TrophyGoldIcons_3_Christmas_298.png",
+      "path": "assets/unity/sprites/TrophyGoldIcons_3_Christmas_298.png",
+      "bytes": 47264,
+      "sha256": "56d9fcfc05e3d44876ef7c2a1def2a3725432e425ecc29d470d0e57bb49a5b06"
+    },
+    {
+      "kind": "sprite",
+      "name": "TrophyWhiteIcons_2_Christmas_353.png",
+      "path": "assets/unity/sprites/TrophyWhiteIcons_2_Christmas_353.png",
+      "bytes": 45187,
+      "sha256": "a2a9867271604882d92b8f87b38a5c308adc4cda9f2c4fd0a38c9ee26ef96941"
+    },
+    {
+      "kind": "sprite",
+      "name": "TrophyWhiteIcons_3_Christmas_343.png",
+      "path": "assets/unity/sprites/TrophyWhiteIcons_3_Christmas_343.png",
+      "bytes": 45500,
+      "sha256": "43826cfb3091e0edd4ac348ef5fd4a8da4a58f3662d252533f23626667c77e72"
+    },
+    {
+      "kind": "sprite",
+      "name": "UiArrow_445.png",
+      "path": "assets/unity/sprites/UiArrow_445.png",
+      "bytes": 1089,
+      "sha256": "5270646d974730ed71ae0b5d055eaaee698120278d8de8e3b1357cc2b2043267"
+    },
+    {
+      "kind": "sprite",
+      "name": "UICheckMark_392.png",
+      "path": "assets/unity/sprites/UICheckMark_392.png",
+      "bytes": 117,
+      "sha256": "0c58aa8d45b14724f177a0727275960f346b87e3d9f8906a5e65de8747c2a849"
+    },
+    {
+      "kind": "sprite",
+      "name": "UIElement8px_418.png",
+      "path": "assets/unity/sprites/UIElement8px_418.png",
+      "bytes": 86,
+      "sha256": "f38973b10391c9a736a521d33b72ff409adef9ac870b01754705b42f81029e93"
+    },
+    {
+      "kind": "sprite",
+      "name": "UIFoldoutClosed_356.png",
+      "path": "assets/unity/sprites/UIFoldoutClosed_356.png",
+      "bytes": 119,
+      "sha256": "2645f4d7db99cb6b09a1d7f520ce7c90d7943c6918d61a62ed0c9d6aae78f212"
+    },
+    {
+      "kind": "sprite",
+      "name": "UIFoldoutOpened_387.png",
+      "path": "assets/unity/sprites/UIFoldoutOpened_387.png",
+      "bytes": 118,
+      "sha256": "ba8688d8cdc02fae9d22acf57864b2a9be82f2a5fbedb3e4c5e975a4d03a5742"
+    },
+    {
+      "kind": "sprite",
+      "name": "UIMask_296.png",
+      "path": "assets/unity/sprites/UIMask_296.png",
+      "bytes": 227,
+      "sha256": "6b9a19efbdf70c33d05c0e1d927377a4bb032a87b2acd94aa9abaf4edb909969"
+    },
+    {
+      "kind": "sprite",
+      "name": "UISprite_294.png",
+      "path": "assets/unity/sprites/UISprite_294.png",
+      "bytes": 713,
+      "sha256": "9e2b539b7c88fe4464525abc282c724b964852950a0b8aa1df13414014b5f33c"
+    },
+    {
+      "kind": "sprite",
+      "name": "VibrationIcon_312.png",
+      "path": "assets/unity/sprites/VibrationIcon_312.png",
+      "bytes": 4534,
+      "sha256": "6e0546866abb0d5eb4b203f1ca13838fc426e088ed26cbbfb061cbc4bd7c0eae"
+    },
+    {
+      "kind": "sprite",
+      "name": "VideoHand_417.png",
+      "path": "assets/unity/sprites/VideoHand_417.png",
+      "bytes": 8899,
+      "sha256": "5080ff9a4dd68813f0f003fb80fe4939e69c60d047e4dcc1e8f39baa3b48c6f0"
+    },
+    {
+      "kind": "sprite",
+      "name": "White1px_303.png",
+      "path": "assets/unity/sprites/White1px_303.png",
+      "bytes": 70,
+      "sha256": "d5a51b6aed15684ec8c123e30fe5703155359d6543b6d7b47cb5766ef44939de"
+    },
+    {
+      "kind": "sprite",
+      "name": "WhiteSquare_376.png",
+      "path": "assets/unity/sprites/WhiteSquare_376.png",
+      "bytes": 181,
+      "sha256": "10ac492948521f143ef60e8ee58190a4ea80ff9e973345b4236226c24af6813d"
+    },
+    {
+      "kind": "sprite",
+      "name": "WinterGiftIcon_403.png",
+      "path": "assets/unity/sprites/WinterGiftIcon_403.png",
+      "bytes": 135115,
+      "sha256": "57789869c5f29ae193ca4a3e7222efdb81b8a7a455d9b1fbd3dc764c081367ee"
+    },
+    {
+      "kind": "sprite",
+      "name": "WriteUsIcon_427.png",
+      "path": "assets/unity/sprites/WriteUsIcon_427.png",
+      "bytes": 1878,
+      "sha256": "6d03ad7fc2346dad51438a81f1c305a7a4131cbfc4681d27ff1fff87b0a4c788"
+    },
+    {
+      "kind": "animation",
+      "name": "Animation_Eff_Medalitem_258.json",
+      "path": "assets/unity/animations/Animation_Eff_Medalitem_258.json",
+      "bytes": 14833,
+      "sha256": "c90d2c2a1f565e7263db90f9d639e0be73ccefae6d51882f028bbe8fca9f2a34"
+    },
+    {
+      "kind": "animation",
+      "name": "Effect_NextLevel_huiju_254.json",
+      "path": "assets/unity/animations/Effect_NextLevel_huiju_254.json",
+      "bytes": 146078,
+      "sha256": "51625ebe8b3546b0797b851aad149cd8858bba27f1f990aa9c89386045ce4105"
+    },
+    {
+      "kind": "animation",
+      "name": "ErrorPulse_247.json",
+      "path": "assets/unity/animations/ErrorPulse_247.json",
+      "bytes": 5935,
+      "sha256": "1e3ba67a354c53077c1b5e18f63e99a619e7e56b278a46eadfe4dcda05cc04cf"
+    },
+    {
+      "kind": "animation",
+      "name": "FireDarkLoop_251.json",
+      "path": "assets/unity/animations/FireDarkLoop_251.json",
+      "bytes": 7304,
+      "sha256": "dd14d5cb153e2669fc487a1cbd2dff1abfd111edb4b2ee394e7f13b512d8175d"
+    },
+    {
+      "kind": "animation",
+      "name": "FireLightLoop_252.json",
+      "path": "assets/unity/animations/FireLightLoop_252.json",
+      "bytes": 7591,
+      "sha256": "b41ab4f29653426159d4afc5a4bcbf8d122c44276525b17e21ca685ef28076b0"
+    },
+    {
+      "kind": "animation",
+      "name": "FireLightup_253.json",
+      "path": "assets/unity/animations/FireLightup_253.json",
+      "bytes": 7455,
+      "sha256": "f1eb36c4907a51cea8d63607800b57a9228a67dcc68283ccd842106f2f420155"
+    },
+    {
+      "kind": "animation",
+      "name": "geticon_250.json",
+      "path": "assets/unity/animations/geticon_250.json",
+      "bytes": 7788,
+      "sha256": "ccc90f1f5ea491ccbc9d29eb7b93bbc0e573ab213aea303d8895865b8a373b8a"
+    },
+    {
+      "kind": "animation",
+      "name": "Hidden_248.json",
+      "path": "assets/unity/animations/Hidden_248.json",
+      "bytes": 5212,
+      "sha256": "c5d6e3093a6cf8c0db9c2ee685a5a72bc10f470d3c674337e8071ad49f323b6a"
+    },
+    {
+      "kind": "animation",
+      "name": "Invalid_246.json",
+      "path": "assets/unity/animations/Invalid_246.json",
+      "bytes": 5485,
+      "sha256": "74d4e2965edb9a28e40903ba87568605eeee3a623c1062f80b9ae9ed4afc92e1"
+    },
+    {
+      "kind": "animation",
+      "name": "LoadingCanvasV2_Enter_2.5_backdrop_39.json",
+      "path": "assets/unity/animations/LoadingCanvasV2_Enter_2.5_backdrop_39.json",
+      "bytes": 5332,
+      "sha256": "11e8c08c17c2d0cbc4662b87cdead93685f37dbac0fc7e0142fdf262a1239e08"
+    },
+    {
+      "kind": "animation",
+      "name": "LoadingCanvasV2_Enter_2.5_line_c_40.json",
+      "path": "assets/unity/animations/LoadingCanvasV2_Enter_2.5_line_c_40.json",
+      "bytes": 10368,
+      "sha256": "0a054cf99bbc4391ac7740a945a4350a6901a98e528fd3c164e3859028969fa8"
+    },
+    {
+      "kind": "animation",
+      "name": "PanAnimation_255.json",
+      "path": "assets/unity/animations/PanAnimation_255.json",
+      "bytes": 6875,
+      "sha256": "c72c4a18ba2bf4a8036bc787f8c354e753690be02fe7d643369b2c19034af619"
+    },
+    {
+      "kind": "animation",
+      "name": "TapAnimation_256.json",
+      "path": "assets/unity/animations/TapAnimation_256.json",
+      "bytes": 5376,
+      "sha256": "b1c63427648465673c9af85bbd14512f58f057e8d29d602dda99b8a612ef90ef"
+    },
+    {
+      "kind": "animation",
+      "name": "WinterGiftComplete_249.json",
+      "path": "assets/unity/animations/WinterGiftComplete_249.json",
+      "bytes": 5840,
+      "sha256": "5a8cabee61733f69027e58f038914e2b6b7d3864e69bc18e8fb21609925e2bd7"
+    },
+    {
+      "kind": "animation",
+      "name": "ZoomAnimation_257.json",
+      "path": "assets/unity/animations/ZoomAnimation_257.json",
+      "bytes": 6641,
+      "sha256": "9bfcfc453550d56050efcab0864883a9b03e5aee0039679678040a34089331ed"
+    },
+    {
+      "kind": "font",
+      "name": "280.otf",
+      "path": "assets/unity/fonts/280.otf",
+      "bytes": 20388,
+      "sha256": "0d34b02d6cb8cb70d70eee361e70713cc58d53265b50540c7a162097cfc9ad13"
+    },
+    {
+      "kind": "font",
+      "name": "281.otf",
+      "path": "assets/unity/fonts/281.otf",
+      "bytes": 19344,
+      "sha256": "7d6013ab836977b66903bb6ae625a963864ea254fd7a9e84c22bff8487c3b33c"
+    },
+    {
+      "kind": "font",
+      "name": "282.otf",
+      "path": "assets/unity/fonts/282.otf",
+      "bytes": 90056,
+      "sha256": "0a42f6706d3752445644d2f751d0fa684f22da1516d71391ac6626250a79c7a0"
+    },
+    {
+      "kind": "font",
+      "name": "283.ttf",
+      "path": "assets/unity/fonts/283.ttf",
+      "bytes": 81192,
+      "sha256": "ab5f7798ce9d05aa09380fce2142b11690ba3216a73208954f87c6c63a035102"
+    },
+    {
+      "kind": "font",
+      "name": "284.otf",
+      "path": "assets/unity/fonts/284.otf",
+      "bytes": 20232,
+      "sha256": "2791b15f7cf75482e8906fdb73a9aace31a0f995b04942aa8d07cafdfec9ec48"
+    },
+    {
+      "kind": "font",
+      "name": "285.otf",
+      "path": "assets/unity/fonts/285.otf",
+      "bytes": 19256,
+      "sha256": "6d466e1c0478e93cbe24d3f069c61c654ebb3d7d384581379cadac2c77794104"
+    },
+    {
+      "kind": "font",
+      "name": "42.ttf",
+      "path": "assets/unity/fonts/42.ttf",
+      "bytes": 47416,
+      "sha256": "dfc3cf89c539a30dc35e39d6a79884b4b9f0037db5c28496dcde382fb86f954d"
+    },
+    {
+      "kind": "font",
+      "name": "43.ttf",
+      "path": "assets/unity/fonts/43.ttf",
+      "bytes": 47424,
+      "sha256": "d008a5c30d9a59b912b4e8e5c16fc185f3559edd6ca0d24961e09dcc2db29124"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Arrow.fsb",
+      "path": "assets/unity/audio-original/Arrow.fsb",
+      "bytes": 2208,
+      "sha256": "83accebdca75a7e9ee473d999317922ab23cbd0d188d069d8b35503e1a97e759"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Arrow.wav",
+      "path": "assets/unity/audio-original/Arrow.wav",
+      "bytes": 46124,
+      "sha256": "9691e63d71ff0dee231a4b02dcbd87309b734a21ed613ecc9741039931aa1a4f"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Complete.fsb",
+      "path": "assets/unity/audio-original/Complete.fsb",
+      "bytes": 31872,
+      "sha256": "8a18e1ea03a2e7fa7786dc83ced188b1df2693f8fdd7c035224e7f3647c14ce7"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Complete.wav",
+      "path": "assets/unity/audio-original/Complete.wav",
+      "bytes": 449944,
+      "sha256": "62a459d2e29bd41e9bd092686bee8577a1bd18fe0f34e100d719cdb53bf58a0b"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Hint_Appear.fsb",
+      "path": "assets/unity/audio-original/Hint_Appear.fsb",
+      "bytes": 11584,
+      "sha256": "acef44d6f533d91b9182eac020cc2bed7efb3a6e1a97b556e270440cfcdc5259"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Hint_Appear.wav",
+      "path": "assets/unity/audio-original/Hint_Appear.wav",
+      "bytes": 297484,
+      "sha256": "66d302eaed7647820401e617eaf7059a939e2249f6ef4b48ae6ab63d41907397"
+    },
+    {
+      "kind": "audio-original",
+      "name": "LevelFail.fsb",
+      "path": "assets/unity/audio-original/LevelFail.fsb",
+      "bytes": 19296,
+      "sha256": "bbfe7ce3d478ff483479bfef4894b0711cb6aebcb374785a7e0514a6fd77bb3c"
+    },
+    {
+      "kind": "audio-original",
+      "name": "LevelFail.wav",
+      "path": "assets/unity/audio-original/LevelFail.wav",
+      "bytes": 235246,
+      "sha256": "4e56642dc9c483a46d1b5a63e90856a8146725124cb42658d589fa548a101f3d"
+    },
+    {
+      "kind": "audio-original",
+      "name": "LevelIncrease.fsb",
+      "path": "assets/unity/audio-original/LevelIncrease.fsb",
+      "bytes": 2656,
+      "sha256": "3a111ba915d3abacba985dc0679d738fa3bc65a784f3997e2d0fdc4bee26bb4f"
+    },
+    {
+      "kind": "audio-original",
+      "name": "LevelIncrease.wav",
+      "path": "assets/unity/audio-original/LevelIncrease.wav",
+      "bytes": 30500,
+      "sha256": "be9786a846afdaf0dc0bed259589a9823b81d8f62efb50115ea703a28d2499dc"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Mistake.fsb",
+      "path": "assets/unity/audio-original/Mistake.fsb",
+      "bytes": 8896,
+      "sha256": "d47500b8b86b5617c470f34614da70de507ad17a4fc8962e25383116402bc77e"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Mistake.wav",
+      "path": "assets/unity/audio-original/Mistake.wav",
+      "bytes": 134196,
+      "sha256": "6022077e735fd99f84afb8bc3d69af28198b2dc9cfbef0e746abfbfab521a5f7"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Music_01.fsb",
+      "path": "assets/unity/audio-original/Music_01.fsb",
+      "bytes": 1614944,
+      "sha256": "1189cacf0699f3010fd5a967347a81952fdf48da10b825ca57609f56ac3f723d"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Music_01.wav",
+      "path": "assets/unity/audio-original/Music_01.wav",
+      "bytes": 17166204,
+      "sha256": "62d5e9ec52a639716abb955b44a0aa1b68b29dfc50f0010f606356c7abe8dcb6"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Music_02.fsb",
+      "path": "assets/unity/audio-original/Music_02.fsb",
+      "bytes": 1581920,
+      "sha256": "27a01d2a0b6c2bcca3e60bfbf6493dcc1b50918b4ee0298bb4aeaad4874c4933"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Music_02.wav",
+      "path": "assets/unity/audio-original/Music_02.wav",
+      "bytes": 16886072,
+      "sha256": "cf5b5a8829f84bcee1bf07f91c62de5a662b4d0a144f71ab5567904b92297e49"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Music_03.fsb",
+      "path": "assets/unity/audio-original/Music_03.fsb",
+      "bytes": 1345152,
+      "sha256": "962da53ad54486ecf2ce515c2e966ecb30873e5b0ea957a284a484a2f16b39fd"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Music_03.wav",
+      "path": "assets/unity/audio-original/Music_03.wav",
+      "bytes": 17166204,
+      "sha256": "6af4fbeca50a4d9398e95f93682d20ed2bc3162f5569289eeb86ffa74ad50b13"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Music_04.fsb",
+      "path": "assets/unity/audio-original/Music_04.fsb",
+      "bytes": 1500032,
+      "sha256": "71d390c7b7fdbebff123f6e9829d0850629751c01afbe3ea001592a1192cec40"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Music_04.wav",
+      "path": "assets/unity/audio-original/Music_04.wav",
+      "bytes": 16289324,
+      "sha256": "72194e61b21c4e4c47ffd33d6c09c46b9a7604b14290e57758f9019bec80838a"
+    },
+    {
+      "kind": "audio-original",
+      "name": "pop-plastic.fsb",
+      "path": "assets/unity/audio-original/pop-plastic.fsb",
+      "bytes": 8160,
+      "sha256": "59851a961a7dbac947586265777c270f8158e0ea0f268a874333451f03797021"
+    },
+    {
+      "kind": "audio-original",
+      "name": "pop-plastic.wav",
+      "path": "assets/unity/audio-original/pop-plastic.wav",
+      "bytes": 57288,
+      "sha256": "120c31642a9befa132526cb55bc265ab1d199f7d11e2cda8f3a693959dce60f6"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Tap.fsb",
+      "path": "assets/unity/audio-original/Tap.fsb",
+      "bytes": 1856,
+      "sha256": "3ecc59378e9cf1dbe512f718f486f5acd2220895d72d71e1fde5c69a6d2c09bc"
+    },
+    {
+      "kind": "audio-original",
+      "name": "Tap.wav",
+      "path": "assets/unity/audio-original/Tap.wav",
+      "bytes": 17820,
+      "sha256": "0176e34aa6bc2cb9a3481e34845734b150bd327f9fa19237743947205f174f40"
+    },
+    {
+      "kind": "audio-original",
+      "name": "TapAlt.fsb",
+      "path": "assets/unity/audio-original/TapAlt.fsb",
+      "bytes": 832,
+      "sha256": "8e68e4d8885b65f2fdb7a5a24d9389cdbb1413553dcb85f14812d0b3b0badc7c"
+    },
+    {
+      "kind": "audio-original",
+      "name": "TapAlt.wav",
+      "path": "assets/unity/audio-original/TapAlt.wav",
+      "bytes": 4222,
+      "sha256": "b3ab966fc9fad51593b9fa1eb481970167e142ec01cc844d908adebc51c70f9c"
+    },
+    {
+      "kind": "audio-wav",
+      "name": "Arrow.wav",
+      "path": "assets/audio/original-wav/Arrow.wav",
+      "bytes": 46124,
+      "sha256": "9691e63d71ff0dee231a4b02dcbd87309b734a21ed613ecc9741039931aa1a4f"
+    },
+    {
+      "kind": "audio-wav",
+      "name": "Complete.wav",
+      "path": "assets/audio/original-wav/Complete.wav",
+      "bytes": 449944,
+      "sha256": "62a459d2e29bd41e9bd092686bee8577a1bd18fe0f34e100d719cdb53bf58a0b"
+    },
+    {
+      "kind": "audio-wav",
+      "name": "Hint_Appear.wav",
+      "path": "assets/audio/original-wav/Hint_Appear.wav",
+      "bytes": 297484,
+      "sha256": "66d302eaed7647820401e617eaf7059a939e2249f6ef4b48ae6ab63d41907397"
+    },
+    {
+      "kind": "audio-wav",
+      "name": "LevelFail.wav",
+      "path": "assets/audio/original-wav/LevelFail.wav",
+      "bytes": 235246,
+      "sha256": "4e56642dc9c483a46d1b5a63e90856a8146725124cb42658d589fa548a101f3d"
+    },
+    {
+      "kind": "audio-wav",
+      "name": "LevelIncrease.wav",
+      "path": "assets/audio/original-wav/LevelIncrease.wav",
+      "bytes": 30500,
+      "sha256": "be9786a846afdaf0dc0bed259589a9823b81d8f62efb50115ea703a28d2499dc"
+    },
+    {
+      "kind": "audio-wav",
+      "name": "Mistake.wav",
+      "path": "assets/audio/original-wav/Mistake.wav",
+      "bytes": 134196,
+      "sha256": "6022077e735fd99f84afb8bc3d69af28198b2dc9cfbef0e746abfbfab521a5f7"
+    },
+    {
+      "kind": "audio-wav",
+      "name": "Music_01.wav",
+      "path": "assets/audio/original-wav/Music_01.wav",
+      "bytes": 17166204,
+      "sha256": "62d5e9ec52a639716abb955b44a0aa1b68b29dfc50f0010f606356c7abe8dcb6"
+    },
+    {
+      "kind": "audio-wav",
+      "name": "Music_02.wav",
+      "path": "assets/audio/original-wav/Music_02.wav",
+      "bytes": 16886072,
+      "sha256": "cf5b5a8829f84bcee1bf07f91c62de5a662b4d0a144f71ab5567904b92297e49"
+    },
+    {
+      "kind": "audio-wav",
+      "name": "Music_03.wav",
+      "path": "assets/audio/original-wav/Music_03.wav",
+      "bytes": 17166204,
+      "sha256": "6af4fbeca50a4d9398e95f93682d20ed2bc3162f5569289eeb86ffa74ad50b13"
+    },
+    {
+      "kind": "audio-wav",
+      "name": "Music_04.wav",
+      "path": "assets/audio/original-wav/Music_04.wav",
+      "bytes": 16289324,
+      "sha256": "72194e61b21c4e4c47ffd33d6c09c46b9a7604b14290e57758f9019bec80838a"
+    },
+    {
+      "kind": "audio-wav",
+      "name": "pop-plastic.wav",
+      "path": "assets/audio/original-wav/pop-plastic.wav",
+      "bytes": 57288,
+      "sha256": "120c31642a9befa132526cb55bc265ab1d199f7d11e2cda8f3a693959dce60f6"
+    },
+    {
+      "kind": "audio-wav",
+      "name": "Tap.wav",
+      "path": "assets/audio/original-wav/Tap.wav",
+      "bytes": 17820,
+      "sha256": "0176e34aa6bc2cb9a3481e34845734b150bd327f9fa19237743947205f174f40"
+    },
+    {
+      "kind": "audio-wav",
+      "name": "TapAlt.wav",
+      "path": "assets/audio/original-wav/TapAlt.wav",
+      "bytes": 4222,
+      "sha256": "b3ab966fc9fad51593b9fa1eb481970167e142ec01cc844d908adebc51c70f9c"
+    }
+  ]
+}
