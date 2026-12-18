@@ -1,6 +1,0 @@
-export const SPEAKING_PROMPTS = [
- {id:'introduce-yourself',level:'Pre-A1',title:'Introduce yourself',situation:'You meet a new classmate for the first time.',task:'Say your name, where you are from, and one thing you enjoy.',sample:'Hello! My name is Alex. I am from Indonesia. I enjoy playing games and learning English.',hint:'Start with Hello, my name is…'},
- {id:'order-a-drink',level:'A1',title:'Order a drink',situation:'You are at a cafe and want to order a drink.',task:'Order one drink and ask for the price politely.',sample:'Could I have an iced tea, please? How much is it?',hint:'Use Could I have… please?'},
- {id:'ask-directions',level:'A1',title:'Ask for directions',situation:'You are near a station and cannot find the library.',task:'Ask someone where the library is and check the directions.',sample:'Excuse me, could you tell me how to get to the library?',hint:'Start with Excuse me…'},
- {id:'weekend-plans',level:'A2',title:'Talk about weekend plans',situation:'A friend asks what you are planning to do this weekend.',task:'Describe one plan and explain why you chose it.',sample:'I am planning to visit a museum this weekend because I want to learn something new.',hint:'Try I am planning to… because…'}
-];

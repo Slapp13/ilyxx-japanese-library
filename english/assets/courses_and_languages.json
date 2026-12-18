@@ -1,0 +1,2428 @@
+{
+  "courses": [
+    {
+      "id": "DUOLINGO_JA_ES",
+      "learning_language_id": "ja",
+      "from_language_id": "es",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_EL",
+      "learning_language_id": "en",
+      "from_language_id": "el",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_TE",
+      "learning_language_id": "pt",
+      "from_language_id": "te",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_TE",
+      "learning_language_id": "de",
+      "from_language_id": "te",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_SV",
+      "learning_language_id": "en",
+      "from_language_id": "sv",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_TR",
+      "learning_language_id": "en",
+      "from_language_id": "tr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_TL",
+      "learning_language_id": "ko",
+      "from_language_id": "tl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_DE",
+      "learning_language_id": "pt",
+      "from_language_id": "de",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_RO",
+      "learning_language_id": "es",
+      "from_language_id": "ro",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_BN",
+      "learning_language_id": "ja",
+      "from_language_id": "bn",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_TE",
+      "learning_language_id": "ko",
+      "from_language_id": "te",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_TE",
+      "learning_language_id": "es",
+      "from_language_id": "te",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_PT",
+      "learning_language_id": "ko",
+      "from_language_id": "pt",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_HV_EN",
+      "learning_language_id": "hv",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_ZH-CN",
+      "learning_language_id": "pt",
+      "from_language_id": "zh-CN",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_PA",
+      "learning_language_id": "en",
+      "from_language_id": "pa",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_TE",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "te",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_PT",
+      "learning_language_id": "ja",
+      "from_language_id": "pt",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_RU_ES",
+      "learning_language_id": "ru",
+      "from_language_id": "es",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_EN",
+      "learning_language_id": "es",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_PT",
+      "learning_language_id": "es",
+      "from_language_id": "pt",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_TA",
+      "learning_language_id": "es",
+      "from_language_id": "ta",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_TR",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "tr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ID_EN",
+      "learning_language_id": "id",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_BN",
+      "learning_language_id": "de",
+      "from_language_id": "bn",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_CS",
+      "learning_language_id": "ja",
+      "from_language_id": "cs",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_CS",
+      "learning_language_id": "es",
+      "from_language_id": "cs",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_TL",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "tl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_RU",
+      "learning_language_id": "en",
+      "from_language_id": "ru",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_RO",
+      "learning_language_id": "ko",
+      "from_language_id": "ro",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_ID",
+      "learning_language_id": "es",
+      "from_language_id": "id",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_ZH-CN",
+      "learning_language_id": "ko",
+      "from_language_id": "zh-CN",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_BN",
+      "learning_language_id": "fr",
+      "from_language_id": "bn",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_GD_EN",
+      "learning_language_id": "gd",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_UK",
+      "learning_language_id": "de",
+      "from_language_id": "uk",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_SV_RU",
+      "learning_language_id": "sv",
+      "from_language_id": "ru",
+      "status": {
+        "mobile_supported_course": false
+      }
+    },
+    {
+      "id": "DUOLINGO_DA_EN",
+      "learning_language_id": "da",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_RU_EN",
+      "learning_language_id": "ru",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_TE",
+      "learning_language_id": "ja",
+      "from_language_id": "te",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_BN",
+      "learning_language_id": "es",
+      "from_language_id": "bn",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_SV_AR",
+      "learning_language_id": "sv",
+      "from_language_id": "ar",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_TL",
+      "learning_language_id": "ja",
+      "from_language_id": "tl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_DE",
+      "learning_language_id": "en",
+      "from_language_id": "de",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_RO",
+      "learning_language_id": "it",
+      "from_language_id": "ro",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_ZH-CN",
+      "learning_language_id": "es",
+      "from_language_id": "zh-CN",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_TH",
+      "learning_language_id": "fr",
+      "from_language_id": "th",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_SW_EN",
+      "learning_language_id": "sw",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_YI_EN",
+      "learning_language_id": "yi",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_HI",
+      "learning_language_id": "pt",
+      "from_language_id": "hi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PL_EN",
+      "learning_language_id": "pl",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_TA",
+      "learning_language_id": "ja",
+      "from_language_id": "ta",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_EN",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_PL",
+      "learning_language_id": "fr",
+      "from_language_id": "pl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_SV_ES",
+      "learning_language_id": "sv",
+      "from_language_id": "es",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_SV",
+      "learning_language_id": "it",
+      "from_language_id": "sv",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_HU",
+      "learning_language_id": "ko",
+      "from_language_id": "hu",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_PL",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "pl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_SV",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "sv",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_TA",
+      "learning_language_id": "it",
+      "from_language_id": "ta",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_EL",
+      "learning_language_id": "it",
+      "from_language_id": "el",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_RO_EN",
+      "learning_language_id": "ro",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_JA",
+      "learning_language_id": "ko",
+      "from_language_id": "ja",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_BG",
+      "learning_language_id": "en",
+      "from_language_id": "bg",
+      "status": {
+        "mobile_supported_course": false
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_TA",
+      "learning_language_id": "ko",
+      "from_language_id": "ta",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_RU",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "ru",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_ZH-CN",
+      "learning_language_id": "ja",
+      "from_language_id": "zh-CN",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_JA",
+      "learning_language_id": "de",
+      "from_language_id": "ja",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_RU",
+      "learning_language_id": "pt",
+      "from_language_id": "ru",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_SV",
+      "learning_language_id": "ja",
+      "from_language_id": "sv",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_CS",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "cs",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_HI_EN",
+      "learning_language_id": "hi",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_UK",
+      "learning_language_id": "it",
+      "from_language_id": "uk",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_PT",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "pt",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_TR",
+      "learning_language_id": "fr",
+      "from_language_id": "tr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_TA",
+      "learning_language_id": "de",
+      "from_language_id": "ta",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_IT",
+      "learning_language_id": "de",
+      "from_language_id": "it",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_JA",
+      "learning_language_id": "pt",
+      "from_language_id": "ja",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_TE",
+      "learning_language_id": "fr",
+      "from_language_id": "te",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_FR",
+      "learning_language_id": "en",
+      "from_language_id": "fr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_DE",
+      "learning_language_id": "it",
+      "from_language_id": "de",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_PL",
+      "learning_language_id": "en",
+      "from_language_id": "pl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_RO",
+      "learning_language_id": "en",
+      "from_language_id": "ro",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_TH",
+      "learning_language_id": "ja",
+      "from_language_id": "th",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_UK",
+      "learning_language_id": "ko",
+      "from_language_id": "uk",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_KO",
+      "learning_language_id": "es",
+      "from_language_id": "ko",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_TL",
+      "learning_language_id": "fr",
+      "from_language_id": "tl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_PL",
+      "learning_language_id": "es",
+      "from_language_id": "pl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_EN",
+      "learning_language_id": "ja",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_HI",
+      "learning_language_id": "en",
+      "from_language_id": "hi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_TR",
+      "learning_language_id": "it",
+      "from_language_id": "tr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_CS",
+      "learning_language_id": "ko",
+      "from_language_id": "cs",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_VI",
+      "learning_language_id": "it",
+      "from_language_id": "vi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_HI",
+      "learning_language_id": "es",
+      "from_language_id": "hi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_GA_EN",
+      "learning_language_id": "ga",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_HU",
+      "learning_language_id": "es",
+      "from_language_id": "hu",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_LA_EN",
+      "learning_language_id": "la",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_KO",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "ko",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_FR",
+      "learning_language_id": "ja",
+      "from_language_id": "fr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EL_EN",
+      "learning_language_id": "el",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_SV",
+      "learning_language_id": "fr",
+      "from_language_id": "sv",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_EL",
+      "learning_language_id": "ko",
+      "from_language_id": "el",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_CS",
+      "learning_language_id": "de",
+      "from_language_id": "cs",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EO_EN",
+      "learning_language_id": "eo",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_GN_ES",
+      "learning_language_id": "gn",
+      "from_language_id": "es",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_TLH_EN",
+      "learning_language_id": "tlh",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_VI",
+      "learning_language_id": "fr",
+      "from_language_id": "vi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_TR",
+      "learning_language_id": "ko",
+      "from_language_id": "tr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_BN",
+      "learning_language_id": "en",
+      "from_language_id": "bn",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_FI",
+      "learning_language_id": "en",
+      "from_language_id": "fi",
+      "status": {
+        "mobile_supported_course": false
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_NO-BO",
+      "learning_language_id": "en",
+      "from_language_id": "no-BO",
+      "status": {
+        "mobile_supported_course": false
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_EL",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "el",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_VI",
+      "learning_language_id": "ko",
+      "from_language_id": "vi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_TR_EN",
+      "learning_language_id": "tr",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_TR",
+      "learning_language_id": "de",
+      "from_language_id": "tr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_RU",
+      "learning_language_id": "ja",
+      "from_language_id": "ru",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_DE",
+      "learning_language_id": "es",
+      "from_language_id": "de",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_IT",
+      "learning_language_id": "es",
+      "from_language_id": "it",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_KO",
+      "learning_language_id": "it",
+      "from_language_id": "ko",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_PT",
+      "learning_language_id": "en",
+      "from_language_id": "pt",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_UK_RU",
+      "learning_language_id": "uk",
+      "from_language_id": "ru",
+      "status": {
+        "mobile_supported_course": false
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_BN",
+      "learning_language_id": "ko",
+      "from_language_id": "bn",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_UK",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "uk",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_JA",
+      "learning_language_id": "it",
+      "from_language_id": "ja",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_HI",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "hi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-HK_ZH-CN",
+      "learning_language_id": "zh-HK",
+      "from_language_id": "zh-CN",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_NL-NL",
+      "learning_language_id": "es",
+      "from_language_id": "nl-NL",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_HU",
+      "learning_language_id": "de",
+      "from_language_id": "hu",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_DE",
+      "learning_language_id": "ko",
+      "from_language_id": "de",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_BN",
+      "learning_language_id": "it",
+      "from_language_id": "bn",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_UK",
+      "learning_language_id": "ja",
+      "from_language_id": "uk",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_UK",
+      "learning_language_id": "es",
+      "from_language_id": "uk",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_ID",
+      "learning_language_id": "de",
+      "from_language_id": "id",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_RU_TR",
+      "learning_language_id": "ru",
+      "from_language_id": "tr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_BN",
+      "learning_language_id": "pt",
+      "from_language_id": "bn",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_IT",
+      "learning_language_id": "ja",
+      "from_language_id": "it",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FI_EN",
+      "learning_language_id": "fi",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_RO",
+      "learning_language_id": "fr",
+      "from_language_id": "ro",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_AR",
+      "learning_language_id": "ja",
+      "from_language_id": "ar",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_AR",
+      "learning_language_id": "fr",
+      "from_language_id": "ar",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_HT_EN",
+      "learning_language_id": "ht",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_NL-NL",
+      "learning_language_id": "it",
+      "from_language_id": "nl-NL",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_RU",
+      "learning_language_id": "de",
+      "from_language_id": "ru",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_IT",
+      "learning_language_id": "ko",
+      "from_language_id": "it",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_PL",
+      "learning_language_id": "ko",
+      "from_language_id": "pl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_TH",
+      "learning_language_id": "en",
+      "from_language_id": "th",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_EN",
+      "learning_language_id": "fr",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EO_FR",
+      "learning_language_id": "eo",
+      "from_language_id": "fr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_RO",
+      "learning_language_id": "de",
+      "from_language_id": "ro",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_NL-NL",
+      "learning_language_id": "pt",
+      "from_language_id": "nl-NL",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_ZH-FT",
+      "learning_language_id": "en",
+      "from_language_id": "zh-FT",
+      "status": {
+        "mobile_supported_course": false
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_SV",
+      "learning_language_id": "es",
+      "from_language_id": "sv",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_TL",
+      "learning_language_id": "es",
+      "from_language_id": "tl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_VI_EN",
+      "learning_language_id": "vi",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_VI",
+      "learning_language_id": "en",
+      "from_language_id": "vi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_NL-NL",
+      "learning_language_id": "en",
+      "from_language_id": "nl-NL",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_BN",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "bn",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_JA",
+      "learning_language_id": "fr",
+      "from_language_id": "ja",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_TR",
+      "learning_language_id": "ja",
+      "from_language_id": "tr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_HI",
+      "learning_language_id": "it",
+      "from_language_id": "hi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_RU",
+      "learning_language_id": "ko",
+      "from_language_id": "ru",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_HU",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "hu",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_TR",
+      "learning_language_id": "pt",
+      "from_language_id": "tr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_PL",
+      "learning_language_id": "de",
+      "from_language_id": "pl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_TH",
+      "learning_language_id": "pt",
+      "from_language_id": "th",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-WU_ZH-CN",
+      "learning_language_id": "zh-WU",
+      "from_language_id": "zh-CN",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_JA",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "ja",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_ID",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "id",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_SV",
+      "learning_language_id": "de",
+      "from_language_id": "sv",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_PT",
+      "learning_language_id": "it",
+      "from_language_id": "pt",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_ID",
+      "learning_language_id": "en",
+      "from_language_id": "id",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_RU",
+      "learning_language_id": "es",
+      "from_language_id": "ru",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_ID",
+      "learning_language_id": "ko",
+      "from_language_id": "id",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_ZH-CN",
+      "learning_language_id": "en",
+      "from_language_id": "zh-CN",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_TA",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "ta",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_TH",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "th",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_PL",
+      "learning_language_id": "ja",
+      "from_language_id": "pl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_TH",
+      "learning_language_id": "ko",
+      "from_language_id": "th",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_KO",
+      "learning_language_id": "fr",
+      "from_language_id": "ko",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_HU",
+      "learning_language_id": "en",
+      "from_language_id": "hu",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_KO",
+      "learning_language_id": "ja",
+      "from_language_id": "ko",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_TA",
+      "learning_language_id": "pt",
+      "from_language_id": "ta",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_NL-NL",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "nl-NL",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_EN",
+      "learning_language_id": "it",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_MR",
+      "learning_language_id": "en",
+      "from_language_id": "mr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_GU",
+      "learning_language_id": "en",
+      "from_language_id": "gu",
+      "status": {
+        "mobile_supported_course": false
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_JA",
+      "learning_language_id": "en",
+      "from_language_id": "ja",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_EL",
+      "learning_language_id": "pt",
+      "from_language_id": "el",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_IT",
+      "learning_language_id": "pt",
+      "from_language_id": "it",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_HI",
+      "learning_language_id": "ja",
+      "from_language_id": "hi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_CS",
+      "learning_language_id": "pt",
+      "from_language_id": "cs",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_UK",
+      "learning_language_id": "en",
+      "from_language_id": "uk",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_TE",
+      "learning_language_id": "it",
+      "from_language_id": "te",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_ID",
+      "learning_language_id": "fr",
+      "from_language_id": "id",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EO_ES",
+      "learning_language_id": "eo",
+      "from_language_id": "es",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_FR",
+      "learning_language_id": "es",
+      "from_language_id": "fr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_RU",
+      "learning_language_id": "it",
+      "from_language_id": "ru",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_IT",
+      "learning_language_id": "en",
+      "from_language_id": "it",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_VI",
+      "learning_language_id": "ja",
+      "from_language_id": "vi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_TR",
+      "learning_language_id": "es",
+      "from_language_id": "tr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_NL-NL",
+      "learning_language_id": "ja",
+      "from_language_id": "nl-NL",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_SV",
+      "learning_language_id": "pt",
+      "from_language_id": "sv",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_FR",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "fr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_AR",
+      "learning_language_id": "en",
+      "from_language_id": "ar",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_AR_EN",
+      "learning_language_id": "ar",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_AR",
+      "learning_language_id": "es",
+      "from_language_id": "ar",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_TL",
+      "learning_language_id": "pt",
+      "from_language_id": "tl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_HW_EN",
+      "learning_language_id": "hw",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_EN",
+      "learning_language_id": "de",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_FR",
+      "learning_language_id": "ko",
+      "from_language_id": "fr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_SR",
+      "learning_language_id": "en",
+      "from_language_id": "sr",
+      "status": {
+        "mobile_supported_course": false
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_AR",
+      "learning_language_id": "it",
+      "from_language_id": "ar",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_ID",
+      "learning_language_id": "it",
+      "from_language_id": "id",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_EN",
+      "learning_language_id": "en",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_NV_EN",
+      "learning_language_id": "nv",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_ID",
+      "learning_language_id": "ja",
+      "from_language_id": "id",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_HE_EN",
+      "learning_language_id": "he",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_DA",
+      "learning_language_id": "en",
+      "from_language_id": "da",
+      "status": {
+        "mobile_supported_course": false
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_RU",
+      "learning_language_id": "fr",
+      "from_language_id": "ru",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_NL-NL",
+      "learning_language_id": "fr",
+      "from_language_id": "nl-NL",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_NL-NL",
+      "learning_language_id": "de",
+      "from_language_id": "nl-NL",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_AR",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "ar",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_ES",
+      "learning_language_id": "pt",
+      "from_language_id": "es",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_TH",
+      "learning_language_id": "it",
+      "from_language_id": "th",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_MS-MY",
+      "learning_language_id": "en",
+      "from_language_id": "ms-MY",
+      "status": {
+        "mobile_supported_course": false
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_HI",
+      "learning_language_id": "fr",
+      "from_language_id": "hi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_ES",
+      "learning_language_id": "de",
+      "from_language_id": "es",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_TH",
+      "learning_language_id": "es",
+      "from_language_id": "th",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_NO-BO_EN",
+      "learning_language_id": "no-BO",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_HU",
+      "learning_language_id": "fr",
+      "from_language_id": "hu",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_SV_EN",
+      "learning_language_id": "sv",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_CS",
+      "learning_language_id": "it",
+      "from_language_id": "cs",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_TL",
+      "learning_language_id": "de",
+      "from_language_id": "tl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_ZH-CN",
+      "learning_language_id": "it",
+      "from_language_id": "zh-CN",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_AR",
+      "learning_language_id": "ko",
+      "from_language_id": "ar",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_VI",
+      "learning_language_id": "pt",
+      "from_language_id": "vi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_EN",
+      "learning_language_id": "pt",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_UK_EN",
+      "learning_language_id": "uk",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_DE",
+      "learning_language_id": "ja",
+      "from_language_id": "de",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_TL",
+      "learning_language_id": "en",
+      "from_language_id": "tl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_IT",
+      "learning_language_id": "fr",
+      "from_language_id": "it",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_VI",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "vi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_TA",
+      "learning_language_id": "fr",
+      "from_language_id": "ta",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_UK",
+      "learning_language_id": "pt",
+      "from_language_id": "uk",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_DE",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "de",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_ZH-CN",
+      "learning_language_id": "de",
+      "from_language_id": "zh-CN",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_TE",
+      "learning_language_id": "en",
+      "from_language_id": "te",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_UK",
+      "learning_language_id": "fr",
+      "from_language_id": "uk",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_ML",
+      "learning_language_id": "en",
+      "from_language_id": "ml",
+      "status": {
+        "mobile_supported_course": false
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_RO",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "ro",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZU_EN",
+      "learning_language_id": "zu",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_ZH-CN",
+      "learning_language_id": "fr",
+      "from_language_id": "zh-CN",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_TL",
+      "learning_language_id": "it",
+      "from_language_id": "tl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_PL",
+      "learning_language_id": "pt",
+      "from_language_id": "pl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_ES",
+      "learning_language_id": "fr",
+      "from_language_id": "es",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_HI",
+      "learning_language_id": "ko",
+      "from_language_id": "hi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_DE",
+      "learning_language_id": "fr",
+      "from_language_id": "de",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_PT",
+      "learning_language_id": "fr",
+      "from_language_id": "pt",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_TA",
+      "learning_language_id": "en",
+      "from_language_id": "ta",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_ES",
+      "learning_language_id": "en",
+      "from_language_id": "es",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_KO",
+      "learning_language_id": "de",
+      "from_language_id": "ko",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_IT",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "it",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_PT",
+      "learning_language_id": "de",
+      "from_language_id": "pt",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_HU",
+      "learning_language_id": "pt",
+      "from_language_id": "hu",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_KO",
+      "learning_language_id": "pt",
+      "from_language_id": "ko",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_JA",
+      "learning_language_id": "es",
+      "from_language_id": "ja",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_EL",
+      "learning_language_id": "ja",
+      "from_language_id": "el",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_KO",
+      "learning_language_id": "en",
+      "from_language_id": "ko",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_FR",
+      "learning_language_id": "pt",
+      "from_language_id": "fr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_HU_EN",
+      "learning_language_id": "hu",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_RO",
+      "learning_language_id": "ja",
+      "from_language_id": "ro",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_CS",
+      "learning_language_id": "en",
+      "from_language_id": "cs",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_FR",
+      "learning_language_id": "de",
+      "from_language_id": "fr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_ES",
+      "learning_language_id": "it",
+      "from_language_id": "es",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_SV",
+      "learning_language_id": "ko",
+      "from_language_id": "sv",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_FR",
+      "learning_language_id": "it",
+      "from_language_id": "fr",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_NL-NL_EN",
+      "learning_language_id": "nl-NL",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_PL",
+      "learning_language_id": "it",
+      "from_language_id": "pl",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_CY_EN",
+      "learning_language_id": "cy",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_IT_HU",
+      "learning_language_id": "it",
+      "from_language_id": "hu",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_UR",
+      "learning_language_id": "en",
+      "from_language_id": "ur",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_EL",
+      "learning_language_id": "de",
+      "from_language_id": "el",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_NL-NL",
+      "learning_language_id": "ko",
+      "from_language_id": "nl-NL",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_VI",
+      "learning_language_id": "es",
+      "from_language_id": "vi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_TH",
+      "learning_language_id": "de",
+      "from_language_id": "th",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_KN",
+      "learning_language_id": "en",
+      "from_language_id": "kn",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_ES",
+      "learning_language_id": "ko",
+      "from_language_id": "es",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_JA_HU",
+      "learning_language_id": "ja",
+      "from_language_id": "hu",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ZH-CN_ES",
+      "learning_language_id": "zh-CN",
+      "from_language_id": "es",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_AR",
+      "learning_language_id": "pt",
+      "from_language_id": "ar",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_VI",
+      "learning_language_id": "de",
+      "from_language_id": "vi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_CA_ES",
+      "learning_language_id": "ca",
+      "from_language_id": "es",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_CS_EN",
+      "learning_language_id": "cs",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_HI",
+      "learning_language_id": "de",
+      "from_language_id": "hi",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_ES_EL",
+      "learning_language_id": "es",
+      "from_language_id": "el",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EO_PT",
+      "learning_language_id": "eo",
+      "from_language_id": "pt",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_FA",
+      "learning_language_id": "en",
+      "from_language_id": "fa",
+      "status": {
+        "mobile_supported_course": false
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_RO",
+      "learning_language_id": "pt",
+      "from_language_id": "ro",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_EN_SK",
+      "learning_language_id": "en",
+      "from_language_id": "sk",
+      "status": {
+        "mobile_supported_course": false
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_CS",
+      "learning_language_id": "fr",
+      "from_language_id": "cs",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_PT_ID",
+      "learning_language_id": "pt",
+      "from_language_id": "id",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_KO_EN",
+      "learning_language_id": "ko",
+      "from_language_id": "en",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_DE_AR",
+      "learning_language_id": "de",
+      "from_language_id": "ar",
+      "status": {
+        "mobile_supported_course": true
+      }
+    },
+    {
+      "id": "DUOLINGO_FR_EL",
+      "learning_language_id": "fr",
+      "from_language_id": "el",
+      "status": {
+        "mobile_supported_course": true
+      }
+    }
+  ]
+}
