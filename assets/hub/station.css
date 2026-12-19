@@ -1396,3 +1396,23 @@ body {
   #games .games .krillnesia-feature > img { width: min(38%, 165px); right: 8%; top: 7%; }
   #games .games .buttons { gap: 6px 12px; margin-top: 14px; }
 }
+
+/* Late Sunday new-game marker */
+#games .game-new-badge {
+  position: absolute;
+  top: clamp(16px, 2vw, 22px);
+  left: clamp(16px, 2vw, 22px);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 7px 11px;
+  border: 1px solid #fff8e8;
+  border-radius: 999px;
+  background: #ffdf99;
+  color: #152f44;
+  box-shadow: 0 6px 18px #03182833;
+  font: 700 11px/1 "Plus Jakarta Sans", sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
