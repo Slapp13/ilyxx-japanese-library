@@ -8,4 +8,13 @@ Pratinjau kartu: `assets/late-sunday-cover.webp`, diambil dari gambar Open Graph
 Kontrol: W untuk akselerasi, A/D untuk setir, S untuk rem, C untuk mengganti kamera, dan Esc untuk membuka menu. Link kembali ke daftar game hanya muncul saat mendapat fokus keyboard.
 
 Lisensi Three.js dan QR Code Generator tercantum di komentar HTML sumber.
-Shader ban memilih komponen roda secara eksplisit karena indeks dinamis pada vektor uniform menyebabkan artefak pada Adreno 618. Saat diam dan berkendara, game memakai rangkaian efek gambar yang sama.
+Shader ban memilih komponen roda secara eksplisit karena indeks dinamis pada vektor uniform menyebabkan artefak pada Adreno 618.
+
+## Grafis HP
+
+Indikator FPS aktif secara default mulai versi 10. Matikan lewat **Show FPS** di pengaturan. Angka diperbarui selama berkendara.
+
+- Di Chrome Android, mode Auto dan Low menargetkan 60 FPS secara default. Pada pemuatan pertama versi 10, mode Auto di layar sentuh yang tersimpan dengan batas lama 30 FPS beralih ke 60 FPS. Pengaturan berikutnya tetap disimpan.
+- Ukuran gambar utama saat bermain minimal 75% dari lebar dan tinggi area game dalam piksel perangkat. Batas ini juga berlaku saat resolusi dinamis aktif. Tekstur bayangan dan pantulan dihitung terpisah.
+- Saat berkendara, Auto dan Low merender langsung ke layar. Shader menyederhanakan pencahayaan vegetasi, cat, dan interior di balik kaca. Pantulan genangan memakai dua gambar dengan proyeksi masing-masing. Pantulan mobil memperbarui sisi cubemap secara bergantian dan membaurkan gambar lama dan baru.
+- Untuk menguji, buka `/late-sunday/?diagnostics` di Chrome Android, pilih Auto dan 60 FPS, lalu berkendara dari Lago di Sera menuju Bosco Verde. Periksa genangan, kaca, dan roda ketika berakselerasi, berbelok, dan berganti kamera. Bandingkan perubahan `game.frame` per detik selama berkendara. Saat diam, game sengaja melewatkan frame yang tidak berubah.
