@@ -8,4 +8,4 @@ Pratinjau kartu: `assets/late-sunday-cover.webp`, diambil dari gambar Open Graph
 Kontrol: W untuk akselerasi, A/D untuk setir, S untuk rem, C untuk mengganti kamera, dan Esc untuk membuka menu. Link kembali ke daftar game hanya muncul saat mendapat fokus keyboard.
 
 Lisensi Three.js dan QR Code Generator tercantum di komentar HTML sumber.
-Renderer pada perangkat sentuh merender scene ke target render utama lalu menyalinnya langsung ke canvas, melewati post-processing multipass yang memicu artefak pada sebagian GPU mobile. Detail aset, tekstur, pencahayaan, dan refleksi scene tetap aktif.
+Shader ban memilih komponen roda secara eksplisit karena indeks dinamis pada vektor uniform menyebabkan artefak pada Adreno 618. Saat diam dan berkendara, game memakai rangkaian efek gambar yang sama.
