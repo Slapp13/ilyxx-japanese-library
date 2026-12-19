@@ -8,4 +8,4 @@ Pratinjau kartu: `assets/late-sunday-cover.webp`, diambil dari gambar Open Graph
 Kontrol: W untuk akselerasi, A/D untuk setir, S untuk rem, C untuk mengganti kamera, dan Esc untuk membuka menu. Link kembali ke daftar game hanya muncul saat mendapat fokus keyboard.
 
 Lisensi Three.js dan QR Code Generator tercantum di komentar HTML sumber.
-Renderer pada perangkat sentuh memakai jalur kompatibilitas tanpa rekonstruksi atau riwayat temporal per frame untuk menghindari artefak driver GPU mobile. Detail aset, refleksi, dan resolusi adaptif tetap aktif; frame cap default sentuh tetap 30 FPS.
+Renderer pada perangkat sentuh merender scene ke target render utama lalu menyalinnya langsung ke canvas, melewati post-processing multipass yang memicu artefak pada sebagian GPU mobile. Detail aset, tekstur, pencahayaan, dan refleksi scene tetap aktif.
