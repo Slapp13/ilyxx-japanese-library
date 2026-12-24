@@ -167,10 +167,10 @@
   <div class="cardfoot"><a data-book-link="english/" href="english/">Mulai misi <span>→</span></a></div>
 </article>
 
-<article class="book yomify" id="yomify-reader">
+<article class="book yomify" id="yomify-reader" data-book-lang="jp">
   <a class="lesson" href="yomify/" data-book-link="yomify/">
    <div class="cover" aria-hidden="true" style="background:linear-gradient(135deg,#FECE00 0%,#FF970A 100%);color:#1c1c1c;"><strong lang="ja">読</strong><small>WEB APP</small></div>
-   <div class="topic"><span>Bahasa Jepang</span><h3>Yomify</h3><p>Baca cerita &amp; subtitle YouTube dengan furigana, kamus tap, flashcard SRS, kanji stroke, dan import/export gratis 100%.</p></div>
+   <div class="topic"><span>Bahasa Jepang</span><h3>Yomify</h3><p>Baca cerita dan subtitle YouTube dengan furigana, kamus tap, flashcard SRS, latihan kanji, dan import/export gratis.</p></div>
   </a>
   <div class="cardfoot"><a data-book-link="yomify/" href="yomify/">Buka Yomify <span>→</span></a></div>
 </article>
@@ -211,7 +211,7 @@
  const filters=document.querySelectorAll('[data-lang]');
  function choose(lang){
    filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
-   document.querySelectorAll('.shelf .book').forEach(book=>book.hidden=lang!=='all'&&lang!==(book.id?'en':'jp'));
+   document.querySelectorAll('.shelf .book').forEach(book=>{const bl=book.dataset.bookLang||(book.id==='english-sidequest'?'en':'jp');book.hidden=lang!=='all'&&lang!==bl;});
  }
  filters.forEach(b=>b.onclick=()=>choose(b.dataset.lang));
  window.addEventListener('hashchange',()=>{if(location.hash==='#english-sidequest')choose('en')});

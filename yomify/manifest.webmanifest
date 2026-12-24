@@ -1,7 +1,7 @@
 {
-  "name": "Yomify — Learn Japanese Reading",
+  "name": "Yomify: Learn Japanese Reading",
   "short_name": "Yomify",
-  "description": "1:1 web port of Tadoku Japanese Reading, YouTube Subtitle Sync, Dictionary, Flashcards & SRS.",
+  "description": "Free Japanese reading app with furigana, YouTube subtitle sync, dictionary, flashcards, and SRS.",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
