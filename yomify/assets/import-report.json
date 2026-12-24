@@ -1,0 +1,22 @@
+{
+  "source": "Tadoku+Learn+Japanese+Reading_1.2.7_APKPure.xapk",
+  "packageName": "com.brilliantcorp.japanesetube",
+  "versionName": "1.2.7",
+  "versionCode": "102070",
+  "importedAt": "2026-12-24T09:13:31.738Z",
+  "writtenFiles": 297,
+  "skippedEntries": 1457,
+  "byCategory": {
+    "app_splash_icon.png": 1,
+    "sounds": 10,
+    "fonts": 7,
+    "iconsLan": 46,
+    "images": 166,
+    "lottie": 9,
+    "translations": 14,
+    "packages": 38,
+    "phonetics": 2,
+    "shaders": 3,
+    "vendor": 1
+  }
+}

@@ -1,0 +1,16 @@
+<svg width="112" height="100" viewBox="0 0 112 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 51">
+<g clip-path="url(#clip0_2768_11543)">
+<rect width="111.224" height="100" rx="12" fill="white"/>
+<path id="Subtract" d="M128 100H-177C-172.595 57.1225 -145.066 24.0936 -111.764 24.0936C-111.35 24.0936 -110.938 24.0987 -110.526 24.1088C-92.8724 -1.57907 -65.8976 -18 -35.6695 -18C3.96384 -18 38.0044 10.229 52.7744 50.5622C57.8418 49.0514 63.17 48.2456 68.6679 48.2456C97.4371 48.2456 121.556 70.3088 128 100Z" fill="#0066FE"/>
+<rect id="Rectangle 17675" x="46.2993" y="9.49805" width="35.5765" height="49.744" rx="4" transform="rotate(8 46.2993 9.49805)" fill="#FFE5A5"/>
+<rect id="Rectangle 17676" x="27.4019" y="14.4482" width="35.5765" height="49.744" rx="4" transform="rotate(-8 27.4019 14.4482)" fill="#FFE5A5"/>
+<rect id="Rectangle 17674" x="36.1328" y="10.5508" width="36.4014" height="50.8975" rx="4" fill="#FE7E00"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_2768_11543">
+<rect width="111.224" height="100" rx="12" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,842 @@
+[
+  {
+    "pinyin": "B",
+    "character": "不",
+    "video_url": "assets/videos/shengmu/b.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm môi môi. Cách phát âm – hai môi dính tự nhiên, sau đó tách ra, luồng không khí từ hang mồm thoát ra. Là một âm tắc, vô thanh, không bật hơi. Cách phát âm gần giống 'p' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Bilabial consonant (b): Similar to 'p' in 'spill'. Lips are pressed together but with less aspiration than English 'b'."
+      }
+    },
+    "pinyin_character": "bù",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/不.mp3"
+  },
+  {
+    "pinyin": "P",
+    "character": "朋",
+    "video_url": "assets/videos/shengmu/p.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm môi môi. Cách phát âm – hai môi dính tự nhiên, sau đó tách ra, luồng không khí từ hang mồm thoát ra. Là một âm tắc, vô thanh, có bật hơi. Trong tiếng Việt không có âm tương tự. Cách phát âm nhẹ hơn âm p nhưng nặng hơn âm b của tiếng Việt."
+      },
+      "en": {
+        "explanation": "Bilabial consonant (p): Similar to 'p' in 'pill' but with more aspiration. Lips are pressed together."
+      }
+    },
+    "pinyin_character": "péng",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/朋.mp3"
+  },
+  {
+    "pinyin": "M",
+    "character": "妈",
+    "video_url": "assets/videos/shengmu/m.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm môi môi. Cách phát âm – hai môi dính tự nhiên, luồng không khí từ hang mồm thoát ra. Là một âm mũi, hữu thanh. Cách phát âm gần giống 'm' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Bilabial consonant (m): Similar to 'm' in 'mom'. Lips are pressed together."
+      }
+    },
+    "pinyin_character": "mā",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/妈.mp3"
+  },
+  {
+    "pinyin": "F",
+    "character": "非",
+    "video_url": "assets/videos/shengmu/f.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm môi răng. Cách phát âm – môi dưới dính nhẹ với răng trên, luồng không khí từ khe giữa răng và môi thoát ra. Là một âm sát, vô thanh. Cách phát âm gần giống 'ph' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Labiodental consonant (f): Similar to 'f' in 'fan'. Touch your bottom lip to your upper teeth."
+      }
+    },
+    "pinyin_character": "fēi",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/非.mp3"
+  },
+  {
+    "pinyin": "D",
+    "character": "大",
+    "video_url": "assets/videos/shengmu/d.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm đầu lưỡi giữa. Cách phát âm – đầu lưỡi dính vào lợi trên, hình thành trở ngại, sau đó bỗng hạ thấp, luồng không khí từ hang mồm thoát ra. Là một âm tắc, vô thanh, không bật hơi. Cách phát âm gần giống 't' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Dental consonant (d): Similar to 'd' in English but with the tongue touching the back of the teeth."
+      }
+    },
+    "pinyin_character": "dà",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/大.mp3"
+  },
+  {
+    "pinyin": "T",
+    "character": "他",
+    "video_url": "assets/videos/shengmu/t.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm đầu lưỡi giữa. Cách phát âm – đầu lưỡi dính vào lợi trên, hình thành trở ngại, sau đó bỗng hạ thấp, luồng không khí từ hang mồm thoát ra. Là một âm tắc, vô thanh, có bật hơi. Cách phát âm gần giống 'th' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Dental consonant (t): Similar to 't' in 'stop'. The tip of the tongue touches the back of the upper teeth."
+      }
+    },
+    "pinyin_character": "tā",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/他.mp3"
+  },
+  {
+    "pinyin": "N",
+    "character": "你",
+    "video_url": "assets/videos/shengmu/n.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm đầu lưỡi giữa. Cách phát âm – đầu lưỡi dính vào lợi trên, hình thành trở ngại, luồng không khí từ hang mũi thoát ra. Là một âm mũi, hữu thanh. Cách phát âm gần giống 'n' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Dental consonant (n): Similar to 'n' in 'nice'. The tip of the tongue touches the ridge behind the upper teeth."
+      }
+    },
+    "pinyin_character": "nǐ",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/你.mp3"
+  },
+  {
+    "pinyin": "L",
+    "character": "来",
+    "video_url": "assets/videos/shengmu/l.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm đầu lưỡi giữa. Cách phát âm – đầu lưỡi dính vào lợi trên, luồng không khí từ hai mép lưỡi thoát ra. Là một âm biên, hữu thanh. Cách phát âm gần giống 'l' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Dental consonant (l): Similar to 'l' in 'light'. The tip of the tongue touches the ridge behind the upper teeth."
+      }
+    },
+    "pinyin_character": "lái",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/来.mp3"
+  },
+  {
+    "pinyin": "G",
+    "character": "高",
+    "video_url": "assets/videos/shengmu/g.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm gốc lưỡi. Cách phát âm – gốc lưỡi áp vào ngạc mềm, hình thành trở ngại, sau đó bỗng tách ra, luồng không khí từ hang mồm thoát ra. Là một âm tắc, vô thanh, không bật hơi. Cách phát âm gần giống 'c', 'k' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Velar consonant (g): Similar to 'k' in 'skill'. The back of the tongue touches the soft palate."
+      }
+    },
+    "pinyin_character": "gāo",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/高.mp3"
+  },
+  {
+    "pinyin": "K",
+    "character": "开",
+    "video_url": "assets/videos/shengmu/k.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm gốc lưỡi. Cách phát âm – gốc lưỡi áp vào ngạc mềm, hình thành trở ngại, sau đó bỗng tách ra, luồng không khí từ hang mồm thoát ra. Là một âm tắc, vô thanh, có bật hơi. Cách phát âm gần giống 'kh' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Velar consonant (k): Similar to 'k' in 'kite' but with more aspiration. The back of the tongue touches the soft palate."
+      }
+    },
+    "pinyin_character": "kāi",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/开.mp3"
+  },
+  {
+    "pinyin": "H",
+    "character": "好",
+    "video_url": "assets/videos/shengmu/h.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm gốc lưỡi. Cách phát âm – gốc lưỡi nâng cao, nhưng không áp vào ngạc mềm, hình thành trở ngại, luồng không khí từ giữa thoát ra. Là một âm xát, vô thanh. Cách phát âm gần giống 'h' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Velar consonant (h): Similar to 'h' in 'hat' but more forceful. Produced at the back of the throat."
+      }
+    },
+    "pinyin_character": "hǎo",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/好.mp3"
+  },
+  {
+    "pinyin": "J",
+    "character": "家",
+    "video_url": "assets/videos/shengmu/j.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm mặt lưỡi. Cách phát âm – mặt lưỡi áp nhẹ vào ngạc cứng, sau đó tách ra, luồng không khí từ giữa thoát ra. Là một âm bán tắc, vô thanh, không bật hơi. Cách phát âm gần giống 'ch' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Palatal consonant (j): Similar to 'j' in 'jeep' but with the tongue closer to the hard palate."
+      }
+    },
+    "pinyin_character": "jiā",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/家.mp3"
+  },
+  {
+    "pinyin": "Q",
+    "character": "去",
+    "video_url": "assets/videos/shengmu/q.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm mặt lưỡi. Cách phát âm – mặt lưỡi áp nhẹ vào ngạc cứng, sau đó tách ra, luồng không khí từ giữa thoát ra. Là một âm bán tắc, vô thanh, có bật hơi. Cách phát âm khá giống với âm 'sch' trong tiếng Đức hoặc đọc như 'sờ chờ' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Palatal consonant (q): Similar to 'ch' in 'cheese' but with the tongue closer to the hard palate and more aspiration."
+      }
+    },
+    "pinyin_character": "qù",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/去.mp3"
+  },
+  {
+    "pinyin": "X",
+    "character": "西",
+    "video_url": "assets/videos/shengmu/x.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm mặt lưỡi. Cách phát âm – mặt lưỡi nâng cao sát ngạc cứng, luồng không khí từ giữa thoát ra. Là một âm xát, vô thanh. Cách phát âm gần giống 'x' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Palatal consonant (x): Similar to 'sh' in 'she' but with the tongue closer to the hard palate."
+      }
+    },
+    "pinyin_character": "xī",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/西.mp3"
+  },
+  {
+    "pinyin": "Zh",
+    "character": "知",
+    "video_url": "assets/videos/shengmu/zh.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là phụ âm kép. Là âm đầu lưỡi sau. Cách phát âm – đầu lưỡi áp vào ngạc cứng trước, sau đó tách ra một tí, luồng không khí thoát ra hang mồm. Là một âm bán tắc, vô thanh, không bật hơi, lúc phát âm phải uốn lưỡi. Cách phát âm hơi giống 'tr' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Retroflex consonant (zh): Place the tip of your tongue near the roof of your mouth and produce a sound similar to 'j' in 'judge' but with your tongue pulled back further."
+      }
+    },
+    "pinyin_character": "zhī",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/知.mp3"
+  },
+  {
+    "pinyin": "Ch",
+    "character": "吃",
+    "video_url": "assets/videos/shengmu/ch.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là phụ âm kép. Là âm đầu lưỡi sau. Cách phát âm – đầu lưỡi áp vào ngạc cứng trước, sau đó tách ra một tí, luồng không khí thoát ra hang mồm. Là một âm bán tắc, vô thanh, có bật hơi, lúc phát âm phải uốn lưỡi. Cách phát âm như âm 'xờ chờ'."
+      },
+      "en": {
+        "explanation": "Retroflex consonant (ch): Similar to 'zh' but aspirated. Like 'ch' in 'church' but with the tongue curled back more."
+      }
+    },
+    "pinyin_character": "chī",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/吃.mp3"
+  },
+  {
+    "pinyin": "Sh",
+    "character": "是",
+    "video_url": "assets/videos/shengmu/sh.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là phụ âm kép. Là âm đầu lưỡi sau. Cách phát âm – đầu lưỡi áp vào ngạc cứng trước, luồng không khí thoát ra mồm theo một đường nhỏ và hẹp. Là một âm xát, vô thanh, lúc phát âm phải uốn lưỡi. Cách phát âm hơi giống 's' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Retroflex consonant (sh): Similar to 'sh' in 'ship' but with the tongue curled back more against the roof of the mouth."
+      }
+    },
+    "pinyin_character": "shì",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/是.mp3"
+  },
+  {
+    "pinyin": "R",
+    "character": "日",
+    "video_url": "assets/videos/shengmu/r.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm đầu lưỡi sau. Cách phát âm – đầu lưỡi nâng sát ngạc cứng trước, luồng không khí thoát ra mồm theo một đường nhỏ và hẹp. Là một âm xát, hữu thanh, lúc phát âm phải uốn lưỡi. Cách phát âm hơi giống 'r' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Retroflex consonant (r): Similar to 'r' in English but with the tongue curled back against the roof of the mouth."
+      }
+    },
+    "pinyin_character": "rì",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/日.mp3"
+  },
+  {
+    "pinyin": "Z",
+    "character": "在",
+    "video_url": "assets/videos/shengmu/z.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm đầu lưỡi trước. Cách phát âm – đầu lưỡi áp vào lợi trên, sau đó tách ra một tí, luồng không khí từ giữa thoát ra. Là một âm bán tắc, vô thanh, không bật hơi. Cách phát âm na ná 'ch' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Dental consonant (z): Similar to 'ds' in 'beds'. Place the tip of your tongue behind your front teeth."
+      }
+    },
+    "pinyin_character": "zài",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/在.mp3"
+  },
+  {
+    "pinyin": "C",
+    "character": "次",
+    "video_url": "assets/videos/shengmu/c.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm đầu lưỡi trước. Cách phát âm – đầu lưỡi áp vào lợi trên, sau đó tách ra một tí, luồng không khí từ giữa thoát ra. Là một âm bán tắc, vô thanh, có bật hơi. Cách đọc như chữ 'x' ở một số vùng miền."
+      },
+      "en": {
+        "explanation": "Dental consonant (c): Similar to 'ts' in 'bits'. Place the tip of your tongue behind your front teeth and release with a puff of air."
+      }
+    },
+    "pinyin_character": "cì",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/次.mp3"
+  },
+  {
+    "pinyin": "S",
+    "character": "思",
+    "video_url": "assets/videos/shengmu/s.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Là âm đầu lưỡi trước. Cách phát âm – đầu lưỡi nâng sát lợi trên, luồng không khí từ giữa thoát ra. Là một âm xát, vô thanh. Cách phát âm hơi giống 'x' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Dental consonant (s): Similar to 's' in 'see'. Place the tip of your tongue behind your front teeth."
+      }
+    },
+    "pinyin_character": "sī",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/思.mp3"
+  },
+  {
+    "pinyin": "A",
+    "character": "啊",
+    "video_url": "assets/videos/yunmu/a.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – mồm há to, lưỡi xuống thấp. Là nguyên âm dài, không tròn môi. Cách phát âm gần giống 'a' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Single final (a): Open your mouth wide and make an 'ah' sound, similar to the 'a' in 'father'."
+      }
+    },
+    "pinyin_character": "ā",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/啊.mp3"
+  },
+  {
+    "pinyin": "O",
+    "character": "哦",
+    "video_url": "assets/videos/yunmu/o.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – lưỡi rút về phía sau, gốc lưỡi nâng cao ở vị trí giữa, hai môi tròn và nhô ra một tí. Là nguyên âm dài, tròn môi. Cách phát âm hơi giống 'ô' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Single final (o): Round your lips and make an 'oh' sound, similar to the 'o' in 'more' but shorter."
+      }
+    },
+    "pinyin_character": "ò",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/哦.mp3"
+  },
+  {
+    "pinyin": "E",
+    "character": "鹅",
+    "video_url": "assets/videos/yunmu/e.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – lưỡi rút về phía sau, gốc lưỡi nâng cao ở vị trí giữa, mồm há vừa. Là nguyên âm dài, không tròn môi. Cách phát âm hơi giống 'ơ' và 'ưa' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Single final (e): Place your tongue low in your mouth and produce a sound like the 'e' in 'her'."
+      }
+    },
+    "pinyin_character": "é",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/鹅.mp3"
+  },
+  {
+    "pinyin": "I",
+    "character": "衣",
+    "video_url": "assets/videos/yunmu/i.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – đầu lưỡi dính với răng dưới, phía trước mặt lưỡi nâng sát ngạc cứng, hai môi giẹp, bành ra. Là nguyên âm dài, không tròn môi. Cách phát âm hơi giống 'i' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Single final (i): Say 'ee' as in 'see', with the corners of your mouth spread."
+      }
+    },
+    "pinyin_character": "yī",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/衣.mp3"
+  },
+  {
+    "pinyin": "U",
+    "character": "乌",
+    "video_url": "assets/videos/yunmu/u.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – gốc lưỡi nâng cao, lưỡi rút về phía sau, hai môi tròn, nhô ra trước. Là nguyên âm dài, tròn môi. Cách phát âm hơi giống 'u' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Single final (u): Round your lips tightly and say 'oo' as in 'boot'."
+      }
+    },
+    "pinyin_character": "wū",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/乌.mp3"
+  },
+  {
+    "pinyin": "V",
+    "character": "绿",
+    "video_url": "assets/videos/yunmu/v.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – đầu lưỡi dính với răng dưới, phía trước mặt lưỡi nâng sát ngạc cứng, hai môi tròn, nhô ra trước. Là nguyên âm dài, tròn môi. Cách phát âm hơi giống 'uy' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Single final (ü): Round your lips as for 'u' but say 'ee'. In pinyin, written as 'ü' or sometimes as 'v'."
+      }
+    },
+    "pinyin_character": "lǜ",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/绿.mp3"
+  },
+  {
+    "pinyin": "Er",
+    "character": "二",
+    "video_url": "assets/videos/yunmu/er.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Phát nguyên âm 'e' trước, sau đó, lưỡi dần dần cuốn lên. 'er' Là một nguyên âm đặc biệt. 'er' Là một âm tiết riêng, không thể ghép với bất cứ nguyên âm và phụ âm nào. Chữ này tương đương với chữ 'ai' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "R-colored final (er): Pronounce 'e' with a slight r-coloring. Curl your tongue back slightly."
+      }
+    },
+    "pinyin_character": "èr",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/二.mp3"
+  },
+  {
+    "pinyin": "Ai",
+    "character": "爱",
+    "video_url": "assets/videos/yunmu/ai.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – phát nguyên âm 'a' trước, sau đó dần dần chuyển sang phát nguyên âm 'i'. Cách phát âm gần giống âm 'ai' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound final (ai): Start with 'a' and glide to 'i'. Similar to the English word 'eye'."
+      }
+    },
+    "pinyin_character": "ài",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/爱.mp3"
+  },
+  {
+    "pinyin": "Ao",
+    "character": "奥",
+    "video_url": "assets/videos/yunmu/ao.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – phát nguyên âm 'a' trước, sau đó dần dần chuyển sang phát nguyên âm 'o'. Cách phát âm gần giống âm 'ao' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound final (ao): Start with 'a' và glide to 'o'. Similar to the 'ow' in 'cow'."
+      }
+    },
+    "pinyin_character": "ào",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/奥.mp3"
+  },
+  {
+    "pinyin": "Ei",
+    "character": "诶",
+    "video_url": "assets/videos/yunmu/ei.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – phát nguyên âm 'e' trước, sau đó lập tức chuyển sang phát nguyên âm 'i'. Cách phát âm gần giống âm 'ây' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound final (ei): Start with 'e' và glide to 'i'. Similar to the 'ay' in 'say'."
+      }
+    },
+    "pinyin_character": "ēi",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/诶.mp3"
+  },
+  {
+    "pinyin": "Ia",
+    "character": "呀",
+    "video_url": "assets/videos/yunmu/ia.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – phát nguyên âm 'i' trước, sau đó lập tức chuyển sang phát nguyên âm 'a'. Trong tiếng Việt không có âm tương tự nhưng phát âm hơi na ná âm 'ia'."
+      },
+      "en": {
+        "explanation": "Compound final (ia): Start with 'i' và glide to 'a'. Similar to 'ya' in 'yard'."
+      }
+    },
+    "pinyin_character": "yā",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/呀.mp3"
+  },
+  {
+    "pinyin": "Ie",
+    "character": "也",
+    "video_url": "assets/videos/yunmu/ie.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – phát nguyên âm 'i' trước, sau đó lập tức chuyển sang phát nguyên âm 'e'. Cách phát âm gần giống âm 'ia' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound final (ie): Pronounce 'i' followed by 'e'. Similar to 'ye' in 'yes'."
+      }
+    },
+    "pinyin_character": "yě",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/也.mp3"
+  },
+  {
+    "pinyin": "Iao",
+    "character": "腰",
+    "video_url": "assets/videos/yunmu/iao.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – phát nguyên âm 'i' trước, sau đó lập tức chuyển sang phát nguyên âm kép 'ao'. Cách phát âm gần giống âm 'eo' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound final (iao): Pronounce 'i' followed by 'ao'. Similar to 'yow'."
+      }
+    },
+    "pinyin_character": "yāo",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/腰.mp3"
+  },
+  {
+    "pinyin": "Iou",
+    "character": "忧",
+    "video_url": "assets/videos/yunmu/iou.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – phát nguyên âm 'i' trước, sau đó lập tức chuyển sang phát nguyên âm kép 'ou'. Cách phát âm na ná âm 'yêu' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound final (iou): Pronounce 'i' followed by 'ou'. Usually written as 'iu' in pinyin."
+      }
+    },
+    "pinyin_character": "yōu",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/忧.mp3"
+  },
+  {
+    "pinyin": "Ua",
+    "character": "哇",
+    "video_url": "assets/videos/yunmu/ua.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – phát nguyên âm 'u' trước, sau đó lập tức chuyển sang phát nguyên âm 'a'. Cách phát âm gần giống âm 'oa' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound final (ua): Pronounce 'u' followed by 'a'. Similar to 'wa' in 'water'."
+      }
+    },
+    "pinyin_character": "wā",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/哇.mp3"
+  },
+  {
+    "pinyin": "Uo",
+    "character": "我",
+    "video_url": "assets/videos/yunmu/uo.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – phát nguyên âm 'u' trước, sau đó dần dần chuyển sang phát nguyên âm 'o'. Cách phát âm gần giống âm 'ua' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound final (uo): Pronounce 'u' followed by 'o'. Similar to 'wo' in 'won'."
+      }
+    },
+    "pinyin_character": "wǒ",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/我.mp3"
+  },
+  {
+    "pinyin": "Uai",
+    "character": "外",
+    "video_url": "assets/videos/yunmu/uai.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – phát nguyên âm 'u' trước, sau đó lập tức chuyển sang phát nguyên âm kép 'ai'. Cách phát âm gần giống âm 'oai' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound final (uai): Pronounce 'u' followed by 'ai'. Similar to 'why'."
+      }
+    },
+    "pinyin_character": "wài",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/外.mp3"
+  },
+  {
+    "pinyin": "Uei",
+    "character": "威",
+    "video_url": "assets/videos/yunmu/uei.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – phát nguyên âm 'u' trước, sau đó lập tức chuyển sang phát nguyên âm kép 'ei'. Cách phát âm na ná âm 'uây' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound final (uei): Pronounce 'u' followed by 'ei'. Usually written as 'ui' in pinyin."
+      }
+    },
+    "pinyin_character": "wēi",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/威.mp3"
+  },
+  {
+    "pinyin": "Ve",
+    "character": "约",
+    "video_url": "assets/videos/yunmu/ve.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Cách phát âm – phát nguyên âm 'ü' trước, sau đó dần dần chuyển sang phát nguyên âm 'e'. Cách phát âm gần giống âm 'uê' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound final (üe): Pronounce 'ü' followed by 'e'. In pinyin, sometimes written as 've'."
+      }
+    },
+    "pinyin_character": "yuē",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/约.mp3"
+  },
+  {
+    "pinyin": "An",
+    "character": "安",
+    "video_url": "assets/videos/yunmu/an.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Phát nguyên âm 'a' trước, sau đó, chuyển sang phát phụ âm 'n'. Cách phát âm gần giống 'an' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Nasal final (an): Pronounce 'a' followed by 'n'. Similar to the 'an' in 'fan'."
+      }
+    },
+    "pinyin_character": "ān",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/安.mp3"
+  },
+  {
+    "pinyin": "Ang",
+    "character": "昂",
+    "video_url": "assets/videos/yunmu/ang.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Phát nguyên âm 'a' trước, sau đó, chuyển sang phát âm 'ng'. Cách phát âm gần giống 'ang' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Nasal final (ang): Pronounce 'a' followed by 'ng'. Similar to the 'ang' in 'sang' but with an open 'a'."
+      }
+    },
+    "pinyin_character": "áng",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/昂.mp3"
+  },
+  {
+    "pinyin": "En",
+    "character": "恩",
+    "video_url": "assets/videos/yunmu/en.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Phát nguyên âm 'e' trước, sau đó chuyển sang phát phụ âm 'n'. Cách phát âm gần giống âm 'ân' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Nasal final (en): Pronounce 'e' followed by 'n'. Similar to 'un' in 'fun'."
+      }
+    },
+    "pinyin_character": "ēn",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/恩.mp3"
+  },
+  {
+    "pinyin": "Eng",
+    "character": "鞥",
+    "video_url": "assets/videos/yunmu/eng.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Phát nguyên âm 'e' trước, sau đó, chuyển sang phát âm 'ng'. Cách phát âm gần giống 'âng' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Nasal final (eng): Pronounce 'e' followed by 'ng'. Similar to the 'ung' in 'sung'."
+      }
+    },
+    "pinyin_character": "ēng",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/鞥.mp3"
+  },
+  {
+    "pinyin": "Ong",
+    "character": "翁",
+    "video_url": "assets/videos/yunmu/ong.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Phát nguyên âm 'o' trước, sau đó, chuyển sang phát âm 'ng'. Cách phát âm na ná 'ung' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Nasal final (ong): Pronounce 'o' followed by 'ng'. Similar to 'ong' in 'song'."
+      }
+    },
+    "pinyin_character": "wēng",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/翁.mp3"
+  },
+  {
+    "pinyin": "In",
+    "character": "音",
+    "video_url": "assets/videos/yunmu/in.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Phát nguyên âm 'i' trước, sau đó chuyển sang phát phụ âm 'n'. Cách phát âm gần giống âm 'in' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Nasal final (in): Pronounce 'i' followed by 'n'. Similar to 'een' in 'seen'."
+      }
+    },
+    "pinyin_character": "yīn",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/音.mp3"
+  },
+  {
+    "pinyin": "Ing",
+    "character": "英",
+    "video_url": "assets/videos/yunmu/ing.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Phát nguyên âm 'i' trước, sau đó, chuyển sang phát âm 'ng'. Cách phát âm gần giống 'inh' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Nasal final (ing): Pronounce 'i' followed by 'ng'. Similar to 'ing' in 'sing'."
+      }
+    },
+    "pinyin_character": "yīng",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/英.mp3"
+  },
+  {
+    "pinyin": "Ian",
+    "character": "言",
+    "video_url": "assets/videos/yunmu/ian.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Phát nguyên âm 'i' trước, sau đó chuyển sang phát nguyên âm mũi 'an'. Cách phát âm gần giống âm 'iên' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound nasal final (ian): Pronounce 'i' followed by 'an'. Similar to 'yen'."
+      }
+    },
+    "pinyin_character": "yán",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/言.mp3"
+  },
+  {
+    "pinyin": "Iang",
+    "character": "央",
+    "video_url": "assets/videos/yunmu/iang.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Phát nguyên âm 'i' trước, sau đó, chuyển sang phát nguyên âm mũi 'ang'. Cách phát âm gần giống 'eng' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound nasal final (iang): Pronounce 'i' followed by 'ang'. Similar to 'young' but with 'ee' at the beginning."
+      }
+    },
+    "pinyin_character": "yāng",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/央.mp3"
+  },
+  {
+    "pinyin": "Iong",
+    "character": "雍",
+    "video_url": "assets/videos/yunmu/iong.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Phát nguyên âm 'i' trước, sau đó, chuyển sang phát nguyên âm mũi 'ung'. Cách phát âm giống với âm 'ung' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound nasal final (iong): Pronounce 'i' followed by 'ong'. Similar to the 'yong' in 'yonder'."
+      }
+    },
+    "pinyin_character": "yōng",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/雍.mp3"
+  },
+  {
+    "pinyin": "Uen",
+    "character": "温",
+    "video_url": "assets/videos/yunmu/uen.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Phát nguyên âm 'u' trước, sau đó chuyển sang phát phụ âm 'en'. Cách phát âm gần giống âm 'uân' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound nasal final (uen): Pronounce 'u' followed by 'en'. Usually written as 'un' in pinyin."
+      }
+    },
+    "pinyin_character": "wēn",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/温.mp3"
+  },
+  {
+    "pinyin": "Ueng",
+    "character": "翁",
+    "video_url": "assets/videos/yunmu/ueng.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Phát nguyên âm 'u' trước, sau đó, chuyển sang phát nguyên âm mũi 'eng'. Cách phát âm na ná 'uâng' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound nasal final (ueng): Pronounce 'u' followed by 'eng'."
+      }
+    },
+    "pinyin_character": "wēng",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/翁.mp3"
+  },
+  {
+    "pinyin": "Uan",
+    "character": "弯",
+    "video_url": "assets/videos/yunmu/uang.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Phát nguyên âm 'u' trước, sau đó chuyển sang phát nguyên âm mũi 'an'. Cách phát âm gần giống âm 'oan' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound nasal final (uan): Pronounce 'u' followed by 'an'. Similar to 'wan' in 'wander'."
+      }
+    },
+    "pinyin_character": "wān",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/弯.mp3"
+  },
+  {
+    "pinyin": "Uang",
+    "character": "汪",
+    "video_url": "assets/videos/yunmu/uang.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Phát nguyên âm 'u' trước, sau đó, chuyển sang phát nguyên âm mũi 'ang'. Cách phát âm gần giống 'oang' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound nasal final (uang): Pronounce 'u' followed by 'ang'. Similar to 'wong' but with a 'w' at the beginning."
+      }
+    },
+    "pinyin_character": "wāng",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/汪.mp3"
+  },
+  {
+    "pinyin": "Vn",
+    "character": "云",
+    "video_url": "assets/videos/yunmu/vn.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Phát nguyên âm 'ü' trước, sau đó chuyển sang phát phụ âm 'n'. Cách phát âm na ná âm 'uyn' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Nasal final (ün): Pronounce 'ü' followed by 'n'. In pinyin, sometimes written as 'vn'."
+      }
+    },
+    "pinyin_character": "yún",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/云.mp3"
+  },
+  {
+    "pinyin": "Van",
+    "character": "元",
+    "video_url": "assets/videos/yunmu/van.mp4",
+    "regions": {
+      "vi": {
+        "explanation": "Phát nguyên âm 'ü' trước, sau đó chuyển sang phát nguyên âm mũi 'an'. Cách phát âm gần giống âm 'oen' trong tiếng Việt."
+      },
+      "en": {
+        "explanation": "Compound nasal final (üan): Pronounce 'ü' followed by 'an'. In pinyin, sometimes written as 'van'."
+      }
+    },
+    "pinyin_character": "yuán",
+    "audio_url": "https://avocado-staging-cdn-euccgthzgjd3g2ay.z01.azurefd.net/trum-chinese/uploads/lectures/vocabulary_audios/元.mp3"
+  }
+]

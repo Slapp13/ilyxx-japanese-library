@@ -1,0 +1,23 @@
+{
+  "name": "Yomify — Learn Japanese Reading",
+  "short_name": "Yomify",
+  "description": "1:1 web port of Tadoku Japanese Reading, YouTube Subtitle Sync, Dictionary, Flashcards & SRS.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFFAEC",
+  "theme_color": "#FECE00",
+  "icons": [
+    {
+      "src": "./assets/images/app_icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/images/app_splash_icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -34,6 +34,7 @@ Asisten AI untuk belajar, menulis, pemrograman, matematika, analisis gambar, dan
 | --- | --- | --- |
 | Nihongo no Mori N3 | 2.164 kosakata, 110 pola tata bahasa, latihan membaca, menyimak, dan 2 simulasi JLPT. | [Buka materi](https://ilyxx.dev/nihongo-no-mori/) |
 | N3 Tango 2000 | 1.393 kosakata utama, 501 kata terkait, 12 bab, dan 60 bagian tematik. | [Buka materi](https://ilyxx.dev/n3-tango/) |
+| Yomify | Web app membaca bahasa Jepang: cerita dengan furigana, YouTube subtitle sync & shadowing, flashcard SRS, kanji stroke, kamus, dan import/export lokal (100% gratis). | [Buka Yomify](https://ilyxx.dev/yomify/) |
 
 ### Fitur Belajar
 

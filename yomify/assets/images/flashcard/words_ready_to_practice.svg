@@ -1,0 +1,13 @@
+<svg width="140" height="149" viewBox="0 0 140 149" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1000005918">
+<rect id="Rectangle 75" x="11.8618" y="147.146" width="136.098" height="106.645" rx="11.3453" transform="rotate(-95 11.8618 147.146)" fill="#CABFFD"/>
+<rect id="Rectangle 76" width="136.098" height="106.645" rx="11.3453" transform="matrix(0.0871563 -0.996195 0.996195 0.0871551 21.1763 137.851)" fill="#CABFFD"/>
+<rect id="Rectangle 74" x="17.0757" y="149" width="149" height="106.645" rx="17.3962" transform="rotate(-90 17.0757 149)" fill="url(#paint0_linear_2571_10632)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_2571_10632" x1="17.0757" y1="195.137" x2="166.157" y2="197.429" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6B4EFF"/>
+<stop offset="1" stop-color="#836CFB"/>
+</linearGradient>
+</defs>
+</svg>

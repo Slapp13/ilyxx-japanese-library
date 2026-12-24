@@ -1,0 +1,530 @@
+[
+  {
+    "ipa": "i",
+    "character": "see",
+    "regions": {
+      "vi": {
+        "explanation": "Âm i kéo dài như 'i' tiếng Việt nhưng giữ lâu hơn, môi kéo ngang nhẹ."
+      },
+      "en": {
+        "explanation": "Raise your tongue very high at the front of your mouth, spread lips slightly, and voice the sound."
+      }
+    }
+  },
+  {
+    "ipa": "ɪ",
+    "character": "sit",
+    "regions": {
+      "vi": {
+        "explanation": "Âm i ngắn, phát nhanh và dứt khoát, không kéo dài như i tiếng Việt."
+      },
+      "en": {
+        "explanation": "Keep your tongue high at the front but relaxed and produce a short voiced sound."
+      }
+    }
+  },
+  {
+    "ipa": "ɛ",
+    "character": "bed",
+    "regions": {
+      "vi": {
+        "explanation": "Gần giống e tiếng Việt nhưng miệng mở rộng hơn và âm ngắn."
+      },
+      "en": {
+        "explanation": "Place your tongue mid-front, open your jaw slightly, and voice the sound."
+      }
+    }
+  },
+  {
+    "ipa": "æ",
+    "character": "cat",
+    "regions": {
+      "vi": {
+        "explanation": "Âm a bẹt giữa a và e, miệng mở to sang ngang."
+      },
+      "en": {
+        "explanation": "Lower your jaw and keep your tongue low at the front while voicing."
+      }
+    }
+  },
+  {
+    "ipa": "ʌ",
+    "character": "cup",
+    "regions": {
+      "vi": {
+        "explanation": "Âm giữa ă và ơ, miệng mở vừa, phát mạnh từ cổ họng."
+      },
+      "en": {
+        "explanation": "Keep your tongue low-mid in the center and voice with a relaxed open mouth."
+      }
+    }
+  },
+  {
+    "ipa": "ɑ",
+    "character": "car",
+    "regions": {
+      "vi": {
+        "explanation": "Âm a dài, miệng mở rộng và giữ âm lâu."
+      },
+      "en": {
+        "explanation": "Open your mouth wide, keep the tongue low and back, and voice the sound."
+      }
+    }
+  },
+  {
+    "ipa": "ɒ",
+    "character": "hot",
+    "regions": {
+      "vi": {
+        "explanation": "Âm o ngắn, môi tròn nhẹ và phát nhanh."
+      },
+      "en": {
+        "explanation": "Lower the back of your tongue, round lips slightly, and voice briefly."
+      }
+    }
+  },
+  {
+    "ipa": "ɔ",
+    "character": "law",
+    "regions": {
+      "vi": {
+        "explanation": "Âm o dài, môi tròn rõ và giữ hơi lâu."
+      },
+      "en": {
+        "explanation": "Raise the back of your tongue slightly, round lips, and hold the voiced sound longer."
+      }
+    }
+  },
+  {
+    "ipa": "ʊ",
+    "character": "book",
+    "regions": {
+      "vi": {
+        "explanation": "Âm u ngắn, môi tròn nhẹ và phát nhanh."
+      },
+      "en": {
+        "explanation": "Raise the back of your tongue high, round lips lightly, and produce a short voiced sound."
+      }
+    }
+  },
+  {
+    "ipa": "u",
+    "character": "food",
+    "regions": {
+      "vi": {
+        "explanation": "Âm u dài, môi chu tròn và giữ âm lâu."
+      },
+      "en": {
+        "explanation": "Raise the back of your tongue very high, round lips firmly, and hold the voiced sound."
+      }
+    }
+  },
+  {
+    "ipa": "ɝ",
+    "character": "bird",
+    "regions": {
+      "vi": {
+        "explanation": "Âm ơ dài, lưỡi cong nhẹ lên, phát từ giữa miệng."
+      },
+      "en": {
+        "explanation": "Keep your tongue in the middle of the mouth with neutral lips and voice steadily."
+      }
+    }
+  },
+  {
+    "ipa": "ə",
+    "character": "about",
+    "regions": {
+      "vi": {
+        "explanation": "Âm ơ rất ngắn và nhẹ, lưỡi thả lỏng."
+      },
+      "en": {
+        "explanation": "Relax your tongue in a neutral middle position and produce a very short soft voiced sound."
+      }
+    }
+  },
+  {
+    "ipa": "eɪ",
+    "character": "say",
+    "regions": {
+      "vi": {
+        "explanation": "Bắt đầu âm e rồi lướt nhanh lên i, giống 'ây'."
+      },
+      "en": {
+        "explanation": "Start with a mid-front tongue position and glide upward toward a high front position while voicing."
+      }
+    }
+  },
+  {
+    "ipa": "aɪ",
+    "character": "my",
+    "regions": {
+      "vi": {
+        "explanation": "Bắt đầu âm a rồi chuyển lên i, giống 'ai'."
+      },
+      "en": {
+        "explanation": "Start with a low central tongue and glide upward to a high front position while voicing."
+      }
+    }
+  },
+  {
+    "ipa": "ɔɪ",
+    "character": "boy",
+    "regions": {
+      "vi": {
+        "explanation": "Bắt đầu o rồi chuyển lên i, giống 'oi'."
+      },
+      "en": {
+        "explanation": "Start with a mid-back rounded position and glide toward a high front tongue position."
+      }
+    }
+  },
+  {
+    "ipa": "aʊ",
+    "character": "now",
+    "regions": {
+      "vi": {
+        "explanation": "Bắt đầu a rồi chuyển sang u, giống 'au'."
+      },
+      "en": {
+        "explanation": "Begin with a low central tongue and glide toward a high back rounded position."
+      }
+    }
+  },
+  {
+    "ipa": "oʊ",
+    "character": "go",
+    "regions": {
+      "vi": {
+        "explanation": "Bắt đầu ơ nhẹ rồi chuyển sang u."
+      },
+      "en": {
+        "explanation": "Start with a relaxed central tongue and glide toward a high back rounded position."
+      }
+    }
+  },
+  {
+    "ipa": "ɪə",
+    "character": "here",
+    "regions": {
+      "vi": {
+        "explanation": "Bắt đầu i ngắn rồi chuyển nhẹ sang ơ."
+      },
+      "en": {
+        "explanation": "Start with a high front tongue and glide toward a relaxed central position."
+      }
+    }
+  },
+  {
+    "ipa": "ɛə",
+    "character": "hair",
+    "regions": {
+      "vi": {
+        "explanation": "Bắt đầu e rồi chuyển nhẹ sang ơ."
+      },
+      "en": {
+        "explanation": "Start with a mid-front tongue and glide gently toward a central relaxed position."
+      }
+    }
+  },
+  {
+    "ipa": "ʊə",
+    "character": "tour",
+    "regions": {
+      "vi": {
+        "explanation": "Bắt đầu u ngắn rồi chuyển sang ơ."
+      },
+      "en": {
+        "explanation": "Start with a high back rounded tongue and glide toward a central relaxed position."
+      }
+    }
+  },
+  {
+    "ipa": "p",
+    "character": "pen",
+    "regions": {
+      "vi": {
+        "explanation": "Hai môi khép rồi bật hơi mạnh, không rung."
+      },
+      "en": {
+        "explanation": "Close your lips fully, then release a burst of air without voicing."
+      }
+    }
+  },
+  {
+    "ipa": "b",
+    "character": "bat",
+    "regions": {
+      "vi": {
+        "explanation": "Hai môi khép rồi mở ra, có rung thanh quản."
+      },
+      "en": {
+        "explanation": "Close your lips fully and release the air while voicing."
+      }
+    }
+  },
+  {
+    "ipa": "t",
+    "character": "top",
+    "regions": {
+      "vi": {
+        "explanation": "Đầu lưỡi chạm lợi trên rồi bật mạnh, không rung."
+      },
+      "en": {
+        "explanation": "Place the tongue tip behind the upper teeth ridge and release air sharply without voicing."
+      }
+    }
+  },
+  {
+    "ipa": "d",
+    "character": "dog",
+    "regions": {
+      "vi": {
+        "explanation": "Đầu lưỡi chạm lợi trên, có rung thanh quản."
+      },
+      "en": {
+        "explanation": "Place the tongue tip behind the upper teeth ridge and release air while voicing."
+      }
+    }
+  },
+  {
+    "ipa": "k",
+    "character": "cat",
+    "regions": {
+      "vi": {
+        "explanation": "Lưỡi sau chạm vòm mềm rồi bật hơi mạnh."
+      },
+      "en": {
+        "explanation": "Raise the back of your tongue to the soft palate and release a burst of air without voicing."
+      }
+    }
+  },
+  {
+    "ipa": "ɡ",
+    "character": "go",
+    "regions": {
+      "vi": {
+        "explanation": "Lưỡi sau chạm vòm mềm, có rung thanh quản."
+      },
+      "en": {
+        "explanation": "Raise the back of your tongue to the soft palate and release air while voicing."
+      }
+    }
+  },
+  {
+    "ipa": "f",
+    "character": "fan",
+    "regions": {
+      "vi": {
+        "explanation": "Răng trên chạm môi dưới, thổi hơi ra."
+      },
+      "en": {
+        "explanation": "Touch your top teeth to your bottom lip and push air out without voicing."
+      }
+    }
+  },
+  {
+    "ipa": "v",
+    "character": "van",
+    "regions": {
+      "vi": {
+        "explanation": "Răng trên chạm môi dưới, có rung thanh quản."
+      },
+      "en": {
+        "explanation": "Touch your top teeth to your bottom lip and push air out while voicing."
+      }
+    }
+  },
+  {
+    "ipa": "θ",
+    "character": "think",
+    "regions": {
+      "vi": {
+        "explanation": "Đầu lưỡi đặt giữa răng, thổi hơi nhẹ, không rung."
+      },
+      "en": {
+        "explanation": "Place the tongue tip between the teeth and blow air out gently without voicing."
+      }
+    }
+  },
+  {
+    "ipa": "ð",
+    "character": "this",
+    "regions": {
+      "vi": {
+        "explanation": "Đầu lưỡi giữa răng, có rung thanh quản."
+      },
+      "en": {
+        "explanation": "Place the tongue tip between the teeth and push air out while voicing."
+      }
+    }
+  },
+  {
+    "ipa": "s",
+    "character": "see",
+    "regions": {
+      "vi": {
+        "explanation": "Lưỡi gần lợi trên, thổi hơi mạnh, không rung."
+      },
+      "en": {
+        "explanation": "Keep your tongue close to the teeth ridge and force air out in a narrow stream without voicing."
+      }
+    }
+  },
+  {
+    "ipa": "z",
+    "character": "zoo",
+    "regions": {
+      "vi": {
+        "explanation": "Giống s nhưng có rung thanh quản."
+      },
+      "en": {
+        "explanation": "Keep your tongue close to the teeth ridge and force air out while voicing."
+      }
+    }
+  },
+  {
+    "ipa": "ʃ",
+    "character": "she",
+    "regions": {
+      "vi": {
+        "explanation": "Môi tròn nhẹ, lưỡi cong lên gần vòm cứng."
+      },
+      "en": {
+        "explanation": "Round lips slightly, raise the front of your tongue toward the roof, and push air out without voicing."
+      }
+    }
+  },
+  {
+    "ipa": "ʒ",
+    "character": "vision",
+    "regions": {
+      "vi": {
+        "explanation": "Giống sh nhưng có rung thanh quản."
+      },
+      "en": {
+        "explanation": "Round lips slightly, raise the front of your tongue toward the roof, and push air out while voicing."
+      }
+    }
+  },
+  {
+    "ipa": "h",
+    "character": "hat",
+    "regions": {
+      "vi": {
+        "explanation": "Thở hơi nhẹ qua cổ họng, không rung."
+      },
+      "en": {
+        "explanation": "Open your mouth slightly and let air flow freely from the throat without voicing."
+      }
+    }
+  },
+  {
+    "ipa": "tʃ",
+    "character": "chair",
+    "regions": {
+      "vi": {
+        "explanation": "Giống ch, lưỡi bật ra nhanh, không rung."
+      },
+      "en": {
+        "explanation": "Press your tongue behind the teeth ridge then release air through a narrow channel without voicing."
+      }
+    }
+  },
+  {
+    "ipa": "dʒ",
+    "character": "job",
+    "regions": {
+      "vi": {
+        "explanation": "Giống ch nhưng có rung thanh quản."
+      },
+      "en": {
+        "explanation": "Press your tongue behind the teeth ridge then release air through a narrow channel while voicing."
+      }
+    }
+  },
+  {
+    "ipa": "m",
+    "character": "man",
+    "regions": {
+      "vi": {
+        "explanation": "Hai môi khép, hơi đi qua mũi."
+      },
+      "en": {
+        "explanation": "Close your lips and let voiced air flow through your nose."
+      }
+    }
+  },
+  {
+    "ipa": "n",
+    "character": "no",
+    "regions": {
+      "vi": {
+        "explanation": "Đầu lưỡi chạm lợi trên, hơi qua mũi."
+      },
+      "en": {
+        "explanation": "Press your tongue tip to the teeth ridge and let voiced air flow through your nose."
+      }
+    }
+  },
+  {
+    "ipa": "ŋ",
+    "character": "sing",
+    "regions": {
+      "vi": {
+        "explanation": "Lưỡi sau chạm vòm mềm, hơi qua mũi."
+      },
+      "en": {
+        "explanation": "Raise the back of your tongue to the soft palate and let voiced air flow through your nose."
+      }
+    }
+  },
+  {
+    "ipa": "l",
+    "character": "leg",
+    "regions": {
+      "vi": {
+        "explanation": "Đầu lưỡi chạm lợi trên, hơi thoát hai bên."
+      },
+      "en": {
+        "explanation": "Touch the tongue tip to the teeth ridge and let air pass along the sides while voicing."
+      }
+    }
+  },
+  {
+    "ipa": "r",
+    "character": "red",
+    "regions": {
+      "vi": {
+        "explanation": "Khác r tiếng Việt, lưỡi cong nhẹ không chạm vòm, môi hơi tròn."
+      },
+      "en": {
+        "explanation": "Raise the tongue toward the roof without touching it and voice the sound."
+      }
+    }
+  },
+  {
+    "ipa": "w",
+    "character": "we",
+    "regions": {
+      "vi": {
+        "explanation": "Môi chu tròn như chuẩn bị nói u rồi mở nhanh."
+      },
+      "en": {
+        "explanation": "Round your lips tightly and raise the back of your tongue while voicing."
+      }
+    }
+  },
+  {
+    "ipa": "j",
+    "character": "yes",
+    "regions": {
+      "vi": {
+        "explanation": "Giống y tiếng Việt, lưỡi nâng gần vòm cứng."
+      },
+      "en": {
+        "explanation": "Raise the middle of your tongue close to the hard palate and voice the sound."
+      }
+    }
+  }
+]
