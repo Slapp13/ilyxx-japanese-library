@@ -19,7 +19,7 @@ export const stationOf = (unitId) => { const hit = /^(.+)-(\d+)$/.exec(unitId); 
 
 /* tools: { frame, lessonOpen, unitOpen, nextLesson, start, askExam, toast } */
 export async function showMap(tools) {
-  const planet = world.showPlanet(), levelIndex = LEVELS.findIndex((level) => level.id === store.state.level), home = await loadLevel(LEVELS[levelIndex].id), next = tools.nextLesson(home);
+  const planet = world.showPlanet(); planet.greet = false; const levelIndex = LEVELS.findIndex((level) => level.id === store.state.level), home = await loadLevel(LEVELS[levelIndex].id), next = tools.nextLesson(home);
   if (!tools.stillHere()) return () => {};
   const root = $("#map"), pins = $("#pins"), ticket = $("#ticket"), bubble = $("#word-bubble");
   let selected = next ? levelIndex * 12 + next.unit.index : levelIndex * 12 + 11, word = null, closed = false, far = false;

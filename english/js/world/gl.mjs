@@ -140,15 +140,16 @@ export function createGL(canvas) {
   const atlas = gl.createTexture(), pad = document.createElement("canvas"); pad.width = 256; pad.height = 64;
   const pen = pad.getContext("2d", { willReadFrequently: true });
   gl.bindTexture(gl.TEXTURE_2D, atlas); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.R8, 1024, 2048); options(gl.LINEAR, gl.CLAMP_TO_EDGE);
-  let slot = 0;
-  function label(text, fixed) {
-    const at = fixed ?? (slot = (slot + 1) % 120);
+  let slot = 0; const written = new Map(), FACE = '"Barlow Condensed"';
+  function label(text, fixed) { const at = fixed ?? (slot = (slot + 1) % 120); written.set(at, text); write(text, at); return at; }
+  // Font bisa selesai diunduh setelah papan pertama tertulis, jadi papan itu ditulis ulang.
+  document.fonts?.load?.(`700 50px ${FACE}`).then((faces) => { if (faces.length && !gl.isContextLost()) written.forEach(write); }).catch(() => {});
+  function write(text, at) {
     pen.fillStyle = "#000"; pen.fillRect(0, 0, 256, 64); pen.fillStyle = "#fff"; pen.textAlign = "center"; pen.textBaseline = "middle";
-    let size = 50; do { pen.font = `800 ${size}px "Plus Jakarta Sans","Segoe UI",sans-serif`; size -= 3; } while (pen.measureText(text).width > 236 && size > 14);
+    let size = 58; do { pen.font = `700 ${size}px ${FACE},"Arial Narrow","Segoe UI",sans-serif`; size -= 3; } while (pen.measureText(text).width > 236 && size > 14);
     if (text.length < 3) { pen.save(); pen.translate(128, 35); pen.scale(2.3, 1); pen.fillText(text, 0, 0); pen.restore(); } else pen.fillText(text, 128, 35);
     const rgba = pen.getImageData(0, 0, 256, 64).data, one = new Uint8Array(256 * 64); for (let i = 0; i < one.length; i += 1) one[i] = rgba[i * 4];
     bindTexture(1, atlas); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage2D(gl.TEXTURE_2D, 0, (at % 4) * 256, Math.floor(at / 4) * 64, 256, 64, gl.RED, gl.UNSIGNED_BYTE, one);
-    return at;
   }
 
   const lifeTexture = gl.createTexture();

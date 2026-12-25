@@ -64,9 +64,9 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
     const random = rng(station + 11), biome = BIOMES[Math.floor(station / 12)], level = Math.floor(station / 12);
     for (let j = 0; j < 14; j += 1) {
       const s = station + 0.04 + (j / 14) * 0.92 + random() * 0.03, home = random() < 0.24, kind = home ? biome.homes[Math.floor(random() * biome.homes.length)] : biome.trees[Math.floor(random() * biome.trees.length)];
-      const near = Math.abs(s - station - 0.5) < 0.12, side = near || random() < 0.5 ? -1 : 1, far_ = random(); let { d, h } = spot(s, side * (1.0 + far_ * (home ? 1.4 : 3.6)));
+      const near = Math.abs(s - station - 0.5) < (home ? 0.36 : 0.12), side = near || random() < 0.5 ? -1 : 1, far_ = random(); let { d, h } = spot(s, side * (1.0 + far_ * (home ? 1.4 : 3.6)));
       // Rumah tidak boleh saling menumpuk; pohon memberi jarak dari rumah.
-      for (let k = 0; k < 7 && homes.some((o) => len(sub(o, d)) * R < (home ? 1.55 : 0.95)); k += 1) ({ d, h } = spot(s + (k - 3) * 0.02, (k % 2 ? side : -side) * (near ? -side : 1) * (1.35 + k * 0.75))); if (home) homes.push(d);
+      for (let k = 0; k < 7 && homes.some((o) => len(sub(o, d)) * R < (home ? 1.55 : 0.95)); k += 1) ({ d, h } = spot(s + (k - 3) * 0.02, (near || k % 2 ? side : -side) * (1.35 + k * 0.75))); if (home) homes.push(d);
       props.push({ kind, station, word: j, d, pos: mul(d, R + h - 0.03), rot: qMul(qBasis(d, [Math.sin(j * 2.4 + 1), 0.3, Math.cos(j * 2.4 + 1)]), qAxis([0, 1, 0], home ? 0 : random() * 6)), size: (home ? 0.95 : 0.85) + random() * 0.4, phase: random(), s });
     }
     for (let j = 0; j < 20; j += 1) {
@@ -88,7 +88,7 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
 
   let life = new Array(84).fill(0), shown = new Array(84).fill(0), words = {}, strongest = 0, seenFrom = null;
   const cam = { d: dirAt(uOf(0.5)), dist: 78, want: 78, target: null, spin: [0, 0], tilt: 0 };
-  let trainS = 0.5, trainTo = 0.5, velocity = 0, now = 0;
+  const GREET = -1.3; let greeting = 0, trainS = 0.5, trainTo = 0.5, velocity = 0, now = 0;
 
   const frameOf = (d) => { const east = norm(cross([0, 1, 0], d)); return { east, north: cross(d, east) }; };
   function stock(eye) {
@@ -108,7 +108,7 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
     if (!far) for (const p of sleepers) if (dot(p.d, view) > edge + 0.04) still.get("sleeper", { shadow: false }).add(p.pos, p.rot, 1, null, p.s);
   }
   return {
-    kind: "planet", stationPoint: (i, lift = 1.5) => mul(poseAt(i + 0.5).up, R + RAIL + lift), cam,
+    kind: "planet", greet: false, stationPoint: (i, lift = 1.5) => mul(poseAt(i + 0.5).up, R + RAIL + lift), cam,
     levelPoint: (i) => mul(dirAt(uOf(i * 12 + 6)), R + 2),
     sync({ stations, learned, jump = false }) { life = stations.map((v) => (v <= 0 ? 0 : 0.6 + v * 0.4)); words = learned; strongest += 1; if (jump) shown = life.slice(); setLife(shown); },
     focus(station, { dist = 17, jump = false } = {}) { cam.target = dirAt(uOf(station + 0.5)); cam.want = dist; cam.spin = [0, 0]; if (jump) { cam.d = cam.target; cam.dist = dist; cam.target = null; } },
@@ -124,7 +124,7 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
       if (cam.target) { const k = 1 - Math.exp(-(still_ ? 99 : 2.6) * dt); cam.d = norm(add(mul(cam.d, 1 - k), cam.target, k)); if (len(sub(cam.d, cam.target)) < 0.002) cam.target = null; } else if (Math.abs(cam.spin[0]) + Math.abs(cam.spin[1]) > 1e-5) { cam.spin = mul([...cam.spin, 0], Math.exp(-4 * dt)).slice(0, 2); if (!cam.held) turnBy(cam.spin); }
       cam.dist = damp(cam.dist, cam.want, still_ ? 99 : 2.2, dt);
       const distance = trainTo - trainS; velocity = damp(velocity, clamp(distance * 1.6, -0.5, 0.5), 3, dt); trainS += velocity * dt; if (still_) trainS = trainTo;
-      train.draw((back) => poseAt(trainS + back / UNIT), t, dt, { roll: (trainS * UNIT) / 0.105, speed: velocity * UNIT, mood: "happy", turn: Math.sin(t * 0.5) * 1.6, hop: Math.max(0, Math.sin(t * 1.4) - 0.9) * 1.2, scale: 1.15 });
+      train.draw((back) => poseAt(trainS + back / UNIT), t, dt, { roll: (trainS * UNIT) / 0.105, speed: velocity * UNIT, mood: "happy", turn: (greeting = damp(greeting, this.greet ? 1 : 0, 3, dt)) * GREET + (1 - greeting) * Math.sin(t * 0.5) * 1.6, hop: Math.max(0, Math.sin(t * 1.4) - 0.9) * 1.2, scale: 1.15 });
       const head = poseAt(trainS + 0.49 / UNIT);
       if (!still_ && Math.random() < dt * (3.4 + Math.abs(velocity) * 22)) particles.spawn("smoke", add(head.pos, head.up, 1.04), add(mul(head.up, 0.75), [Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5], 0.25), { life: 2.6, size: 0.09, grow: 0.32, alpha: 0.72 });
       particles.update(dt, norm);
