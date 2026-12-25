@@ -1,7 +1,7 @@
 // Naikkan VERSION setiap kali isi folder english/ berubah.
-const VERSION = "english-v8.0.0";
+const VERSION = "english-v8.1.0";
 const FILES = ["./", "./app.css", "./manifest.webmanifest", "./icons/icon.svg", "./icons/icon-192.png", "./fonts/lilita-one.woff2", "./fonts/nunito.woff2",
-  ...["app", "art", "audio", "course", "exercises", "map", "music", "session", "store", "util", "world/gl", "world/math", "world/models", "world/pack", "world/planet", "world/ride", "world/sculpt", "world/shaders", "world/stage", "world/train"].map((name) => `./js/${name}.mjs`),
+  ...["app", "art", "audio", "course", "exercises", "map", "music", "session", "store", "util", "world/gl", "world/math", "world/models", "world/pack", "world/shaders-lite", "world/planet", "world/ride", "world/sculpt", "world/shaders", "world/stage", "world/train"].map((name) => `./js/${name}.mjs`),
   ...["pre-a1", "a1", "a2", "b1", "b2", "c1", "c2", "stories"].map((name) => `./data/${name}.txt`),
   "./data/dunia-ringan.bin", "./audio/CREDITS.md", ...["anvil", "bass40", "bass45", "bell", "belltree", "bigdrum", "chug", "clang", "coin1", "coin2", "crack", "crickets", "cymbal", "desert", "desk", "drum", "flap", "gliss", "glock91", "glock96", "growl", "harp48", "harp55", "harp65", "harp72", "harp89", "marimba48", "marimba65", "marimba72", "marimba89", "piano48", "piano60", "piano67", "piano72", "plank1", "plank2", "plank3", "plank4", "rails", "robin", "sea", "shaker", "snare", "stamp", "steam", "tap1", "tap2", "tap3", "tear1", "tear2", "thrush", "thud1", "thud2", "thunder", "timpani", "whistle", "whistle2", "whoosh1", "whoosh2", "wind"].map((name) => `./audio/${name}.mp3`)];
 // Cache milik versi English yang lama. Nama lain di ilyxx.dev tidak disentuh.

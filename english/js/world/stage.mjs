@@ -17,9 +17,9 @@ const THEMES = {
 /* Tingkat kualitas. Laptop: resolusi, kehalusan tepi, efek kamera, bayangan, dan lebatnya rumput.
    HP (LITE): jalur gambar ringan; cast berarti benda diam ikut menjatuhkan bayangan. Kalau yang paling ringan pun masih berat, gambarnya dikunci di 30 per detik supaya geraknya rata. */
 const TIERS = [{ ratio: 0.62, samples: 2, post: false, shadow: 1024, detail: 0.18 }, { ratio: 0.80, samples: 2, post: true, shadow: 1024, detail: 0.45 }, { ratio: 1, samples: 4, post: true, shadow: 2048, detail: 1 }];
-const LITE = [{ sharp: 0.85, shadow: 512, detail: 0.05, cast: false }, { sharp: 1.25, shadow: 1024, detail: 0.12, cast: true }, { sharp: 1.7, shadow: 1024, detail: 0.2, cast: true }];
+const LITE = [{ sharp: 0.8, shadow: 512, detail: 0.05, cast: false }, { sharp: 1, shadow: 512, detail: 0.08, cast: true }, { sharp: 1.25, shadow: 1024, detail: 0.12, cast: true }, { sharp: 1.5, shadow: 1024, detail: 0.16, cast: true }, { sharp: 1.8, shadow: 1024, detail: 0.2, cast: true }, { sharp: 2.2, shadow: 1024, detail: 0.25, cast: true }];
 const listeners = new Set();
-let g = null, kit, pack, planet, ride = null, scene = null, vp = null, eye = [0, 0, 0], failed = false, shift = 0, shiftTo = 0, slide = 0, slideTo = 0, last = 0, time = 0, handle = 0, ratio = 1, tier = 2, canvas, lite = false, W = innerWidth, H = innerHeight, moved = true, resting = false, slow = false, lost = 0;
+let g = null, kit, pack, planet, ride = null, scene = null, vp = null, eye = [0, 0, 0], failed = false, shift = 0, shiftTo = 0, slide = 0, slideTo = 0, last = 0, time = 0, handle = 0, ratio = 1, tier = 2, canvas, lite = false, W = innerWidth, H = innerHeight, moved = true, resting = false, slow = false, lost = 0, masks = [], maskTimer = 0;
 const wanted = () => state.settings.graphics !== "off";
 const calm = () => !motionOn();
 const recall = (key) => { try { return localStorage.getItem(key); } catch { return null; } }, keep = (key, value) => { try { localStorage.setItem(key, value); } catch { /* penyimpanan ditutup */ } };
@@ -42,32 +42,36 @@ function start() {
 addEventListener("resize", () => { W = innerWidth; H = innerHeight; if (g) { apply(tier); resize(); } moved = true; });
 document.addEventListener("visibilitychange", () => { last = 0; settle(); if (!document.hidden) loop(); });
 function rank() {
-  const mode = state.settings.graphics, [day, saved] = (recall("ilyxx.english.tier2") || "").split(":"), known = day === today() && saved ? clamp(Number(saved) || 0, 0, 2) : null;
-  apply(mode === "high" ? 2 : mode === "low" ? 0 : known ?? (lite ? 1 : 2)); trial.locked = mode !== "auto"; settle();
+  const mode = state.settings.graphics, [day, saved] = (recall("ilyxx.english.tier3") || "").split(":"), known = day === today() && saved ? clamp(Number(saved) || 0, 0, (lite ? LITE : TIERS).length - 1) : null;
+  apply(mode === "high" ? 2 : mode === "low" ? 0 : known ?? 2); trial.locked = mode !== "auto"; settle();
 }
 function apply(next) {
   tier = next; const level = (lite ? LITE : TIERS)[tier]; g.quality({ samples: level.samples, post: level.post, grass: level.detail, cast: level.cast ?? true }); g.setShadow(level.shadow); planet?.quality(level.detail);
-  ratio = lite ? Math.min(devicePixelRatio || 1, level.sharp, Math.sqrt(9e5 / (W * H))) : Math.min(devicePixelRatio || 1, 1.75, Math.sqrt(1.55e6 / (W * H))) * level.ratio;
+  ratio = lite ? Math.min(devicePixelRatio || 1, level.sharp, Math.sqrt(1.6e6 / (W * H))) : Math.min(devicePixelRatio || 1, 1.75, Math.sqrt(1.55e6 / (W * H))) * level.ratio;
 }
 function resize() { const w = Math.max(2, Math.round(W * ratio)), h = Math.max(2, Math.round(H * ratio)); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; moved = true; } }
-/* Kualitas otomatis: turun begitu gambar tersendat, naik sekali untuk mencoba kalau semuanya lancar.
-   Lama gambar selalu kelipatan jeda layar, jadi yang dilihat nilai tengahnya, bukan selisih kecil. */
-const trial = { samples: [], skip: 0, locked: false, tried: false, rising: false };
+/* Kualitas otomatis. Sasarannya kecepatan layar perangkat sendiri: 120 gambar per detik di layar 120 Hz, 60 di layar 60 Hz.
+   Yang dilihat adalah berapa banyak gambar yang terlambat, sebab nilai tengah bisa tampak bagus padahal gerakannya tersendat. */
+const trial = { samples: [], skip: 0, locked: false, calm: 0, roof: 9, beat: 17, goal: 0 };
 function settle(frames = 30) { trial.samples = []; trial.skip = frames; }
 function tune(ms) {
   if (trial.locked || ms > 1500 || slow) return; if (trial.skip > 0) { trial.skip -= 1; return; }
-  trial.samples.push(ms); if (trial.samples.length < 36) return;
-  const middle = trial.samples.sort((a, b) => a - b)[18]; trial.samples = [];
-  if (trial.rising && middle > 19) { trial.rising = false; change(1); return; }
-  if (middle > 24) {
-    // Mode hemat daya membatasi layar ke 30 gambar per detik. Kalau gambarnya sendiri ternyata cepat, kualitas tidak perlu turun.
-    if (world.bench(3) < 14) { trial.locked = true; return; }
-    if (tier > 0) change(tier - 1); else if (lite) slow = true; else { trial.locked = true; keep("ilyxx.english.light", "1"); } // laptop yang tetap berat memakai jalur ringan pada kunjungan berikutnya
+  trial.samples.push(ms); if (trial.samples.length < 48) return;
+  const list = trial.samples.sort((x, y) => x - y), mean = list.reduce((sum, v) => sum + v, 0) / list.length, top = (lite ? LITE : TIERS).length - 1; trial.samples = [];
+  trial.beat = clamp(Math.min(trial.beat, list[5]), 6.5, 17); const goal = Math.max(trial.beat, trial.goal);
+  if (mean > goal * 1.07) {
+    trial.calm = 0;
+    // Mode hemat daya bisa membatasi layar ke 30 gambar per detik. Kalau gambarnya sendiri ternyata cepat, kualitas tidak perlu turun.
+    if (mean > 30 && world.bench(3) < 12) { trial.locked = true; return; }
+    if (tier > 0) { trial.roof = tier - 1; change(tier - 1); return; }
+    if (goal < 12) { trial.goal = 16.7; trial.roof = 9; if (lite) change(1); return; } // 120 tidak terkejar: kejar 60 yang rata dengan gambar lebih tajam
+    if (lite) { if (mean > 27) slow = true; } else if (mean > 24) { trial.locked = true; keep("ilyxx.english.light", "1"); } // laptop yang tetap berat memakai jalur ringan pada kunjungan berikutnya
     return;
   }
-  if (lite && tier === 1 && middle < 17.6 && !trial.tried) { trial.tried = true; trial.rising = true; change(2); }
+  if (!lite || mean > goal * 1.03 || tier >= Math.min(top, trial.roof)) return;
+  trial.calm += 1; if (trial.calm >= 2) { trial.calm = 0; change(tier + 1); }
 }
-function change(next) { apply(next); settle(20); keep("ilyxx.english.tier2", `${today()}:${next}`); }
+function change(next) { apply(next); settle(24); keep("ilyxx.english.tier3", `${today()}:${next}`); }
 function draw(now) {
   handle = 0; if (!g || !scene || document.hidden || !wanted() || resting) return;
   if (slow && last && now - last < 30) return loop();
@@ -81,7 +85,7 @@ function paint(dt) {
   const view = lookAt(cam.eye, cam.target, cam.up), projection = perspective(cam.fov, aspect, cam.near, cam.far, shift, slide); eye = cam.eye;
   const spin = view.slice(); spin[12] = spin[13] = spin[14] = 0;
   const { shadow, sky, ...rest } = env;
-  vp = g.render({ batches: scene.batches(), sprite: scene.air(), view, projection, invert: invert(mat4Mul(projection, spin)), shadow, env: { uGloom: 0, ...rest, uSunCol: theme.uSunCol, uSkyCol: theme.uSkyCol, uGroundCol: theme.uGroundCol, uFogCol: theme.uFogCol, uZen: scene === planet ? theme.space[0] : theme.sky[0], uPaper: theme.uPaper, uInk: theme.uInk, uEdge: theme.uEdge, uNight: theme.night, uCam: cam.eye, uTime: time }, skyEnv: { ...sky, uSunTint: theme.tint } });
+  vp = g.render({ masks, batches: scene.batches(), sprite: scene.air(), view, projection, invert: invert(mat4Mul(projection, spin)), shadow, env: { uGloom: 0, ...rest, uSunCol: theme.uSunCol, uSkyCol: theme.uSkyCol, uGroundCol: theme.uGroundCol, uFogCol: theme.uFogCol, uZen: scene === planet ? theme.space[0] : theme.sky[0], uPaper: theme.uPaper, uInk: theme.uInk, uEdge: theme.uEdge, uNight: theme.night, uCam: cam.eye, uTime: time }, skyEnv: { ...sky, uSunTint: theme.tint } });
   if (!before || vp.some((v, i) => Math.abs(v - before[i]) > 1e-4)) moved = true;
 }
 function loop() { if (!handle && g && scene) handle = requestAnimationFrame(draw); }
@@ -96,15 +100,23 @@ export const world = {
   // Di HP, halaman menu menutupi seluruh dunia. Gambarnya dijeda supaya halaman ringan dan baterai awet.
   rest(on) { resting = on; if (!on) { last = 0; settle(); loop(); } },
   on(fn) { listeners.add(fn); return () => listeners.delete(fn); },
-  showPlanet() { if (!start()) return null; if (ride) { ride.free(); ride = null; } planet ||= createPlanet(g, kit, { detail: (lite ? LITE : TIERS)[tier].detail }); scene = planet; moved = true; last = 0; settle(); loop(); return planet; },
-  showRide(options) { if (!start()) return null; if (ride) ride.free(); ride = createRide(g, kit, { detail: (lite ? LITE : TIERS)[tier].detail, ...options }); scene = ride; resting = false; last = 0; settle(); loop(); return ride; },
+  showPlanet() { if (!start()) return null; if (scene !== planet) this.shut(); if (ride) { ride.free(); ride = null; } planet ||= createPlanet(g, kit, { detail: (lite ? LITE : TIERS)[tier].detail }); scene = planet; moved = true; last = 0; settle(); loop(); return planet; },
+  showRide(options) { if (!start()) return null; this.shut(); if (ride) ride.free(); ride = createRide(g, kit, { detail: (lite ? LITE : TIERS)[tier].detail, ...options }); scene = ride; resting = false; last = 0; settle(); loop(); return ride; },
   hide() { if (ride) { ride.free(); ride = null; } scene = null; if (canvas) canvas.style.visibility = "hidden"; },
   unhide() { if (canvas) canvas.style.visibility = ""; },
   // Bagian layar yang tertutup panel; fokus kamera naik ke ruang yang tersisa.
   cover(bottom, right = 0) { shiftTo = clamp(bottom / Math.max(1, H), 0, 0.75); slideTo = -clamp(right / Math.max(1, W), -0.6, 0.75); },
+  // Panel buram di depan dunia (kotak DOM). Di HP dunia di baliknya tidak digambar. Panel yang baru muncul ditunggu selesai bergerak dulu.
+  shut(boxes = []) {
+    clearTimeout(maskTimer); if (!lite) return;
+    const next = boxes.filter((b) => b && b.width > 40).map((b) => [((b.left + 9) / W) * 2 - 1, 1 - ((Math.min(b.bottom, H + 20) - 9) / H) * 2, ((b.right - 9) / W) * 2 - 1, 1 - ((b.top + 9) / H) * 2]).filter((b) => b[2] > b[0] && b[3] > b[1]);
+    const inside = next.length <= masks.length && next.every((b) => masks.some((m) => b[0] >= m[0] - 0.01 && b[1] >= m[1] - 0.01 && b[2] <= m[2] + 0.01 && b[3] <= m[3] + 0.01));
+    if (!inside) { const kept = masks.filter((m) => next.some((b) => b[0] <= m[0] + 0.01 && b[1] <= m[1] + 0.01 && b[2] >= m[2] - 0.01 && b[3] >= m[3] - 0.01)); if (kept.length !== masks.length) { masks = kept; this.step(0.001); } maskTimer = setTimeout(() => { masks = next; }, 650); return; }
+    if (JSON.stringify(next) !== JSON.stringify(masks)) { masks = next; this.step(0.001); }
+  },
   toScreen(point, normal) { if (!vp || normal && dot(normal, norm(sub(eye, point))) < 0.12) return null; const p = project(vp, point); return p[2] <= 0 || Math.abs(p[0]) > 1.1 || Math.abs(p[1]) > 1.1 ? null : [(p[0] * 0.5 + 0.5) * W, (0.5 - p[1] * 0.5) * H]; },
   graphics(mode) { state.settings.graphics = mode; if (mode === "off") { this.hide(); document.documentElement.classList.remove("has-world"); } else { failed = false; if (g && light() !== lite) { location.reload(); return; } if (start()) { this.unhide(); document.documentElement.classList.add("has-world"); rank(); } } },
-  step(dt = 0.016) { if (g && scene) paint(dt); }, // untuk pengujian
+  step(dt = 0.016) { if (g && scene) paint(dt); },
   stats: () => ({ lite, tier, ratio, width: canvas?.width, height: canvas?.height, triangles: scene ? Math.round(scene.batches().reduce((sum, item) => sum + (item.visible ? item.triangles : 0), 0)) : 0, draws: scene?.batches().length }),
   // Waktu satu gambar penuh termasuk kerja kartu grafis, untuk pengujian.
   bench(count = 12) { const pixel = new Uint8Array(4), sync = () => g.gl.readPixels(0, 0, 1, 1, g.gl.RGBA, g.gl.UNSIGNED_BYTE, pixel); paint(0.016); sync(); const start_ = performance.now(); for (let i = 0; i < count; i += 1) { paint(0.016); sync(); } return +((performance.now() - start_) / count).toFixed(2); },

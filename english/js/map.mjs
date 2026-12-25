@@ -52,7 +52,7 @@ export async function showMap(tools) {
   // Area yang tertutup menu, supaya pin tidak menumpuk di atasnya.
   let walls = [];
   let dirty = true; // pin perlu diletakkan ulang walau kamera diam
-  const measure = () => { if (closed) return; dirty = true; walls = [".hud-main", ".tools", ".levels", ...(far ? [] : [".ticket", ".board"]), ".dock"].map((name) => $(name, root)?.getBoundingClientRect()).filter((box) => box?.width); world.cover(far ? 0 : Math.max(0, innerHeight - ticket.offsetTop - $(".levels", root).getBoundingClientRect().bottom - 24), 0); };
+  const measure = () => { if (closed) return; dirty = true; walls = [".hud-main", ".tools", ".levels", ...(far ? [] : [".ticket", ".board"]), ".dock"].map((name) => $(name, root)?.getBoundingClientRect()).filter((box) => box?.width); world.cover(far ? 0 : Math.max(0, innerHeight - ticket.offsetTop - $(".levels", root).getBoundingClientRect().bottom - 24), 0); world.shut([far ? null : ticket.getBoundingClientRect(), $(".dock", root)?.getBoundingClientRect()]); };
   const clear = (p, w, h) => walls.every((box) => p[0] + w < box.left || p[0] - w > box.right || p[1] < box.top || p[1] - h > box.bottom);
   const zoomOut = (on) => { hideWord(); far = on; root.classList.toggle("far", on); measure(); };
   function hideWord() { word = null; bubble.hidden = true; }

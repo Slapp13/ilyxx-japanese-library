@@ -113,10 +113,12 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
     const edge = Math.max(0.05, R / len(eye) - 0.18), far = len(eye) > 62, spot_ = mul(cam.d, R), axis = norm(sub(spot_, eye)), cast = lite ? 9 : clamp(cam.dist * 0.72, 10, 34) + 3;
     // Yang di luar pandangan tidak digambar, dan yang jauh dari pusat layar tidak perlu bayangan.
     const seen = (pos) => { if (far) return true; const way = sub(pos, eye), l = len(way); return l < 5 || dot(way, axis) / l > 0.47; }, shade = (pos) => (len(sub(pos, spot_)) < cast ? "" : "@");
+    const low = lite && detail < 0.07; let turn = 0; // tingkat terendah: model sederhana dipakai lebih dekat, separuh hiasan di kejauhan dilewati
     for (const p of props) {
       if (dot(p.d, view) < edge || (far && p.word === undefined && p.mark === undefined) || !seen(p.pos)) continue;
       if (lite && far && p.word % 2 && !words[p.station]?.[p.word]) continue; // dari jauh, separuh benda yang belum hidup cukup
-      const away = len(sub(p.pos, eye)), name = FAR.has(p.kind) && (lite ? away > 17 : detail < 0.6 || away > (TREE.has(p.kind) ? 19 : 23)) ? `${p.kind}_far` : p.kind, tag = far && (lite || detail < 0.6) ? "@" : shade(p.pos), kind = name + tag, options = { shadow: !tag };
+      const away = len(sub(p.pos, eye)); if (low && p.word === undefined && p.mark === undefined && away > 15 && (turn += 1) % 2) continue;
+      const name = FAR.has(p.kind) && (lite ? away > (low ? 9 : 17) : detail < 0.6 || away > (TREE.has(p.kind) ? 19 : 23)) ? `${p.kind}_far` : p.kind, tag = far && (lite || detail < 0.6) ? "@" : shade(p.pos), kind = name + tag, options = { shadow: !tag };
       if (p.word === undefined) { still.get(kind, options).add(p.pos, p.rot, p.size, null, p.s, p.phase); continue; }
       const w = words[p.station]?.[p.word]; // { s: kekuatan, due }
       still.get(kind, options).add(p.pos, p.rot, w ? p.size * (0.72 + Math.min(5, w.s) * 0.08) : p.size * 0.72, w?.due ? [0.55, 0.43, 0.28, 0.72] : null, w ? -3 : -2, p.phase);

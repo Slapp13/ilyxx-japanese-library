@@ -109,7 +109,7 @@ async function home() {
 function askMotion() {
   const set = S().settings; if (!store.systemStill() || !set.motion || set.forceMotion || set.askedMotion) return;
   set.askedMotion = true; store.save();
-  const dialog = sheet(`${fox("think", { size: 120 })}<h2>Animasinya lagi mati</h2><p>HP-mu sedang mematikan animasi, biasanya karena mode hemat baterai. Mau keretanya tetap jalan di game ini?</p><div class="row"><button type="button" class="btn" id="move">Nyalakan animasi</button><button type="button" class="btn ghost" id="still">Biarkan mati</button></div>`);
+  const dialog = sheet(`${fox("think", { size: 120 })}<h2>Animasinya lagi mati</h2><p>HP-mu sedang mematikan animasi, biasanya karena mode hemat baterai atau skala animasi di Opsi pengembang. Mau keretanya tetap jalan di game ini?</p><div class="row"><button type="button" class="btn" id="move">Nyalakan animasi</button><button type="button" class="btn ghost" id="still">Biarkan mati</button></div>`);
   $("#move", dialog).onclick = () => { set.forceMotion = true; store.save(); applyMotion(); dialog.close(); }; $("#still", dialog).onclick = () => dialog.close();
 }
 function depart(path) { frame.station = stationOf(path.split("/")[0]); sfx("whistle"); setTimeout(() => go(`lesson/${path}`), store.motionOn() ? 650 : 0); }
@@ -158,7 +158,7 @@ function session(options) {
   document.body.className = "in-session";
   const level = options.level || S().level, ride = rideOf(level, { boss: options.boss ? options.items.length : 0 });
   if (ride) { world.cover(innerHeight * 0.45); music.play(options.boss ? "boss" : "ride", order(level)); }
-  stopSession = play(app, { retry: true, ride, scenery: levelOf(level)?.scene, stage: { boost: (on) => world.scene?.boost?.(on), phase: (n) => world.scene?.phase?.(n) }, cover: (pixels) => world.cover(pixels), onCombo: (combo) => music.heat(combo), onExit: () => go(options.back || "home"), onMuted: () => toast("Soal suara dimatikan. Nyalakan lagi di Pengaturan."), ...options, onFinish: (result) => { stopSession = null; options.onFinish(result); }, onFail: (result) => { stopSession = null; (options.onFail || (() => {}))(result); } });
+  stopSession = play(app, { retry: true, ride, scenery: levelOf(level)?.scene, stage: { boost: (on) => world.scene?.boost?.(on), phase: (n) => world.scene?.phase?.(n) }, cover: (pixels, box) => { world.cover(pixels); world.shut([box]); }, onCombo: (combo) => music.heat(combo), onExit: () => go(options.back || "home"), onMuted: () => toast("Soal suara dimatikan. Nyalakan lagi di Pengaturan."), ...options, onFinish: (result) => { stopSession = null; options.onFinish(result); }, onFail: (result) => { stopSession = null; (options.onFail || (() => {}))(result); } });
 }
 const settleView = () => { const box = $(".result .card-box"); if (world.scene?.kind === "ride" && box) world.cover(box.offsetHeight); };
 const lone = (mood, size = 130) => (world.ready ? "" : fox(mood, { size })); // rubah 3D sudah ada di layar, jadi gambar ini hanya untuk tampilan daftar

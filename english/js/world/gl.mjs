@@ -1,6 +1,7 @@
 // Mesin WebGL2 kecil untuk English Sidequest. Semua benda digambar oleh satu shader dengan instancing.
 import { mat4Mul, ortho, lookAt, add, mul, sub, cross, norm, dot } from "./math.mjs";
 import * as S from "./shaders.mjs";
+import * as L from "./shaders-lite.mjs";
 
 const V = 11; // angka per titik dari pembuat model: posisi 3, warna 3, bahan, w, arah permukaan 3 (nol = dihitung)
 /* Arah permukaan yang halus: sisi yang hampir searah dibaurkan, sudut tajam tetap tajam. */
@@ -49,7 +50,8 @@ export function createGL(canvas, { lite = false } = {}) {
     const u = {}; for (let i = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS) - 1; i >= 0; i -= 1) { const info = gl.getActiveUniform(program, i); u[info.name] = [gl.getUniformLocation(program, info.name), info.type]; }
     return { program, u };
   };
-  const [main, depth, sky, sprite, maker, blur, bright, smear, final] = [[S.VERTEX, S.FRAGMENT], [S.VERTEX.replace("#version 300 es", "#version 300 es\n#define DEPTH"), S.DEPTH_FRAGMENT], [S.SCREEN, S.SKY], [S.SPRITE_VERTEX, S.SPRITE_FRAGMENT], [S.SCREEN, S.DETAIL], ...(lite ? [] : [[S.SCREEN, S.BLUR], [S.SCREEN, S.BRIGHT], [S.SCREEN, S.SMEAR], [S.SCREEN, S.FINAL]])].map((pair) => send(...pair)).map(settle);
+  const [main, depth, sky, sprite, maker, ...extra] = [lite ? [L.LITE_VERTEX, L.LITE_PLAIN] : [S.VERTEX, S.FRAGMENT], [S.VERTEX.replace("#version 300 es", "#version 300 es\n#define DEPTH"), S.DEPTH_FRAGMENT], [S.SCREEN, S.SKY], [S.SPRITE_VERTEX, S.SPRITE_FRAGMENT], [S.SCREEN, S.DETAIL], ...(lite ? [[L.LITE_VERTEX, L.LITE_RICH], [L.LITE_VERTEX, L.LITE_GOO], [L.LITE_VERTEX, L.LITE_FIELD], [L.MASK_VERTEX, S.DEPTH_FRAGMENT]] : [[S.SCREEN, S.BLUR], [S.SCREEN, S.BRIGHT], [S.SCREEN, S.SMEAR], [S.SCREEN, S.FINAL]])].map((pair) => send(...pair)).map(settle);
+  const [blur, bright, smear, final] = extra, family = lite ? [main, ...extra.slice(0, 3)] : [main], mask = lite ? extra[3] : null; // urutan gambar di HP: benda dulu, tanah paling akhir, supaya piksel yang tertutup tidak dihitung
   function use(shader, values) {
     gl.useProgram(shader.program);
     for (const [name, value] of Object.entries(values)) {
@@ -57,6 +59,7 @@ export function createGL(canvas, { lite = false } = {}) {
       if (slot[1] === gl.FLOAT) gl.uniform1f(slot[0], value);
       else if (slot[1] === gl.FLOAT_VEC2) gl.uniform2fv(slot[0], value);
       else if (slot[1] === gl.FLOAT_VEC3) gl.uniform3fv(slot[0], value);
+      else if (slot[1] === gl.FLOAT_VEC4) gl.uniform4fv(slot[0], value);
       else if (slot[1] === gl.FLOAT_MAT4) gl.uniformMatrix4fv(slot[0], false, value);
       else gl.uniform1i(slot[0], value);
     }
@@ -70,7 +73,9 @@ export function createGL(canvas, { lite = false } = {}) {
   const N = 18; // float per benda: posisi 3, putaran 4, skala 3, warna 4, data 4
   function mesh(shape, keep) { // shape: hasil shapeData
     const { points, index } = shape, buffer = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, buffer); const raw = keep ? new Int8Array(points.slice().buffer) : null; gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
-    const item = { buffer, count: index.length, index: null, type: index instanceof Uint16Array ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT };
+    // Kelompok bahan: 0 biasa, 1 papan huruf dan bulu, 2 Hening, 3 tanah dan air.
+    let group = 0; if (lite) { const mats = new Float32Array(points.buffer, points.byteOffset, points.length), first = Math.floor(mats[5] + 0.5); if (first === 8 || first === 4) group = 3; else for (let i = 5; i < mats.length; i += 6) { const mat = Math.floor(mats[i] + 0.5); if (mat === 6) { group = 2; break; } if (mat === 5 || mat === 9 || mat === 10) group = 1; } }
+    const item = { group, buffer, count: index.length, index: null, type: index instanceof Uint16Array ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT };
     // Nilai hidup per titik (0 sampai 1) bisa diperbarui untuk medan planet.
     if (keep) item.setLife = (value) => { for (let i = 0; i < raw.length / 24; i += 1) raw[i * 24 + 15] = Math.round(value(i) * 127); gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.bufferSubData(gl.ARRAY_BUFFER, 0, raw); };
     { item.index = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, item.index); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, index, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null); }
@@ -91,7 +96,7 @@ export function createGL(canvas, { lite = false } = {}) {
     };
     bind();
     const self = {
-      shadow, ghost, moves, visible: true, get count() { return count; }, get triangles() { return (shape.count / 3) * (thin ? Math.floor(count * Math.min(1, look.grass / made)) : count); },
+      shadow, ghost, moves, group: shape.group, visible: true, get count() { return count; }, get triangles() { return (shape.count / 3) * (thin ? Math.floor(count * Math.min(1, look.grass / made)) : count); },
       clear() { count = 0; dirty = true; return self; },
       add(pos, rot, scale = 1, tint = null, life = -1, phase = 0, pop = 0, glow = 0) {
         if (count >= room) { room *= 2; const bigger = new Float32Array(room * N); bigger.set(data); data = bigger; bind(); }
@@ -179,7 +184,7 @@ export function createGL(canvas, { lite = false } = {}) {
   }
   const pass = (shader, from, to, values) => { gl.bindFramebuffer(gl.FRAMEBUFFER, to.frame); gl.viewport(0, 0, to.w, to.h); bindTexture(4, from.texture); use(shader, { uScene: 4, ...values }); screen(); };
 
-  function render({ batches, sprite: air, view, projection, invert, env, skyEnv, shadow }) {
+  function render({ masks = [], batches, sprite: air, view, projection, invert, env, skyEnv, shadow }) {
     // Pusat bayangan mengikuti kisi piksel supaya tepinya tidak bergetar saat kamera bergerak.
     const up = Math.abs(env.uSun[1]) > 0.95 ? [1, 0, 0] : [0, 1, 0], side = norm(cross(up, env.uSun)), top = cross(env.uSun, side), texel = (shadow.radius * 2) / shadowSize, snap = (axis) => Math.round(dot(shadow.center, axis) / texel) * texel - dot(shadow.center, axis);
     const center = add(add(shadow.center, side, snap(side)), top, snap(top)), eye = add(center, mul(env.uSun, 60)), shadowVP = mat4Mul(ortho(shadow.radius, 1, 130), lookAt(eye, center, up)), vp = mat4Mul(projection, view), w = canvas.width, h = canvas.height;
@@ -189,8 +194,9 @@ export function createGL(canvas, { lite = false } = {}) {
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
     gl.bindFramebuffer(gl.FRAMEBUFFER, shadowTarget); gl.viewport(0, 0, shadowSize, shadowSize); gl.clear(gl.DEPTH_BUFFER_BIT); use(depth, values);
     for (const item of batches) if (item.shadow && (look.cast || item.moves)) item.draw();
-    gl.bindFramebuffer(gl.FRAMEBUFFER, lite ? null : rough.frame); gl.viewport(0, 0, w, h); gl.clear(gl.DEPTH_BUFFER_BIT); bindTexture(0, shadowMap); use(main, values);
-    for (const item of batches) if (!item.ghost) item.draw();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lite ? null : rough.frame); gl.viewport(0, 0, w, h); if (lite) gl.clearColor(...env.uFogCol, 1); gl.clear(gl.DEPTH_BUFFER_BIT | (lite ? gl.COLOR_BUFFER_BIT : 0)); bindTexture(0, shadowMap);
+    if (lite) { values.uPix = 2 / (projection[5] * h); if (masks.length) { gl.colorMask(false, false, false, false); gl.bindVertexArray(empty); for (const box of masks) { use(mask, { uBox: box }); gl.drawArrays(gl.TRIANGLES, 0, 6); } gl.colorMask(true, true, true, true); } family.forEach((shader, group) => { let ready = false; for (const item of batches) if (item.group === group && !item.ghost && item.visible && item.count) { if (!ready) { use(shader, values); ready = true; } item.draw(); } }); }
+    else { use(main, values); for (const item of batches) if (!item.ghost) item.draw(); }
     gl.depthFunc(gl.LEQUAL); use(sky, { ...skyEnv, uGloom: env.uGloom, uInv: invert, uCam: env.uCam, uSun: env.uSun, uTime: env.uTime, uPlanet: env.uPlanet, uDetail: 3 }); screen(); gl.depthFunc(gl.LESS);
     if (air) { gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.depthMask(false); use(sprite, { ...values, uRight: [view[0], view[4], view[8]], uUp: [view[1], view[5], view[9]] }); air.draw(env.uCam); gl.depthMask(true); gl.disable(gl.BLEND); }
     if (lite) { gl.bindVertexArray(null); return vp; }
