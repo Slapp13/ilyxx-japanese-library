@@ -1,5 +1,5 @@
 // Naikkan VERSION setiap kali isi folder english/ berubah.
-const VERSION = "english-v4.0.0";
+const VERSION = "english-v4.0.1";
 const FILES = ["./", "./app.css", "./manifest.webmanifest", "./icons/icon.svg", "./icons/icon-192.png",
   ...["app", "art", "audio", "course", "exercises", "map", "music", "session", "store", "util", "world/gl", "world/math", "world/models", "world/planet", "world/ride", "world/stage", "world/train"].map((name) => `./js/${name}.mjs`),
   ...["pre-a1", "a1", "a2", "b1", "b2", "c1", "c2", "stories"].map((name) => `./data/${name}.txt`)];

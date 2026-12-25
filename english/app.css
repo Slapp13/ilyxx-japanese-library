@@ -164,3 +164,5 @@ dialog{border:0;color:var(--ink);background:var(--surface);border-radius:22px;pa
 @media(min-width:761px){.has-world .options:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}.has-world .options:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.has-world .new-words{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
 @media(max-width:760px){.has-world .options:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.has-world .options:has(>:nth-child(4)) .option{font-size:15px;padding:8px 10px}.has-world .ask{font-size:23px;margin-bottom:12px}.has-world .sound.slow{display:none}.has-world .big .sound.slow{display:grid}}
 #map .side-card,#map .ticket{transition:transform .35s cubic-bezier(.3,.8,.3,1),opacity .25s}#map.far .ticket{transform:translateY(120%);opacity:0;visibility:hidden}#map.far .side-card{transform:translateX(120%);opacity:0;visibility:hidden}.far #globe{background:var(--action);color:var(--on-action)}
+.hud .brand,.tools,.tool{flex:none}.story-cover{flex:none;height:max-content}.has-world .story-cover .scene{height:96px}
+@media(max-width:430px){.hud:has(.tool:nth-child(3)) .stat.bolt{display:none}}
