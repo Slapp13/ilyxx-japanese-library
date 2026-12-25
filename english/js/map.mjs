@@ -35,7 +35,7 @@ export async function showMap(tools) {
   async function choose(index, move = true) {
     selected = index; const levelAt = Math.floor(exam(index) ? index - 84 : index / 12), level = LEVELS[levelAt], station = exam(index) ? levelAt * 12 + 11 : index; hideWord();
     buttons.forEach((button, i) => button.classList.toggle("picked", i === index));
-    if (move) { planet.focus(station + (exam(index) ? 0.5 : 0), { dist: 15 }); sfx("whoosh"); zoomOut(false); }
+    if (move) { planet.focus(station + (exam(index) ? 0.5 : 0), { dist: 15 }); sfx("flap"); zoomOut(false); }
     $$("[data-jump]", root).forEach((button) => button.setAttribute("aria-pressed", Number(button.dataset.jump) === levelAt));
     if (exam(index)) {
       const pass = store.state.passed[level.id], open = store.isOpen(level.id);

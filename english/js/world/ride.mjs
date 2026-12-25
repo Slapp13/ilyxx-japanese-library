@@ -147,7 +147,7 @@ export function createRide(g, kit, { level = 0, seed = 1, gaps = true, lanes = f
       }
       if (run.flight && run.z - 3.9 > run.flight.to) run.flight = null;
       /* Gerak kereta: tarikan halus di awal, melambat pelan menjelang berhenti */
-      const left = run.to - run.z, want = Math.sign(left) * Math.min(run.max, Math.sqrt(Math.abs(left) * 13), Math.abs(left) * 2.9); run.v = damp(run.v, want, left > 0 && run.v < want ? 2.3 : 9, dt); if (Math.abs(left) < 0.004 || calm && gaps) { run.z = gaps ? run.to : run.z; run.v = gaps ? 0 : run.v; } if (gaps || !calm || lanes) run.z += run.v * dt;
+      const left = run.to - run.z, want = Math.sign(left) * Math.min(run.max, Math.sqrt(Math.abs(left) * 13), Math.abs(left) * 2.9); run.v = damp(run.v, want, left > 0 && run.v < want ? 2.3 : 9, dt); if (Math.abs(left) < 0.004 || calm && gaps) { run.z = gaps ? run.to : run.z; run.v = gaps ? 0 : run.v; } if (gaps || !calm || lanes) run.z += run.v * dt; onEvent("speed", run.flight ? 1 : Math.abs(run.v) / run.max);
       const before = run.x; run.x = slide.to(-run.laneTo * LANE, 95, 15, dt); run.bank = damp(run.bank, clamp(((run.x - before) / Math.max(dt, 0.001)) * -0.035, -0.32, 0.32), 14, dt);
       if (!gaps) run.frontTo = run.z + (lanes ? 60 : 44);
       run.front = damp(run.front, Math.max(run.frontTo, run.z + 0.8), run.frontTo - run.front > 3 ? 1.55 : 3, dt); run.boost = damp(run.boost, run.boostTo, 3, dt); run.flash = Math.max(0, run.flash - dt * 1.8);
@@ -171,7 +171,7 @@ export function createRide(g, kit, { level = 0, seed = 1, gaps = true, lanes = f
       scene.clear(["hush", "husheye", "mouth", "bird", "balloon"]);
       if (hush) {
         hush.hit = Math.max(0, hush.hit - dt * 1.3); hush.bite = Math.max(0, hush.bite - dt * 0.75); if (hush.dead) hush.dead += dt; if (hush.eat) hush.eat = Math.min(3, hush.eat + dt);
-        if (hush.bite > 0 && hush.bite < 0.55 && !hush.bitten) { hush.bitten = true; run.stop = 0.12; run.punch = -0.12; run.shake = 1; } if (hush.bite === 0) hush.bitten = false;
+        if (hush.bite > 0 && hush.bite < 0.55 && !hush.bitten) { hush.bitten = true; onEvent("bite"); run.stop = 0.12; run.punch = -0.12; run.shake = 1; } if (hush.bite === 0) hush.bitten = false;
         const lunge = Math.sin(clamp(hush.bite) * Math.PI) ** 1.4, rate = 0.8 + hush.phase * 0.35, goal = Math.max(run.to + HALF + 6.4, run.z + 6), home = [bendX(goal) + Math.sin(t * 0.7 * rate) * (0.6 + hush.phase * 0.3), 1.62 + Math.sin(t * 1.3 * rate) * 0.24, mix(goal, run.z + 2.4, Math.max(lunge, hush.eat ? 0.7 : 0))];
         hush.pos = hush.pos.map((v, i) => damp(v, home[i], hush.hit ? 1.5 : 4, dt)); hush.pos[2] += hush.hit * dt * 9;
         const goalSize = 0.8 + 0.6 * (hush.hp / hush.full) + lunge * 0.7 + (hush.eat || 0) * 0.5, size = hush.size.to(goalSize, 120, 10, dt) * (hush.dead ? Math.max(0, 1.3 - hush.dead * 1.6) : 1), stretch = hush.stretch.to(0, 160, 9, dt), body = [size * (1 - stretch * 0.35), size * (1 + stretch * 0.6 + Math.sin(t * 2.1) * 0.03), size * (1 - stretch * 0.35)], face = Math.atan2(cam.eye[0] - hush.pos[0], cam.eye[2] - hush.pos[2]) * 0.55 + Math.PI * (cam.eye[2] < hush.pos[2] ? (cam.eye[0] > hush.pos[0] ? 0.45 : -0.45) : 0), rot = qMul(qAxis([0, 1, 0], face), euler(0.16 - lunge * 0.2, 0, Math.sin(t * 0.9) * 0.10));

@@ -1,6 +1,7 @@
-// Musik generatif: nada dan lapisannya berubah mengikuti tempat, combo, dan pertarungan.
+// Musik dimainkan dari rekaman piano, harpa, marimba, glockenspiel, kontrabas, dan perkusi (VSCO 2 CE).
+// Motifnya tetap; susunan lapisannya mengikuti tempat, jawaban beruntun, dan pertarungan.
 import { state } from "./store.mjs";
-import { audio, buses, tone, hiss, duck } from "./audio.mjs";
+import { audio, buses, note, strike, warm, instruments, ambience } from "./audio.mjs";
 
 const MAJOR = [0, 2, 4, 7, 9], MINOR = [0, 3, 5, 7, 10];
 // Nada dasar, tangga nada, dan akor untuk tiap level.
@@ -8,36 +9,61 @@ const PLACES = [
   { root: 60, scale: MAJOR, chords: [0, 5, 7, 5] }, { root: 62, scale: MAJOR, chords: [0, 7, 9, 5] }, { root: 57, scale: MAJOR, chords: [0, 9, 5, 7] }, { root: 58, scale: MINOR, chords: [0, 8, 3, 10] },
   { root: 61, scale: MINOR, chords: [0, 5, 8, 10] }, { root: 55, scale: MINOR, chords: [0, 10, 8, 5] }, { root: 59, scale: MAJOR, chords: [0, 4, 9, 5] },
 ];
-const hz = (note) => 440 * 2 ** ((note - 69) / 12);
-let timer = 0, next = 0, step = 0, mode = "", place = PLACES[0], heat = 0, melody = 0;
+// Satu baris = satu birama 16 ketukan kecil. Angka = urutan nada di tangga nada, titik = diam.
+const line = (text) => text.split(" ").map((item) => (item === "." ? null : Number(item)));
+const TUNES = {
+  map: ["2 . . . 4 . . . 5 . . 4 . . . .", "3 . . . 2 . . . 0 . . . . . . .", "2 . . . 4 . . . 7 . . 5 . . . .", "4 . . 3 . . 2 . 0 . . . . . . ."],
+  ride: ["0 . 2 . 4 . . 2 5 . 4 . 2 . . .", "3 . . 2 0 . . . 2 . 3 . 4 . . .", "0 . 2 . 4 . . 5 7 . 5 . 4 . . .", "5 . 4 . 3 . 2 . 0 . . . . . . ."],
+  dash: ["0 . 2 4 . 2 5 . 4 . 2 4 . 2 0 .", "3 . 5 3 . 2 0 . 2 . 3 4 . 2 3 .", "0 . 2 4 . 5 7 . 9 . 7 5 . 4 5 .", "7 . 5 4 . 5 2 . 4 . 3 2 . 0 . ."],
+  boss: ["0 . . 0 . . 1 . 0 . . . 3 . 2 .", "0 . . 0 . . 1 . 4 . 3 . 1 . . .", "5 . . 5 . . 4 . 3 . . . 1 . 2 .", "3 . 2 . 1 . 0 . 0 . . . . . . ."],
+};
+for (const name of Object.keys(TUNES)) TUNES[name] = TUNES[name].map(line);
+const LEAD = { map: ["harp", 0, 0.55], ride: ["marimba", 12, 0.5], dash: ["marimba", 12, 0.5], boss: ["piano", 0, 0.5] };
+const NEEDS = { map: ["harp", "piano", "bass"], ride: ["marimba", "piano", "bass", "glock", "snare", "shaker", "drum"], dash: ["marimba", "piano", "bass", "glock", "snare", "shaker", "drum"], boss: ["piano", "bass", "timpani", "drum", "snare", "clang", "shaker"] };
+const TEMPO = { map: 74, ride: 96, dash: 126, boss: 112 };
+let timer = 0, next = 0, step = 0, mode = "", place = PLACES[0], heat = 0;
+const loose = (value) => value * (0.84 + Math.random() * 0.24);
 
-function beat(at) {
-  const bar = Math.floor(step / 16) % 4, sixteenth = step % 16, chord = place.root + place.chords[bar], boss = mode === "boss", dash = mode === "dash", up = mode === "map" ? 0 : heat, pick = (i) => { const n = place.scale.length; return place.root + place.scale[((i % n) + n) % n] + Math.floor(i / n) * 12; };
-  if (sixteenth === 0) for (const [i, third] of [0, place.scale === MAJOR && ![9, 4].includes(place.chords[bar]) ? 4 : 3, 7].entries()) tone(hz(chord - 12 + third), at, 2.5, boss ? 0.022 : 0.03, i ? "sine" : "triangle", "music");
-  // Bunyi roda di sambungan rel
-  if (mode !== "map" && [0, 3, 8, 11].includes(sixteenth)) hiss(at, 0.06, sixteenth % 8 ? 0.05 : 0.09, 900, 500, "music", 1.4);
-  if ((mode !== "map" && [0, 6, 8, 14].includes(sixteenth)) || (mode === "map" && sixteenth === 0)) tone(hz(chord - 24 + (sixteenth === 14 ? 7 : 0)), at, 0.32, boss ? 0.16 : 0.11, boss ? "sawtooth" : "triangle", "music");
-  if (sixteenth % (dash || up > 2 ? 2 : 4) === 0 && (step * 7) % 5 !== 1) { melody += [1, -1, 2, -2, 1, 0, -1][(step * 13 + bar) % 7]; melody = Math.max(-1, Math.min(8, melody)); tone(hz(pick(melody) + (mode === "map" ? 0 : 12)), at, 0.5, 0.04 + up * 0.004, "sine", "music"); }
-  if (up >= 2 || dash || boss) { if (sixteenth % 8 === 0) tone(120, at, 0.16, 0.24, "sine", "music", 44); if (sixteenth % 8 === 4) hiss(at, 0.12, 0.1, 1900, 1300, "music"); }
-  if (up >= 4 || dash) { if (sixteenth % 2) hiss(at, 0.03, 0.05, 7500, 7500, "music", 0.6); }
-  if (up >= 5 && sixteenth % 4 === 2) tone(hz(pick(melody + 4) + 24), at, 0.35, 0.022, "sine", "music");
-  if (boss && [0, 10].includes(sixteenth)) tone(hz(chord - 12 + (sixteenth ? 1 : 0)), at, 0.22, 0.05, "square", "music");
+function beat(at, sixteenth, bar, length) {
+  const chord = place.root + place.chords[bar % 4], n = place.scale.length, pitch = (i) => place.root + place.scale[((i % n) + n) % n] + Math.floor(i / n) * 12;
+  const boss = mode === "boss", dash = mode === "dash", map = mode === "map", up = map ? 0 : heat, on = (...list) => list.includes(sixteenth);
+  const hit = (instrument, midi, gain, long = 0) => note(instrument, midi, at + Math.random() * 0.008, loose(gain), "music", long);
+  // Akor, satu nada demi satu nada
+  const third = place.scale === MAJOR && ![9, 4].includes(place.chords[bar % 4]) ? 4 : 3;
+  if (sixteenth === 0) [0, 7, 12 + third].forEach((add, i) => note("piano", chord - 12 + add, at + i * (map ? 0.09 : 0.02), loose(boss ? 0.34 : 0.26), "music", length * 14));
+  if (!map && !boss && on(6, 11)) [third, 7].forEach((add) => hit("piano", chord + add, 0.14, length * 2));
+  if (map ? sixteenth === 0 : boss ? on(0, 3, 6, 8, 11, 14) : on(0, 6, 8, 14)) hit("bass", chord - 12 - (chord > 62 ? 12 : 0) + (sixteenth === 14 ? 7 : 0), boss ? 0.75 : 0.6, length * 5);
+  // Melodi diam satu putaran dari empat supaya tidak melelahkan
+  const [lead, octave, gain] = LEAD[mode], tune = TUNES[mode][bar % 4][sixteenth], round = Math.floor(bar / 4) % 4;
+  if (tune !== null && (round !== 3 || dash || boss)) hit(lead, pitch(tune) + octave, gain);
+  if (up >= 5 && tune !== null && sixteenth % 4 === 0) hit("glock", pitch(tune) + 36, 0.16);
+  if (up >= 2 || dash || boss) { if (on(0, 8)) strike("drum", at, loose(0.5)); if (on(4, 12)) strike("snare", at, loose(0.35)); }
+  if (up >= 4 || dash || boss) { if (sixteenth % 2 === 0) strike("shaker", at, loose(sixteenth % 4 ? 0.35 : 0.2)); }
+  if (boss && sixteenth === 0 && bar % 2 === 0) strike("timpani", at, 0.7);
+  if (boss && on(12)) strike("clang", at, loose(0.14));
 }
 function tick() {
   if (!state.settings.music || !mode || document.hidden) return;
   const ctx = audio(); if (ctx.state !== "running") return;
-  const quiet = Date.now() < duck.until, volume = (mode === "map" ? 0.42 : 0.5) * (quiet ? 0.12 : 1); buses.music.gain.setTargetAtTime(volume, ctx.currentTime, quiet ? 0.08 : 0.5);
-  const length = 60 / (mode === "map" ? 76 : mode === "dash" ? 128 : mode === "boss" ? 118 : 96 + heat * 2) / 4;
+  buses.music.gain.setTargetAtTime(mode === "map" ? 0.55 : 0.6, ctx.currentTime, 0.5);
+  const length = 60 / (TEMPO[mode] + (mode === "ride" ? heat * 2 : 0)) / 4;
   if (next < ctx.currentTime) next = ctx.currentTime + 0.06;
-  while (next < ctx.currentTime + 0.28) { beat(next); next += length; step += 1; }
+  while (next < ctx.currentTime + 0.28) { beat(next, step % 16, Math.floor(step / 16), length); next += length; step += 1; }
 }
 let awake = false;
 function wake() { awake = true; for (const name of ["pointerdown", "keydown"]) removeEventListener(name, wake, true); run(); }
 for (const name of ["pointerdown", "keydown"]) addEventListener(name, wake, true);
-function run() { clearInterval(timer); if (!state.settings.music && buses.music) buses.music.gain.setTargetAtTime(0, audio().currentTime, 0.08); if (awake && mode && state.settings.music) { timer = setInterval(tick, 90); tick(); } }
+async function run() {
+  clearInterval(timer); timer = 0;
+  if (!awake) return;
+  if (!state.settings.music || !mode) { if (buses.music) buses.music.gain.setTargetAtTime(0, audio().currentTime, 0.1); return; }
+  const asked = mode; await warm(instruments(NEEDS[mode]));
+  if (asked !== mode || timer || !state.settings.music) return;
+  timer = setInterval(tick, 90); tick();
+}
 export const music = {
-  play(name, level = 0) { if (mode !== name) { step = 0; heat = 0; } mode = name; place = PLACES[level] || PLACES[0]; run(); },
+  play(name, level = 0) { const same = mode === name && place === (PLACES[level] || PLACES[0]); if (mode !== name) { step = 0; heat = 0; } mode = name; place = PLACES[level] || PLACES[0]; if (!same || name !== "map") ambience.play(name, level); if (!same || !timer) run(); },
   heat(value) { heat = Math.min(6, value); },
-  stop() { mode = ""; clearInterval(timer); if (buses.music) buses.music.gain.setTargetAtTime(0, audio().currentTime, 0.2); },
+  stop() { mode = ""; ambience.play(""); run(); },
   refresh: run,
 };

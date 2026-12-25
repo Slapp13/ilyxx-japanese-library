@@ -8,7 +8,7 @@ const fresh = () => ({
   quests: { day: "", n: {}, claimed: [] }, count: { lessons: 0, perfect: 0, challenges: 0, reviews: 0, spoken: 0, sprint: 0, combo: 0, whistles: 0, letters: 0, rescued: 0 },
   outfits: [], wear: { head: "", face: "", neck: "", livery: "botol" }, liveries: ["botol"],
   stars: {}, gifts: {}, express: { day: "", best: 0, runs: 0 },
-  settings: { goal: 30, sound: true, accent: "en-US", speed: 0.95, listen: true, speak: true, motion: true, graphics: "auto", music: true, view: "map" },
+  settings: { goal: 30, sound: true, accent: "en-US", speed: 0.95, listen: true, speak: true, motion: true, graphics: "auto", music: true, volume: 1, buzz: true, view: "map" },
 });
 
 const isObject = (value) => value && typeof value === "object" && !Array.isArray(value);
@@ -137,8 +137,8 @@ export function skill(name, correct) {
 
 export const QUESTS = [
   { id: "xp", goal: 50, text: "Kumpulkan 50 XP", gems: 15 },
-  { id: "lessons", goal: 3, text: "Tuntaskan 3 perjalanan", gems: 20 },
-  { id: "sharp", goal: 2, text: "Akurasi 90% di 2 perjalanan", gems: 20 },
+  { id: "lessons", goal: 3, text: "Tuntaskan 3 pelajaran", gems: 20 },
+  { id: "sharp", goal: 2, text: "Akurasi 90% di 2 pelajaran", gems: 20 },
   { id: "review", goal: 1, text: "Siram kata sekali di Review", gems: 15 },
   { id: "combo", goal: 10, text: "10 jawaban benar beruntun", gems: 20 },
   { id: "story", goal: 1, text: "Tamatkan 1 cerita", gems: 20 },
