@@ -11,6 +11,18 @@ export const OUTFITS = [
   { id: "toga", slot: "head", name: "Topi wisuda", price: 500 },
   { id: "crown", slot: "head", name: "Mahkota emas", price: 900 },
 ];
+/* Cat kereta di bengkel. Dunia 3D membaca id yang dipakai dari state.wear.livery. */
+export const LIVERIES = [
+  { id: "botol", name: "Hijau botol", price: 0, body: "#17493c", trim: "#d8b25a", car: "#e6e2cf", wheel: "#8f2b22" },
+  { id: "merah", name: "Merah ekspres", price: 200, body: "#a32620", trim: "#f1d9a0", car: "#f0e8d6", wheel: "#23282b" },
+  { id: "biru", name: "Biru pesisir", price: 200, body: "#1d5488", trim: "#dfe9ee", car: "#eef3f4", wheel: "#23282b" },
+  { id: "malam", name: "Kereta malam", price: 350, body: "#1b2140", trim: "#a99af0", car: "#2b3360", wheel: "#a99af0" },
+  { id: "emas", name: "Emas perayaan", price: 800, body: "#c8952c", trim: "#3a2a12", car: "#f3dc9a", wheel: "#3a2a12" },
+];
+export function train(id, width = 132) {
+  const c = LIVERIES.find((item) => item.id === id) || LIVERIES[0], wheel = (x, r = 6) => `<circle cx="${x}" cy="${46 - r}" r="${r}" fill="${c.wheel}"/><circle cx="${x}" cy="${46 - r}" r="${r * 0.38}" fill="${c.trim}"/>`;
+  return `<svg class="train" width="${width}" height="${Math.round(width * 0.375)}" viewBox="0 0 144 54" aria-hidden="true"><path d="M0 47.500h144" stroke="currentColor" stroke-opacity=".45" stroke-width="2.500"/><path d="M4 14q0-4 4-4h50q4 0 4 4v24H4z" fill="${c.car}"/><path d="M4 27h58v11H4z" fill="${c.body}"/><path d="M4 26h58" stroke="${c.trim}" stroke-width="2"/><g fill="#182a2e"><path d="M10 15h9v8h-9zM23 15h9v8h-9zM36 15h9v8h-9zM49 15h8v8h-8z"/></g>${wheel(15)}${wheel(51)}<path d="M62 36h8" stroke="#23282b" stroke-width="3"/><path d="M70 12h24v26H70z" fill="${c.body}"/><path d="M67 8h30v5H67z" fill="${c.trim}"/><path d="M75 17h13v9H75z" fill="#182a2e"/><path d="M94 20h34q5 0 5 6v12H94z" fill="${c.body}"/><path d="M103 20v18M118 20v18" stroke="${c.trim}" stroke-width="2.500"/><path d="M121 8h8l-1.500 12h-5z" fill="${c.body}"/><path d="M119.500 6h11v4h-11z" fill="${c.trim}"/><path d="M108 20q0-6 4-6t4 6z" fill="${c.trim}"/><path d="M133 36l9 9h-9z" fill="${c.trim}"/>${wheel(79, 8)}${wheel(100, 8)}${wheel(122)}</svg>`;
+}
 const WEAR = {
   scarf: `<path d="M66 128q34 20 68 0l4 14q-38 20-76 0z" fill="#2d6f9e"/><path d="M116 142l16-4 6 36-17 3z" fill="#235a82"/><path d="M121 169l16-3m-15 7 16-3" stroke="#f7ecd2" stroke-width="2"/>`,
   bow: `<path d="M100 141l-24-12v24zM100 141l24-12v24z" fill="#1f5863"/><circle cx="100" cy="141" r="6" fill="#f0b64c"/>`,
@@ -59,11 +71,16 @@ const ICON = {
   target: `<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>`, bag: `<path d="M5 8h14l1 13H4zM9 8a3 3 0 0 1 6 0"/>`, user: `<circle cx="12" cy="8" r="4"/><path d="M4 21q1-7 8-7t8 7"/>`,
   flame: `<path d="M12 3q1 4 4 7t2 7a6 6 0 0 1-12 0q0-3 2-5 1 2 2 2 1-6 2-11z"/>`, gem: `<path d="M6 4h12l4 6-10 11L2 10zM2 10h20M9 10l3 11 3-11-3-6z"/>`, bolt: `<path d="M13 2L5 14h6l-1 8 9-13h-6z"/>`, heart: `<path d="M12 20S3 14.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 14.5 12 20 12 20z"/>`,
   sound: `<path d="M4 9v6h4l5 4V5L8 9zM16 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/>`, slow: `<path d="M3 16h15q3 0 3-3t-3-3h-1M4 16a6 6 0 0 1 12 0M7 16v3m7-3v3"/>`, mic: `<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>`,
+  train: `<path d="M7 17.5V7a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v10.5zM7 11h10M12 3v8M5 21l2.5-3.5M19 21l-2.5-3.5"/><path d="M9.6 14.3h.01M14.4 14.3h.01" stroke-width="2.6"/>`, whistle: `<path d="M3 9h11l7-3v5l-6 1a6 6 0 1 1-10-3M9 5V3M13 5l1-2M5 5L4 3"/>`, brush: `<path d="M14 4l6 6-8 6-4-4zM8 12l4 4q-2 5-8 4 2-2 1-4t3-4z"/>`,
   music: `<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>`, globe: `<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3q5 4 5 9t-5 9M12 3Q7 7 7 12t5 9"/>`, list: `<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>`,
   close: `<path d="M5 5l14 14M19 5L5 19"/>`, check: `<path d="M4 13l5 5L20 6"/>`, lock: `<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>`, gear: `<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>`,
   star: `<path d="M12 3l2.7 6 6.3.700-4.7 4.3 1.3 6.3L12 17l-5.6 3.3L7.7 14 3 9.7 9.3 9z"/>`, clock: `<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`, shield: `<path d="M12 3l8 3v6q0 6-8 9-8-3-8-9V6z"/>`, back: `<path d="M15 5l-7 7 7 7"/>`, repeat: `<path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/>`, search: `<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>`,
 };
 export const icon = (name, size = 24) => `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
+
+export const stars = (won, all = 3, words = "") => `<span class="stars" role="img" aria-label="${words || `${won} dari ${all} bintang`}">${Array.from({ length: all }, (_, i) => `<svg viewBox="0 0 20 20" class="${i < won ? "on" : ""}" style="--n:${i}"><path d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"/></svg>`).join("")}</span>`;
+// Pengukur tekanan uap: jarum berputar dari 0 sampai penuh.
+export const gauge = () => `<svg class="dial" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" class="rim"/><circle cx="32" cy="32" r="25" class="face"/><path d="M14.700 42A20 20 0 1 1 49.300 42" class="scale"/><path d="M45.300 17.100A20 20 0 0 1 49.300 42" class="hot"/><g class="ticks"><path d="M32 12v4M17.900 17.900l2.800 2.800M46.100 17.900l-2.800 2.800M12 32h4M52 32h-4"/></g><g class="needle"><path d="M32 13l2.200 20h-4.400z"/></g><circle cx="32" cy="32" r="4" class="pin"/></svg>`;
 
 // Pemandangan tiap level.
 const tree = (x, y, s, c = "#205562") => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-40l-9 15h4l-9 14h5L-20 6h16v10h8V6h16L9-11h5L5-25h4z" fill="${c}"/>`;

@@ -1,13 +1,13 @@
 // Peta planet: memutar dunia, memilih stasiun, dan membuka tiket pelajaran.
-import { $, $$, esc, today } from "./util.mjs";
-import { icon } from "./art.mjs";
+import { $, $$, esc, today, flap } from "./util.mjs";
+import { icon, stars } from "./art.mjs";
 import { sfx, say, canSpeak } from "./audio.mjs";
 import { music } from "./music.mjs";
 import { world } from "./world/stage.mjs";
 import { LEVELS, LESSONS, loadLevel } from "./course.mjs";
 import * as store from "./store.mjs";
 
-const SHORT = ["Kata 1", "Kata 2", "Kalimat", "Tata bahasa", "Bacaan", "Hening"];
+const SHORT = ["Kata 1", "Kata 2", "Kalimat", "Grammar", "Bacaan", "Hening"];
 let last = null; // keadaan planet saat terakhir dilihat, untuk menganimasikan yang baru tumbuh
 const exam = (i) => i >= 84;
 export const snapshot = () => {
@@ -29,7 +29,7 @@ export async function showMap(tools) {
   if (grown >= 0) setTimeout(() => { if (closed) return; planet.sync(now); planet.celebrate(grown); sfx("grow"); }, 700); else planet.sync(now);
   music.play("map", levelIndex);
 
-  pins.innerHTML = Array.from({ length: 91 }, (_, i) => { const level = Math.floor(exam(i) ? i - 84 : i / 12), id = LEVELS[level].id, open = store.isOpen(id), done = exam(i) ? store.state.passed[id] : store.isDone(`${id}-${(i % 12) + 1}`, "challenge"); const here = i === selected, unit = { id: `${id}-${(i % 12) + 1}`, level: id, index: i % 12 }, can = exam(i) ? open : tools.unitOpen(unit); return `<button type="button" class="pin ${done ? "done" : can ? "open" : "locked"} ${here ? "now" : ""} ${exam(i) ? "boss" : ""}" data-pin="${i}" style="--tone:${LEVELS[level].color}" hidden aria-label="${exam(i) ? `Ujian level ${LEVELS[level].code}` : `Stasiun ${(i % 12) + 1}, level ${LEVELS[level].code}`}${done ? ", selesai" : can ? "" : ", terkunci"}">${exam(i) ? icon(done ? "star" : "flag", 24) : done ? icon("check", 22) : can ? (i % 12) + 1 : icon("lock", 17)}</button>`; }).join("") + LEVELS.map((level, i) => `<button type="button" class="region" data-region="${i}" style="--tone:${level.color}" hidden><b>${level.code}</b> ${level.place}</button>`).join("");
+  pins.innerHTML = Array.from({ length: 91 }, (_, i) => { const level = Math.floor(exam(i) ? i - 84 : i / 12), id = LEVELS[level].id, open = store.isOpen(id), done = exam(i) ? store.state.passed[id] : store.isDone(`${id}-${(i % 12) + 1}`, "challenge"); const here = i === selected, unit = { id: `${id}-${(i % 12) + 1}`, level: id, index: i % 12 }, can = exam(i) ? open : tools.unitOpen(unit); return `<button type="button" class="pin ${done ? "done" : can ? "open" : "locked"} ${here ? "now" : ""} ${exam(i) ? "boss" : ""}" data-pin="${i}" hidden aria-label="${exam(i) ? `Ujian level ${LEVELS[level].code}` : `Stasiun ${(i % 12) + 1}, level ${LEVELS[level].code}`}${done ? ", selesai" : can ? "" : ", terkunci"}">${exam(i) ? icon(done ? "star" : "flag", 20) : can ? `<b>${(i % 12) + 1}</b>${store.unitStars(unit.id) ? `<small aria-hidden="true">★${store.unitStars(unit.id)}</small>` : ""}` : icon("lock", 14)}</button>`; }).join("") + LEVELS.map((level, i) => `<button type="button" class="region ${store.state.passed[level.id] ? "done" : ""}" data-region="${i}" hidden><b>${level.code}</b> ${level.place}</button>`).join("");
   const buttons = $$(".pin", pins), regions = $$(".region", pins);
 
   async function choose(index, move = true) {
@@ -39,26 +39,26 @@ export async function showMap(tools) {
     $$("[data-jump]", root).forEach((button) => button.setAttribute("aria-pressed", Number(button.dataset.jump) === levelAt));
     if (exam(index)) {
       const pass = store.state.passed[level.id], open = store.isOpen(level.id);
-      ticket.innerHTML = `<header><div><p>Sarang Hening · ${level.code}</p><h1>${pass ? "Hening sudah kalah di sini" : "Hadapi Hening"}</h1><span>${pass ? `Nilai terbaikmu ${pass.score}%` : "24 soal, 5 nyawa. Kalahkan dia untuk membebaskan level ini."}</span></div></header><div class="ticket-go"><button type="button" class="step" data-step="-1" aria-label="Stasiun sebelumnya">${icon("back", 22)}</button><button type="button" class="btn" id="depart" ${open ? "" : "disabled"}>${open ? (pass ? "Tanding ulang" : "Mulai ujian") : "Terkunci"}</button>${pass ? `<button type="button" class="btn ghost" data-certificate="${level.id}">Sertifikat</button>` : ""}<button type="button" class="step flip" data-step="1" aria-label="Stasiun berikutnya" ${levelAt === 6 ? "disabled" : ""}>${icon("back", 22)}</button></div>`;
+      ticket.innerHTML = `<header><div><p>Ujung rel ${level.code} · ${level.place}</p><h1>${flap(pass ? "Hening sudah kalah" : "Sarang Hening", "sign")}</h1><span>${pass ? `Nilai terbaikmu ${pass.score}%` : "24 soal, 5 nyawa, tiga fase. Menang berarti level ini bebas."}</span></div></header><div class="ticket-go"><button type="button" class="step" data-step="-1" aria-label="Stasiun sebelumnya">${icon("back", 22)}</button><button type="button" class="btn" id="depart" ${open ? "" : "disabled"}>${open ? (pass ? "Tanding ulang" : "Hadapi Hening") : "Terkunci"}</button>${pass ? `<button type="button" class="btn ghost" data-certificate="${level.id}">Sertifikat</button>` : ""}<button type="button" class="step flip" data-step="1" aria-label="Stasiun berikutnya" ${levelAt === 6 ? "disabled" : ""}>${icon("back", 22)}</button></div>`;
       $("#depart").onclick = () => tools.askExam(level.id); measure(); return;
     }
     const units = await loadLevel(level.id); if (closed || selected !== index) return;
     const unit = units[index % 12], open = tools.unitOpen(unit), done = store.unitDone(unit.id), at = LESSONS.findIndex((lesson, i) => !store.isDone(unit.id, lesson.id) && tools.lessonOpen(unit, i));
-    ticket.innerHTML = `<header><div><p>Stasiun ${unit.index + 1} · ${level.code} ${level.place}</p><h1 lang="en">${esc(unit.title)}</h1><span>${esc(unit.subtitle)}</span></div><button type="button" class="guide" data-guide="${unit.id}">${icon("book", 20)}<span>Panduan</span></button></header><div class="legs" style="--tone:${level.color}">${LESSONS.map((lesson, i) => { const ok = store.isDone(unit.id, lesson.id), can = tools.lessonOpen(unit, i); return `<button type="button" class="leg ${ok ? "done" : can ? "open" : "locked"} ${i === at ? "now" : ""}" data-lesson="${unit.id}/${lesson.id}" aria-label="${lesson.name}${ok ? ", selesai" : can ? "" : ", terkunci"}"><i>${icon(ok ? "check" : can ? lesson.icon : "lock", 20)}</i><span>${SHORT[i]}</span></button>`; }).join("")}</div><div class="ticket-go"><button type="button" class="step" data-step="-1" aria-label="Stasiun sebelumnya" ${index === 0 ? "disabled" : ""}>${icon("back", 22)}</button>${open ? `<button type="button" class="btn" id="depart">${done === 6 ? "Ulangi tantangan" : `Berangkat: ${LESSONS[at].name}`}</button>` : `<button type="button" class="btn" disabled>${icon("lock", 18)} Selesaikan stasiun sebelumnya</button>`}<button type="button" class="step flip" data-step="1" aria-label="Stasiun berikutnya">${icon("back", 22)}</button></div>`;
+    ticket.innerHTML = `<header><div><p>Stasiun ${unit.index + 1} · ${level.code} ${level.place}<span class="tally">${stars(1, 1, `${store.unitStars(unit.id)} dari 18 bintang di stasiun ini`)}${store.unitStars(unit.id)}/18</span></p><h1 lang="en">${flap(unit.title, "sign")}</h1><span>${esc(unit.subtitle)}</span></div><button type="button" class="guide" data-guide="${unit.id}" aria-label="Buku saku stasiun ini">${icon("book", 20)}</button></header><div class="legs">${LESSONS.map((lesson, i) => { const ok = store.isDone(unit.id, lesson.id), can = tools.lessonOpen(unit, i); return `<button type="button" class="leg ${ok ? "done" : can ? "open" : "locked"} ${i === at ? "now" : ""}" data-lesson="${unit.id}/${lesson.id}" aria-label="${lesson.name}${ok ? ", selesai" : can ? "" : ", terkunci"}"><i>${icon(can || ok ? lesson.icon : "lock", 18)}</i><span>${SHORT[i]}</span>${stars(store.starsOf(`${unit.id}/${lesson.id}`))}</button>`; }).join("")}</div><div class="ticket-go"><button type="button" class="step" data-step="-1" aria-label="Stasiun sebelumnya" ${index === 0 ? "disabled" : ""}>${icon("back", 22)}</button>${open ? `<button type="button" class="btn" id="depart">${done === 6 ? "Ulangi tantangan" : `Berangkat ke ${LESSONS[at].name}`}</button>` : `<button type="button" class="btn" disabled>${icon("lock", 18)} Lewati stasiun sebelumnya dulu</button>`}<button type="button" class="step flip" data-step="1" aria-label="Stasiun berikutnya">${icon("back", 22)}</button></div>`;
     if (open) $("#depart").onclick = () => { planet.sendTrain(index); planet.focus(index, { dist: 8 }); tools.start(`${unit.id}/${LESSONS[done === 6 ? 5 : at].id}`); };
     measure();
   }
   const stepTo = (delta) => { const line = Array.from({ length: 91 }, (_, i) => (i % 13 === 12 ? 84 + Math.floor(i / 13) : Math.floor(i / 13) * 12 + (i % 13))), at = line.indexOf(selected) + delta; if (line[at] !== undefined) choose(line[at]); };
   // Area yang tertutup menu, supaya pin tidak menumpuk di atasnya.
   let walls = [];
-  const measure = () => { if (closed) return; walls = [".hud", ".levels", ".ticket", ".side-card", ".dock"].map((name) => $(name, root)?.getBoundingClientRect()).filter((box) => box?.width); world.cover(far ? 0 : (innerHeight - ticket.getBoundingClientRect().top) * (innerWidth > 1000 ? 0.8 : 1), 0); };
+  const measure = () => { if (closed) return; walls = [".hud", ".levels", ".ticket", ".board", ".dock"].map((name) => $(name, root)?.getBoundingClientRect()).filter((box) => box?.width); world.cover(far ? 0 : (innerHeight - ticket.getBoundingClientRect().top) * (innerWidth > 1000 ? 0.8 : 1), 0); };
   const clear = (p, w, h) => walls.every((box) => p[0] + w < box.left || p[0] - w > box.right || p[1] < box.top || p[1] - h > box.bottom);
   const zoomOut = (on) => { hideWord(); far = on; root.classList.toggle("far", on); measure(); };
   function hideWord() { word = null; bubble.hidden = true; }
   async function showWord(hit) {
     const level = LEVELS[Math.floor(hit.station / 12)], unit = (await loadLevel(level.id))[hit.station % 12], entry = unit.words[hit.word]; if (closed || !entry) return;
     const due = store.state.review[entry.key]?.n <= today(); word = hit;
-    bubble.innerHTML = `${canSpeak() ? `<button type="button" class="sound tiny" data-say="${esc(entry.en)}" aria-label="Putar ${esc(entry.en)}">${icon("sound", 18)}</button>` : ""}<div><b lang="en">${esc(entry.en)}</b><span>${esc(entry.id)}</span>${due ? `<a href="#review">Mulai layu, siram dengan Review</a>` : ""}</div>`; bubble.hidden = false; say(entry.en);
+    bubble.innerHTML = `${canSpeak() ? `<button type="button" class="sound tiny" data-say="${esc(entry.en)}" aria-label="Putar ${esc(entry.en)}">${icon("sound", 18)}</button>` : ""}<div><b lang="en">${esc(entry.en)}</b><span>${esc(entry.id)}</span>${due ? `<a href="#review">Mulai layu, siram di Review</a>` : ""}</div>`; bubble.hidden = false; say(entry.en);
   }
   /* Jari dan tetikus */
   const touches = new Map(); let moved = 0, pinch = 0;
@@ -69,7 +69,7 @@ export async function showMap(tools) {
   });
   const lift = (event) => { if (!touches.delete(event.pointerId)) return; pinch = 0; planet.cam.held = touches.size > 0; if (event.type === "pointerup" && moved <= 6) { const hit = planet.pick(event.clientX, event.clientY, world.toScreen); if (hit) showWord(hit); else hideWord(); } };
   root.addEventListener("pointerup", lift); root.addEventListener("pointercancel", lift);
-  root.addEventListener("wheel", (event) => { if (event.target.closest(".ticket, .hud, .side-card, .dock")) return; event.preventDefault(); planet.zoom(Math.exp(event.deltaY * 0.0012)); }, { passive: false });
+  root.addEventListener("wheel", (event) => { if (event.target.closest(".ticket, .hud, .board, .dock")) return; event.preventDefault(); planet.zoom(Math.exp(event.deltaY * 0.0012)); }, { passive: false });
   root.addEventListener("click", (event) => {
     const hit = (name) => event.target.closest(`[data-${name}]`); let button;
     if ((button = hit("pin"))) choose(Number(button.dataset.pin));
