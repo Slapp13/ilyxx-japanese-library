@@ -42,6 +42,13 @@ const SOUNDS = {
   hit: (t) => { tone(320, t, 0.3, 0.16, "square", "sfx", 70); hiss(t, 0.25, 0.12, 1400, 200); },
   bite: (t) => { tone(95, t, 0.6, 0.22, "sawtooth", "sfx", 42); hiss(t, 0.5, 0.1, 260, 90); },
   boom: (t) => { tone(130, t, 0.9, 0.24, "sine", "sfx", 32); hiss(t, 1, 0.2, 1800, 120); [784, 988, 1175, 1568, 1976].forEach((f, i) => tone(f, t + 0.25 + i * 0.08, 0.7, 0.06)); },
+  steam: (t) => { hiss(t, 0.5, 0.10, 900, 5200); tone(1320, t + 0.1, 0.4, 0.05, "triangle"); },
+  crit: (t) => { tone(196, t, 0.26, 0.2, "square", "sfx", 60); hiss(t, 0.22, 0.16, 3200, 400); tone(1568, t + 0.05, 0.35, 0.07); },
+  steal: (t) => { tone(520, t, 0.5, 0.09, "sawtooth", "sfx", 70); hiss(t, 0.4, 0.06, 1200, 150); },
+  rescue: (t) => { [659, 880, 1319].forEach((f, i) => tone(f, t + i * 0.07, 0.3, 0.06)); },
+  coin: (t) => { tone(1047, t, 0.07, 0.08, "triangle"); tone(1568, t + 0.06, 0.28, 0.08, "triangle"); },
+  star: (t, step = 1) => { tone([784, 988, 1319][Math.min(2, step - 1)], t, 0.5, 0.1); tone([784, 988, 1319][Math.min(2, step - 1)] * 2, t + 0.04, 0.4, 0.04); },
+  flap: (t) => { for (let i = 0; i < 7; i += 1) hiss(t + i * 0.035, 0.022, 0.05, 2600, 1700, "sfx", 2); },
   grow: (t) => { [523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * 0.13, 0.4, 0.05, "triangle")); },
   whoosh: (t) => hiss(t, 0.45, 0.07, 500, 1700),
 };

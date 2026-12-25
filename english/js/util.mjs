@@ -3,10 +3,33 @@ export const $ = (selector, root = document) => root.querySelector(selector);
 export const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 export const nf = new Intl.NumberFormat("id-ID");
 
+// Papan balik stasiun: tiap huruf satu keping. Dengan kunci, keping hanya berputar kalau isinya berubah.
+const boards = new Map();
+export function flap(text, key = "") {
+  const value = String(text), same = key && boards.get(key) === value; let n = 0;
+  if (key) boards.set(key, value);
+  return `<span class="flap${same ? "" : " turn"}"><span class="sr">${esc(value)}</span><span class="flap-row" aria-hidden="true">${value.split(" ").map((word) => `<span class="flap-word">${[...word].map((c) => `<i style="--n:${Math.min(24, n++)}">${esc(c)}</i>`).join("")}</span>`).join(" ")}</span></span>`;
+}
+// Memindahkan panel dari tempat lama ke tempat baru dengan transform saja, jadi tidak ada lompatan.
+export const SPRING = "cubic-bezier(.22,1.18,.36,1)";
+export function glide(box, change, time = 420) {
+  const from = box.getBoundingClientRect().top; change(); const delta = from - box.getBoundingClientRect().top;
+  if (Math.abs(delta) < 1 || document.documentElement.classList.contains("still") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  box.animate([{ transform: `translateY(${delta}px)` }, { transform: "none" }], { duration: time, easing: SPRING });
+}
+
+let random = Math.random;
+// Menjalankan fungsi dengan angka acak yang selalu sama untuk kunci yang sama (dipakai Ekspres Harian).
+export function withSeed(key, work) {
+  let s = [...String(key)].reduce((sum, c) => Math.imul(sum ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261) || 1;
+  random = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
+  try { return work(); } finally { random = Math.random; }
+}
+
 export function shuffle(list) {
   const out = list.slice();
   for (let i = out.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(random() * (i + 1));
     [out[i], out[j]] = [out[j], out[i]];
   }
   return out;

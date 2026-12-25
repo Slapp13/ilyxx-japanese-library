@@ -76,6 +76,12 @@ function challenge(unit) {
 }
 export const lesson = (unit, id) => ({ words1: () => words(unit, 0), words2: () => words(unit, 7), sentences: () => sentences(unit), grammar: () => grammar(unit), reading: () => reading(unit), challenge: () => challenge(unit) })[id]();
 
+// Ekspres Harian: 10 soal campuran. Pemanggilnya mengunci acakannya dengan tanggal.
+export function express(units) {
+  const pick = sample(units, 6), at = (i) => pick[i % pick.length], word = (i) => sample(at(i).words, 1)[0], line = (i) => sample(at(i).sentences, 1)[0], gap = (i) => sample(at(i).grammar, 1)[0];
+  return [make.reverse(word(0), at(0)), make.gap(gap(1)), make.build(line(2), at(2)), make.hearWord(word(3), at(3)), make.translate(line(4), at(4)), make.gap(gap(5)), make.spell(word(1)), make.hearBuild(line(0), at(0)), make.gap(gap(3)), make.build(line(5), at(5), 4)];
+}
+
 export const exam = (units) => shuffle(units.flatMap((unit, index) => {
   const word = sample(unit.words, 1)[0], sentence = sample(unit.sentences, 1)[0];
   const second = [() => make.spell(word), () => make.build(sentence, unit, 5), () => make.hearBuild(sentence, unit), () => make.dictate(sentence, unit)][index % 4]();
