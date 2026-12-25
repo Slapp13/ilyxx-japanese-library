@@ -58,13 +58,13 @@ function tune(ms) {
   if (trial.locked || ms > 1500 || slow) return; if (trial.skip > 0) { trial.skip -= 1; return; }
   trial.samples.push(ms); if (trial.samples.length < 48) return;
   const list = trial.samples.sort((x, y) => x - y), mean = list.reduce((sum, v) => sum + v, 0) / list.length, top = (lite ? LITE : TIERS).length - 1; trial.samples = [];
-  trial.beat = clamp(Math.min(trial.beat, list[5]), 6.5, 17); const goal = Math.max(trial.beat, trial.goal);
+  trial.beat = clamp(Math.min(trial.beat, list[5]), 6.5, 17); const goal = lite ? Math.max(trial.beat, trial.goal) : 22.4; // laptop mendahulukan gambar yang tajam, seperti sebelumnya
   if (mean > goal * 1.07) {
     trial.calm = 0;
     // Mode hemat daya bisa membatasi layar ke 30 gambar per detik. Kalau gambarnya sendiri ternyata cepat, kualitas tidak perlu turun.
     if (mean > 30 && world.bench(3) < 12) { trial.locked = true; return; }
     if (tier > 0) { trial.roof = tier - 1; change(tier - 1); return; }
-    if (goal < 12) { trial.goal = 16.7; trial.roof = 9; if (lite) change(1); return; } // 120 tidak terkejar: kejar 60 yang rata dengan gambar lebih tajam
+    if (lite && goal < 12) { trial.goal = 16.7; trial.roof = 9; change(1); return; } // 120 tidak terkejar: kejar 60 yang rata dengan gambar lebih tajam
     if (lite) { if (mean > 27) slow = true; } else if (mean > 24) { trial.locked = true; keep("ilyxx.english.light", "1"); } // laptop yang tetap berat memakai jalur ringan pada kunjungan berikutnya
     return;
   }
