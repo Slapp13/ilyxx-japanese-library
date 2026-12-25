@@ -37,6 +37,7 @@ Game belajar bahasa Inggris. Jawaban pemain menjadi jembatan kereta 3D, dan seti
 - Naikkan `VERSION` di `english/sw.js` setiap kali isi folder `english/` berubah.
 - Dunia 3D memakai mesin WebGL2 sendiri di `english/js/world/`, tanpa pustaka luar. Perangkat tanpa WebGL2 otomatis memakai tampilan daftar.
 - HP memakai dunia 3D versi ringan dari `english/data/dunia-ringan.bin`. Setelah mengubah model atau bentuk planet, jalankan `node english/tools/bake-models.mjs`.
+- Layar loading 2D (kereta dan rubah) digambar oleh `english/tools/bake-loading.py`, yang menulis `english/boot.css` dan bagian `#boot` di `english/index.html`. Ubah gambarnya di skrip itu.
 - Font (Lilita One dan Nunito, lisensi OFL) ada di `english/fonts/`. Sumber dan lisensi suara ada di `english/audio/CREDITS.md`.
 - Tampilan lama bergaya papan stasiun tersimpan di branch `ui-papan-stasiun` (tag `ui-papan-stasiun-v6`).
 - Model, maskot, ikon, musik, dan efek suara semuanya dibuat dengan kode (`models.mjs`, `art.mjs`, `music.mjs`, `audio.mjs`).

@@ -522,4 +522,11 @@ document.addEventListener("click", (event) => {
 window.addEventListener("hashchange", route);
 window.addEventListener("ilyxx:profile", () => { if (currentRoute() === "profile") route(); });
 world.on((what) => { if (what === "lost") route(); });
-applyMotion(); themeColor(); await world.prepare(); route();
+/* Layar pembuka baru pergi setelah layar pertama benar-benar tergambar: keretanya melaju keluar, dunianya sudah menunggu di belakang. */
+async function depart2D() {
+  const boot = $("#boot"); if (!boot) return;
+  if (world.ready && world.scene) await new Promise((done) => { let left = 3; const off = world.on((what) => { if (what === "frame" && (left -= 1) === 0) { off(); done(); } }); setTimeout(() => { off(); done(); }, 900); });
+  if (!store.motionOn()) { boot.remove(); return; }
+  boot.classList.add("go"); setTimeout(() => boot.remove(), 700);
+}
+applyMotion(); themeColor(); try { await world.prepare(); await route(); } finally { depart2D(); }
