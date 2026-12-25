@@ -80,14 +80,20 @@ export async function showMap(tools) {
   });
   const keys = (event) => { if (event.target.closest?.("input, select, textarea, dialog, .leg") || document.querySelector("dialog[open]")) return; if (event.key === "ArrowRight") stepTo(1); else if (event.key === "ArrowLeft") stepTo(-1); };
   addEventListener("keydown", keys); addEventListener("resize", measure);
+  const norm = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); }, spotOf = (at, top) => ({ top, foot: planet.stationPoint(at, 0.2), up: norm(planet.stationPoint(at, 0)) });
+  const spots = buttons.map((_, i) => { const at = exam(i) ? (i - 84) * 12 + 11.22 : i; return spotOf(at, planet.stationPoint(at, exam(i) ? 3.6 : 1.75)); }), areas = regions.map((_, i) => spotOf(i * 12 + 5.5, planet.levelPoint(i))), put = new Map(), wide = new Map();
+  function place(button, p, lift) {
+    const was = put.get(button); if (!p) { if (was !== null) { put.set(button, null); button.style.visibility = "hidden"; } return; }
+    if (was && Math.abs(was[0] - p[0]) + Math.abs(was[1] - p[1]) < 0.35) return; if (!was) { button.style.visibility = ""; button.hidden = false; }
+    put.set(button, p); button.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,${lift})`;
+  }
   const off = world.on((what) => {
     if (what !== "frame" || closed || !world.moved() && !dirty) return; dirty = false; const near = planet.cam.dist < 34;
-    buttons.forEach((button, i) => { const p = world.toScreen(planet.stationPoint(exam(i) ? (i - 84) * 12 + 11.22 : i, exam(i) ? 3.6 : 1.75)), seen = p && (near ? i === selected || clear(p, 24, 56) : clear(p, 13, 26)) && inView(planet, exam(i) ? (i - 84) * 12 + 11.22 : i); if (!seen) { if (!button.hidden) button.hidden = true; return; } button.hidden = false; button.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-100%)`; });
-    regions.forEach((button, i) => { const p = near ? null : world.toScreen(planet.levelPoint(i)); if (!p || !clear(p, 90, 24) || !inView(planet, i * 12 + 5.5)) { button.hidden = true; return; } button.hidden = false; button.style.transform = `translate(${Math.max(104, Math.min(innerWidth - 104, p[0])).toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-50%)`; });
+    // Puluhan pin bergerak bersama kamera. Yang geserannya tak terlihat dilewati, dan disembunyikan tanpa menyusun ulang halaman.
+    buttons.forEach((button, i) => { const spot = spots[i], p = world.toScreen(spot.top), seen = p && (near ? i === selected || clear(p, 24, 56) : clear(p, 13, 26)) && world.toScreen(spot.foot, spot.up) !== null; place(button, seen ? p : null, "-100%"); });
+    regions.forEach((button, i) => { const p = near ? null : world.toScreen(areas[i].top); if (!p || !clear([p[0], p[1] + 32], 90, 66) || world.toScreen(areas[i].foot, areas[i].up) === null) { place(button, null); return; } if (!wide.has(button)) { button.hidden = false; wide.set(button, button.offsetWidth / 2 + 8); } const half = wide.get(button); place(button, [Math.max(half, Math.min(innerWidth - half, p[0])), Math.min(p[1], innerHeight - 38)], "-50%"); });
     if (word) { const p = world.toScreen(word.point); bubble.hidden = !p; if (p) bubble.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-100%)`; }
   });
-  function inView(scene, i) { return world.toScreen(scene.stationPoint(i, 0.2), norm(scene.stationPoint(i, 0))) !== null; }
-  const norm = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
   await choose(selected, false);
   return () => { closed = true; off(); removeEventListener("keydown", keys); removeEventListener("resize", measure); };
 }

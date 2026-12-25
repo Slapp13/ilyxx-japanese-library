@@ -28,7 +28,7 @@ export const LITE_VERTEX = VERTEX
 
 const HEAD = `#version 300 es
 precision mediump float; precision highp int; precision highp sampler2DShadow; precision mediump sampler2D;
-uniform highp vec3 uSun; uniform highp float uTime, uPlanet, uGloom; uniform sampler2D uDetail, uAtlas; uniform sampler2DShadow uShadow;
+uniform highp vec3 uSun, uCam; uniform highp float uTime, uPlanet, uGloom; uniform sampler2D uDetail, uAtlas; uniform sampler2DShadow uShadow;
 ${SHARED}
 ${PASS("in")}
 out vec4 frag;
@@ -74,7 +74,8 @@ export const LITE_FIELD = `${HEAD}
 void main(){
   float sh = shade(), life = vPap.w, lod = vN.w; bool water = vKind == 4; vec3 w = abs(vN.xyz), show = vec3(0.0);
   highp vec3 q = vAtW.xyz*0.31; vec4 d = textureLod(uDetail, w.y >= max(w.x, w.z) ? q.xz : w.x > w.z ? q.zy : q.xy, lod);
-  float spread = life; if (life > 0.0 && life < 1.0) spread += ((d.r - 0.5)*0.9 + (d.g - 0.5)*0.16)*smoothstep(0.0, 0.2, life)*smoothstep(1.0, 0.8, life);
+  // Dari jauh, bercak memakai pola yang lebih besar supaya ubinnya tidak terlihat berulang.
+  float spread = life; if (life > 0.0 && life < 1.0) { float blot = d.r; if (uPlanet > 0.5) blot = mix(blot, texture(uDetail, vec2(dot(vAtW.xyz, vec3(0.043,0.017,0.012)), dot(vAtW.xyz, vec3(-0.014,0.022,0.040))) + 0.31).r, smoothstep(22.0, 48.0, length(uCam - vAtW.xyz))); spread += ((blot - 0.5)*0.9 + (d.g - 0.5)*0.16)*smoothstep(0.0, 0.2, life)*smoothstep(1.0, 0.8, life); }
   if (spread > 0.38) {
     vec3 up = uPlanet > 0.5 ? normalize(vAtW.xyz) : vec3(0.0,1.0,0.0), col;
     if (water) {
@@ -103,6 +104,18 @@ void main(){
 /* Penutup kedalaman: bagian layar di balik panel ditandai sebagai paling dekat, jadi piksel dunia di sana langsung dilewati. */
 export const MASK_VERTEX = `#version 300 es
 precision highp float; uniform vec4 uBox; const vec2 P[6] = vec2[6](vec2(0,0), vec2(1,0), vec2(1,1), vec2(0,0), vec2(1,1), vec2(0,1)); void main(){ gl_Position = vec4(mix(uBox.xy, uBox.zw, P[gl_VertexID]), -1.0, 1.0); }`;
+
+/* Langit di sekitar planet: hanya warna, matahari, bintang, dan halo. Pegunungan dan awan hanya ada di perjalanan. */
+export const LITE_SPACE = `#version 300 es
+precision mediump float; in highp vec3 vRay; out vec4 frag; uniform highp vec3 uCam, uSun; uniform vec3 uTop, uLow, uSunTint; uniform highp float uTime, uRadius; uniform float uStars, uGloom;
+float hash(highp vec3 p){ p = fract(p*vec3(443.897,441.423,437.195)); p += dot(p, p.yzx + 19.19); return fract((p.x+p.y)*p.z); }
+void main(){
+  highp vec3 r = normalize(vRay); float h = 0.5 + 0.5*r.y, sd = max(dot(r, uSun), 0.0); vec3 c = mix(uLow, uTop, h*(1.28 - 0.28*h));
+  if (uStars > 0.01) { highp vec3 k = r*120.0; float s = hash(floor(k)); if (s > 0.9955) c += uStars*smoothstep(0.32, 0.0, length(fract(k) - 0.5))*(0.55 + 0.45*sin(uTime*2.0 + s*900.0)); }
+  if (sd > 0.6) { float a = sd*sd*sd; a *= a; c += uSunTint*(a*0.13 + pow(sd, 40.0)*0.16); c = mix(c, uSunTint*1.08, smoothstep(0.9977, 0.9985, sd)); }
+  highp float b = dot(-uCam, r); highp vec3 near = uCam + r*b; float d = length(near)/uRadius; if (d < 1.5 && b > 0.0) c += exp(-max(d - 1.0, 0.0)*11.0)*(0.35 + 0.65*max(dot(near/(d*uRadius), uSun)*0.6 + 0.4, 0.0))*mix(0.42, 0.85, uStars)*vec3(0.34,0.55,0.72);
+  frag = vec4(c, 1.0);
+}`;
 
 export const LITE_GOO = `${HEAD}
 void main(){

@@ -89,13 +89,25 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
   const soil = g.mesh(made.soil, true), wave = g.mesh(made.wave, true), land = flat(soil), sea = flat(wave), rails = flat(g.mesh(made.rails));
   const props = Array.from({ length: made.props.length / FIELDS }, (_, i) => { const v = made.props.subarray(i * FIELDS, (i + 1) * FIELDS), pos = [v[4], v[5], v[6]]; return { kind: made.kinds[v[0]], station: v[1], word: v[2] < 0 ? undefined : v[2], mark: v[3] < 0 ? undefined : v[3], pos, d: norm(pos), rot: [v[7], v[8], v[9], v[10]], size: v[11], phase: v[12], s: v[13] }; });
   const lifeOf = (values, s) => { const x = clamp(s, 0, 83.99), i = Math.floor(x); return mix(values[i], values[Math.min(83, i + 1)], smooth(0.35, 0.65, x - i)); };
-  function setLife(values) { g.setLife(values); const each = (life) => (i) => { const s = life[i * 3], share = life[i * 3 + 2]; return share > 0.001 ? mix(lifeOf(values, s), lifeOf(values, life[i * 3 + 1]), share) : lifeOf(values, s); }; soil.setLife(each(made.soil.life)); wave.setLife(each(made.wave.life)); }
+  /* Wilayah stasiun yang belum tamat hidup mulai dari stasiunnya lalu melebar keluar sejauh kemajuan pemain. */
+  const heart = Array.from({ length: 84 }, (_, i) => poseAt(i + 0.5).pos), partial = (v) => v > 0.004 && v < 0.996;
+  const reach = (v) => (v < 0.6 ? (v / 0.6) * 3.6 : mix(3.6, 11, ((v - 0.6) / 0.4) ** 0.85)), grown = (v, away) => clamp(0.5 + (reach(v) - away) / 3.4);
+  function setLife(values) {
+    g.setLife(values); const whole = values.map((v) => (partial(v) ? 0 : v)), some = values.map((v, i) => i).filter((i) => partial(values[i]));
+    const each = (shape) => { const at = new Float32Array(shape.points.buffer, shape.points.byteOffset, shape.points.length), life = shape.life; return (i) => {
+      const s = life[i * 3], share = life[i * 3 + 2]; let v = share > 0.001 ? mix(lifeOf(whole, s), lifeOf(whole, life[i * 3 + 1]), share) : lifeOf(whole, s);
+      for (const k of some) { const c = heart[k], x = at[i * 6] - c[0], y = at[i * 6 + 1] - c[1], z = at[i * 6 + 2] - c[2], far = x * x + y * y + z * z; if (far < 170) v = Math.max(v, grown(values[k], Math.sqrt(far))); }
+      return v; }; };
+    soil.setLife(each(made.soil)); wave.setLife(each(made.wave));
+  }
+  // Nilai hidup satu titik di wilayah stasiun yang baru sebagian terbuka; null berarti ikut nilai stasiunnya.
+  const lifeHere = (station, pos) => (partial(life[station]) ? grown(life[station], len(sub(pos, heart[station]))) : null);
   const sleepers = Array.from({ length: Math.floor(84 * UNIT / 0.26) }, (_, i) => { const s = (i * 0.26) / UNIT, p = poseAt(s); return { s, d: p.up, pos: p.pos, rot: p.rot }; });
   /* Rumput per stasiun, dibuat saat pertama kali terlihat */
   const meadows = new Map(), DENSE = [430, 430, 170, 470, 330, 120, 70];
   function meadow(station) {
     if (meadows.has(station)) return meadows.get(station); const random = rng(station + 900), want = Math.round(DENSE[Math.floor(station / 12)] * detail), item = g.batch(kit.shape("tuft"), Math.max(8, want), { shadow: false, dynamic: false, thin: true }); item.visible = false;
-    for (let i = 0; i < want; i += 1) { const p = poseAt(station + random()), d = norm(add(p.pos, qRot(p.rot, [1, 0, 0]), (random() < 0.5 ? -1 : 1) * (0.5 + random() ** 1.4 * 5))), one = ground(d); if (one.h < 0.2 || one.h > 2.1) continue; const c = paint(d, one, 0); if (c[3] < 0.55) continue; item.add(mul(d, R + one.h - 0.05), qMul(qBasis(d, [0.3, 0.2, 1]), qAxis([0, 1, 0], random() * 6)), 0.9 + random() * 0.6, [c[0], c[1], c[2], 1], one.s, random(), 1); }
+    for (let i = 0; i < want; i += 1) { const p = poseAt(station + random()), d = norm(add(p.pos, qRot(p.rot, [1, 0, 0]), (random() < 0.5 ? -1 : 1) * (0.5 + random() ** 1.4 * 5))), one = ground(d); if (one.h < 0.2 || one.h > 2.1) continue; const c = paint(d, one, 0); if (c[3] < 0.55 || (lifeHere(station, p.pos) ?? 1) < 0.62) continue; item.add(mul(d, R + one.h - 0.05), qMul(qBasis(d, [0.3, 0.2, 1]), qAxis([0, 1, 0], random() * 6)), 0.9 + random() * 0.6, [c[0], c[1], c[2], 1], one.s, random(), 1); }
     meadows.set(station, item); return item;
   }
   const clouds = Array.from({ length: lite ? 12 : 22 }, (_, i) => { const random = rng(i + 400); return { d: norm([random() - 0.5, random() - 0.5, random() - 0.5]), size: 1.0 + random() * 1.3, height: 5.6 + random() * 2.4, speed: 0.006 + random() * 0.012 }; });
@@ -116,10 +128,10 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
     const low = lite && detail < 0.07; let turn = 0; // tingkat terendah: model sederhana dipakai lebih dekat, separuh hiasan di kejauhan dilewati
     for (const p of props) {
       if (dot(p.d, view) < edge || (far && p.word === undefined && p.mark === undefined) || !seen(p.pos)) continue;
-      if (lite && far && p.word % 2 && !words[p.station]?.[p.word]) continue; // dari jauh, separuh benda yang belum hidup cukup
+      if (lite && far && p.word % 3 && !words[p.station]?.[p.word]) continue; // dari jauh, sepertiga benda yang belum hidup cukup
       const away = len(sub(p.pos, eye)); if (low && p.word === undefined && p.mark === undefined && away > 15 && (turn += 1) % 2) continue;
       const name = FAR.has(p.kind) && (lite ? away > (low ? 9 : 17) : detail < 0.6 || away > (TREE.has(p.kind) ? 19 : 23)) ? `${p.kind}_far` : p.kind, tag = far && (lite || detail < 0.6) ? "@" : shade(p.pos), kind = name + tag, options = { shadow: !tag };
-      if (p.word === undefined) { still.get(kind, options).add(p.pos, p.rot, p.size, null, p.s, p.phase); continue; }
+      if (p.word === undefined) { const own = lifeHere(p.station, p.pos); still.get(kind, options).add(p.pos, p.rot, p.size, null, own === null ? p.s : -2 - own, p.phase); continue; }
       const w = words[p.station]?.[p.word]; // { s: kekuatan, due }
       still.get(kind, options).add(p.pos, p.rot, w ? p.size * (0.72 + Math.min(5, w.s) * 0.08) : p.size * 0.72, w?.due ? [0.55, 0.43, 0.28, 0.72] : null, w ? -3 : -2, p.phase);
     }
@@ -129,7 +141,7 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
   return {
     kind: "planet", greet: false, quality(next) { if (next !== detail) { detail = next; seenFrom = null; } }, stationPoint: (i, lift = 1.5) => mul(poseAt(i + 0.5).up, R + RAIL + lift), cam,
     levelPoint: (i) => mul(dirAt(uOf(i * 12 + 6)), R + 2),
-    sync({ stations, learned, jump = false }) { life = stations.map((v) => (v <= 0 ? 0 : 0.6 + v * 0.4)); words = learned; strongest += 1; if (jump) shown = life.slice(); setLife(shown); },
+    sync({ stations, learned, jump = false }) { const before = life; life = stations.map((v) => (v <= 0 ? 0 : 0.6 + v * 0.4)); life.forEach((v, i) => { if (v !== before[i] && meadows.has(i)) { meadows.get(i).free(); meadows.delete(i); } }); words = learned; strongest += 1; if (jump) shown = life.slice(); setLife(shown); },
     focus(station, { dist = 17, jump = false } = {}) { cam.target = dirAt(uOf(station + 0.5)); cam.want = dist; cam.spin = [0, 0]; if (jump) { cam.d = cam.target; cam.dist = dist; cam.target = null; } },
     sendTrain(station, jump = false) { trainTo = station + 0.5; if (jump || Math.abs(trainTo - trainS) > 3) trainS = jump ? trainTo : trainTo - Math.sign(trainTo - trainS) * 1.2; },
     drag(dx, dy, height) { const k = (cam.dist * 0.75) / height / R; cam.target = null; cam.spin = [-dx * k, dy * k]; turnBy(cam.spin); },
