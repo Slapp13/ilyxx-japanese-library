@@ -1,6 +1,6 @@
 // Pemutar soal: satu layar per soal, umpan balik, dan pengulangan soal yang salah.
 import { $, $$, esc, grade, shuffle, glide } from "./util.mjs";
-import { fox, icon, gauge, token } from "./art.mjs";
+import { scene as scenery, train as engine, fox, icon, gauge, token } from "./art.mjs";
 import { sfx, say, hush, canSpeak, listenTo, stopListening, pronunciation, hasRecorder } from "./audio.mjs";
 import { state, save, schedule, skill, track } from "./store.mjs";
 import { tokens } from "./exercises.mjs";
@@ -44,6 +44,8 @@ function steal(item, stage) {
   button.onclick = () => { button.classList.add("back", "peeked"); button.removeAttribute("aria-label"); }; rest.before(button); return button;
 }
 /* options: { items, hearts, retry, boss, steam, stage: { boost, phase }, onExit, onFinish, onFail } */
+/* Tanpa dunia 3D, kereta tetap berjalan: pemandangan gambar yang digeser perangkat, hampir tanpa beban. */
+const strip = (place) => `<div class="strip" aria-hidden="true"><div class="strip-land">${place ? scenery(place).repeat(2) : ""}</div><div class="strip-rail"></div><div class="strip-train">${engine(state.wear.livery, 210)}</div></div>`;
 export function play(root, options) {
   const queue = options.items.slice();
   const scored = queue.filter((item) => !passive.has(item.type)).length;
@@ -51,7 +53,7 @@ export function play(root, options) {
   const boss = options.boss ? { full: Math.round(scored * 1.5), hp: Math.round(scored * 1.5), phase: 1 } : null, usesSteam = options.steam !== false && scored > 0;
   let current, value = null, checked = false, closed = false, steam = 0, boost = 0, stolen = null;
 
-  root.innerHTML = `<div class="session"><header class="session-top"><button type="button" class="icon-btn" id="quit" aria-label="Keluar dari sesi">${icon("close")}</button><div class="bar track" role="progressbar" aria-label="Kemajuan pelajaran" aria-valuemin="0" aria-valuemax="100"><i></i><span class="runner" aria-hidden="true">${token("train", 34)}</span></div><span class="combo" id="combo" hidden></span>${options.hearts ? `<span class="hearts" id="hearts"></span>` : ""}${usesSteam ? `<button type="button" class="steam" id="steam" disabled>${gauge()}<span>Peluit</span></button>` : ""}</header>${boss ? `<div class="boss-bar" data-phase="1"><span class="boss-face" aria-hidden="true">${token("hush", 50)}</span><b>Hening</b><span class="hp" aria-hidden="true"><u></u><i></i></span><small id="phase">Fase 1 dari 3</small></div>` : ""}<div class="panel"><main class="session-main" id="stage" tabindex="-1"></main><footer class="session-foot" id="foot"><div class="foot-inner"><div id="feedback" role="status"></div><div class="foot-actions"><button type="button" class="btn ghost" id="skip"></button><button type="button" class="btn" id="go">Periksa</button></div></div></footer></div><dialog class="sheet" id="quit-dialog"><form method="dialog">${fox("sad", { size: 96 })}<h2>Turun di sini?</h2><p>Pelajaran ini belum selesai, jadi belum tercatat. Kata yang sudah kamu jawab tetap tersimpan.</p><button class="btn wide" value="stay">Lanjut jalan</button><button class="btn ghost wide" value="leave">Turun</button></form></dialog></div>`;
+  root.innerHTML = `<div class="session">${options.ride ? "" : strip(options.scenery)}<header class="session-top"><button type="button" class="icon-btn" id="quit" aria-label="Keluar dari sesi">${icon("close")}</button><div class="bar track" role="progressbar" aria-label="Kemajuan pelajaran" aria-valuemin="0" aria-valuemax="100"><i></i><span class="runner" aria-hidden="true">${token("train", 34)}</span></div><span class="combo" id="combo" hidden></span>${options.hearts ? `<span class="hearts" id="hearts"></span>` : ""}${usesSteam ? `<button type="button" class="steam" id="steam" disabled>${gauge()}<span>Peluit</span></button>` : ""}</header>${boss ? `<div class="boss-bar" data-phase="1"><span class="boss-face" aria-hidden="true">${token("hush", 50)}</span><b>Hening</b><span class="hp" aria-hidden="true"><u></u><i></i></span><small id="phase">Fase 1 dari 3</small></div>` : ""}<div class="panel"><main class="session-main" id="stage" tabindex="-1"></main><footer class="session-foot" id="foot"><div class="foot-inner"><div id="feedback" role="status"></div><div class="foot-actions"><button type="button" class="btn ghost" id="skip"></button><button type="button" class="btn" id="go">Periksa</button></div></div></footer></div><dialog class="sheet" id="quit-dialog"><form method="dialog">${fox("sad", { size: 96 })}<h2>Turun di sini?</h2><p>Pelajaran ini belum selesai, jadi belum tercatat. Kata yang sudah kamu jawab tetap tersimpan.</p><button class="btn wide" value="stay">Lanjut jalan</button><button class="btn ghost wide" value="leave">Turun</button></form></dialog></div>`;
   const stage = $("#stage", root), go = $("#go", root), skip = $("#skip", root), foot = $("#foot", root), feedback = $("#feedback", root), dialog = $("#quit-dialog", root);
 
   const ride = options.ride, panel = $(".panel", root), watch = ride && new ResizeObserver(() => options.cover(panel.offsetHeight)); watch?.observe(panel);

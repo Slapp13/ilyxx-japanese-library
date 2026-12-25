@@ -4,7 +4,9 @@ import { createKit } from "./train.mjs";
 import { createPlanet } from "./planet.mjs";
 import { createRide } from "./ride.mjs";
 import { mat4Mul, lookAt, perspective, invert, project, hex, norm, sub, dot, damp, clamp } from "./math.mjs";
-import { state } from "../store.mjs";
+import { loadPack } from "./pack.mjs";
+import { state, motionOn } from "../store.mjs";
+import { today } from "../util.mjs";
 
 const lin = (c) => hex(c);
 const THEMES = {
@@ -12,44 +14,67 @@ const THEMES = {
   paper: { uSunCol: [2.35, 1.22, 0.56], uSkyCol: [0.58, 0.50, 0.70], uGroundCol: [0.36, 0.26, 0.24], uFogCol: lin("#f6cfa2"), uPaper: lin("#f8ead0"), uInk: lin("#7d654f"), uEdge: lin("#ff9a4d"), night: 0.5, stars: 0.10, sky: [lin("#7f7fb4"), lin("#fbd3a0")], tint: [1, 0.70, 0.38], space: [lin("#b98fa6"), lin("#fbdcb4")], spaceStars: 0.05, sun: norm([-0.70, 0.34, 0.52]) },
   dark: { uSunCol: [0.62, 0.80, 1.30], uSkyCol: [0.20, 0.29, 0.54], uGroundCol: [0.09, 0.11, 0.20], uFogCol: lin("#21405c"), uPaper: lin("#4d6075"), uInk: lin("#131c28"), uEdge: lin("#ffcf8a"), night: 1, stars: 1, sky: [lin("#071230"), lin("#26496a")], tint: [0.86, 0.92, 1], space: [lin("#070d20"), lin("#17304a")], spaceStars: 1, sun: norm([-0.55, 0.62, 0.42]) },
 };
-/* Tingkat kualitas: resolusi, kehalusan tepi, efek kamera, bayangan, dan lebatnya rumput. */
+/* Tingkat kualitas. Laptop: resolusi, kehalusan tepi, efek kamera, bayangan, dan lebatnya rumput.
+   HP (LITE): jalur gambar ringan; cast berarti benda diam ikut menjatuhkan bayangan. Kalau yang paling ringan pun masih berat, gambarnya dikunci di 30 per detik supaya geraknya rata. */
 const TIERS = [{ ratio: 0.62, samples: 2, post: false, shadow: 1024, detail: 0.18 }, { ratio: 0.80, samples: 2, post: true, shadow: 1024, detail: 0.45 }, { ratio: 1, samples: 4, post: true, shadow: 2048, detail: 1 }];
+const LITE = [{ sharp: 0.85, shadow: 512, detail: 0.05, cast: false }, { sharp: 1.25, shadow: 1024, detail: 0.12, cast: true }, { sharp: 1.7, shadow: 1024, detail: 0.2, cast: true }];
 const listeners = new Set();
-let g = null, kit, planet, ride = null, scene = null, vp = null, eye = [0, 0, 0], failed = false, shift = 0, shiftTo = 0, slide = 0, slideTo = 0, last = 0, time = 0, handle = 0, ratio = 1, frames = 0, tier = 2, canvas;
+let g = null, kit, pack, planet, ride = null, scene = null, vp = null, eye = [0, 0, 0], failed = false, shift = 0, shiftTo = 0, slide = 0, slideTo = 0, last = 0, time = 0, handle = 0, ratio = 1, tier = 2, canvas, lite = false, W = innerWidth, H = innerHeight, moved = true, resting = false, slow = false, lost = 0;
 const wanted = () => state.settings.graphics !== "off";
-const calm = () => !state.settings.motion || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const calm = () => !motionOn();
+const recall = (key) => { try { return localStorage.getItem(key); } catch { return null; } }, keep = (key, value) => { try { localStorage.setItem(key, value); } catch { /* penyimpanan ditutup */ } };
+// HP, tablet, dan komputer yang pernah terbukti berat memakai jalur ringan.
+const phone = () => matchMedia("(pointer: coarse)").matches || Math.min(innerWidth, screen.width) <= 760 || (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 8) <= 4;
+const light = () => { const mode = state.settings.graphics; return mode === "low" || mode === "auto" && (phone() || recall("ilyxx.english.light") === "1"); };
 
 function start() {
   if (g || failed || !wanted()) return Boolean(g) && wanted();
+  lite = lost > 0 || light();
   canvas = document.createElement("canvas"); canvas.id = "world"; canvas.setAttribute("aria-hidden", "true"); document.body.prepend(canvas);
-  try { g = createGL(canvas); } catch (error) { console.warn("Mode 3D tidak aktif", error); g = null; }
-  if (!g) { failed = true; canvas.remove(); return false; }
-  canvas.addEventListener("webglcontextlost", (event) => { event.preventDefault(); failed = true; g = null; scene = null; canvas.remove(); cancelAnimationFrame(handle); document.documentElement.classList.remove("has-world"); listeners.forEach((fn) => fn("lost")); });
-  kit = createKit(g); rank();
-  addEventListener("resize", resize); document.addEventListener("visibilitychange", () => { last = 0; if (!document.hidden) loop(); });
+  try { g = createGL(canvas, { lite }); } catch (error) { console.warn("Mode 3D tidak aktif", error); g = null; }
+  if (!g) { canvas.remove(); if (!lite) { lost += 1; return start(); } failed = true; return false; }
+  // HP kadang mengambil kembali memori gambar. Dunia lalu dibangun ulang dalam jalur ringan, bukan dimatikan.
+  canvas.addEventListener("webglcontextlost", (event) => { event.preventDefault(); if (event.target !== canvas) return; canvas.remove(); cancelAnimationFrame(handle); handle = 0; g = null; scene = null; planet = null; ride = null; vp = null; lost += 1; failed = lost > 3; document.documentElement.classList.remove("has-world"); setTimeout(() => listeners.forEach((fn) => fn("lost")), 400); });
+  kit = createKit(g, { pack: lite ? pack : null, lite }); rank();
   document.documentElement.classList.add("has-world");
   return true;
 }
-// Tebakan awal dari ukuran layar dan perangkat; sisanya diukur saat berjalan.
-function rank() { const mode = state.settings.graphics, small = matchMedia("(max-width: 760px)").matches, weak = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 8) <= 4; let kept = null; try { kept = localStorage.getItem("ilyxx.english.tier"); } catch { /* penyimpanan ditutup */ } apply(mode === "low" ? 0 : mode === "high" ? 2 : kept !== null ? clamp(Number(kept) || 0, 0, 2) : small || weak ? 1 : 2); }
-function apply(next) { tier = next; const level = TIERS[tier]; g.quality({ samples: level.samples, post: level.post, grass: level.detail }); g.setShadow(level.shadow); planet?.quality(level.detail); ratio = Math.min(devicePixelRatio || 1, 1.75, Math.sqrt(1.55e6 / (innerWidth * innerHeight))) * level.ratio; }
-function resize() { if (!g) return; const w = Math.max(2, Math.round(innerWidth * ratio)), h = Math.max(2, Math.round(innerHeight * ratio)); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } }
-// Menurunkan kualitas hanya kalau memang membuat gambar lebih lancar, lalu mengingatnya untuk kunjungan berikutnya.
-const trial = { samples: [], before: 0, from: 2, locked: false };
-function tune(ms) {
-  if (trial.locked || ms > 160 || state.settings.graphics !== "auto") return; frames += 1; if (frames < 50) return;
-  trial.samples.push(ms); if (trial.samples.length < 60) return;
-  const middle = trial.samples.sort((a, b) => a - b)[30]; trial.samples = []; frames = 15;
-  if (trial.before) { if (middle > trial.before * 0.86) { apply(trial.from); trial.locked = true; return; } trial.before = 0; }
-  if (middle > 20 && tier > 0) { trial.before = middle; trial.from = tier; apply(tier - 1); }
-  try { localStorage.setItem("ilyxx.english.tier", String(tier)); } catch { /* penyimpanan ditutup */ }
+addEventListener("resize", () => { W = innerWidth; H = innerHeight; if (g) { apply(tier); resize(); } moved = true; });
+document.addEventListener("visibilitychange", () => { last = 0; settle(); if (!document.hidden) loop(); });
+function rank() {
+  const mode = state.settings.graphics, [day, saved] = (recall("ilyxx.english.tier2") || "").split(":"), known = day === today() && saved ? clamp(Number(saved) || 0, 0, 2) : null;
+  apply(mode === "high" ? 2 : mode === "low" ? 0 : known ?? (lite ? 1 : 2)); trial.locked = mode !== "auto"; settle();
 }
+function apply(next) {
+  tier = next; const level = (lite ? LITE : TIERS)[tier]; g.quality({ samples: level.samples, post: level.post, grass: level.detail, cast: level.cast ?? true }); g.setShadow(level.shadow); planet?.quality(level.detail);
+  ratio = lite ? Math.min(devicePixelRatio || 1, level.sharp, Math.sqrt(9e5 / (W * H))) : Math.min(devicePixelRatio || 1, 1.75, Math.sqrt(1.55e6 / (W * H))) * level.ratio;
+}
+function resize() { const w = Math.max(2, Math.round(W * ratio)), h = Math.max(2, Math.round(H * ratio)); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; moved = true; } }
+/* Kualitas otomatis: turun begitu gambar tersendat, naik sekali untuk mencoba kalau semuanya lancar.
+   Lama gambar selalu kelipatan jeda layar, jadi yang dilihat nilai tengahnya, bukan selisih kecil. */
+const trial = { samples: [], skip: 0, locked: false, tried: false, rising: false };
+function settle(frames = 30) { trial.samples = []; trial.skip = frames; }
+function tune(ms) {
+  if (trial.locked || ms > 1500 || slow) return; if (trial.skip > 0) { trial.skip -= 1; return; }
+  trial.samples.push(ms); if (trial.samples.length < 36) return;
+  const middle = trial.samples.sort((a, b) => a - b)[18]; trial.samples = [];
+  if (trial.rising && middle > 19) { trial.rising = false; change(1); return; }
+  if (middle > 24) {
+    // Mode hemat daya membatasi layar ke 30 gambar per detik. Kalau gambarnya sendiri ternyata cepat, kualitas tidak perlu turun.
+    if (world.bench(3) < 14) { trial.locked = true; return; }
+    if (tier > 0) change(tier - 1); else if (lite) slow = true; else { trial.locked = true; keep("ilyxx.english.light", "1"); } // laptop yang tetap berat memakai jalur ringan pada kunjungan berikutnya
+    return;
+  }
+  if (lite && tier === 1 && middle < 17.6 && !trial.tried) { trial.tried = true; trial.rising = true; change(2); }
+}
+function change(next) { apply(next); settle(20); keep("ilyxx.english.tier2", `${today()}:${next}`); }
 function draw(now) {
-  handle = 0; if (!g || !scene || document.hidden || !wanted()) return;
+  handle = 0; if (!g || !scene || document.hidden || !wanted() || resting) return;
+  if (slow && last && now - last < 30) return loop();
   const raw = last ? now - last : 16; last = now; tune(raw); const dt = clamp(raw / 1000, 0.001, 0.13); paint(dt); listeners.forEach((fn) => fn("frame")); loop();
 }
 function paint(dt) {
-  resize(); const quiet = calm(), portrait = innerWidth < innerHeight * 0.95; shift = quiet ? shiftTo : damp(shift, shiftTo, 6, dt); slide = quiet ? slideTo : damp(slide, slideTo, 6, dt);
+  resize(); const quiet = calm(), portrait = W < H * 0.95, before = vp; shift = quiet ? shiftTo : damp(shift, shiftTo, 6, dt); slide = quiet ? slideTo : damp(slide, slideTo, 6, dt);
   // Perangkat lambat tetap bergerak dengan kecepatan yang sama lewat beberapa langkah kecil.
   const steps = Math.ceil(dt / 0.034); for (let i = 0; i < steps; i += 1) { time += dt / steps; scene.update(dt / steps, time, quiet); }
   const cam = scene.camera(portrait), theme = THEMES[document.documentElement.dataset.theme] || THEMES.light, env = scene.env(theme), aspect = canvas.width / canvas.height;
@@ -57,23 +82,30 @@ function paint(dt) {
   const spin = view.slice(); spin[12] = spin[13] = spin[14] = 0;
   const { shadow, sky, ...rest } = env;
   vp = g.render({ batches: scene.batches(), sprite: scene.air(), view, projection, invert: invert(mat4Mul(projection, spin)), shadow, env: { uGloom: 0, ...rest, uSunCol: theme.uSunCol, uSkyCol: theme.uSkyCol, uGroundCol: theme.uGroundCol, uFogCol: theme.uFogCol, uZen: scene === planet ? theme.space[0] : theme.sky[0], uPaper: theme.uPaper, uInk: theme.uInk, uEdge: theme.uEdge, uNight: theme.night, uCam: cam.eye, uTime: time }, skyEnv: { ...sky, uSunTint: theme.tint } });
+  if (!before || vp.some((v, i) => Math.abs(v - before[i]) > 1e-4)) moved = true;
 }
 function loop() { if (!handle && g && scene) handle = requestAnimationFrame(draw); }
 
 export const world = {
   get ready() { return Boolean(g) && wanted(); }, get scene() { return scene; }, get planet() { return planet; },
   available() { return start(); },
+  // Dipanggil sekali sebelum layar pertama: mengambil model siap pakai untuk HP.
+  async prepare() { if (wanted() && !pack && light()) pack = await loadPack(); },
+  // Benar kalau kamera bergerak sejak terakhir ditanya, jadi pin peta tidak dihitung ulang percuma.
+  moved() { const was = moved; moved = false; return was; },
+  // Di HP, halaman menu menutupi seluruh dunia. Gambarnya dijeda supaya halaman ringan dan baterai awet.
+  rest(on) { resting = on; if (!on) { last = 0; settle(); loop(); } },
   on(fn) { listeners.add(fn); return () => listeners.delete(fn); },
-  showPlanet() { if (!start()) return null; if (ride) { ride.free(); ride = null; } planet ||= createPlanet(g, kit, { detail: TIERS[tier].detail }); scene = planet; last = 0; loop(); return planet; },
-  showRide(options) { if (!start()) return null; if (ride) ride.free(); ride = createRide(g, kit, { detail: TIERS[tier].detail, ...options }); scene = ride; last = 0; loop(); return ride; },
+  showPlanet() { if (!start()) return null; if (ride) { ride.free(); ride = null; } planet ||= createPlanet(g, kit, { detail: (lite ? LITE : TIERS)[tier].detail }); scene = planet; moved = true; last = 0; settle(); loop(); return planet; },
+  showRide(options) { if (!start()) return null; if (ride) ride.free(); ride = createRide(g, kit, { detail: (lite ? LITE : TIERS)[tier].detail, ...options }); scene = ride; resting = false; last = 0; settle(); loop(); return ride; },
   hide() { if (ride) { ride.free(); ride = null; } scene = null; if (canvas) canvas.style.visibility = "hidden"; },
   unhide() { if (canvas) canvas.style.visibility = ""; },
   // Bagian layar yang tertutup panel; fokus kamera naik ke ruang yang tersisa.
-  cover(bottom, right = 0) { shiftTo = clamp(bottom / Math.max(1, innerHeight), 0, 0.75); slideTo = -clamp(right / Math.max(1, innerWidth), -0.6, 0.75); },
-  toScreen(point, normal) { if (!vp || normal && dot(normal, norm(sub(eye, point))) < 0.12) return null; const p = project(vp, point); return p[2] <= 0 || Math.abs(p[0]) > 1.1 || Math.abs(p[1]) > 1.1 ? null : [(p[0] * 0.5 + 0.5) * innerWidth, (0.5 - p[1] * 0.5) * innerHeight]; },
-  graphics(mode) { state.settings.graphics = mode; if (mode === "off") { this.hide(); document.documentElement.classList.remove("has-world"); } else { failed = false; if (start()) { this.unhide(); document.documentElement.classList.add("has-world"); rank(); frames = 0; trial.locked = false; trial.before = 0; trial.samples = []; } } },
+  cover(bottom, right = 0) { shiftTo = clamp(bottom / Math.max(1, H), 0, 0.75); slideTo = -clamp(right / Math.max(1, W), -0.6, 0.75); },
+  toScreen(point, normal) { if (!vp || normal && dot(normal, norm(sub(eye, point))) < 0.12) return null; const p = project(vp, point); return p[2] <= 0 || Math.abs(p[0]) > 1.1 || Math.abs(p[1]) > 1.1 ? null : [(p[0] * 0.5 + 0.5) * W, (0.5 - p[1] * 0.5) * H]; },
+  graphics(mode) { state.settings.graphics = mode; if (mode === "off") { this.hide(); document.documentElement.classList.remove("has-world"); } else { failed = false; if (g && light() !== lite) { location.reload(); return; } if (start()) { this.unhide(); document.documentElement.classList.add("has-world"); rank(); } } },
   step(dt = 0.016) { if (g && scene) paint(dt); }, // untuk pengujian
-  stats: () => ({ tier, ratio, width: canvas?.width, height: canvas?.height, triangles: scene ? Math.round(scene.batches().reduce((sum, item) => sum + (item.visible ? item.triangles : 0), 0)) : 0, draws: scene?.batches().length }),
+  stats: () => ({ lite, tier, ratio, width: canvas?.width, height: canvas?.height, triangles: scene ? Math.round(scene.batches().reduce((sum, item) => sum + (item.visible ? item.triangles : 0), 0)) : 0, draws: scene?.batches().length }),
   // Waktu satu gambar penuh termasuk kerja kartu grafis, untuk pengujian.
   bench(count = 12) { const pixel = new Uint8Array(4), sync = () => g.gl.readPixels(0, 0, 1, 1, g.gl.RGBA, g.gl.UNSIGNED_BYTE, pixel); paint(0.016); sync(); const start_ = performance.now(); for (let i = 0; i < count; i += 1) { paint(0.016); sync(); } return +((performance.now() - start_) / count).toFixed(2); },
   tier(next) { if (next !== undefined && g) { apply(next); trial.locked = true; } return tier; },

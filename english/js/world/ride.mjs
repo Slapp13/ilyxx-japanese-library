@@ -1,17 +1,21 @@
 // Perjalanan kereta: jalur tanpa ujung dengan jurang di tiap soal. Jawaban pemain menjadi jembatannya.
 import { add, sub, mul, mix, lerp3, smooth, clamp, damp, norm, hex, len, fbm, noise, rng, qBasis, qAxis, qMul, qRot, euler } from "./math.mjs";
 import { BIOMES, FAR } from "./models.mjs";
+import { shapeData } from "./gl.mjs";
 import { createTrain, createParticles, drawCloud, spring } from "./train.mjs";
 
 const LEG = 14, HALF = 1.75, LANE = 1.7, SEA = -1.72, ROWS = 42;
 const COLS = [-46, -34, -27, -22, -17.5, -14, -11.2, -9, -7.3, -6, -5, -4.2, -3.5, -2.9, -2.4, -1.95, -1.55, -1.2, -0.85, -0.5, 0, 0.5, 0.85, 1.2, 1.55, 1.95, 2.4, 2.9, 3.5, 4.2, 5, 6, 7.3, 9, 11.2, 14, 17.5, 22, 27, 34, 46];
+/* Versi HP: petak tanah lebih lebar, tetapi tetap rapat di tepi jurang. */
+const COLS_LITE = [-46, -30, -20, -13, -9, -6.6, -5, -3.8, -2.9, -2.1, -1.4, -0.8, 0, 0.8, 1.4, 2.1, 2.9, 3.8, 5, 6.6, 9, 13, 20, 30, 46], ROWS_LITE = [0, 1.2, 2.4, 3.6, 4.8, 5.8, 6.6, 7.1, 7.5, 8, 9, 10, 10.5, 10.9, 11.4, 12.2, 13.1, 14], ROWS_FULL = Array.from({ length: ROWS + 1 }, (_, i) => (i / ROWS) * LEG);
 const gapAt = (k) => k * LEG + 9;
 const stopAt = (k) => gapAt(k) - HALF - 0.95; // posisi lokomotif saat menunggu di tepi jurang
 const JOY = [[1, 0.76, 0.30], [0.96, 0.42, 0.30], [0.35, 0.72, 0.86], [0.55, 0.84, 0.50], [0.76, 0.56, 0.98]];
 const AIR = { petal: { kind: "petal", tints: [[0.98, 0.76, 0.82], [0.99, 0.88, 0.90], [0.93, 0.62, 0.72]], size: 0.045, rate: 5 }, mote: { kind: "mote", tints: [[1, 0.95, 0.78]], size: 0.022, rate: 7, alpha: 0.7 }, firefly: { kind: "mote", tints: [[0.86, 1, 0.45]], size: 0.075, rate: 7, glow: 1 }, snow: { kind: "mote", tints: [[1, 1, 1]], size: 0.038, rate: 26, alpha: 0.95, fall: 1.1 } };
 
 export function createRide(g, kit, { level = 0, seed = 1, gaps = true, lanes = false, boss = 0, detail = 1, onEvent = () => {} } = {}) {
-  const scene = kit.scene(), still = kit.scene(), air = g.sprites(), particles = createParticles(scene, air), train = createTrain(scene), biome = BIOMES[level], tall = [1.0, 0.9, 0.55, 1.25, 0.5, 2.0, 2.3][level];
+  const { lite } = kit, cols_ = lite ? COLS_LITE : COLS, rows_ = lite ? ROWS_LITE : ROWS_FULL, last = rows_.length - 1, AHEAD = lite ? 4 : 5;
+  const scene = kit.scene(true), still = kit.scene(), air = g.sprites(), particles = createParticles(scene, air), train = createTrain(scene), biome = BIOMES[level], tall = [1.0, 0.9, 0.55, 1.25, 0.5, 2.0, 2.3][level];
   const tone = { ground: biome.ground.map(hex), high: hex(biome.high), sand: hex(biome.sand), water: hex(biome.water), bed: lerp3(hex(biome.sand), [0.52, 0.48, 0.44], 0.55) };
   const bendX = lanes ? () => 0 : (z) => 1.7 * Math.sin(z * 0.055 + seed) + 0.8 * Math.sin(z * 0.021 + seed * 2);
   const flat = lanes ? LANE + 0.9 : 0.80;
@@ -31,34 +35,34 @@ export function createRide(g, kit, { level = 0, seed = 1, gaps = true, lanes = f
   let window_ = null, finish = null;
   function chunk(k) {
     if (chunks.has(k)) return chunks.get(k);
-    const z0 = k * LEG, random = rng(k * 7 + seed * 101 + 3), props = [], cols = COLS.length, grid = [], data = new Float32Array((ROWS + 1) * cols * 11), index = new Uint32Array(ROWS * (cols - 1) * 6);
-    for (let r = -1; r <= ROWS + 1; r += 1) { const z = (r / ROWS) * LEG, line = []; for (const c of COLS) { const x = c + bendX(z0 + z) * smooth(28, 9, Math.abs(c)); line.push([x, height(x, z0 + z), z]); } grid.push(line); }
+    const z0 = k * LEG, random = rng(k * 7 + seed * 101 + 3), props = [], cols = cols_.length, grid = [], data = new Float32Array((last + 1) * cols * 11), index = new Uint32Array(last * (cols - 1) * 6);
+    for (let r = -1; r <= last + 1; r += 1) { const z = r < 0 ? rows_[last - 1] - LEG : r > last ? LEG + rows_[1] : rows_[r], line = []; for (const c of cols_) { const x = c + bendX(z0 + z) * smooth(28, 9, Math.abs(c)); line.push([x, height(x, z0 + z), z]); } grid.push(line); }
     let o = 0, q = 0;
-    for (let r = 0; r <= ROWS; r += 1) for (let c = 0; c < cols; c += 1) {
+    for (let r = 0; r <= last; r += 1) for (let c = 0; c < cols; c += 1) {
       const p = grid[r + 1][c], l = grid[r + 1][Math.max(0, c - 1)], e = grid[r + 1][Math.min(cols - 1, c + 1)], a = grid[r][c], b = grid[r + 2][c], gx = (e[1] - l[1]) / (e[0] - l[0]), gz = (b[1] - a[1]) / (b[2] - a[2]), n = norm([-gx, 1, -gz]), col = paint(p[0], z0 + p[2], p[1], Math.hypot(gx, gz));
       data.set([p[0], p[1], p[2], col[0], col[1], col[2], 8, col[3], n[0], n[1], n[2]], o); o += 11;
-      if (r < ROWS && c < cols - 1) { const i = r * cols + c; index.set((r + c) % 2 ? [i, i + cols, i + 1, i + 1, i + cols, i + cols + 1] : [i, i + cols, i + cols + 1, i, i + cols + 1, i + 1], q); q += 6; }
+      if (r < last && c < cols - 1) { const i = r * cols + c; index.set((r + c) % 2 ? [i, i + cols, i + 1, i + 1, i + cols, i + cols + 1] : [i, i + cols, i + cols + 1, i, i + cols + 1, i + 1], q); q += 6; }
     }
     const tracks = lanes ? [-LANE, 0, LANE] : [0], open = (z) => gaps && Math.abs(z - gapAt(k)) < HALF, along = (z) => qBasis([0, 1, 0], [bendX(z + 0.05) - bendX(z - 0.05), 0, 0.1]);
-    for (const lane of tracks) { for (let i = 0; i < 28; i += 1) { const z = z0 + i / 2 + 0.25; if (open(z)) continue; const rot = along(z); for (const s of [-0.17, 0.17]) props.push(["rail", [bendX(z) + lane + s, 0, z], rot, [1, 1, 0.505], 0, 0]); } for (let i = 0; i < 48; i += 1) { const z = z0 + i * (LEG / 48); if (!open(z)) props.push(["sleeper", [bendX(z) + lane, 0, z], along(z), 1, 0, 0]); } }
+    for (const lane of tracks) { const part = lite ? 0.7 : 0.5, beams = lite ? 32 : 48; for (let i = 0; i < LEG / part - 0.01; i += 1) { const z = z0 + (i + 0.5) * part; if (open(z)) continue; const rot = along(z); for (const s of [-0.17, 0.17]) props.push(["rail", [bendX(z) + lane + s, 0, z], rot, [1, 1, part * 1.01], 0, 0]); } for (let i = 0; i < beams; i += 1) { const z = z0 + i * (LEG / beams); if (!open(z)) props.push(["sleeper", [bendX(z) + lane, 0, z], along(z), 1, 0, 0]); } }
     if (gaps) for (const s of [-1, 1]) for (const e of [-1, 1]) { const z = gapAt(k) + e * (HALF + 0.14); props.push(["post", [bendX(z) + s * 0.66, 0, z], [0, 0, 0, 1], 0.85, 0, 1]); }
     // Ruang kamera saat menunggu di tepi jurang harus kosong.
     const blocks = (x, z, big) => { const d = x - bendX(z); if (!big || lanes) return false; if (!gaps) return d > 0 && d < 7; if (d > 0.6 && d < 4.4) return true; return d > 0 && d < 7 && z > stopAt(k) - 6.5 && z < stopAt(k) + 3.5 || d > -1.7 && d < 4.4 && z > gapAt(k) - 2 && z < gapAt(k) + 3; };
     const taken = [], plant = (kinds, near, far, size) => { const z = z0 + random() * LEG, side = random() < 0.5 ? -1 : 1, x = bendX(z) + side * (near + random() ** 1.5 * (far - near)); if (gaps && Math.abs(z - gapAt(k)) < HALF + 0.75) return; if (blocks(x, z, size > 1.1) || size > 1.1 && taken.some((p) => Math.hypot(p[0] - x, p[1] - z) < p[2])) return; const h = height(x, z); if (h < -0.2) return; if (size > 1.1) taken.push([x, z, 0.85]); props.push([kinds[Math.floor(random() * kinds.length)], [x, h - 0.05, z], qAxis([0, 1, 0], random() * 6.28), size * (0.8 + random() * 0.6), random(), 1]); };
     const wide = lanes ? 1.8 : 0;
     for (let i = 0; i < 4; i += 1) { const z = z0 + random() * LEG, side = random() < 0.5 ? -1 : 1, x = bendX(z) + side * (2.7 + wide + random() * 7); if (gaps && Math.abs(z - gapAt(k)) < HALF + 1 || blocks(x, z, true) || taken.some((p) => Math.hypot(p[0] - x, p[1] - z) < 1.9)) continue; taken.push([x, z, 1.5]); props.push([biome.homes[Math.floor(random() * biome.homes.length)], [x, Math.max(height(x, z), -0.1) - 0.06, z], qAxis([0, 1, 0], (side > 0 ? -1.57 : 1.57) + (random() - 0.5) * 0.7), 1.35, random(), 1]); }
-    for (let i = 0; i < 24; i += 1) plant(biome.trees, 1.8 + wide, 17, 1.35);
-    for (let i = 0; i < 22; i += 1) plant(biome.small, 1.05 + wide, 8, 1);
+    for (let i = 0; i < (lite ? 15 : 24); i += 1) plant(biome.trees, 1.8 + wide, 17, 1.35);
+    for (let i = 0; i < (lite ? 11 : 22); i += 1) plant(biome.small, 1.05 + wide, 8, 1);
     if (biome.beast && random() < 0.7) { const side = random() < 0.5 ? -1 : 1, z = z0 + 1.5 + random() * 3; for (let i = 0; i < 4; i += 1) { const zz = z + i * 1.05, x = bendX(zz) + side * (1.55 + wide), s = [bendX(zz + 0.1) - bendX(zz - 0.1), 0, 0.2]; props.push(["fence", [x, height(x, zz), zz], qBasis([0, 1, 0], s), 1, 0, 1]); } for (let i = 0; i < 3; i += 1) { const zz = z + random() * 3.4, x = bendX(zz) + side * (2.1 + wide + random() * 1.6); if (!taken.some((p) => Math.hypot(p[0] - x, p[1] - zz) < p[2])) props.push([biome.beast, [x, height(x, zz) - 0.01, zz], qAxis([0, 1, 0], random() * 6.28), 1.15, random(), 1]); } }
     // Tiang telegraf memberi irama saat kereta melaju.
     const pole = (z) => { const x = bendX(z) - 2.15 - wide * 1.2; return [x, height(x, z), z]; };
     for (const z of [z0 + 5, z0 + 12]) { const a = pole(z), b = pole(z + 7), way = sub(b, a); props.push(["pole", a, [0, 0, 0, 1], 1, 0, 1]); for (const [x, y] of [[-0.27, 2.04], [0.27, 2.04], [-0.14, 2.27], [0.14, 2.27]]) props.push(["wire", add(add(a, way, 0.5), [x, y, 0]), qBasis([0, 1, 0], way), [1, 1, len(way)], 0, 1]); }
     if (gaps) props.push(["signal", [bendX(gapAt(k) + 2.9) - 1.05, 0, gapAt(k) + 2.9], [0, 1, 0, 0], 0.95, 0, 1]);
     if (((k % 6) + 6) % 6 === 4) { const z = z0 + 2, x = bendX(z) - 7.2, y = height(x, z) - 0.1; props.push([biome.mark, [x, y, z], qAxis([0, 1, 0], biome.mark === "torii" ? 0.5 : 2.6), 1.9, 0, 1]); if (biome.mark === "windmill") props.push(["blades", add([x, y + 1.5 * 1.9, z], qRot(qAxis([0, 1, 0], 2.6), [0, 0, 0.6 * 1.9])), qAxis([0, 1, 0], 2.6), 1.9, 0, 1]); }
-    const mesh = g.mesh(data, index), item = { shapes: [mesh], ground: g.batch(mesh, 1, { shadow: false, dynamic: false }).add([0, 0, z0], [0, 0, 0, 1], 1, null, 0), props, water: null, grass: null };
+    const mesh = g.mesh(shapeData(data, index)), item = { shapes: [mesh], ground: g.batch(mesh, 1, { shadow: false, dynamic: false }).add([0, 0, z0], [0, 0, 0, 1], 1, null, 0), props, water: null, grass: null };
     if (gaps) { // Sungai di dasar jurang; kedalamannya dipakai untuk buih di tepi.
-      const zs = Array.from({ length: 13 }, (_, i) => gapAt(k) - z0 - 3 + i * 0.5), wet = new Float32Array(zs.length * cols * 11), order = []; let w = 0; zs.forEach((z, r) => COLS.forEach((c, i) => { const x = c + bendX(z0 + z) * smooth(28, 9, Math.abs(c)); wet.set([x, SEA, z, ...tone.water, 4, clamp((SEA - height(x, z0 + z)) / 1.15), 0, 1, 0], w); w += 11; if (r < zs.length - 1 && i < cols - 1) { const a = r * cols + i; order.push(a, a + cols, a + 1, a + 1, a + cols, a + cols + 1); } }));
-      const shape = g.mesh(wet, Uint32Array.from(order)); item.shapes.push(shape); item.water = g.batch(shape, 1, { shadow: false, dynamic: false }).add([0, 0, z0], [0, 0, 0, 1], 1, null, 0);
+      const zs = Array.from({ length: 13 }, (_, i) => gapAt(k) - z0 - 3 + i * 0.5), wet = new Float32Array(zs.length * cols * 11), order = []; let w = 0; zs.forEach((z, r) => cols_.forEach((c, i) => { const x = c + bendX(z0 + z) * smooth(28, 9, Math.abs(c)); wet.set([x, SEA, z, ...tone.water, 4, clamp((SEA - height(x, z0 + z)) / 1.15), 0, 1, 0], w); w += 11; if (r < zs.length - 1 && i < cols - 1) { const a = r * cols + i; order.push(a, a + cols, a + 1, a + 1, a + cols, a + cols + 1); } }));
+      const shape = g.mesh(shapeData(wet, Uint32Array.from(order))); item.shapes.push(shape); item.water = g.batch(shape, 1, { shadow: false, dynamic: false }).add([0, 0, z0], [0, 0, 0, 1], 1, null, 0);
     }
     const want = Math.round((level === 6 ? 130 : level === 5 ? 260 : level === 2 ? 420 : 1500) * detail);
     if (want) { item.grass = g.batch(kit.shape("tuft"), want, { shadow: false, dynamic: false, thin: true }); for (let i = 0; i < want; i += 1) { const z = z0 + random() * LEG, side = random() < 0.5 ? -1 : 1, x = bendX(z) + side * (0.52 + (lanes ? (random() < 0.4 ? 0.1 : 1.85) : 0) + random() ** 1.7 * 7.5); const h = height(x, z); if (h < -0.15) continue; const e = 0.2, slope = Math.hypot(height(x + e, z) - h, height(x, z + e) - h) / e; if (slope > 0.8) continue; const c = paint(x, z, h, slope); if (c[3] < 0.55) continue; item.grass.add([x, h - 0.01, z], qAxis([0, 1, 0], random() * 6.28), (0.75 + random() * 0.75) * mix(1, 0.75, smooth(1.4, 0.6, Math.abs(x - bendX(z)))), [c[0], c[1], c[2], 1], 0, random(), 1); } }
@@ -69,7 +73,7 @@ export function createRide(g, kit, { level = 0, seed = 1, gaps = true, lanes = f
   const run = { z: stopAt(0) - 9, x: 0, v: 0, to: stopAt(0), max: 9, front: stopAt(0) - 6, frontTo: stopAt(0) - 1, leg: 0, combo: 0, mood: "happy", moodUntil: 0, hop: 0, shake: 0, gloom: 0, aurora: 0, auroraTo: 0, flight: null, pendingCross: null, lane: 0, laneTo: 0, look: 0, boost: 0, boostTo: 0, bank: 0, flash: 0, stop: 0, punch: 0 };
   const hush = boss ? { hp: boss, full: boss, pos: [0, 2.6, gapAt(0) + 4.5], hit: 0, bite: 0, dead: 0, phase: 1, size: spring(1), stretch: spring(0), slots: [..."AKSRITNE"].map((c, i) => g.label(c, 120 + i)) } : null;
   const cam = { eye: [3.4, 2.7, run.z - 6], at: [0, 0.8, run.z + 3], fov: 0.86, settle: 0, orbit: 0 };
-  const clouds = Array.from({ length: 11 }, (_, i) => { const random = rng(i + 77), side = i % 2 ? 1 : -1; return { x: side * (7 + random() * 26), y: 6.6 + random() * 5.5, z: random() * 90, size: 1.5 + random() * 1.9, seed: i }; });
+  const clouds = Array.from({ length: lite ? 6 : 11 }, (_, i) => { const random = rng(i + 77), side = i % 2 ? 1 : -1; return { x: side * (7 + random() * 26), y: 6.6 + random() * 5.5, z: random() * 90, size: 1.5 + random() * 1.9, seed: i }; });
   const slide = spring(0);
   if (lanes || !gaps) { run.front = run.z + 14; run.to = 1e9; run.max = lanes ? 7 : 2.4; }
 
@@ -82,11 +86,11 @@ export function createRide(g, kit, { level = 0, seed = 1, gaps = true, lanes = f
     return { pos: p, rot, bank: run.bank * 0.6 };
   }
   function restock() {
-    const k = Math.floor(run.z / LEG), key = `${k}|${finish}`; if (key === window_) { if (!chunks.has(k + 6)) chunk(k + 6); return; } window_ = key;
-    for (const [id, item] of chunks) if (id < k - 1 || id > k + 7) { release(item); chunks.delete(id); }
+    const k = Math.floor(run.z / LEG), key = `${k}|${finish}`; if (key === window_) { if (!chunks.has(k + AHEAD + 1)) chunk(k + AHEAD + 1); return; } window_ = key;
+    for (const [id, item] of chunks) if (id < k - 1 || id > k + AHEAD + 2) { release(item); chunks.delete(id); }
     for (const id of plankSets.keys()) if (id < k - 2) plankSets.delete(id);
     still.clear(still.names()); const thin = { ...(detail < 0.6 ? { sheep: 1, fence: 1, pole: 1, post: 1, signal: 1, bush: 1, rock: 1 } : {}), sleeper: 1, grass: 1, rail: 1, wire: 1, flowers: 1, flowers2: 1 };
-    for (let i = k - 1; i <= k + 5; i += 1) { const item = chunk(i), far = i > k + 2; if (item.grass) item.grass.visible = i <= k + 2; for (const [kind, pos, rot, size, phase, pop] of item.props) { if (finish && (kind === "wire" || kind === "pole") && pos[2] > finish - 9) continue; if (finish && Math.abs(pos[2] - finish) < 3 && Math.abs(pos[0] - bendX(pos[2])) < 3.4 && kind !== "sleeper" && kind !== "rail") continue; if (far && (kind === "flowers" || kind === "flowers2")) continue; const name = ((far || i > k + 1 || detail < 0.6) && FAR.has(kind) ? `${kind}_far` : kind) + (i > k + 1 || i < k ? "@" : ""); still.get(name, { shadow: !thin[kind] && !name.endsWith("@") }).add(pos, rot, size, null, 0, phase, pop); } }
+    for (let i = k - 1; i <= k + AHEAD; i += 1) { const item = chunk(i), far = i > k + 2; if (item.grass) item.grass.visible = i <= k + 2; for (const [kind, pos, rot, size, phase, pop] of item.props) { if (finish && (kind === "wire" || kind === "pole") && pos[2] > finish - 9) continue; if (finish && Math.abs(pos[2] - finish) < 3 && Math.abs(pos[0] - bendX(pos[2])) < 3.4 && kind !== "sleeper" && kind !== "rail") continue; if (far && (kind === "flowers" || kind === "flowers2")) continue; const name = ((lite ? i > k + 1 : far || i > k + 1 || detail < 0.6) && FAR.has(kind) ? `${kind}_far` : kind) + (i > k + 1 || i < k ? "@" : ""); still.get(name, { shadow: !thin[kind] && !name.endsWith("@") }).add(pos, rot, size, null, 0, phase, pop); } }
     if (finish) still.get("station").add([bendX(finish), 0, finish], [0, 0, 0, 1], 1.4, null, 0);
   }
   /* Papan jembatan. Kata pertama ada di ujung jauh, jadi di layar kalimatnya terbaca dari atas ke bawah. */
@@ -188,7 +192,7 @@ export function createRide(g, kit, { level = 0, seed = 1, gaps = true, lanes = f
       scene.get("balloon", { shadow: false }).add([bendX(run.z) - 8, 4.4 + Math.sin(t * 0.4) * 0.4, run.z + 20], qMul(qAxis([0, 1, 0], t * 0.1), euler(0, 0, Math.sin(t * 0.6) * 0.04)), 1.5);
       particles.update(dt);
       for (const c of clouds) { const z = ((((c.z + t * 0.25 - run.z) % 90) + 90) % 90) + run.z - 6; drawCloud(air, [c.x + bendX(run.z) * 0.6, c.y, z], c.size * smooth(-6, 4, z - run.z), c.seed, undefined, 0.88 * smooth(84, 66, z - run.z), [1, 0.99, 0.97], Math.sin(t * 0.05 + c.seed) * 0.2); }
-      if (gaps && !calm) for (let i = 0; i < 3; i += 1) { const k = run.leg + i - 1, z = gapAt(k); for (let j = -2; j <= 2; j += 1) air.add([bendX(z) + j * 2.6 + Math.sin(t * 0.3 + j + k) * 0.6, SEA + 0.25, z + Math.sin(t * 0.2 + j * 2) * 0.3], 0.9, [0.94, 0.98, 1], 0.16 * smooth(run.front + 2, run.front - 2, z), 0, j + t * 0.05, 0.3 + j * 0.17, 1); }
+      if (gaps && !calm) for (let i = lite ? 1 : 0; i < (lite ? 2 : 3); i += 1) { const k = run.leg + i - 1, z = gapAt(k); for (let j = -2; j <= 2; j += 1) air.add([bendX(z) + j * 2.6 + Math.sin(t * 0.3 + j + k) * 0.6, SEA + 0.25, z + Math.sin(t * 0.2 + j * 2) * 0.3], 0.9, [0.94, 0.98, 1], 0.16 * smooth(run.front + 2, run.front - 2, z), 0, j + t * 0.05, 0.3 + j * 0.17, 1); }
       /* Kamera: mengamati saat menunggu, mengejar saat melaju, berkeliling saat tiba */
       const me = place(), fast = smooth(0.5, 13, run.v), sky = run.flight ? smooth(0, 3, me[1]) : 0, portrait = this.portrait ? 1 : 0, side = Math.sin(t * 0.22) * (calm ? 0 : 0.35), home = run.finish && Math.abs(left) < 2 ? 1 : 0; cam.orbit = damp(cam.orbit, home, 1.1, dt); const turn = cam.orbit * (calm ? 0 : Math.sin(t * 0.18) * 0.5);
       const offset = lanes ? [0, 2.75 - run.boost * 0.3, -5.6 - portrait * 1.6] : gaps ? [mix(3.25 + side - portrait * 0.55, 1.75, fast) + sky * 3.2 + turn * 1.2 - cam.orbit * 5.9, mix(2.75, 1.95, fast) + sky * 0.6 + portrait * 0.6 + (hush ? 0.5 : 0) - cam.orbit * 1.0, mix(-2.9, -4.5, fast) - portrait * 1.5 + sky * 2 - (hush ? 1.5 : 0) + cam.orbit * (5.6 + portrait)] : [4.5 + side, 1.75, 1.3];

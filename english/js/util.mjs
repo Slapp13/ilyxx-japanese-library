@@ -14,7 +14,7 @@ export function flap(text, key = "") {
 export const SPRING = "cubic-bezier(.22,1.18,.36,1)";
 export function glide(box, change, time = 420) {
   const from = box.getBoundingClientRect().top; change(); const delta = from - box.getBoundingClientRect().top;
-  if (Math.abs(delta) < 1 || document.documentElement.classList.contains("still") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (Math.abs(delta) < 1 || document.documentElement.classList.contains("still")) return;
   box.animate([{ transform: `translateY(${delta}px)` }, { transform: "none" }], { duration: time, easing: SPRING });
 }
 

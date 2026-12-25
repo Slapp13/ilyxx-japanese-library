@@ -8,7 +8,7 @@ const fresh = () => ({
   quests: { day: "", n: {}, claimed: [] }, count: { lessons: 0, perfect: 0, challenges: 0, reviews: 0, spoken: 0, sprint: 0, combo: 0, whistles: 0, letters: 0, rescued: 0 },
   outfits: [], wear: { head: "", face: "", neck: "", livery: "botol" }, liveries: ["botol"],
   stars: {}, gifts: {}, express: { day: "", best: 0, runs: 0 },
-  settings: { goal: 30, sound: true, accent: "en-US", speed: 0.95, listen: true, speak: true, motion: true, graphics: "auto", music: true, volume: 1, buzz: true, view: "map" },
+  settings: { goal: 30, sound: true, accent: "en-US", speed: 0.95, listen: true, speak: true, motion: true, forceMotion: false, askedMotion: false, graphics: "auto", music: true, volume: 1, buzz: true, view: "map" },
 });
 
 const isObject = (value) => value && typeof value === "object" && !Array.isArray(value);
@@ -22,6 +22,10 @@ function merge(base, saved) {
   }
   return out;
 }
+/* Animasi. HP bisa mematikan semua gerakan (mode hemat baterai atau "hapus animasi"); pilihan pemain di dalam game lebih diutamakan. */
+const reduce = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
+export const systemStill = () => Boolean(reduce?.matches);
+export const motionOn = () => state.settings.motion && (state.settings.forceMotion || !systemStill());
 const parse = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
 
 // Membawa streak, XP, dan permata dari dua versi English sebelumnya.

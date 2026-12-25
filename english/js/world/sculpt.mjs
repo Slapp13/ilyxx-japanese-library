@@ -59,8 +59,8 @@ export function builder() {
       return self;
     },
     /* Rimbun daun: inti gelap lalu banyak helai daun di permukaannya. Arah cahaya mengikuti bola, jadi rimbunnya terbaca lembut. */
-    fluff(x, y, z, r, count, colors, { squash = 0.88, leaf = 0.30, seed = 1, mat = 1, base = null } = {}) {
-      const random = rng(seed * 97 + Math.round((x + y * 3 + z * 7) * 100) + 5), low = base ?? y - r * 0.9, shadeAt = (p, n) => clamp(0.34 + 0.40 * (n[1] * 0.5 + 0.5) + 0.36 * clamp((p[1] - low) / (r * 2.2)), 0, 1), { points, faces } = sphere(1), core = r * 0.84;
+    fluff(x, y, z, r, count, colors, { squash = 0.88, leaf = 0.30, seed = 1, mat = 1, base = null, round = 1 } = {}) {
+      const random = rng(seed * 97 + Math.round((x + y * 3 + z * 7) * 100) + 5), low = base ?? y - r * 0.9, shadeAt = (p, n) => clamp(0.34 + 0.40 * (n[1] * 0.5 + 0.5) + 0.36 * clamp((p[1] - low) / (r * 2.2)), 0, 1), { points, faces } = sphere(round), core = r * (round ? 0.84 : 0.94);
       const at = points.map((p) => [x + p[0] * core, y + p[1] * core * squash, z + p[2] * core]); for (const f of faces) tri(at[f[0]], at[f[1]], at[f[2]], colors[0], mat, f.map((i) => shadeAt(at[i], points[i]) * 0.72), f.map((i) => points[i]));
       for (let i = 0; i < count; i += 1) {
         const h = 1 - (2 * (i + 0.5)) / count, a = i * 2.39996 + random() * 0.4, q = Math.sqrt(1 - h * h), d = [Math.cos(a) * q, h, Math.sin(a) * q], k = r * (0.80 + random() * 0.26), p = [x + d[0] * k, y + d[1] * k * squash, z + d[2] * k], s = r * leaf * (0.7 + random() * 0.65);
