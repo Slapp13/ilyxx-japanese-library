@@ -1,0 +1,548 @@
+== Never have I seen | Inversi
+goal: Use inversion to add drama and formality.
+note: When a negative or limiting expression opens a sentence, the auxiliary comes before the subject: Never have I seen... Rarely does he... Not only did she... No sooner had we arrived than... Only after/when/by + phrase also triggers inversion in the main clause.
+ex: Rarely does she complain. = Jarang sekali dia mengeluh.
+ex: Only then did I understand. = Baru saat itulah saya mengerti.
+w: unprecedented = belum pernah terjadi = never having happened before
+w: seldom = jarang = not often (formal)
+w: barely = hampir tidak = only just
+w: astonishing = mencengangkan = extremely surprising
+w: endure = menanggung = to suffer something patiently
+w: resilience = ketangguhan = the ability to recover from difficulty
+w: hardship = kesulitan hidup = severe difficulty
+w: triumph = kemenangan besar = a great success
+w: perseverance = kegigihan = continued effort despite difficulty
+w: ordeal = cobaan berat = a very unpleasant experience
+w: daunting = menggentarkan = making you feel less confident
+w: relentless = tanpa henti = never stopping or getting weaker
+w: overcome = mengatasi = to succeed in controlling a problem
+w: summit = puncak = the highest point of a mountain
+s: Never have I felt so small. = Belum pernah saya merasa sekecil itu.
+s: Rarely do we see such courage. = Jarang kita melihat keberanian seperti itu.
+s: Not only did he lose, but he also blamed the referee. = Dia bukan hanya kalah, tetapi juga menyalahkan wasit.
+s: No sooner had we sat down than the alarm rang. = Baru saja kami duduk, alarm berbunyi.
+s: Only after the storm did we see the damage. = Baru setelah badai kami melihat kerusakannya.
+s: Under no circumstances should you open this door. = Dalam keadaan apa pun jangan buka pintu ini.
+s: Little did they know what awaited them. = Mereka sama sekali tidak tahu apa yang menanti.
+s: Hardly had she spoken when the lights failed. = Baru saja dia berbicara, lampu padam.
+s: Not until midnight did the rain stop. = Baru tengah malam hujan berhenti.
+s: At no point did he ask for help. = Tidak sekali pun dia meminta bantuan.
+g: Never ___ such a beautiful sunrise. | have I seen / I have seen / I saw | A fronted negative triggers inversion.
+g: No sooner had he left ___ it began to snow. | than / when / then | "No sooner" is paired with "than".
+g: Hardly had we arrived ___ the show began. | when / than / that | "Hardly" is paired with "when".
+g: Only when I got home ___ the letter. | did I read / I read / I did read | Inversion occurs in the main clause.
+g: Not only ___ late, but he also forgot the tickets. | was he / he was / did he | With "be", the verb itself moves.
+g: Seldom ___ to the press. | does she speak / she speaks / speaks she | Present simple needs "does".
+g: Under no circumstances ___ your password. | should you share / you should share / you share should | A formal prohibition with inversion.
+g: Little ___ that he was being watched. | did he realize / he realized / he did realize | "Little" with a negative meaning triggers inversion.
+r: The long way down
+l: Never before had a team attempted the north face in winter. Not only were the winds relentless, but the radio had failed on the second day. Hardly had the climbers reached the summit when the weather closed in. "Only then did I understand," Priya wrote later, "that reaching the top is merely half the journey." For three nights they sheltered in a hole they had cut in the ice, sharing a single stove. At no point did anyone suggest leaving the injured cook behind. When a helicopter finally spotted them, all six were alive. Seldom has an expedition that broke no records been so widely admired.
+q: What made the climb unusual? | It was the first winter attempt on that face / It was the fastest ever / It was done by a single climber
+q: What did Priya come to understand? | That descending is as serious as climbing / That the radio was unnecessary / That the summit was not worth it
+q: What does the behavior of the team toward the cook show? | Loyalty / Carelessness / Ambition
+q: Why was the expedition admired? | Because of how the team endured together / Because it set several records / Because it was cheap
+t: Describe a difficult experience in 5 or 6 sentences. Use at least three inverted structures. | Never have I been as nervous as on my first day of teaching. No sooner had I entered the room than thirty faces turned to me. Not only did I forget my notes, but I also dropped the chalk. Only when a student laughed kindly did I relax. Rarely has laughter sounded so sweet.
+
+== What this shows is | Kalimat belah lanjutan
+goal: Control focus with advanced cleft structures.
+note: Beyond "It is... that" and "What... is", use: The reason why... is that..., The thing that..., All (that)... is, and reversed clefts: That is what I mean. In speech, clefts guide the listener; in writing, they control what the reader sees as new information.
+ex: All it takes is patience. = Yang dibutuhkan hanyalah kesabaran.
+ex: That is why I left. = Itulah sebabnya saya pergi.
+w: perception = persepsi = the way you understand something
+w: assumption = asumsi = something accepted as true without proof
+w: cognitive = kognitif = connected with thinking
+w: memory lapse = lupa sesaat = a short failure to remember
+w: subconscious = bawah sadar = the part of the mind you are not aware of
+w: behavior = perilaku = the way someone acts
+w: tendency = kecenderungan = a likelihood of behaving in a certain way
+w: rational = rasional = based on clear thinking
+w: instinct = naluri = a natural reaction without thinking
+w: stimulus = rangsangan = something that causes a reaction
+w: distort = mendistorsi = to change something so that it is not accurate
+w: insight = wawasan = a deep understanding
+w: selective = selektif = choosing carefully
+w: overestimate = menaksir terlalu tinggi = to think something is greater than it is
+s: What strikes me is how calm she was. = Yang menarik perhatian saya adalah betapa tenangnya dia.
+s: The reason why I called is that I need advice. = Alasan saya menelepon adalah saya butuh saran. || The reason I called is that I need advice.
+s: It was not until later that I noticed. = Baru belakangan saya menyadarinya.
+s: All it takes is one careless word. = Cukup satu kata yang ceroboh.
+s: That is precisely what I was afraid of. = Persis itulah yang saya takutkan. || That's precisely what I was afraid of.
+s: What we remember is rarely what happened. = Yang kita ingat jarang sama dengan yang terjadi.
+s: The thing that bothers me is his tone. = Yang mengganggu saya adalah nada bicaranya. || His tone is the thing that bothers me.
+s: It is our assumptions that distort the picture. = Asumsi kitalah yang mendistorsi gambarannya.
+s: We tend to overestimate our own memory. = Kita cenderung menaksir ingatan kita terlalu tinggi.
+s: Instinct is often faster than rational thought. = Naluri sering lebih cepat daripada pikiran rasional.
+g: It was ___ she smiled that I recognized her. | only when / only then / when only | "It was only when... that" focuses on the moment.
+g: The reason he resigned ___ he was exhausted. | was that / was why / that was | "The reason... was that..." is the standard pattern.
+g: ___ he did next shocked everyone. | What / Which / That | "What" means "the thing that".
+g: All I did ___ ask a question. | was / were / did | "All I did was" + base verb.
+g: ___ is where you are mistaken. | That / What / It there | A reversed cleft with "that".
+g: It is the silence, not the noise, ___ worries me. | that / what / who | "It is X that..." is a cleft.
+g: What the study shows ___ that sleep matters. | is / are / being | A "what" clause normally takes a singular verb.
+g: It wasn't ___ 2010 that the law changed. | until / since / by | "It wasn't until... that" stresses lateness.
+r: The invisible gorilla
+l: In a well-known experiment, volunteers watched a video of people passing a basketball and were asked to count the passes. What most of them concentrated on was the ball. What roughly half of them failed to notice was a person in a gorilla suit walking straight through the game. It is not our eyes that let us down in such moments but our attention, which is far more selective than we assume. What the experiment reveals is not that people are stupid; it is that seeing requires a decision, usually an unconscious one, about what matters. And that is why the most dangerous phrase in any investigation may be: "I would have noticed."
+q: Why did many volunteers miss the gorilla? | Their attention was on counting passes / The video was unclear / The gorilla was well hidden
+q: What does the writer say about seeing? | It depends on what we attend to / It is always reliable / It improves with age
+q: Why is "I would have noticed" called dangerous? | People overestimate their own attention / People often lie in investigations / It is grammatically incorrect
+q: What conclusion does the writer reject? | That people are stupid / That attention is selective / That the experiment is famous
+t: Explain a surprising fact about human behavior (5 or 6 sentences) using at least three cleft structures. | What surprises me is how quickly we copy other people. It is not logic that makes us yawn but the sight of someone yawning. All it takes is a photograph. The reason why this happens is that our brains imitate faces. That is why one tired person can exhaust a whole room.
+
+== Having said that | Klausa partisip
+goal: Condense information with participle clauses.
+note: Present participle: Feeling tired, she left (because she felt tired). Perfect participle: Having eaten, we set off (after we had eaten). Past participle: Built in 1900, the house... (passive). The hidden subject must be the same as the subject of the main clause.
+ex: Not knowing what to say, I smiled. = Karena tidak tahu harus berkata apa, saya tersenyum.
+ex: Seen from above, the city is green. = Dilihat dari atas, kota itu hijau.
+w: architecture = arsitektur = the art of designing buildings
+w: masterpiece = mahakarya = an excellent work of art
+w: renovate = merenovasi = to repair and improve a building
+w: facade = bagian depan bangunan = the front of a building
+w: ornate = penuh hiasan = covered with decoration
+w: spacious = lapang = having a lot of space
+w: demolish = merobohkan = to destroy a building
+w: blueprint = cetak biru = a detailed plan
+w: landmark = bangunan ikonis = a famous building or place
+w: skyline = garis cakrawala kota = the shape of buildings against the sky
+w: neglect = menelantarkan = to fail to take care of
+w: restore = memugar = to bring back to its original condition
+w: dwelling = tempat tinggal = a place where someone lives (formal)
+w: innovative = inovatif = using new ideas
+s: Feeling tired, she went straight to bed. = Karena merasa lelah, dia langsung tidur. || She went straight to bed, feeling tired.
+s: Having finished the exam, he left the room. = Setelah menyelesaikan ujian, dia meninggalkan ruangan. || He left the room, having finished the exam.
+s: Built in 1890, the station still looks modern. = Dibangun pada 1890, stasiun itu masih tampak modern.
+s: Not wanting to disturb them, I closed the door. = Karena tidak ingin mengganggu mereka, saya menutup pintunya. || I closed the door, not wanting to disturb them.
+s: Seen from the sky, the island resembles a fish. = Dilihat dari langit, pulau itu mirip ikan. || The island resembles a fish seen from the sky.
+s: Having been neglected for years, the palace collapsed. = Karena telantar bertahun-tahun, istana itu runtuh.
+s: The tower dominates the skyline, attracting thousands of tourists. = Menara itu mendominasi cakrawala kota dan menarik ribuan turis.
+s: Weather permitting, we will eat outside. = Kalau cuaca mendukung, kami akan makan di luar. || We will eat outside, weather permitting. || Weather permitting, we'll eat outside.
+s: Generally speaking, old houses are colder. = Secara umum, rumah tua lebih dingin. || Old houses are colder, generally speaking.
+s: Faced with protests, the council saved the building. = Menghadapi protes, dewan kota menyelamatkan bangunan itu.
+g: ___ the letter, she burst into tears. | Having read / Being read / To have read | An earlier action: "having" + V3.
+g: ___ by the crowd, the singer smiled. | Surrounded / Surrounding / Having surrounded | Passive meaning: past participle.
+g: ___ his address, I couldn't visit him. | Not knowing / Knowing not / Not known | Negative participle: "not" + "-ing".
+g: ___ properly, this machine will last for years. | Used / Using / Having used | "If it is used" becomes "used".
+g: Walking home, ___. | I saw a fox / a fox was seen / there was a fox | The subject must be the person walking.
+g: ___ been warned, they took no risks. | Having / Have / Being | Perfect passive participle: "having been" + V3.
+g: All things ___, it was a success. | considered / considering / consider | "All things considered" is a fixed expression.
+g: The road was blocked, ___ long delays. | causing / caused / having caused by | A result expressed with "-ing".
+r: The library that nearly wasn't
+l: Designed by a twenty-six-year-old who had never built anything larger than a garage, the Marlow Library was mocked from the start. Having seen the blueprint, one critic compared it to a sinking ship. Construction began in 1961, only to stop two years later, the money having run out. Left without a roof, the concrete shell filled with rain and birds. Not wishing to waste what had been spent, the city considered demolishing it for parking. Then local schoolchildren, encouraged by a teacher, began sending drawings of the finished library to the mayor, one every day for a year. Completed in 1970 and carefully restored in 2015, it is now the city's best-known landmark. The drawings hang in the entrance hall.
+q: Why did construction stop? | The funds were exhausted / The architect resigned / The design was illegal
+q: What did the city consider doing with the shell? | Destroying it to create parking / Turning it into a bird park / Selling it to the critic
+q: What role did children play? | They influenced the mayor with drawings / They raised money for the roof / They designed the entrance hall
+q: What is suggested about the critic's opinion? | Time proved it wrong / Everyone still shares it / It led to a better design
+t: Describe a building or place with a history (5 or 6 sentences) using at least three participle clauses. | Built by Dutch engineers in 1920, the old bridge is still in use. Damaged by floods twice, it was repaired each time. Walking across it at sunset, you can see the whole valley. Having carried trains for decades, it now carries cyclists. Lit by small lamps at night, it looks almost new.
+
+== It would appear that | Bahasa hati-hati
+goal: Express caution and distance in academic writing.
+note: Hedging protects you from claiming too much. Use modal verbs (may, might, could), verbs like seem, appear, tend, suggest, and adverbs such as arguably, relatively, presumably, largely. Compare: "Coffee causes insomnia" with "Coffee may contribute to insomnia in some people".
+ex: The results appear to support this view. = Hasilnya tampak mendukung pandangan ini.
+ex: This is arguably his best work. = Ini bisa dibilang karya terbaiknya.
+w: hypothesis = hipotesis = an idea to be tested
+w: findings = temuan = information discovered by research
+w: sample = sampel = a small group used to represent a larger one
+w: correlation = korelasi = a connection between two things
+w: causation = sebab-akibat = the fact that one thing causes another
+w: arguably = bisa dibilang = used when stating an opinion others may challenge
+w: presumably = agaknya = probably, though not certainly
+w: tentative = sementara = not certain or final
+w: inconclusive = tidak meyakinkan = not leading to a clear result
+w: indicate = menunjukkan = to show that something is likely
+w: methodology = metodologi = the set of methods used in research
+w: flawed = cacat = containing mistakes or weaknesses
+w: peer review = telaah sejawat = checking of research by other experts
+w: replicate = mereplikasi = to repeat an experiment
+s: The results appear to support this hypothesis. = Hasilnya tampak mendukung hipotesis ini.
+s: Children tend to learn languages more easily. = Anak-anak cenderung lebih mudah belajar bahasa.
+s: This is arguably the most important finding. = Ini bisa dibilang temuan terpenting.
+s: The evidence so far is inconclusive. = Bukti sejauh ini belum meyakinkan. || So far the evidence is inconclusive.
+s: Correlation does not necessarily imply causation. = Korelasi tidak selalu berarti sebab-akibat.
+s: It would seem that the method was flawed. = Tampaknya metodenya cacat.
+s: The effect is likely to be relatively small. = Dampaknya kemungkinan relatif kecil.
+s: To some degree, both explanations may be valid. = Sampai batas tertentu, kedua penjelasan mungkin benar. || Both explanations may be valid to some degree.
+s: Presumably, the sample was too small. = Agaknya sampelnya terlalu kecil. || The sample was presumably too small.
+s: Few studies have been able to replicate this result. = Sedikit penelitian yang berhasil mereplikasi hasil ini.
+g: The data ___ to indicate a slight improvement. | seem / seems like / are seeming | "Data" is treated as plural here; "seem to" hedges.
+g: Sleep loss ___ contribute to weight gain. | may / must to / is | "May" expresses a cautious claim.
+g: People ___ to overestimate their skills. | tend / are tending / tendency | "Tend to" describes a general pattern.
+g: It is ___ true that cities are more expensive. | largely / large / at large of | "Largely" limits the claim.
+g: The findings ___ that exercise improves mood. | suggest / prove absolutely / suggest to | "Suggest that" is a cautious reporting verb.
+g: There is ___ evidence for this theory. | little / few / a few | "Evidence" is uncountable.
+g: It would be ___ to draw firm conclusions. | premature / prematurely / mature | "Premature" means "too early".
+g: The change is not ___ harmful. | necessarily / necessary / necessity | "Not necessarily" avoids an absolute claim.
+r: Does chocolate make you clever?
+l: In 2012, a short article reported a striking correlation. Countries that eat more chocolate appear to win more Nobel Prizes. Newspapers, predictably, announced that chocolate makes you smarter. The author, a doctor, seems to have intended the piece at least partly as a joke. Wealthy countries tend to buy more chocolate; they also tend to spend more on education and research. Wealth, then, presumably explains both figures. Some studies do suggest that certain compounds in cocoa may slightly improve blood flow to the brain, but the samples were small and the results remain tentative. It would therefore be premature to replace your revision with a chocolate bar, although it is arguably a pleasant companion to it.
+q: What did the newspapers do wrong? | They treated a correlation as a cause / They refused to publish the article / They misquoted the number of prizes
+q: What probably explains both figures? | National wealth / Climate / Cocoa quality
+q: How strong is the evidence about cocoa and the brain? | Weak and preliminary / Strong and proven / There is none at all
+q: What is the tone of the final sentence? | Light and humorous / Angry / Strictly formal
+t: Write a cautious paragraph (5 or 6 sentences) about whether social media harms teenagers. Use at least five hedging expressions. | Heavy use of social media appears to be linked to poor sleep. This may partly explain why some teenagers report feeling anxious. However, anxious teenagers might also tend to go online more often. The effect is likely to vary from person to person. It would therefore be premature to blame technology alone.
+
+== The importance of nouns | Nominalisasi
+goal: Turn verbs and adjectives into nouns for a formal, dense style.
+note: Academic English prefers nouns: "The climate changed rapidly, and this affected farmers" becomes "The rapid change in climate had an effect on farmers". This makes texts compact and objective. Do not overuse it: too many abstract nouns make writing heavy.
+ex: They decided quickly. The quick decision... = Mereka cepat memutuskan. Keputusan cepat itu...
+ex: The failure of the bank caused panic. = Kegagalan bank itu menimbulkan kepanikan.
+w: expansion = perluasan = the process of becoming larger
+w: reduction = pengurangan = the act of making something smaller
+w: implementation = pelaksanaan = the act of putting a plan into action
+w: failure = kegagalan = lack of success
+w: growth = pertumbuhan = an increase in size or amount
+w: shift = pergeseran = a change in position or direction
+w: emergence = kemunculan = the process of appearing
+w: dependence = ketergantungan = the state of needing something
+w: awareness = kesadaran = knowledge that something exists
+w: scarcity = kelangkaan = a situation where there is not enough of something
+w: abundance = kelimpahan = a very large quantity
+w: assessment = penilaian = a judgment about something
+w: distribution = distribusi = the way something is shared out
+w: requirement = persyaratan = something that is needed
+s: The rapid growth of cities has created new problems. = Pertumbuhan kota yang pesat menimbulkan masalah baru.
+s: There has been a sharp reduction in crime. = Ada penurunan tajam dalam angka kejahatan.
+s: The failure of the project surprised no one. = Kegagalan proyek itu tidak mengejutkan siapa pun.
+s: Public awareness of the issue remains low. = Kesadaran masyarakat tentang persoalan ini masih rendah.
+s: The implementation of the plan took years. = Pelaksanaan rencana itu makan waktu bertahun-tahun.
+s: Our dependence on oil is a serious risk. = Ketergantungan kita pada minyak adalah risiko serius.
+s: The emergence of new technology changed the market. = Kemunculan teknologi baru mengubah pasar.
+s: An assessment of the damage is under way. = Penilaian kerusakan sedang berlangsung.
+s: Water scarcity affects a third of the population. = Kelangkaan air memengaruhi sepertiga penduduk.
+s: The unequal distribution of wealth fuels conflict. = Distribusi kekayaan yang tidak merata memicu konflik.
+g: The ___ of the company surprised investors. | expansion / expand / expansive | The subject position needs a noun.
+g: There is a growing ___ of the risks. | awareness / aware / awaring | After an article and adjective, use a noun.
+g: Prices rose. This ___ hurt families. | rise / rose / risen | "Rise" is the noun that summarizes the first sentence.
+g: The ___ to act cost many lives. | failure / fail / failed | "Failure to" + verb is a common noun phrase.
+g: Her ___ on her parents worries them. | dependence / depend / dependent | A possessive is followed by a noun.
+g: The ___ of the new law begins in May. | implementation / implement / implemented | "The... of" requires a noun.
+g: They measured the ___ of the river. | depth / deep / deepen | The noun from "deep" is "depth".
+g: The ___ of the bridge took six years. | construction / construct / constructive | The noun from "construct".
+r: Why quinoa got expensive
+l: The sudden popularity of quinoa in Europe and North America after 2006 led to a dramatic increase in its price. For farmers in the Andes, the initial effect was an improvement in living standards. Critics, however, warned of a decline in local consumption, since the grain had become too costly for poor families. Later research offered a more complex assessment: the reduction in consumption was small, and most households benefited from the trade. The real difficulty came afterwards. The expansion of production to over seventy countries resulted in an abundance of supply and a collapse in prices. The dependence of whole villages on a single crop, rather than its popularity, turned out to be the greater danger.
+q: What was the first effect on Andean farmers? | Their living standards improved / They stopped growing quinoa / They lost their land
+q: How did later research change the picture? | The harm to local diets was smaller than feared / The critics had been entirely right / Quinoa was found to be unhealthy
+q: What caused the price collapse? | Increased production worldwide / Falling demand in Europe / Poor harvests
+q: What does the writer see as the greater danger? | Relying on one crop / Exporting food / Eating quinoa
+t: Rewrite this idea formally in 5 or 6 sentences using nouns: people use more phones, they sleep less, and schools worry. | The widespread use of phones among teenagers has led to a reduction in sleep. This lack of rest has a negative effect on concentration. There is growing concern among teachers about the decline in performance. An assessment of current rules is needed. The introduction of phone-free evenings may offer a solution.
+
+== It is vital that he be told | Subjungtif
+goal: Use the subjunctive in formal recommendations and demands.
+note: After verbs like demand, insist, propose, recommend, and adjectives like vital, essential, crucial + that, formal English uses the base verb for every subject: They demanded that he resign. The negative is "not" + base verb. Fixed phrases: Be that as it may; So be it; If need be.
+ex: I suggest that she see a lawyer. = Saya sarankan dia menemui pengacara.
+ex: It is vital that everyone be present. = Sangat penting semua orang hadir.
+w: legislation = perundang-undangan = a law or set of laws
+w: crucial = krusial = extremely important
+w: propose = mengusulkan = to suggest a plan formally
+w: resign = mengundurkan diri = to leave a job officially
+w: amend = mengubah (dokumen) = to change a law or document slightly
+w: abolish = menghapuskan = to end a law or system officially
+w: enforce = menegakkan = to make people obey a rule
+w: jury = dewan juri = citizens who decide a legal case
+w: verdict = putusan = the decision of a court
+w: testimony = kesaksian = a formal statement in court
+w: comply with = mematuhi = to obey a rule
+w: violation = pelanggaran = an action that breaks a rule
+w: transparency = transparansi = openness about what is done
+w: accountable = dapat dimintai pertanggungjawaban = responsible and expected to explain
+s: The board demanded that he resign. = Dewan menuntut agar dia mengundurkan diri.
+s: It is essential that every vote be counted. = Penting sekali agar setiap suara dihitung.
+s: I propose that we postpone the decision. = Saya mengusulkan agar keputusan ditunda.
+s: The judge insisted that the witness answer. = Hakim bersikeras agar saksi menjawab.
+s: We recommend that she not travel alone. = Kami menyarankan agar dia tidak bepergian sendirian.
+s: Be that as it may, the law must be obeyed. = Biarpun begitu, hukum harus dipatuhi.
+s: If need be, we will appeal the verdict. = Kalau perlu, kami akan banding atas putusan itu. || We will appeal the verdict if need be. || If need be, we'll appeal the verdict.
+s: Citizens demand greater transparency. = Warga menuntut transparansi yang lebih besar.
+s: Leaders must be held accountable. = Para pemimpin harus dimintai pertanggungjawaban.
+s: The new legislation will be strictly enforced. = Undang-undang baru itu akan ditegakkan dengan ketat. || The new legislation will be enforced strictly.
+g: They insisted that she ___ the truth. | tell / tells / told her | The subjunctive uses the base verb for every subject.
+g: It is vital that he ___ informed. | be / is being / been | The subjunctive of "be" is "be".
+g: The doctor recommended that he ___ alcohol. | not drink / don't drink / not to drink | Negative subjunctive: "not" + base verb.
+g: I suggest that the meeting ___ postponed. | be / is been / to be | Passive subjunctive: "be" + V3.
+g: If I ___ you, I would sign it. | were / be / am | The past subjunctive "were" is used for unreal situations.
+g: The rules require that each member ___ a fee. | pay / pays to / paying | "Require that" + base verb.
+g: Far ___ it from me to criticize. | be / is / been | "Far be it from me" is a fixed subjunctive phrase.
+g: ___ be it. We'll do it your way. | So / Such / Thus to | "So be it" expresses acceptance.
+r: Minutes of a town meeting
+l: Ms. Okoro proposed that the old cinema be converted into a youth center. Mr. Blake objected, insisting that the council first publish the full cost. "It is essential that taxpayers not be surprised again," he said, referring to last year's swimming pool, which had cost twice the original estimate. Several residents demanded that the decision be made by public vote. The chair reminded everyone that the regulations require that any project above one million be reviewed independently. Ms. Okoro replied that, if need be, she would reduce the plan to a single floor. It was agreed that an independent report be prepared by April and that no contract be signed before then.
+q: What does Ms. Okoro want? | To turn the cinema into a youth center / To build a new swimming pool / To demolish the cinema
+q: Why does Mr. Blake mention the swimming pool? | As an example of overspending / As a model of good planning / As an alternative project
+q: What is Ms. Okoro prepared to do? | Make the project smaller / Pay for the report / Withdraw her proposal
+q: What must happen before a contract is signed? | An independent report / A new election / The sale of the cinema
+t: Write a formal proposal to your school or workplace (5 or 6 sentences) with at least three subjunctive clauses. | I propose that the company introduce one meeting-free day each week. It is essential that employees have time for focused work. I recommend that the policy be tested for three months. It is important that managers not make exceptions. If need be, the day can be changed.
+
+== But for your help | Kondisional formal
+goal: Express conditions without "if".
+note: Formal English can drop "if" by inversion: Should you need help (If you need); Were I to leave (If I left); Had I known (If I had known). Other options: provided that, as long as, on condition that, but for (= without), otherwise, supposing.
+ex: Should you have questions, call me. = Kalau ada pertanyaan, telepon saya.
+ex: But for the seat belt, he would have died. = Tanpa sabuk pengaman, dia pasti meninggal.
+w: clause = klausul = a part of a legal document
+w: liability = tanggung jawab hukum = legal responsibility
+w: provided that = asalkan = only if
+w: breach = pelanggaran kontrak = the breaking of an agreement
+w: terminate = mengakhiri = to end formally
+w: insurance = asuransi = protection against financial loss
+w: compensation = ganti rugi = money paid for loss or injury
+w: binding = mengikat = that must be obeyed
+w: contingency = kemungkinan tak terduga = something that might happen in the future
+w: mutual = timbal balik = felt or done by both sides
+w: fee = biaya jasa = money paid for a service
+w: entitled to = berhak atas = having the right to something
+w: party = pihak = one side in an agreement
+w: thereafter = setelah itu = after that time (formal)
+s: Should you require assistance, please contact us. = Bila Anda memerlukan bantuan, silakan hubungi kami. || Please contact us should you require assistance.
+s: Had I known, I would have acted differently. = Seandainya tahu, saya akan bertindak lain. || I would have acted differently had I known.
+s: Were he to resign, the team would collapse. = Seandainya dia mundur, tim itu akan runtuh. || The team would collapse were he to resign.
+s: But for her advice, we would have lost everything. = Tanpa sarannya, kami pasti kehilangan segalanya. || We would have lost everything but for her advice.
+s: You may leave early provided that you finish. = Kamu boleh pulang lebih awal asalkan selesai. || Provided that you finish, you may leave early.
+s: Sign here; otherwise, the contract is not binding. = Tanda tangan di sini; kalau tidak, kontraknya tidak mengikat. || Sign here; otherwise, the contract isn't binding.
+s: Supposing it fails, what will you do? = Seandainya gagal, apa yang akan kamu lakukan? || What will you do supposing it fails?
+s: He agreed on condition that his name be removed. = Dia setuju dengan syarat namanya dihapus.
+s: Either party may terminate the agreement. = Masing-masing pihak boleh mengakhiri perjanjian.
+s: Passengers are entitled to full compensation. = Penumpang berhak atas ganti rugi penuh.
+g: ___ you change your mind, let me know. | Should / Would / If should | "Should you" replaces "if you".
+g: ___ we known about the strike, we would have driven. | Had / If / Have | "Had we known" replaces "if we had known".
+g: ___ I to win, I would share the prize. | Were / Was / If | "Were I to" replaces "if I were to".
+g: ___ for the rain, it would have been perfect. | But / Except / Without | "But for" means "without".
+g: You can borrow it ___ you return it by Monday. | as long as / unless / otherwise | "As long as" sets a condition.
+g: We must hurry; ___, we will be late. | otherwise / provided / unless | "Otherwise" means "if not".
+g: ___ it not been for the guide, we would have got lost. | Had / If / Were | Inverted "if it had not been for".
+g: He won't sign ___ the price is reduced. | unless / as long as / provided | "Unless" means "if not".
+r: Read before you sign
+l: Dear Ms. Hartono, thank you for choosing Skyline Rentals. Please note the following. The deposit will be returned within thirty days, provided that no damage is found. Should you wish to end the contract early, you must give sixty days' notice; otherwise, a fee of one month's rent will apply. Were the building to be sold, the new owner would be bound by this agreement. The tenant may keep a pet on condition that written permission has been obtained. Had you informed us of your cat before moving in, no charge would have been necessary. As it is, an administrative fee of fifty dollars is now due. Yours sincerely, P. Grey.
+q: When will the deposit NOT be returned in full? | If there is damage / If the building is sold / If the tenant stays longer
+q: What happens if the tenant leaves without sixty days' notice? | She pays an extra month's rent / She loses the whole deposit / Nothing
+q: What would a sale of the building mean for the tenant? | The contract would still apply / She would have to leave / The rent would double
+q: Why must Ms. Hartono pay fifty dollars? | She did not mention her cat in time / She damaged the flat / She paid the rent late
+t: Write a short agreement between housemates (5 or 6 sentences) with at least four conditions but without the word "if". | Each housemate will clean the kitchen once a week. Guests may stay overnight provided that everyone is informed. Should anyone lose a key, that person will pay for a new one. Food may be shared as long as it is replaced. Rent must arrive by the first; otherwise, a small fee will apply.
+
+== So do I | Elipsis dan substitusi
+goal: Avoid repetition with ellipsis and substitution.
+note: Replace repeated words: so, not, one, ones, do so, the former, the latter. "So/neither" + auxiliary + subject: So do I; Neither did she. Leave out what is clear: She wanted to go, but I didn't (want to go). "To" can stand alone: I'd love to.
+ex: I think so. = Saya kira begitu.
+ex: He can't swim, and neither can I. = Dia tidak bisa berenang, saya juga tidak.
+w: concise = ringkas = short and clear
+w: redundant = berlebihan = not needed because it repeats
+w: ambiguous = bermakna ganda = having more than one possible meaning
+w: context = konteks = the situation that gives meaning
+w: imply = menyiratkan = to suggest without saying directly
+w: infer = menarik kesimpulan = to understand from evidence
+w: the former = yang pertama disebut = the first of two things mentioned
+w: the latter = yang terakhir disebut = the second of two things mentioned
+w: omit = menghilangkan = to leave out
+w: clarify = memperjelas = to make clear
+w: paraphrase = memparafrasakan = to say in different words
+w: coherent = koheren = logical and well organized
+w: wordy = bertele-tele = using too many words
+w: brevity = keringkasan = the quality of being short
+s: She has not replied, and neither has he. = Dia (perempuan) belum membalas, dan dia (laki-laki) juga belum. || She hasn't replied, and neither has he.
+s: Is it going to rain? I hope not. = Apakah akan hujan? Semoga tidak.
+s: You may leave now if you wish to. = Kamu boleh pergi sekarang kalau mau. || If you wish to, you may leave now.
+s: I prefer the green one to the red ones. = Saya lebih suka yang hijau daripada yang merah-merah.
+s: He promised to call, but he never did. = Dia berjanji menelepon, tetapi tidak pernah.
+s: Of tea and coffee, I prefer the latter. = Antara teh dan kopi, saya lebih suka yang terakhir. || I prefer the latter of tea and coffee.
+s: If you have not signed it, please do so today. = Kalau belum menandatanganinya, silakan lakukan hari ini. || If you haven't signed it, please do so today.
+s: Some agreed; others did not. = Sebagian setuju, sebagian lain tidak. || Some agreed; others didn't.
+s: I could have helped, but I chose not to. = Saya bisa saja membantu, tetapi memilih untuk tidak.
+s: What does her silence imply? = Apa yang tersirat dari diamnya?
+g: I don't like horror films, and ___ my wife. | neither does / so does / neither is | Negative agreement: "neither" + auxiliary.
+g: Is the shop open? I don't think ___. | so / it so / that | "So" replaces a whole clause.
+g: He asked me to help, and I was happy ___. | to / to do / do | "To" can stand for the whole verb phrase.
+g: I need a pen. Have you got ___? | one / it / so | "One" replaces "a pen".
+g: She can speak Thai, and ___ I. | so can / so do / neither can | "Can" is repeated after "so".
+g: Will they win? I'm afraid ___. | not / no / it doesn't | "I'm afraid not" is a polite negative.
+g: Rina and Ben applied; the ___, Ben, got the job. | latter / former / later | "The latter" refers to the second one mentioned.
+g: They told us to wait, and we did ___. | so / it so / such | "Do so" replaces a verb phrase.
+r: Less is more
+l: Editor: Your article is good, but it could be shorter. Could you cut two hundred words?
+l: Writer: I'd rather not. Every sentence matters.
+l: Editor: Does it? Look here. "He opened the door. After he had opened the door, he walked in." Your readers don't need the second half, and neither do you.
+l: Writer: Fair enough. And this paragraph?
+l: Editor: You compare cycling and running, then write "cycling" six times. Try "the former".
+l: Writer: Isn't that a bit formal?
+l: Editor: Possibly so. "The first" would do. My point is to trust the reader. If something can be inferred, let it be.
+l: Writer: You could have said that in five words.
+l: Editor: I could have, but then who would need an editor?
+q: What does the editor ask for? | A shorter article / A more formal tone / A new topic
+q: What is wrong with the sentences about the door? | They repeat information / They are ungrammatical / They are ambiguous
+q: What principle does the editor recommend? | Leave out what readers can work out / Always use formal words / Explain everything twice
+q: What is the writer's last remark? | A playful criticism of the editor / A serious complaint / An apology
+t: Write a natural dialogue of 6 lines using at least four examples of ellipsis or substitution. | Are you coming tonight? I'd love to, but I can't. Neither can Rio, apparently. Is he ill? I hope not. I think he has an exam. So do I, actually, but I'm still going. Rather you than me!
+
+== Down to business | Kolokasi bisnis
+goal: Use natural business collocations and expressions.
+note: Collocations are words that naturally go together: reach an agreement, meet a deadline, launch a product, raise capital, conduct a survey. The wrong partner sounds foreign even when the grammar is right: we "make a decision", not "do a decision".
+ex: We need to meet the deadline. = Kita harus memenuhi tenggat.
+ex: They reached a deal. = Mereka mencapai kesepakatan.
+w: revenue = pendapatan usaha = money a company receives
+w: shareholder = pemegang saham = a person who owns part of a company
+w: merger = penggabungan usaha = the joining of two companies
+w: entrepreneur = wirausahawan = a person who starts businesses
+w: startup = perusahaan rintisan = a new, small company
+w: stakeholder = pemangku kepentingan = anyone affected by a project
+w: strategy = strategi = a plan to achieve a goal
+w: competitive = kompetitif = as good as or better than others
+w: outsource = mengalihdayakan = to pay another company to do work
+w: benchmark = tolok ukur = a standard for comparison
+w: overhead = biaya operasional = regular business costs
+w: bankrupt = bangkrut = unable to pay debts
+w: incentive = insentif = something that encourages action
+w: asset = aset = something valuable that is owned
+s: We finally reached an agreement. = Kami akhirnya mencapai kesepakatan. || Finally, we reached an agreement.
+s: The team struggled to meet the deadline. = Tim itu kesulitan memenuhi tenggat.
+s: They conducted a survey of loyal customers. = Mereka melakukan survei terhadap pelanggan setia.
+s: The startup raised two million dollars. = Perusahaan rintisan itu menghimpun dua juta dolar.
+s: We cannot afford to lose market share. = Kita tidak boleh kehilangan pangsa pasar. || We can't afford to lose market share.
+s: The company went bankrupt within a year. = Perusahaan itu bangkrut dalam setahun. || Within a year, the company went bankrupt.
+s: Let us get straight to the point. = Mari langsung ke pokok persoalan. || Let's get straight to the point.
+s: She took on more responsibility than expected. = Dia memikul tanggung jawab lebih besar dari yang diharapkan.
+s: Cutting corners will damage our reputation. = Bekerja asal-asalan akan merusak reputasi kita.
+s: They draw up a new budget every quarter. = Mereka menyusun anggaran baru setiap kuartal. || Every quarter they draw up a new budget.
+g: We need to ___ a decision by noon. | make / do / create | The collocation is "make a decision".
+g: They ___ a survey last month. | conducted / made up / played | "Conduct a survey" is standard.
+g: Sales have ___ sharply this year. | risen / raised / arisen | "Rise" has no object; "raise" needs one.
+g: The two sides failed to ___ an agreement. | reach / arrive / get to | "Reach an agreement" takes no preposition.
+g: She ___ a business in 2020. | set up / set off / set in | "Set up" means "establish".
+g: We are under ___ pressure to cut costs. | heavy / strong big / fat | "Heavy pressure" is a natural collocation.
+g: He ___ a profit of ten percent. | made / did / won | The collocation is "make a profit".
+g: Please ___ me informed. | keep / hold / stay | "Keep someone informed" is a fixed expression.
+r: The bakery that said no
+l: When a supermarket chain offered to stock Lestari's bread nationwide, her accountant was delighted. The contract would triple her revenue overnight. Lestari asked for a week to weigh up the options. To meet the demand, she would have to outsource production, cut the resting time of the dough, and take out a large loan. "We'd be competitive on price," she told her staff, "and we'd lose the only thing that sets us apart." She turned the offer down. Instead, she opened two more shops and offered employees shares as an incentive to stay. Five years on, a rival who signed a similar deal has gone bankrupt, after the chain switched to a cheaper supplier. Growth, Lestari likes to say, is a fine servant and a terrible boss.
+q: What would accepting the offer have required? | Changing how the bread was made / Closing her shops / Hiring a new accountant
+q: What did Lestari see as her main strength? | Quality / Low prices / A large workforce
+q: How did she keep her staff? | By giving them shares / By raising prices / By outsourcing
+q: What does her final saying mean? | Growth should serve the business, not control it / Growth is always harmful / Servants should become bosses
+t: Write a business email (6 sentences) proposing a partnership. Use at least five business collocations. | Dear Ms. Tan, I am writing to explore a possible partnership. Our company launched its first product in 2022 and made a profit within a year. We recently conducted a survey that revealed strong demand in your region. I believe we could reach an agreement that benefits both sides. Could we set up a meeting next week? I will keep you informed of our progress.
+
+== A piece of cake | Idiom
+goal: Understand and use common idioms naturally.
+note: An idiom's meaning cannot be guessed word by word: "to break the ice" means to make people relax. Most idioms are informal and fixed, so you cannot change the words freely. Use them sparingly; one good idiom is better than three.
+ex: The exam was a piece of cake. = Ujiannya gampang sekali.
+ex: We don't see eye to eye. = Kami tidak sependapat.
+w: a piece of cake = gampang sekali = something very easy
+w: break the ice = mencairkan suasana = to make people feel relaxed
+w: once in a blue moon = jarang sekali = very rarely
+w: hit the nail on the head = tepat sekali = to be exactly right
+w: cost an arm and a leg = mahal sekali = to be very expensive
+w: under the weather = kurang enak badan = slightly ill
+w: see eye to eye = sependapat = to agree fully
+w: let the cat out of the bag = membocorkan rahasia = to reveal a secret by accident
+w: on the fence = belum memutuskan = unable to decide
+w: a blessing in disguise = hikmah di balik musibah = something bad that turns out to be good
+w: bite the bullet = memaksakan diri menghadapi = to do something unpleasant bravely
+w: burn the midnight oil = lembur sampai larut = to work late into the night
+w: call it a day = mengakhiri pekerjaan hari itu = to stop working
+w: get cold feet = mendadak gentar = to become too nervous to go on
+s: The driving test was a piece of cake. = Ujian menyetirnya gampang sekali.
+s: He told a joke to break the ice. = Dia melontarkan lelucon untuk mencairkan suasana. || To break the ice, he told a joke.
+s: I am feeling a bit under the weather. = Saya agak kurang enak badan. || I'm feeling a bit under the weather.
+s: You hit the nail on the head. = Ucapanmu tepat sekali.
+s: That jacket cost me an arm and a leg. = Jaket itu mahal sekali.
+s: We only meet once in a blue moon. = Kami jarang sekali bertemu. || Once in a blue moon we meet.
+s: Losing that job was a blessing in disguise. = Kehilangan pekerjaan itu ternyata membawa hikmah.
+s: It is late; let us call it a day. = Sudah larut; mari kita sudahi hari ini. || It's late; let's call it a day.
+s: She got cold feet before the wedding. = Dia mendadak gentar menjelang pernikahan. || Before the wedding, she got cold feet.
+s: They do not always see eye to eye. = Mereka tidak selalu sependapat. || They don't always see eye to eye.
+g: Who let the ___ out of the bag? | cat / dog / fox | The idiom is "let the cat out of the bag".
+g: I'm still ___ the fence about moving. | on / in / over | "On the fence" means undecided.
+g: She's been burning the midnight ___. | oil / candle / lamp | The idiom is "burn the midnight oil".
+g: Just bite the ___ and call the dentist. | bullet / apple / tongue | "Bite the bullet" means to face something unpleasant.
+g: We don't ___ eye to eye on politics. | see / look / watch | The fixed verb is "see".
+g: He was feeling under the ___ yesterday. | weather / water / clouds | "Under the weather" means slightly ill.
+g: It happens once in a ___ moon. | blue / full / red | The idiom is "once in a blue moon".
+g: Let's call it a ___ and go home. | day / night time / work | "Call it a day" means to stop working.
+r: The translator's nightmare
+l: Ivan is a skilled interpreter, but his first conference in London almost ended his career. "We're all in the same boat," the British speaker began. Ivan, slightly under the weather and short of sleep, told his audience that a boat had been arranged. When she added that the new tax would "cost an arm and a leg", three delegates looked genuinely alarmed. Ivan could have pretended nothing was wrong. Instead, he bit the bullet, stopped the session, and explained his mistake. There was a silence, and then the whole room roared with laughter. "Well," said the speaker, "that certainly broke the ice." The two sides, who hadn't seen eye to eye for months, signed the agreement that evening. Ivan now calls it a blessing in disguise.
+q: Why were three delegates alarmed? | They understood an idiom literally / The tax was announced suddenly / A boat had sunk
+q: How did Ivan deal with his error? | He admitted it openly / He blamed the speaker / He ignored it
+q: What was the unexpected effect of the mistake? | It relaxed everyone and helped the talks / It ended the conference early / It cost Ivan his job
+q: What does "in the same boat" mean? | In the same difficult situation / Traveling together / Members of the same company
+t: Tell a true or invented story (6 sentences) that uses four idioms naturally. | My cousin wanted to open a cafe, but he got cold feet at the last minute. The rent cost an arm and a leg, and we didn't see eye to eye about the menu. Then the landlord sold the building. It turned out to be a blessing in disguise. A month later he found a cheaper place by the river. Making coffee, he says, is a piece of cake compared with signing a contract.
+
+== The right tone | Ragam bahasa
+goal: Shift between formal, neutral, and informal English.
+note: Formal: Latin-based verbs (obtain, require, assist), full forms, passive, and distance. Informal: phrasal verbs (get, need, help out), contractions, and direct questions. Mixing registers sounds odd: "I request that you gimme a call" is comic rather than polite.
+ex: Formal: We regret to inform you... = Formal: Dengan menyesal kami beri tahukan...
+ex: Informal: Sorry, but... = Santai: Maaf, tapi...
+w: obtain = memperoleh = to get (formal)
+w: purchase = membeli (formal) = to buy (formal)
+w: commence = memulai (formal) = to begin (formal)
+w: inquire = menanyakan = to ask for information (formal)
+w: assist = membantu (formal) = to help (formal)
+w: sufficient = memadai = enough (formal)
+w: subsequently = kemudian (formal) = afterwards (formal)
+w: regarding = mengenai = about (formal)
+w: appropriate = pantas = suitable for a situation
+w: courteous = santun = polite and respectful
+w: blunt = blak-blakan = very direct, perhaps rude
+w: slang = bahasa gaul = very informal words
+w: jargon = istilah khusus = technical words of a profession
+w: tactful = bijak bertutur = careful not to offend
+s: I am writing to inquire about the position. = Saya menulis untuk menanyakan posisi tersebut. || I'm writing to inquire about the position.
+s: We regret to inform you of a delay. = Dengan menyesal kami beri tahukan adanya keterlambatan.
+s: Please do not hesitate to contact me. = Silakan hubungi saya kapan saja. || Please don't hesitate to contact me.
+s: I would be grateful if you could reply soon. = Saya akan berterima kasih jika Anda segera membalas. || I'd be grateful if you could reply soon.
+s: Thank you in advance for your assistance. = Terima kasih sebelumnya atas bantuan Anda.
+s: The course will commence on Monday. = Kursus akan dimulai hari Senin. || On Monday the course will commence.
+s: I am afraid I have to disagree. = Maaf, saya harus tidak setuju. || I'm afraid I have to disagree.
+s: He was blunt, but he was never rude. = Dia blak-blakan, tetapi tidak pernah kasar.
+s: Avoid using slang in a cover letter. = Hindari bahasa gaul dalam surat lamaran. || In a cover letter, avoid using slang.
+s: With reference to your letter, I enclose the form. = Merujuk pada surat Anda, saya lampirkan formulirnya. || I enclose the form with reference to your letter.
+g: Which is most formal? "We ___ your application." | have received / got / 've gotten | "Have received" is formal and complete.
+g: The formal equivalent of "ask about" is ___. | inquire about / check out / hit up | "Inquire" belongs to formal register.
+g: I look forward to ___ from you. | hearing / hear / heard | "Look forward to" + "-ing" closes a formal letter.
+g: "Dear Sir or Madam" usually ends with ___. | Yours faithfully / Cheers / Love | This is the formal convention in British English.
+g: ___ you be so kind as to send the form? | Would / Do / Are | A very polite request.
+g: I am writing ___ regard to your advertisement. | with / on / for | The phrase is "with regard to".
+g: Which is a tactful way to refuse? ___ | I'm afraid that won't be possible. / No way. / Forget it. | "I'm afraid" softens the refusal.
+g: The formal word for "enough" is ___. | sufficient / loads / plenty of | "Sufficient" is formal.
+r: Two versions of the same news
+l: Message A: Hey Jo! Bad news, the gig's off. The hall's got a leak and they can't fix it in time. Total nightmare! Your ticket money will be back in your account in a few days. Gutted! Talk soon, Max.
+l: Message B: Dear Ms. Alvarez, We regret to inform you that the concert scheduled for 14 May has been canceled owing to structural damage at the venue. Regrettably, repairs cannot be completed in time. A full refund will be issued to your account within five working days. We apologize for any inconvenience caused and would be happy to assist you should you have any questions. Yours sincerely, Maxwell Reed, Events Manager.
+q: Why was the concert canceled? | The venue was damaged / The band was ill / Too few tickets were sold
+q: What is the relationship between Max and Jo? | They are friends / They are strangers / They are business rivals
+q: Which feature belongs only to Message B? | Passive forms and full words / Contractions / Exclamation marks
+q: What does "gutted" mean in Message A? | Very disappointed / Very hungry / Very busy
+t: Write the same message twice: once to a friend and once to a company, asking to change a date (3 sentences each). | Hi Sari, something's come up and I can't make Friday. Can we do Saturday instead? Sorry about that! Dear Mr. Lim, I am writing with regard to our appointment on Friday. Unfortunately, I am no longer available on that date. I would be grateful if we could reschedule for the following Monday.
+
+== The more, the better | Kohesi dan perbandingan canggih
+goal: Create flow with advanced comparisons and cohesive devices.
+note: The + comparative, the + comparative: The more you read, the faster you learn. Strengthen comparisons with far, considerably, by far, nowhere near as... as. Link sentences with this/such + summary noun: Prices rose. This trend continued.
+ex: The sooner, the better. = Makin cepat makin baik.
+ex: It is nowhere near as easy as it looks. = Itu sama sekali tidak semudah kelihatannya.
+w: considerably = jauh lebih (banyak) = by a large amount
+w: proportion = proporsi = a part compared with the whole
+w: phenomenon = fenomena = something that happens and can be observed
+w: trend = tren = a general direction of change
+w: globalization = globalisasi = the growing connection of the world
+w: integrate = mengintegrasikan = to combine into a whole
+w: migration = migrasi = movement of people to a new place
+w: prosperity = kemakmuran = the state of being successful and rich
+w: inequality = ketimpangan = unfair difference between groups
+w: complexity = kerumitan = the state of being difficult to understand
+w: interdependent = saling bergantung = needing each other
+w: marginal = sangat kecil = very small in effect
+w: steadily = terus-menerus stabil = gradually and regularly
+w: whereby = yang dengannya = by which (formal)
+s: The more you practice, the easier it becomes. = Makin sering berlatih, makin mudah. || It becomes easier the more you practice.
+s: This one is by far the most reliable. = Yang ini jelas yang paling bisa diandalkan.
+s: It is nowhere near as simple as it sounds. = Itu sama sekali tidak sesederhana kedengarannya. || It's nowhere near as simple as it sounds.
+s: Inequality has grown steadily since the crisis. = Ketimpangan terus tumbuh sejak krisis. || Since the crisis, inequality has grown steadily.
+s: This phenomenon is not limited to rich countries. = Fenomena ini tidak terbatas pada negara kaya. || This phenomenon isn't limited to rich countries.
+s: The older I get, the less I worry. = Makin tua, saya makin jarang khawatir. || I worry less the older I get.
+s: The gap is considerably wider than before. = Kesenjangannya jauh lebih lebar daripada dulu.
+s: Such changes rarely happen overnight. = Perubahan semacam itu jarang terjadi dalam semalam.
+s: He is not so much lazy as bored. = Dia bukan malas, melainkan bosan. || He's not so much lazy as bored.
+s: Twice as many people applied this year. = Pelamar tahun ini dua kali lebih banyak. || This year twice as many people applied.
+g: The ___ you leave, the sooner you'll arrive. | earlier / early / earliest | Both halves need a comparative.
+g: The more I learn, ___ I know. | the less / less / the least | Pattern: the + comparative, the + comparative.
+g: This route is ___ shorter. | far / very / so much of | "Very" cannot modify a comparative; "far" can.
+g: She is ___ the best candidate. | by far / far by / very | "By far" strengthens a superlative.
+g: It's not nearly ___ expensive as I feared. | as / so much / more | "Not nearly as... as".
+g: Unemployment rose. This ___ worried investors. | trend / it / rising up | A summary noun links the two sentences.
+g: He earns three ___ as much as I do. | times / time / fold | "Three times as much as".
+g: It wasn't so much a holiday ___ an adventure. | as / than / like | "Not so much X as Y".
+r: The paradox of choice
+l: The more options we have, the freer we ought to feel. Such, at least, is the promise of the modern supermarket. Yet a famous study found that shoppers who were offered twenty-four kinds of jam were considerably less likely to buy any than those offered six. This finding, sometimes called the paradox of choice, has been challenged: later studies have found the effect to be marginal in some settings and strong in others. What seems to matter is not so much the number of options as how well they are organized. A menu with fifty dishes in clear groups is nowhere near as exhausting as one with twenty in random order. The lesson for designers is plain. The harder a choice is, the more help people need in making it.
+q: What did the jam study appear to show? | More choice led to fewer purchases / People prefer cheap jam / Shoppers enjoy large displays
+q: How has the finding been treated since? | It has been partly questioned / It has been completely proven / It has been forgotten
+q: What matters more than the number of options? | How they are organized / Their price / Their quality
+q: What is the writer's advice to designers? | Support people in difficult choices / Offer only six options / Remove menus
+t: Describe a trend in your country (6 sentences) using a "the more... the more" sentence, a strengthened comparison, and a summary noun. | More and more families in my city are ordering food online. This trend has grown steadily since 2020. It is considerably faster than cooking after work. However, the more we order, the more plastic we throw away. Such waste is by far the most visible effect. The sooner restaurants use reusable boxes, the better.

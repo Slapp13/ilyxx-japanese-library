@@ -1,0 +1,574 @@
+== Travel stories | Cerita perjalanan
+goal: Menceritakan perjalanan dengan urutan yang jelas.
+note: Banyak kata kerja lampau tidak beraturan: take, took; leave, left; find, found; lose, lost. Urutkan cerita dengan first, then, after that, dan in the end.
+ex: First, we took a taxi. = Pertama, kami naik taksi.
+ex: In the end, I found my passport. = Akhirnya saya menemukan paspor saya.
+w: passport = paspor
+w: luggage = bagasi
+w: flight = penerbangan
+w: guide = pemandu
+w: map = peta
+w: lost = kehilangan (lampau)
+w: found = menemukan (lampau)
+w: left = berangkat (lampau)
+w: took = mengambil (lampau)
+w: forgot = lupa (lampau)
+w: abroad = ke luar negeri
+w: journey = perjalanan panjang
+w: suitcase = koper
+w: local = lokal
+s: We took a taxi to the airport. = Kami naik taksi ke bandara.
+s: I left my passport at the hotel. = Paspor saya tertinggal di hotel.
+s: She lost her suitcase last month. = Dia kehilangan kopernya bulan lalu. || Last month she lost her suitcase.
+s: They found a cheap hotel. = Mereka menemukan hotel murah.
+s: Our guide told us a funny story. = Pemandu kami menceritakan kisah lucu.
+s: How long did the flight take? = Berapa lama penerbangannya?
+s: I forgot to bring my charger. = Saya lupa membawa pengisi daya.
+s: In the end, everything was fine. = Pada akhirnya semuanya baik-baik saja. || Everything was fine in the end.
+s: We flew to Singapore and stayed for three days. = Kami terbang ke Singapura dan menginap tiga hari.
+s: He spoke to the local people. = Dia berbicara dengan penduduk setempat.
+g: We ___ the train at noon. | took / taked / taken | Bentuk lampau "take" adalah "took".
+g: I ___ my keys on the bus. | left / leaved / leave | Bentuk lampau "leave" adalah "left".
+g: Did you ___ your suitcase? | find / found / finded | Setelah "did" pakai bentuk dasar.
+g: She ___ to Japan last year. | flew / flied / flown | Bentuk lampau "fly" adalah "flew".
+g: ___, we checked in. Then we slept. | First / Finally / Before | "First" menandai langkah pertama.
+g: He ___ me the way to the hotel. | told / said / telled | "Tell" butuh orang sebagai objek; bentuk lampaunya "told".
+g: They ___ bring a map. | didn't / weren't / hadn't to | Negatif lampau: "didn't" + bentuk dasar.
+g: I forgot ___ the door. | to lock / lock / locked | "Forget" diikuti "to" + kata kerja untuk tugas yang terlupa.
+r: The wrong airport
+l: Two years ago, I flew to London to visit my cousin. First, I forgot my charger at home. Then my luggage arrived three hours late. After that, I took a bus to my cousin's address. When I got there, a stranger opened the door. I called my cousin, and he laughed. He lived in London, but it was London in Canada! In the end, the stranger made me some tea and helped me find a cheap hotel.
+q: Apa yang tertinggal di rumah? | Pengisi daya / Paspor / Peta
+q: Apa masalah dengan bagasinya? | Datang terlambat / Hilang / Rusak
+q: Mengapa sepupunya tertawa? | Penulis pergi ke negara yang salah / Penulis salah naik bus / Penulis lupa alamatnya
+q: Bagaimana sikap orang asing itu? | Membantu / Marah / Tidak peduli
+t: Ceritakan sebuah perjalanan dalam empat kalimat berurutan. | Last year I went to Malang. First, we took a train. Then we visited a waterfall. In the end, we were tired but happy.
+
+== Comparing things | Membandingkan
+goal: Membandingkan dua orang, benda, atau tempat.
+note: Kata sifat pendek + "-er": cheap, cheaper. Kata sifat panjang + "more": more expensive. Tidak beraturan: good, better; bad, worse. Gunakan "than" untuk "daripada". "As ... as" berarti sama seperti.
+ex: This bag is cheaper than that one. = Tas ini lebih murah daripada yang itu.
+ex: She is as tall as me. = Dia setinggi saya.
+w: better = lebih baik
+w: worse = lebih buruk
+w: bigger = lebih besar
+w: heavier = lebih berat
+w: lighter = lebih ringan
+w: comfortable = nyaman
+w: modern = modern
+w: dangerous = berbahaya
+w: safe = aman
+w: village = desa
+w: traffic = lalu lintas
+w: air = udara
+w: than = daripada
+w: similar = mirip
+s: My phone is older than yours. = Ponsel saya lebih tua daripada punyamu.
+s: The city is noisier than the village. = Kota lebih berisik daripada desa.
+s: Trains are more comfortable than buses. = Kereta lebih nyaman daripada bus.
+s: This hotel is better than the last one. = Hotel ini lebih baik daripada yang sebelumnya.
+s: He is as tall as his father. = Dia setinggi ayahnya.
+s: Is gold heavier than silver? = Apakah emas lebih berat daripada perak?
+s: Traffic is worse in the morning. = Lalu lintas lebih buruk di pagi hari. || In the morning traffic is worse.
+s: Your idea is more interesting than mine. = Idemu lebih menarik daripada ideku.
+s: This box is not as heavy as that one. = Kotak ini tidak seberat yang itu. || This box isn't as heavy as that one.
+s: Living here is a little cheaper. = Tinggal di sini sedikit lebih murah.
+g: A plane is ___ than a train. | faster / more fast / fast | Kata sifat pendek memakai "-er".
+g: This book is ___ than that one. | more interesting / interestinger / most interesting | Kata sifat panjang memakai "more".
+g: My score is ___ than yours. (lebih baik) | better / gooder / more good | "Good" berubah menjadi "better".
+g: Jakarta is bigger ___ Bogor. | than / then / from | "Than" berarti daripada.
+g: She is as smart ___ her brother. | as / than / like | Polanya "as ... as".
+g: Today is ___ than yesterday. | hotter / hoter / more hot | "Hot" menggandakan huruf "t": "hotter".
+g: The weather is ___ than last week. (lebih buruk) | worse / badder / more bad | "Bad" berubah menjadi "worse".
+g: This chair isn't as ___ as that one. | comfortable / more comfortable / comfortabler | Di antara "as ... as" pakai kata sifat biasa.
+r: City or village?
+l: Lukas moved from a small village to Jakarta last year. In the city, his job is better and his apartment is more modern than his old house. But the rent is higher, the traffic is terrible, and the air is worse. His sister Mia still lives in the village. Her house is older than his, but it is quieter and more comfortable. "My life is slower than yours," she says, "but I sleep better."
+q: Apa yang lebih baik di kota menurut cerita? | Pekerjaannya / Udaranya / Lalu lintasnya
+q: Seperti apa rumah Mia? | Lebih tua tetapi lebih tenang / Lebih modern dan mahal / Lebih baru dan ramai
+q: Apa yang lebih tinggi di kota? | Biaya sewa / Kualitas tidur / Kualitas udara
+q: Apa pendapat Mia tentang hidupnya? | Lebih lambat, tetapi tidurnya lebih nyenyak / Membosankan dan sepi / Lebih mahal daripada kota
+t: Bandingkan dua tempat yang kamu kenal dalam tiga kalimat. | Bandung is cooler than Jakarta. Jakarta is bigger and more modern. The food in Bandung is cheaper.
+
+== The best of all | Paling hebat
+goal: Menyebut yang paling dalam suatu kelompok.
+note: Kata sifat pendek memakai "the ... -est": the tallest. Kata sifat panjang memakai "the most": the most famous. Tidak beraturan: the best, the worst. Selalu pakai "the".
+ex: It is the highest mountain. = Itu gunung tertinggi.
+ex: This is the most famous song. = Ini lagu paling terkenal.
+w: the best = yang terbaik
+w: the worst = yang terburuk
+w: famous = terkenal
+w: popular = populer
+w: high = tinggi (tempat)
+w: deep = dalam
+w: wide = lebar
+w: river = sungai
+w: island = pulau
+w: ocean = samudra
+w: building = gedung
+w: strange = aneh
+w: important = penting
+w: record = rekor
+s: This is the oldest building in town. = Ini gedung tertua di kota.
+s: What is the longest river in the world? = Apa sungai terpanjang di dunia?
+s: She is the best player on the team. = Dia pemain terbaik di tim.
+s: It was the worst day of my life. = Itu hari terburuk dalam hidup saya.
+s: He is the most famous singer here. = Dia penyanyi paling terkenal di sini.
+s: The blue one is the cheapest. = Yang biru yang paling murah.
+s: That is the strangest food I know. = Itu makanan paling aneh yang saya tahu. || That's the strangest food I know.
+s: Who is the youngest in your family? = Siapa yang paling muda di keluargamu?
+s: Health is the most important thing. = Kesehatan adalah hal terpenting.
+s: This lake is the deepest in the country. = Danau ini yang terdalam di negara ini.
+g: Everest is ___ mountain in the world. | the highest / higher / the most high | Superlatif pendek: "the" + "-est".
+g: It is ___ movie of the year. | the most popular / the popularest / more popular | Kata panjang memakai "the most".
+g: She is the ___ student in class. (terbaik) | best / better / goodest | Superlatif "good" adalah "best".
+g: This is the ___ hotel in town. (terburuk) | worst / worse / baddest | Superlatif "bad" adalah "worst".
+g: Rudi is ___ boy in the class. | the tallest / tallest / the taller | Superlatif selalu butuh "the".
+g: August is the ___ month here. | driest / dryest / most dry | "Dry" berubah "y" menjadi "i": "driest".
+g: He is the richest man ___ the city. | in / of / at | Untuk tempat pakai "in".
+g: Of the two bags, this one is ___. | bigger / the most big / biggest of | Untuk dua benda pakai bentuk perbandingan.
+r: Quiz night
+l: Host: Welcome to quiz night! First question: what is the largest ocean in the world?
+l: Sari: The Pacific Ocean!
+l: Host: Correct. Next: what is the tallest animal?
+l: Doni: The elephant?
+l: Host: Sorry, no. The elephant is the heaviest animal on land, but the giraffe is the tallest.
+l: Sari: That was the easiest question, Doni!
+l: Host: Last question, and it is the most difficult one. How many islands are there in Indonesia?
+l: Doni: More than seventeen thousand!
+l: Host: Correct! It is a tie.
+q: Apa samudra terluas di dunia? | Pasifik / Atlantik / Hindia
+q: Apa hewan darat terberat menurut pembawa acara? | Gajah / Jerapah / Badak
+q: Pertanyaan mana yang paling sulit? | Tentang jumlah pulau / Tentang samudra / Tentang hewan
+q: Bagaimana hasil akhirnya? | Seri / Sari menang / Doni menang
+t: Tulis tiga kalimat dengan "the most" atau "-est" tentang kotamu. | The oldest mosque is near the river. The most popular food is satay. The busiest street is Jalan Merdeka.
+
+== Health | Kesehatan
+goal: Menjelaskan keluhan dan memberi saran.
+note: "Should" + kata kerja dasar untuk memberi saran: You should rest. Negatifnya "shouldn't". Untuk keluhan, pakai "I have a ..." seperti a headache, a fever, a cold.
+ex: You should drink more water. = Kamu sebaiknya minum lebih banyak air.
+ex: I have a headache. = Saya sakit kepala.
+w: headache = sakit kepala
+w: stomachache = sakit perut
+w: toothache = sakit gigi
+w: fever = demam
+w: cough = batuk
+w: medicine = obat
+w: rest = istirahat
+w: exercise = olahraga
+w: healthy = sehat
+w: hurt = sakit (terasa nyeri)
+w: appointment = janji temu
+w: dentist = dokter gigi
+w: pain = rasa sakit
+w: advice = saran
+s: I have a terrible headache. = Kepala saya sakit sekali.
+s: You should see a doctor. = Kamu sebaiknya menemui dokter.
+s: You shouldn't work today. = Kamu sebaiknya tidak bekerja hari ini. || You should not work today. || Today you shouldn't work.
+s: My back hurts. = Punggung saya sakit.
+s: Take this medicine twice a day. = Minum obat ini dua kali sehari.
+s: Should I stay in bed? = Haruskah saya tetap di tempat tidur?
+s: He has a fever and a cough. = Dia demam dan batuk.
+s: She made an appointment with the dentist. = Dia membuat janji dengan dokter gigi.
+s: How do you feel now? = Bagaimana perasaanmu sekarang?
+s: Regular exercise keeps you healthy. = Olahraga teratur membuatmu tetap sehat.
+g: You ___ smoke. It is bad for you. | shouldn't / should / don't should | Saran untuk tidak melakukan: "shouldn't".
+g: She should ___ more sleep. | get / gets / to get | Setelah "should" pakai bentuk dasar tanpa "to".
+g: I have ___ headache. | a / an / the some | Keluhan seperti "headache" memakai "a".
+g: My feet ___. | hurt / hurts / hurting | "Feet" jamak, jadi "hurt" tanpa "-s".
+g: What ___ I do? | should / am / have | Meminta saran: "What should I do?".
+g: You should drink ___ water. | more / many / much of | "Water" tidak bisa dihitung; "more" cocok untuk perbandingan jumlah.
+g: Take the medicine three times ___ day. | a / in / the every | "Three times a day" berarti tiga kali sehari.
+g: He feels ___ today. | better / good than / more well | "Feel better" berarti merasa lebih baik.
+r: At the clinic
+l: Doctor: Good morning. What's the problem?
+l: Farhan: I have a stomachache, and I couldn't sleep last night.
+l: Doctor: What did you eat yesterday?
+l: Farhan: Three plates of spicy noodles. It was a competition.
+l: Doctor: Did you win?
+l: Farhan: Yes, I did!
+l: Doctor: Congratulations. But you shouldn't eat spicy food this week. You should drink a lot of water and rest.
+l: Farhan: Should I take any medicine?
+l: Doctor: Yes, take this after every meal.
+q: Apa keluhan Farhan? | Sakit perut / Sakit kepala / Batuk
+q: Mengapa dia makan tiga piring mi? | Ikut lomba / Sangat lapar / Disuruh dokter
+q: Apa yang sebaiknya dihindari minggu ini? | Makanan pedas / Air putih / Tidur siang
+q: Kapan obatnya diminum? | Setelah makan / Sebelum tidur / Saat sakit saja
+t: Beri tiga saran untuk teman yang sedang flu. | You should stay at home and rest. You should drink warm water. You shouldn't go to work.
+
+== Rules | Aturan
+goal: Menjelaskan kewajiban dan larangan.
+note: "Must" dan "have to" berarti harus. "Mustn't" berarti dilarang, sedangkan "don't have to" berarti tidak perlu. Dengan he, she, it pakai "has to". Lampaunya "had to".
+ex: You mustn't park here. = Dilarang parkir di sini.
+ex: You don't have to pay. = Kamu tidak perlu membayar.
+w: rule = aturan
+w: must = harus
+w: allowed = diizinkan
+w: uniform = seragam
+w: seat belt = sabuk pengaman
+w: helmet = helm
+w: fine = denda
+w: park a car = memarkir mobil
+w: follow = mengikuti
+w: break the rules = melanggar aturan
+w: permission = izin
+w: entrance = pintu masuk
+w: necessary = perlu
+w: turn off = mematikan
+s: You must wear a helmet. = Kamu harus memakai helm.
+s: She has to work on Sunday. = Dia harus bekerja pada hari Minggu.
+s: You mustn't use your phone here. = Kamu tidak boleh memakai ponsel di sini. || You must not use your phone here.
+s: We don't have to wear a uniform. = Kami tidak perlu memakai seragam. || We do not have to wear a uniform.
+s: Do I have to pay now? = Apakah saya harus membayar sekarang?
+s: I had to wait for an hour. = Saya harus menunggu satu jam.
+s: Turn off the lights before you leave. = Matikan lampu sebelum kamu pergi. || Before you leave, turn off the lights.
+s: Smoking is not allowed here. = Merokok tidak diizinkan di sini. || Smoking isn't allowed here.
+s: He doesn't have to come early. = Dia tidak perlu datang lebih awal. || He does not have to come early.
+s: Everyone must follow the rules. = Semua orang harus mengikuti aturan.
+g: You ___ drive without a license. It's illegal. | mustn't / don't have to / should | Dilarang: "mustn't".
+g: It's Sunday. I ___ get up early. | don't have to / mustn't / must | Tidak perlu: "don't have to".
+g: He ___ to wear a uniform at work. | has / have / must | Pola "has to" untuk "he".
+g: Yesterday I ___ to stay late. | had / have / must | Lampau dari "have to" adalah "had to".
+g: You must ___ quiet in the library. | be / are / to be | Setelah "must" pakai bentuk dasar "be".
+g: ___ she have to go now? | Does / Is / Has | Pertanyaan "have to" untuk "she" memakai "does".
+g: Entrance is free. You ___ pay. | don't have to / mustn't / have to | Gratis berarti tidak perlu membayar.
+g: Drivers ___ stop at a red light. | must / mustn't / don't have to | Kewajiban: "must".
+r: House rules
+l: Welcome to Sunny Hostel! Please read our rules. You must show your passport at the front desk. You have to be quiet after ten at night. Guests mustn't smoke in the rooms, and you can't cook in your bedroom. You don't have to wash your dishes on Sunday because our staff will do it. Breakfast is free, so you don't have to pay, but you must come before nine. If you lose your key, you have to pay ten dollars.
+q: Apa yang harus ditunjukkan di meja depan? | Paspor / Tiket / Kunci
+q: Apa yang tidak perlu dilakukan pada hari Minggu? | Mencuci piring / Membayar kamar / Datang sebelum pukul sembilan
+q: Apa yang dilarang di kamar? | Merokok / Tidur siang / Menelepon
+q: Apa yang terjadi kalau kunci hilang? | Harus membayar / Harus pindah / Tidak boleh sarapan
+t: Tulis tiga aturan di sekolah, kantor, atau rumahmu. | We must arrive before seven. We mustn't run in the hall. We don't have to wear a uniform on Friday.
+
+== In the kitchen | Memasak
+goal: Membicarakan bahan dan jumlah makanan.
+note: Benda yang bisa dihitung: many, a few. Yang tidak bisa dihitung: much, a little. "Some" untuk kalimat positif, "any" untuk negatif dan pertanyaan. "A lot of" bisa untuk keduanya.
+ex: There isn't much milk. = Tidak ada banyak susu.
+ex: I need a few eggs. = Saya butuh beberapa telur.
+w: flour = tepung
+w: butter = mentega
+w: onion = bawang bombai
+w: garlic = bawang putih
+w: salt = garam
+w: oil = minyak
+w: pan = wajan
+w: knife = pisau
+w: spoon = sendok
+w: boil = merebus
+w: fry = menggoreng
+w: mix = mencampur
+w: cut = memotong
+w: recipe = resep
+s: We don't have any butter. = Kita tidak punya mentega. || We do not have any butter.
+s: Add a little salt. = Tambahkan sedikit garam.
+s: I need a few onions. = Saya butuh beberapa bawang bombai.
+s: Mix the flour with two eggs. = Campur tepung dengan dua telur.
+s: There is not much oil left. = Tidak banyak minyak yang tersisa. || There isn't much oil left.
+s: How much sugar do you want? = Kamu mau berapa banyak gula?
+s: Cut the garlic into small pieces. = Potong bawang putih menjadi kecil-kecil.
+s: She uses too much salt. = Dia memakai terlalu banyak garam.
+s: Boil the water for ten minutes. = Rebus airnya selama sepuluh menit.
+s: Is there any bread in the kitchen? = Apakah ada roti di dapur?
+g: There isn't ___ milk in the fridge. | any / some / many | Kalimat negatif memakai "any".
+g: I bought ___ apples. | some / any / much | Kalimat positif memakai "some".
+g: How ___ flour do we need? | much / many / few | Tepung tidak bisa dihitung.
+g: There are only ___ eggs. | a few / a little / much | Telur bisa dihitung, jadi "a few".
+g: Add ___ oil to the pan. | a little / a few / many | Minyak tidak bisa dihitung, jadi "a little".
+g: You put too ___ onions in the soup. | many / much / little of | "Onions" bisa dihitung, jadi "too many".
+g: We have a lot ___ rice. | of / off / from | Ungkapannya "a lot of".
+g: Do you have ___ garlic? | any / a / many | Pertanyaan umum memakai "any".
+r: Pancakes for two
+l: Ibu Ratna: Let's make pancakes. Do we have any eggs?
+l: Aldo: Yes, there are a few in the fridge. But there isn't much milk.
+l: Ibu Ratna: That's fine. We only need a little. First, mix the flour, the eggs, and the milk.
+l: Aldo: How much sugar?
+l: Ibu Ratna: Two spoons. Now put some butter in the pan.
+l: Aldo: Oh no! That wasn't sugar. It was salt!
+l: Ibu Ratna: Well... let's order pizza.
+q: Bahan apa yang tinggal sedikit? | Susu / Telur / Tepung
+q: Berapa sendok gula yang diperlukan? | Dua / Satu / Tiga
+q: Kesalahan apa yang dibuat Aldo? | Memakai garam, bukan gula / Memecahkan telur / Lupa menteganya
+q: Apa yang akhirnya mereka makan? | Pizza pesanan / Pancake / Telur goreng
+t: Tulis resep singkat dalam empat langkah. | Cut some onions. Fry them in a little oil. Add rice and an egg. Mix everything for five minutes.
+
+== While it was raining | Saat itu
+goal: Menceritakan kejadian yang sedang berlangsung di masa lalu.
+note: Past continuous: was atau were + "-ing" untuk kejadian yang sedang berlangsung. Kejadian pendek yang memotongnya memakai simple past. "While" + kejadian panjang, "when" + kejadian pendek.
+ex: I was sleeping when you called. = Saya sedang tidur ketika kamu menelepon.
+ex: While she was cooking, he cleaned. = Selagi dia memasak, dia membersihkan rumah.
+w: while = selagi
+w: when = ketika
+w: suddenly = tiba-tiba
+w: storm = badai
+w: accident = kecelakaan
+w: fall = jatuh
+w: break = memecahkan
+w: ring = berdering
+w: happen = terjadi
+w: thief = pencuri
+w: dark = gelap
+w: loud = keras (suara)
+w: shout = berteriak
+w: neighbor = tetangga
+s: I was sleeping when you called. = Saya sedang tidur ketika kamu menelepon. || When you called, I was sleeping.
+s: What were you doing at eight? = Apa yang sedang kamu lakukan pukul delapan?
+s: It was raining when we left. = Sedang hujan ketika kami berangkat. || When we left, it was raining.
+s: She fell while she was running. = Dia jatuh saat sedang berlari. || While she was running, she fell.
+s: They were watching TV all evening. = Mereka menonton TV sepanjang malam.
+s: The lights went out suddenly. = Lampunya tiba-tiba padam. || Suddenly, the lights went out. || The lights suddenly went out.
+s: He broke a glass while washing dishes. = Dia memecahkan gelas saat mencuci piring. || While washing dishes, he broke a glass.
+s: My neighbor was shouting last night. = Tetangga saya berteriak-teriak tadi malam. || Last night my neighbor was shouting.
+s: I wasn't listening to the teacher. = Saya tidak sedang mendengarkan guru. || I was not listening to the teacher.
+s: Nobody knew what happened. = Tidak ada yang tahu apa yang terjadi.
+g: I ___ dinner when the phone rang. | was cooking / cooked was / am cooking | Kejadian panjang memakai "was" + "-ing".
+g: They ___ when it started to rain. | were walking / was walking / walk | "They" memakai "were".
+g: While I was driving, I ___ an accident. | saw / was see / seeing | Kejadian pendek memakai simple past.
+g: ___ she was reading, the lights went out. | While / During / Until | "While" diikuti kejadian yang sedang berlangsung.
+g: What ___ you doing at nine last night? | were / was / did | "You" memakai "were".
+g: He ___ his leg while he was skiing. | broke / was breaking / breaks | Kejadian pendek: "broke".
+g: The children ___ sleeping. They were playing. | weren't / didn't / wasn't | Negatif jamak: "weren't".
+g: I was sleeping ___ the storm began. | when / while / during | "When" memperkenalkan kejadian pendek.
+r: The noise at midnight
+l: Last night a storm came. I was reading in bed, and my parents were sleeping. Suddenly, the lights went out. While I was looking for a candle, I heard a loud noise in the kitchen. Was it a thief? My heart was beating fast. I took an umbrella and walked slowly to the kitchen. A dark shape was moving near the table. I shouted! Then the lights came back. It was my grandfather. He was eating my birthday cake.
+q: Apa yang sedang dilakukan penulis saat lampu padam? | Membaca / Tidur / Memasak
+q: Apa yang dia bawa ke dapur? | Payung / Lilin / Pisau
+q: Siapa yang ada di dapur? | Kakeknya / Pencuri / Ibunya
+q: Apa yang sedang dilakukan orang itu? | Makan kue / Mencari lilin / Minum air
+t: Ceritakan kejadian mengejutkan memakai "while" atau "when". | While I was studying, I heard a strange noise. When I opened the door, a cat ran into my room.
+
+== The future | Masa depan
+goal: Membuat prediksi, janji, dan keputusan spontan.
+note: "Will" + kata kerja dasar untuk prediksi, janji, dan keputusan yang dibuat saat itu juga. Negatifnya "won't". Untuk kemungkinan pakai "might". Rencana yang sudah diputuskan tetap memakai "going to".
+ex: I'll help you. = Saya akan bantu kamu.
+ex: It might rain. = Mungkin akan hujan.
+w: probably = kemungkinan besar
+w: predict = memprediksi
+w: promise = berjanji
+w: forecast = ramalan cuaca
+w: temperature = suhu
+w: degrees = derajat
+w: robot = robot
+w: planet = planet
+w: hope = berharap
+w: worry = khawatir
+w: forever = selamanya
+w: century = abad
+w: become = menjadi
+w: believe = percaya
+s: I will help you with that. = Saya akan membantumu dengan itu. || I'll help you with that.
+s: It will probably rain tonight. = Kemungkinan besar malam ini akan hujan. || Tonight it will probably rain. || It'll probably rain tonight.
+s: Don't worry, I won't tell anyone. = Jangan khawatir, saya tidak akan memberi tahu siapa pun. || Don't worry, I will not tell anyone.
+s: Will robots replace teachers? = Akankah robot menggantikan guru?
+s: She might come later. = Dia mungkin datang nanti.
+s: I promise I will be on time. = Saya berjanji akan tepat waktu. || I promise I'll be on time.
+s: The temperature will reach thirty degrees. = Suhunya akan mencapai tiga puluh derajat.
+s: I think you will pass the exam. = Saya rasa kamu akan lulus ujian. || I think you'll pass the exam.
+s: We won't need cash in the future. = Kita tidak akan butuh uang tunai di masa depan. || In the future we won't need cash.
+s: He hopes the weather will be good. = Dia berharap cuacanya bagus.
+g: The phone is ringing. I ___ it. | will answer / am going answer / answered | Keputusan spontan memakai "will".
+g: He ___ come. He is too busy. | won't / don't / willn't | Negatif "will" adalah "won't".
+g: I'm not sure. I ___ go to the party. | might / must / will | Tidak yakin: "might".
+g: She will ___ a great doctor. | be / is / to be | Setelah "will" pakai bentuk dasar.
+g: ___ it be cold tomorrow? | Will / Is / Does | Pertanyaan prediksi: "Will it...?".
+g: Look at that car! It ___ crash! | is going to / will be / might to | Bukti terlihat jelas: "is going to".
+g: I promise I ___ forget. | won't / don't will / am not | Janji untuk tidak melakukan: "won't".
+g: People ___ live on Mars one day. | might / might to / mights | "Might" diikuti bentuk dasar tanpa "to".
+r: Letter to my future self
+l: Dear future me, I am writing this in 2026. How is life in 2040? I think you will be a pilot, and you will probably live in another country. I hope you won't be too busy for your friends. Maybe cars will fly, and robots will clean the house. Your little brother will be thirty! He might be taller than you. I promise I will study hard now, so please don't forget to say thank you. Love, Naya.
+q: Pekerjaan apa yang diprediksi Naya? | Pilot / Dokter / Guru
+q: Apa harapan Naya tentang teman-temannya? | Tidak terlalu sibuk untuk mereka / Mereka pindah negara / Mereka menjadi kaya
+q: Apa yang mungkin dilakukan robot? | Membersihkan rumah / Menerbangkan mobil / Mengajar
+q: Apa janji Naya sekarang? | Belajar dengan giat / Menulis setiap hari / Menjadi lebih tinggi
+t: Tulis tiga prediksi tentang hidupmu sepuluh tahun lagi. | I will probably work in another city. I might have two children. I won't live with my parents.
+
+== Have you ever? | Pengalaman hidup
+goal: Membicarakan pengalaman tanpa menyebut waktu pastinya.
+note: Present perfect: have atau has + bentuk ketiga (V3). Pakai "ever" untuk bertanya "pernah", "never" untuk "tidak pernah", "already" untuk "sudah", dan "yet" untuk "belum". Kalau waktunya disebut (yesterday, in 2020), pakai simple past.
+ex: Have you ever eaten sushi? = Pernahkah kamu makan sushi?
+ex: I have never flown. = Saya belum pernah terbang.
+w: ever = pernah
+w: already = sudah
+w: yet = belum
+w: just = baru saja
+w: been = pernah berada
+w: seen = melihat (V3)
+w: eaten = makan (V3)
+w: done = melakukan (V3)
+w: climb = mendaki
+w: adventure = petualangan
+w: experience = pengalaman
+w: scary = menakutkan
+w: exciting = mendebarkan
+w: camel = unta
+s: Have you ever ridden a camel? = Pernahkah kamu menunggang unta?
+s: I have never seen snow. = Saya belum pernah melihat salju. || I've never seen snow.
+s: She has been to Japan twice. = Dia sudah dua kali ke Jepang. || She's been to Japan twice.
+s: We have already eaten. = Kami sudah makan. || We've already eaten.
+s: He hasn't finished yet. = Dia belum selesai. || He has not finished yet.
+s: They have just arrived. = Mereka baru saja tiba. || They've just arrived.
+s: Has she called you yet? = Apakah dia sudah meneleponmu?
+s: I have climbed that mountain. = Saya pernah mendaki gunung itu. || I've climbed that mountain.
+s: It was an exciting experience. = Itu pengalaman yang mendebarkan.
+s: How many countries have you visited? = Berapa negara yang sudah kamu kunjungi?
+g: Have you ever ___ to Bali? | been / be / was | V3 dari "be" adalah "been".
+g: She has ___ this movie. | seen / saw / see | V3 dari "see" adalah "seen".
+g: I have ___ eaten snake. | never / ever / yet | "Never" berarti belum pernah.
+g: He ___ finished his homework. | has / have / is | "He" memakai "has".
+g: I haven't done it ___. | yet / already / just | "Yet" dipakai di akhir kalimat negatif.
+g: We ___ to Rome in 2019. | went / have been / have gone | Waktu pasti (2019) memakai simple past.
+g: They have ___ left. You missed them! | just / yet / ever | "Just" berarti baru saja.
+g: ___ you ever broken a bone? | Have / Did / Are | Pengalaman hidup memakai "have".
+r: The adventure club
+l: Leader: Welcome! Have you ever climbed a mountain?
+l: Bayu: Yes, I have. I climbed Mount Rinjani in 2023. It was cold, but beautiful.
+l: Leader: Great. And you, Citra?
+l: Citra: I've never climbed a mountain, but I've been in a cave.
+l: Leader: Was it scary?
+l: Citra: Very! There were hundreds of bats.
+l: Leader: Has anyone tried diving?
+l: Bayu: Not yet, but I have already bought the equipment.
+q: Kapan Bayu mendaki Rinjani? | Tahun 2023 / Tahun lalu / Belum pernah
+q: Pengalaman apa yang dimiliki Citra? | Masuk ke gua / Mendaki gunung / Menyelam
+q: Mengapa pengalaman Citra menakutkan? | Ada ratusan kelelawar / Cuacanya dingin / Dia tersesat
+q: Apa yang sudah dilakukan Bayu untuk menyelam? | Membeli peralatan / Ikut kursus / Menyelam sekali
+t: Tulis dua pengalaman yang pernah kamu alami dan satu yang belum. | I have been to Bali. I have eaten durian ice cream. I have never flown in a plane.
+
+== When I was little | Masa kecil
+goal: Membicarakan kebiasaan lama yang sudah berubah.
+note: "Used to" + kata kerja dasar untuk kebiasaan atau keadaan di masa lalu yang sekarang sudah tidak. Dalam pertanyaan dan negatif, "d"-nya hilang: Did you use to...? I didn't use to...
+ex: I used to live in Solo. = Dulu saya tinggal di Solo.
+ex: Did you use to play marbles? = Dulu kamu suka main kelereng?
+w: childhood = masa kecil
+w: toy = mainan
+w: memory = kenangan
+w: remember = mengingat
+w: grow up = tumbuh besar
+w: afraid = takut
+w: shy = pemalu
+w: naughty = nakal
+w: hide = bersembunyi
+w: climb trees = memanjat pohon
+w: collect = mengoleksi
+w: anymore = lagi (tidak ... lagi)
+w: field = lapangan
+w: kite = layang-layang
+s: I used to live in a small town. = Dulu saya tinggal di kota kecil.
+s: She used to be very shy. = Dulu dia sangat pemalu.
+s: Did you use to collect stamps? = Dulu kamu mengoleksi prangko?
+s: We used to fly kites every summer. = Dulu kami main layang-layang setiap musim panas. || Every summer we used to fly kites.
+s: He doesn't live here anymore. = Dia tidak tinggal di sini lagi. || He does not live here anymore.
+s: I didn't use to like vegetables. = Dulu saya tidak suka sayur. || I did not use to like vegetables.
+s: Do you remember your first teacher? = Apakah kamu ingat guru pertamamu?
+s: They grew up in the same village. = Mereka tumbuh besar di desa yang sama.
+s: I was afraid of the dark. = Saya takut gelap.
+s: There used to be a field here. = Dulu ada lapangan di sini. || Here there used to be a field.
+g: I ___ play with dolls. | used to / use to / am used | Kebiasaan lampau: "used to".
+g: Did she ___ have long hair? | use to / used to / using to | Setelah "did", "used" menjadi "use".
+g: He used to ___ a lot of candy. | eat / ate / eating | Setelah "used to" pakai bentuk dasar.
+g: We didn't ___ have a TV. | use to / used to / used | Setelah "didn't", pakai "use to".
+g: She used to smoke, but she doesn't ___. | anymore / already / yet | "Not anymore" berarti tidak lagi.
+g: There used to ___ a cinema here. | be / is / was | Bentuk dasarnya "be".
+g: I ___ to the beach yesterday. | went / used to go / use to go | Kejadian sekali di waktu tertentu memakai simple past.
+g: What games did you ___ play? | use to / used to / to use | Setelah "did" pakai "use to".
+r: Then and now
+l: Grandpa Joko used to be the naughtiest boy in his village. He used to climb trees and steal mangoes from his neighbor, Mrs. Tuti. He didn't use to like school, and he often hid in the rice fields. His mother used to look for him with a broom. Now Joko is a retired teacher. He doesn't climb trees anymore, but he still loves mangoes. Every year he sends a big basket of them to Mrs. Tuti's family to say sorry.
+q: Seperti apa Joko waktu kecil? | Nakal / Pemalu / Rajin belajar
+q: Di mana dia sering bersembunyi? | Di sawah / Di sekolah / Di rumah tetangga
+q: Apa pekerjaannya sebelum pensiun? | Guru / Petani / Penjual mangga
+q: Mengapa dia mengirim mangga setiap tahun? | Untuk meminta maaf / Untuk menjualnya / Karena panen berlebih
+t: Tulis tiga kebiasaanmu waktu kecil dengan "used to". | I used to play in the river. I used to be afraid of dogs. I didn't use to drink coffee.
+
+== Could you help me? | Permintaan sopan
+goal: Meminta bantuan dan menelepon dengan sopan.
+note: Tingkat kesopanan: Can you...? (santai), Could you...? (sopan), Would you mind + "-ing"? (sangat sopan). Untuk minta izin: May I...? atau Could I...? Jawaban untuk "Would you mind?" adalah "Not at all" kalau bersedia.
+ex: Could you repeat that? = Bisakah Anda mengulanginya?
+ex: Would you mind opening the window? = Keberatankah Anda membuka jendela?
+w: message = pesan
+w: hold on = tunggu sebentar
+w: call back = menelepon balik
+w: borrow = meminjam
+w: lend = meminjamkan
+w: send = mengirim
+w: receive = menerima
+w: attach = melampirkan
+w: reply = membalas
+w: polite = sopan
+w: favor = bantuan
+w: available = tersedia
+w: spell = mengeja
+w: connection = koneksi
+s: Could you help me, please? = Bisakah Anda membantu saya? || Could you please help me?
+s: May I borrow your pen? = Bolehkah saya meminjam pena Anda?
+s: Would you mind closing the door? = Apakah Anda keberatan menutup pintunya?
+s: Can I leave a message? = Boleh saya meninggalkan pesan?
+s: Could you speak more slowly? = Bisakah Anda berbicara lebih pelan?
+s: She will call you back later. = Dia akan menelepon Anda kembali nanti. || She'll call you back later.
+s: I am sorry, he is not available. = Maaf, dia sedang tidak bisa ditemui. || I'm sorry, he isn't available. || I'm sorry, he's not available.
+s: How do you spell your name? = Bagaimana mengeja nama Anda?
+s: Please find the file attached. = Silakan lihat berkas terlampir.
+s: Thank you for your quick reply. = Terima kasih atas balasan cepat Anda.
+g: ___ you pass me the salt, please? | Could / May / Do | Meminta orang lain melakukan sesuatu: "Could you".
+g: ___ I use your phone? | May / Would / Do | Meminta izin untuk diri sendiri: "May I".
+g: Would you mind ___ the music down? | turning / turn / to turn | Setelah "mind" pakai "-ing".
+g: Can you ___ me ten dollars? | lend / borrow / rent | "Lend" berarti meminjamkan kepada orang lain.
+g: Can I ___ your umbrella? | borrow / lend / give | "Borrow" berarti meminjam dari orang lain.
+g: Would you mind waiting? ___. | Not at all / Yes, I do it / Yes, please | "Not at all" berarti tidak keberatan.
+g: Could you ___ that again? | say / says / to say | Setelah "could you" pakai bentuk dasar.
+g: ___ on, please. I'll get him. | Hold / Stand / Take | "Hold on" berarti tunggu sebentar di telepon.
+r: A phone call
+l: Receptionist: Good afternoon, Bright Dental. How can I help you?
+l: Mr. Surya: Hello. Could I speak to Dr. Wati, please?
+l: Receptionist: I'm sorry, she's with a patient. Would you like to leave a message?
+l: Mr. Surya: Yes, please. Could she call me back? I need to change my appointment.
+l: Receptionist: Of course. Would you mind spelling your name?
+l: Mr. Surya: Not at all. S-U-R-Y-A. My number is five five five, zero one nine eight.
+l: Receptionist: Thank you. She will call you after four.
+q: Mengapa Dr. Wati tidak bisa menerima telepon? | Sedang bersama pasien / Sedang libur / Sedang makan siang
+q: Mengapa Mr. Surya menelepon? | Ingin mengubah janji temu / Giginya sakit / Ingin membayar
+q: Apa yang diminta resepsionis? | Mengeja nama / Datang pukul empat / Mengirim surel
+q: Kapan Mr. Surya akan ditelepon? | Setelah pukul empat / Besok pagi / Sebelum pukul empat
+t: Tulis surel singkat yang sopan untuk meminta sesuatu. | Dear Mr. Adi, could you send me the schedule for next week? Thank you for your help. Best regards, Rina.
+
+== If we care | Lingkungan
+goal: Membicarakan syarat dan akibat yang mungkin terjadi.
+note: First conditional: If + simple present, will + kata kerja dasar. Bagian "if" tidak memakai "will". Untuk fakta umum pakai zero conditional: If + present, present.
+ex: If it rains, we will stay home. = Kalau hujan, kita akan di rumah.
+ex: If you heat ice, it melts. = Kalau es dipanaskan, es itu meleleh.
+w: environment = lingkungan
+w: pollution = polusi
+w: trash = sampah
+w: recycle = mendaur ulang
+w: plastic = plastik
+w: save = menghemat
+w: waste = membuang percuma
+w: plant = menanam
+w: forest = hutan
+w: energy = energi
+w: protect = melindungi
+w: melt = meleleh
+w: unless = kecuali kalau
+w: reduce = mengurangi
+s: If it rains, we will stay home. = Kalau hujan, kami akan di rumah. || We will stay home if it rains. || If it rains, we'll stay home.
+s: If you heat ice, it melts. = Kalau es dipanaskan, es itu meleleh. || Ice melts if you heat it.
+s: We will save money if we walk. = Kita akan hemat uang kalau jalan kaki. || If we walk, we will save money.
+s: What will happen if we do nothing? = Apa yang akan terjadi kalau kita diam saja? || If we do nothing, what will happen?
+s: Don't throw trash in the river. = Jangan buang sampah di sungai. || Do not throw trash in the river.
+s: We should recycle more plastic. = Kita sebaiknya mendaur ulang lebih banyak plastik.
+s: If I have time, I will plant a tree. = Kalau ada waktu, saya akan menanam pohon. || I will plant a tree if I have time. || If I have time, I'll plant a tree.
+s: You won't catch the bus unless you run. = Kamu tidak akan dapat bus kecuali kamu lari. || Unless you run, you won't catch the bus.
+s: Forests protect us from floods. = Hutan melindungi kita dari banjir.
+s: Turn off the lights to save energy. = Matikan lampu untuk menghemat energi. || To save energy, turn off the lights.
+g: If it ___ tomorrow, we will cancel. | rains / will rain / rained | Bagian "if" memakai simple present.
+g: If you study, you ___ the exam. | will pass / pass will / passed | Akibatnya memakai "will".
+g: If you mix blue and yellow, you ___ green. | get / will got / getting | Fakta umum memakai present di kedua bagian.
+g: She won't come ___ you invite her. | unless / if not / because | "Unless" berarti "kecuali kalau".
+g: What will you do if you ___ your job? | lose / will lose / lost | Setelah "if" pakai present.
+g: I ___ call you if I am late. | will / would have / am | Akibat yang mungkin terjadi: "will".
+g: Plants die if they ___ get water. | don't / won't / didn't | Fakta umum memakai present negatif.
+g: If he ___ hurry, he will miss the train. | doesn't / don't / isn't | "He" + present negatif: "doesn't".
+r: The clean beach project
+l: Our beach used to be beautiful, but now there is a lot of plastic. If we don't act, the turtles will disappear. Last month, ten students started a project. Every Saturday they collect trash. If they find plastic bottles, they recycle them. If they find old wood, an artist makes chairs from it. The mayor made a promise: if one hundred people join, the city will give the project a truck. So far, eighty-seven people have joined. If you come this Saturday, you will be number eighty-eight!
+q: Hewan apa yang terancam? | Penyu / Ikan / Burung
+q: Apa yang dibuat dari kayu tua? | Kursi / Perahu / Rumah
+q: Apa janji wali kota? | Memberi truk / Memberi uang / Membersihkan pantai
+q: Berapa orang lagi yang dibutuhkan untuk mendapat truk? | Tiga belas / Delapan puluh tujuh / Seratus
+t: Tulis tiga kalimat "if" tentang menjaga lingkungan. | If we use less plastic, the sea will be cleaner. If I walk to work, I will save energy. If people plant trees, the air will be better.

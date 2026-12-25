@@ -28,6 +28,16 @@ Asisten AI untuk belajar, menulis, pemrograman, matematika, analisis gambar, dan
 
 **[Mulai percakapan dengan Ily Sensei →](https://ilyxx.dev/ily-sensei/)**
 
+## English Sidequest
+
+Jalur bahasa Inggris berbahasa Indonesia dari Pre-A1 sampai C2: 7 level, 84 unit, 504 pelajaran, 1.176 kosakata, 840 kalimat, 672 soal tata bahasa, 84 bacaan, dan 14 cerita interaktif. **[Mulai belajar →](https://ilyxx.dev/english/)**
+
+- Materi ada di `english/data/*.txt` dan bisa disunting langsung sebagai teks.
+- Setelah mengubah materi, jalankan `node english/tools/check-content.mjs` dan `node english/tools/check-exercises.mjs`.
+- Naikkan `VERSION` di `english/sw.js` setiap kali isi folder `english/` berubah.
+- Maskot, ikon, pemandangan, dan efek suara dibuat dengan kode di `english/js/art.mjs` dan `english/js/audio.mjs`.
+- Progres disimpan di `localStorage`. Pengenalan suara memakai layanan bawaan browser.
+
 ## Japanese Library
 
 | Materi | Isi | Akses |

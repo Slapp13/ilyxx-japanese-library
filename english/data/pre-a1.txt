@@ -1,0 +1,593 @@
+== Say hello | Salam pertama
+goal: Menyapa orang dan memperkenalkan diri.
+note: Pakai "I am" (disingkat "I'm") untuk diri sendiri dan "You are" ("You're") untuk lawan bicara. Bahasa Inggris selalu butuh am, is, atau are, walaupun dalam bahasa Indonesia tidak ada katanya.
+ex: I am Rani. = Saya Rani.
+ex: You are my friend. = Kamu temanku.
+w: hello = halo
+w: good morning = selamat pagi
+w: good afternoon = selamat siang
+w: good night = selamat tidur
+w: goodbye = selamat tinggal
+w: thank you = terima kasih
+w: please = tolong
+w: sorry = maaf
+w: yes = ya
+w: no = tidak
+w: name = nama
+w: friend = teman
+w: welcome = selamat datang
+w: nice = menyenangkan
+s: Hello, I am Rani. = Halo, saya Rani. || Hello, I'm Rani.
+s: My name is Dimas. = Nama saya Dimas.
+s: Nice to meet you. = Senang bertemu denganmu.
+s: How are you? = Apa kabar?
+s: I am fine, thank you. = Saya baik-baik saja, terima kasih. || I'm fine, thank you.
+s: Good morning, my friend. = Selamat pagi, temanku.
+s: You are my friend. = Kamu temanku. || You're my friend.
+s: What is your name? = Siapa namamu? || What's your name?
+s: Goodbye and thank you. = Selamat tinggal dan terima kasih.
+s: Sorry, I am late. = Maaf, saya terlambat. || Sorry, I'm late.
+g: I ___ Rani. | am / is / are | "I" selalu berpasangan dengan "am".
+g: You ___ my friend. | are / am / is | "You" selalu berpasangan dengan "are".
+g: My name ___ Budi. | is / am / are | "My name" adalah satu benda, jadi pakai "is".
+g: How ___ you? | are / is / am | Dalam pertanyaan, "you" tetap memakai "are".
+g: ___ fine, thank you. | I'm / I / My | "I'm" adalah singkatan "I am".
+g: What ___ your name? | is / are / am | "Your name" tunggal, jadi pakai "is".
+g: ___ name is Sari. | My / I / Me | "My" berarti "milik saya" dan diletakkan sebelum kata benda.
+g: Nice to ___ you. | meet / name / am | "Nice to meet you" adalah ungkapan tetap saat berkenalan.
+r: A new friend
+l: Rani: Good morning! I am Rani.
+l: Tom: Hello, Rani. My name is Tom.
+l: Rani: Nice to meet you, Tom. How are you?
+l: Tom: I am fine, thank you.
+l: Rani: Welcome! You are my new friend.
+q: Siapa yang menyapa lebih dulu? | Rani / Tom / Dimas
+q: Kapan percakapan ini terjadi? | Pagi hari / Malam hari / Siang hari
+q: Bagaimana kabar Tom? | Baik / Sakit / Lelah
+q: Apa arti "You are my new friend"? | Kamu teman baruku / Kamu guruku / Kamu terlambat
+t: Tulis dua kalimat untuk menyapa dan menyebut namamu. | Hello! My name is Rani. Nice to meet you.
+
+== Where are you from? | Asal dan negara
+goal: Menyebut asal, negara, dan status orang lain.
+note: "He" untuk laki-laki dan "she" untuk perempuan. Keduanya memakai "is". Untuk menyebut asal, gunakan "from".
+ex: He is from Japan. = Dia (laki-laki) dari Jepang.
+ex: She is a student. = Dia (perempuan) seorang pelajar.
+w: country = negara
+w: city = kota
+w: from = dari
+w: student = pelajar
+w: teacher = guru
+w: he = dia (laki-laki)
+w: she = dia (perempuan)
+w: they = mereka
+w: we = kami
+w: new = baru
+w: here = di sini
+w: people = orang-orang
+w: language = bahasa
+w: world = dunia
+s: Where are you from? = Kamu berasal dari mana?
+s: I am from Indonesia. = Saya berasal dari Indonesia. || I'm from Indonesia.
+s: She is from Japan. = Dia (perempuan) berasal dari Jepang. || She's from Japan.
+s: He is a student. = Dia (laki-laki) seorang pelajar. || He's a student.
+s: We are friends. = Kami berteman. || We're friends.
+s: They are from London. = Mereka berasal dari London. || They're from London.
+s: My teacher is here. = Guru saya ada di sini.
+s: Is he your friend? = Apakah dia (laki-laki) temanmu?
+s: She is not a teacher. = Dia (perempuan) bukan guru. || She isn't a teacher. || She's not a teacher.
+s: Jakarta is a big city. = Jakarta adalah kota besar.
+g: She ___ from Japan. | is / are / am | "She" berpasangan dengan "is".
+g: They ___ students. | are / is / am | "They" berarti lebih dari satu orang, jadi pakai "are".
+g: We ___ from Bandung. | are / is / am | "We" selalu memakai "are".
+g: ___ he a teacher? | Is / Are / Am | Untuk bertanya, "is" dipindah ke depan "he".
+g: He is ___ Korea. | from / to / in from | "From" menunjukkan asal.
+g: Where ___ they from? | are / is / am | "They" berpasangan dengan "are".
+g: I am ___ a teacher. | not / no / don't | Kalimat negatif: letakkan "not" setelah am, is, atau are.
+g: This is Ana. ___ is my friend. | She / He / They | Ana adalah satu perempuan, jadi pakai "she".
+r: In the class
+l: Ana: Hi! Are you a new student?
+l: Kenji: Yes, I am. My name is Kenji.
+l: Ana: Where are you from, Kenji?
+l: Kenji: I am from Japan. And you?
+l: Ana: I am from Indonesia. That is Mr. Lee. He is our teacher.
+l: Kenji: Is he from Korea?
+l: Ana: Yes, he is.
+q: Siapa pelajar baru di kelas itu? | Kenji / Ana / Mr. Lee
+q: Dari mana asal Kenji? | Jepang / Korea / Indonesia
+q: Siapa Mr. Lee? | Guru mereka / Teman Kenji / Ayah Ana
+q: Mr. Lee berasal dari mana? | Korea / Jepang / London
+t: Tulis dua kalimat tentang asalmu dan asal seorang temanmu. | I am from Surabaya. My friend is from Medan.
+
+== Count with me | Angka
+goal: Menghitung benda dan menyebut umur.
+note: Kalau bendanya lebih dari satu, tambahkan "-s" di akhir kata: one book, two books. Umur memakai "am, is, are", bukan "have".
+ex: I have three pens. = Saya punya tiga pena.
+ex: I am ten years old. = Saya berumur sepuluh tahun.
+w: one = satu
+w: two = dua
+w: three = tiga
+w: four = empat
+w: five = lima
+w: six = enam
+w: seven = tujuh
+w: eight = delapan
+w: nine = sembilan
+w: ten = sepuluh
+w: twenty = dua puluh
+w: number = angka
+w: year = tahun
+w: how many = berapa banyak
+s: I have two books. = Saya punya dua buku.
+s: I am twelve years old. = Saya berumur dua belas tahun. || I'm twelve years old.
+s: How old are you? = Berapa umurmu?
+s: Three cats are here. = Tiga kucing ada di sini.
+s: My number is five. = Nomor saya lima.
+s: I have ten fingers. = Saya punya sepuluh jari.
+s: She is nine years old. = Dia (perempuan) berumur sembilan tahun. || She's nine years old.
+s: How many pens do you have? = Kamu punya berapa pena?
+s: One and two is three. = Satu ditambah dua sama dengan tiga.
+s: We have four chairs. = Kami punya empat kursi.
+g: I have two ___. | books / book / a book | Lebih dari satu benda perlu akhiran "-s".
+g: I have one ___. | pen / pens / two pens | Satu benda tidak memakai "-s".
+g: I ___ ten years old. | am / have / is | Umur memakai "am", bukan "have".
+g: How ___ books do you have? | many / old / are | "How many" menanyakan jumlah.
+g: How ___ are you? | old / many / year | "How old" menanyakan umur.
+g: Three ___ are in the room. | boys / boy / a boy | "Three" butuh bentuk jamak "boys".
+g: She is seven ___ old. | years / year / number | Tujuh tahun berarti jamak: "years".
+g: Four and four is ___. | eight / six / ten | Empat ditambah empat sama dengan delapan.
+r: At the bookshop
+l: Man: Hello! How many books do you have?
+l: Mia: I have three books and one pen.
+l: Man: Good. How old are you, Mia?
+l: Mia: I am eight years old. My brother is ten.
+l: Man: And how many pens for your brother?
+l: Mia: Two pens, please.
+q: Berapa buku yang dibawa Mia? | Tiga / Satu / Delapan
+q: Berapa umur Mia? | Delapan tahun / Sepuluh tahun / Tiga tahun
+q: Berapa umur kakak laki-laki Mia? | Sepuluh tahun / Delapan tahun / Dua tahun
+q: Berapa pena untuk kakaknya? | Dua / Satu / Tiga
+t: Tulis umurmu dan dua benda yang kamu punya beserta jumlahnya. | I am twenty years old. I have two bags and five books.
+
+== Colors and things | Warna dan benda
+goal: Menyebut benda di sekitar beserta warnanya.
+note: Pakai "a" sebelum bunyi konsonan dan "an" sebelum bunyi vokal: a pen, an apple. Warna diletakkan sebelum bendanya: a red bag. "This" untuk yang dekat, "that" untuk yang jauh.
+ex: This is a blue pen. = Ini pena biru.
+ex: That is an orange. = Itu sebuah jeruk.
+w: red = merah
+w: blue = biru
+w: green = hijau
+w: yellow = kuning
+w: black = hitam
+w: white = putih
+w: bag = tas
+w: book = buku
+w: pen = pena
+w: phone = ponsel
+w: key = kunci
+w: umbrella = payung
+w: this = ini
+w: that = itu
+s: This is a red bag. = Ini tas merah.
+s: That is my phone. = Itu ponsel saya. || That's my phone.
+s: What color is your book? = Apa warna bukumu?
+s: My umbrella is yellow. = Payung saya kuning.
+s: It is a black pen. = Itu pena hitam. || It's a black pen.
+s: This is not my key. = Ini bukan kunci saya. || This isn't my key.
+s: I have a green book. = Saya punya buku hijau.
+s: Is that your bag? = Apakah itu tasmu?
+s: The phone is white. = Ponselnya putih.
+s: This is an old umbrella. = Ini payung tua.
+g: This is ___ apple. | an / a / two | "Apple" diawali bunyi vokal, jadi pakai "an".
+g: I have ___ pen. | a / an / one of | "Pen" diawali bunyi konsonan, jadi pakai "a".
+g: It is a ___. | red bag / bag red / red bags | Warna diletakkan sebelum benda.
+g: (di dekatmu) ___ is my book. | This / That / They | Benda yang dekat memakai "this".
+g: (jauh di sana) ___ is my school. | That / This / I | Benda yang jauh memakai "that".
+g: She has ___ umbrella. | an / a / many | "Umbrella" diawali bunyi vokal.
+g: What color ___ your bag? | is / are / am | "Your bag" tunggal, jadi pakai "is".
+g: The keys ___ black. | are / is / am | "Keys" jamak, jadi pakai "are".
+r: Lost and found
+l: Woman: Hello. Is this your bag?
+l: Beni: No. My bag is blue. That bag is black.
+l: Woman: What is in your bag?
+l: Beni: A green book, a phone, and an umbrella.
+l: Woman: Is this your bag? It is blue.
+l: Beni: Yes! Thank you.
+q: Apa warna tas Beni? | Biru / Hitam / Hijau
+q: Apa yang berwarna hijau? | Bukunya / Payungnya / Ponselnya
+q: Benda apa yang TIDAK ada di tas Beni? | Kunci / Payung / Ponsel
+q: Apakah Beni menemukan tasnya? | Ya / Tidak / Belum tahu
+t: Tulis dua kalimat tentang benda di dekatmu dan warnanya. | This is a white phone. My bag is black.
+
+== My family | Keluargaku
+goal: Memperkenalkan anggota keluarga.
+note: Kata kepemilikan diletakkan sebelum benda atau orang: my (saya), your (kamu), his (dia laki-laki), her (dia perempuan). "Have" untuk I, you, we, they. "Has" untuk he dan she.
+ex: She has a brother. = Dia punya saudara laki-laki.
+ex: His mother is a teacher. = Ibunya (laki-laki) seorang guru.
+w: family = keluarga
+w: mother = ibu
+w: father = ayah
+w: brother = saudara laki-laki
+w: sister = saudara perempuan
+w: baby = bayi
+w: grandmother = nenek
+w: grandfather = kakek
+w: son = anak laki-laki
+w: daughter = anak perempuan
+w: young = muda
+w: old = tua
+w: tall = tinggi
+w: his = miliknya (laki-laki)
+s: This is my family. = Ini keluarga saya.
+s: My father is tall. = Ayah saya tinggi.
+s: I have one sister. = Saya punya satu saudara perempuan.
+s: She has two brothers. = Dia (perempuan) punya dua saudara laki-laki.
+s: His mother is a doctor. = Ibunya (laki-laki) seorang dokter.
+s: Her name is Lina. = Namanya (perempuan) Lina.
+s: My grandmother is very kind. = Nenek saya sangat baik.
+s: Do you have a brother? = Apakah kamu punya saudara laki-laki?
+s: The baby is one year old. = Bayi itu berumur satu tahun.
+s: We are a big family. = Kami keluarga besar. || We're a big family.
+g: He ___ two sisters. | has / have / is | "He" memakai "has".
+g: I ___ a brother. | have / has / am | "I" memakai "have".
+g: This is Ana. ___ father is a cook. | Her / His / She | Ana perempuan, jadi pakai "her".
+g: This is Tom. ___ mother is here. | His / Her / He | Tom laki-laki, jadi pakai "his".
+g: ___ you have a sister? | Do / Are / Is | Pertanyaan dengan "have" memakai "do".
+g: They ___ a new baby. | have / has / are | "They" memakai "have".
+g: That is ___ grandfather. | my / I / me | Kata kepemilikan "my" diletakkan sebelum orang.
+g: My sister ___ a cat. | has / have / is | "My sister" sama dengan "she", jadi "has".
+r: Family photo
+l: This is my family. My father is tall, and his name is Hadi. My mother is a teacher. I have one sister and one brother. My sister is fourteen. Her name is Putri. My brother is a baby. He is one year old. This is my grandmother. She is seventy, and she is very funny.
+q: Siapa nama ayahnya? | Hadi / Putri / Tidak disebutkan
+q: Apa pekerjaan ibunya? | Guru / Dokter / Juru masak
+q: Siapa yang berumur satu tahun? | Saudara laki-lakinya / Saudara perempuannya / Neneknya
+q: Seperti apa neneknya? | Lucu / Tinggi / Muda
+t: Perkenalkan dua anggota keluargamu dalam dua kalimat. | My mother is a nurse. I have one brother, and his name is Rio.
+
+== My home | Rumahku
+goal: Menjelaskan letak benda di rumah.
+note: "In" berarti di dalam, "on" berarti di atas (menempel), "under" berarti di bawah. Pakai "There is" untuk satu benda dan "There are" untuk banyak benda.
+ex: There is a cat under the table. = Ada kucing di bawah meja.
+ex: There are two beds. = Ada dua tempat tidur.
+w: house = rumah
+w: room = ruangan
+w: kitchen = dapur
+w: bathroom = kamar mandi
+w: bedroom = kamar tidur
+w: door = pintu
+w: window = jendela
+w: table = meja
+w: chair = kursi
+w: bed = tempat tidur
+w: lamp = lampu
+w: in = di dalam
+w: on = di atas
+w: under = di bawah
+s: The cat is under the table. = Kucing itu ada di bawah meja.
+s: My phone is on the bed. = Ponsel saya ada di atas tempat tidur.
+s: There is a lamp in my room. = Ada lampu di kamar saya. || In my room there is a lamp.
+s: There are four chairs. = Ada empat kursi.
+s: Where is the bathroom? = Di mana kamar mandinya?
+s: My mother is in the kitchen. = Ibu saya ada di dapur.
+s: The window is open. = Jendelanya terbuka.
+s: Please close the door. = Tolong tutup pintunya.
+s: The keys are in my bag. = Kuncinya ada di dalam tas saya.
+s: Our house is small. = Rumah kami kecil.
+g: There ___ a book on the table. | is / are / am | Satu buku, jadi "there is".
+g: There ___ three windows. | are / is / am | Tiga jendela, jadi "there are".
+g: The shoes are ___ the bed. (di bawah) | under / on / in | "Under" berarti di bawah.
+g: The milk is ___ the glass. (di dalam) | in / on / under | Susu berada di dalam gelas.
+g: The laptop is ___ the table. (di atas) | on / in / under | "On" berarti menempel di atas permukaan.
+g: ___ is my bag? It is on the chair. | Where / What / Who | "Where" menanyakan tempat.
+g: ___ there a lamp in the room? | Is / Are / Do | Pertanyaan dari "there is" diawali "is".
+g: The keys ___ on the table. | are / is / am | "Keys" jamak, jadi "are".
+r: Where is my phone?
+l: Ari: Mom, where is my phone? It is not in my bag.
+l: Mom: Is it on the table?
+l: Ari: No. There is a book on the table, and there are two pens.
+l: Mom: Is it on your bed?
+l: Ari: No... Wait. The cat is under the bed.
+l: Mom: And your phone?
+l: Ari: It is under the cat!
+q: Apa yang dicari Ari? | Ponselnya / Tasnya / Kucingnya
+q: Apa yang ada di atas meja? | Buku dan pena / Ponsel dan buku / Kucing dan tas
+q: Di mana kucingnya? | Di bawah tempat tidur / Di atas meja / Di dalam tas
+q: Di mana ponsel Ari? | Di bawah kucing / Di atas tempat tidur / Di dapur
+t: Tulis dua kalimat tentang benda di kamarmu dan letaknya. | There is a lamp on my table. My bag is under the chair.
+
+== Body and feelings | Tubuh dan perasaan
+goal: Menyebut anggota tubuh dan mengatakan perasaan.
+note: Perasaan memakai "am, is, are" + kata sifat: I am tired. Untuk bertanya, pindahkan am, is, atau are ke depan: Are you hungry? Jawaban singkatnya "Yes, I am" atau "No, I'm not".
+ex: I am hungry. = Saya lapar.
+ex: Are you okay? = Apakah kamu baik-baik saja?
+w: head = kepala
+w: hand = tangan
+w: eye = mata
+w: ear = telinga
+w: mouth = mulut
+w: foot = kaki
+w: happy = senang
+w: sad = sedih
+w: tired = lelah
+w: hungry = lapar
+w: thirsty = haus
+w: angry = marah
+w: sick = sakit
+w: hot = panas
+s: I am very hungry. = Saya sangat lapar. || I'm very hungry.
+s: Are you tired? = Apakah kamu lelah?
+s: She is happy today. = Dia (perempuan) senang hari ini. || Today she is happy. || She's happy today.
+s: My hands are cold. = Tangan saya dingin.
+s: He is sick. = Dia (laki-laki) sakit. || He's sick.
+s: I am not angry. = Saya tidak marah. || I'm not angry.
+s: Your eyes are brown. = Matamu cokelat.
+s: We are thirsty. = Kami haus. || We're thirsty.
+s: Why are you sad? = Mengapa kamu sedih?
+s: Open your mouth, please. = Tolong buka mulutmu. || Please open your mouth.
+g: ___ you hungry? | Are / Do / Is | Perasaan memakai "are", bukan "do".
+g: She ___ tired. | is / has / are | "She" + "is" + kata sifat.
+g: I'm ___ sad. | not / no / don't | Bentuk negatifnya "I'm not".
+g: My ears ___ cold. | are / is / am | "Ears" jamak, jadi "are".
+g: Are you okay? Yes, I ___. | am / are / is | Jawaban singkat dengan "I" memakai "am".
+g: Is he sick? No, he ___. | isn't / not / aren't | "Isn't" adalah singkatan "is not".
+g: I have two ___. | feet / foot / foots | Bentuk jamak "foot" adalah "feet".
+g: They ___ happy today. | are / is / have | "They" berpasangan dengan "are".
+r: Are you okay?
+l: Nurse: Good morning. Are you okay?
+l: Dewi: No, I am not. My head is hot, and I am very tired.
+l: Nurse: Are you hungry?
+l: Dewi: No, but I am thirsty.
+l: Nurse: Here is some water. Is your mother here?
+l: Dewi: Yes, she is. She is sad.
+l: Nurse: You are sick, but you are strong!
+q: Bagian tubuh mana yang terasa panas? | Kepala / Tangan / Telinga
+q: Apa yang dibutuhkan Dewi? | Air / Makanan / Buku
+q: Bagaimana perasaan ibunya? | Sedih / Marah / Lapar
+q: Apakah Dewi lapar? | Tidak / Ya / Tidak disebutkan
+t: Tulis dua kalimat tentang perasaanmu hari ini. | I am happy today. I am tired, but I am not sad.
+
+== Food and drinks | Makanan dan minuman
+goal: Mengatakan makanan yang disukai dan tidak disukai.
+note: Pakai "I like" untuk yang disukai dan "I don't like" untuk yang tidak. Untuk bertanya, awali dengan "Do you like...?".
+ex: I like tea. = Saya suka teh.
+ex: I don't like coffee. = Saya tidak suka kopi.
+w: water = air
+w: rice = nasi
+w: bread = roti
+w: egg = telur
+w: fish = ikan
+w: chicken = ayam
+w: milk = susu
+w: tea = teh
+w: coffee = kopi
+w: apple = apel
+w: banana = pisang
+w: sugar = gula
+w: eat = makan
+w: drink = minum
+s: I like fried rice. = Saya suka nasi goreng.
+s: I don't like coffee. = Saya tidak suka kopi. || I do not like coffee.
+s: Do you like fish? = Apakah kamu suka ikan?
+s: We eat bread and eggs. = Kami makan roti dan telur.
+s: I drink tea with sugar. = Saya minum teh dengan gula.
+s: This apple is sweet. = Apel ini manis.
+s: They like chicken. = Mereka suka ayam.
+s: Water, please. = Tolong airnya.
+s: The soup is hot. = Supnya panas.
+s: I want a banana. = Saya mau pisang.
+g: I ___ like milk. | don't / not / am not | Bentuk negatif "like" memakai "don't".
+g: ___ you like tea? | Do / Are / Is | Pertanyaan dengan kata kerja memakai "do".
+g: Do you like fish? Yes, I ___. | do / am / like | Jawaban singkat mengikuti "do".
+g: We ___ rice every day. | eat / eats / eating | "We" memakai kata kerja dasar.
+g: I like ___. | bananas / a bananas / banana's | Kesukaan umum memakai bentuk jamak tanpa "a".
+g: I want ___ egg. | an / a / two | "Egg" diawali bunyi vokal.
+g: They ___ water. | drink / drinks / eat | Air diminum: "drink".
+g: Tea ___ coffee? Tea, please. | or / and / but | "Or" dipakai untuk memberi pilihan.
+r: Breakfast time
+l: Dad: Good morning! Are you hungry?
+l: Lia: Yes, I am. What is for breakfast?
+l: Dad: Bread, eggs, and bananas. Do you like eggs?
+l: Lia: No, I don't. But I like bread.
+l: Dad: Okay. Milk or tea?
+l: Lia: Milk, please. I don't like tea.
+q: Apa yang TIDAK disukai Lia? | Telur dan teh / Roti dan susu / Pisang dan roti
+q: Apa minuman pilihan Lia? | Susu / Teh / Air
+q: Waktu makan apa ini? | Sarapan / Makan siang / Makan malam
+q: Makanan apa yang disukai Lia? | Roti / Telur / Ikan
+t: Tulis satu makanan yang kamu suka dan satu yang tidak kamu suka. | I like chicken. I don't like fish.
+
+== Animals | Hewan
+goal: Mengatakan apa yang bisa dilakukan hewan dan orang.
+note: "Can" berarti bisa. Bentuknya sama untuk semua orang, dan kata kerja sesudahnya tidak berubah: she can swim. Negatifnya "can't".
+ex: Birds can fly. = Burung bisa terbang.
+ex: I can't swim. = Saya tidak bisa berenang.
+w: cat = kucing
+w: dog = anjing
+w: bird = burung
+w: horse = kuda
+w: cow = sapi
+w: rabbit = kelinci
+w: fox = rubah
+w: elephant = gajah
+w: fly = terbang
+w: swim = berenang
+w: run = berlari
+w: jump = melompat
+w: big = besar
+w: small = kecil
+s: Birds can fly. = Burung bisa terbang.
+s: I can't swim. = Saya tidak bisa berenang. || I cannot swim.
+s: Can your dog jump? = Apakah anjingmu bisa melompat?
+s: The fox is red. = Rubah itu merah.
+s: Elephants are very big. = Gajah sangat besar.
+s: My cat can run fast. = Kucing saya bisa berlari cepat.
+s: That rabbit is small and white. = Kelinci itu kecil dan putih.
+s: She can ride a horse. = Dia (perempuan) bisa menunggang kuda.
+s: Cows eat grass. = Sapi makan rumput.
+s: What can you do? = Apa yang bisa kamu lakukan?
+g: A fish can ___. | swim / swims / swimming | Setelah "can", kata kerja tetap bentuk dasar.
+g: She ___ ride a horse. | can / cans / is can | "Can" tidak pernah berubah bentuk.
+g: ___ you fly? | Can / Are / Is | Untuk bertanya, "can" pindah ke depan.
+g: Elephants ___ jump. | can't / don't can / not can | Negatif dari "can" adalah "can't".
+g: Can it run? Yes, it ___. | can / is / does | Jawaban singkat mengulang "can".
+g: The rabbit is ___. (kecil) | small / big / tall | "Small" berarti kecil.
+g: ___ are big animals. | Cows / Cow / A cow | "Are" dan "animals" menunjukkan jamak.
+g: My dog can run ___ jump. | and / but not to / or can | "And" menghubungkan dua kemampuan.
+r: The clever fox
+l: This is Kiko. Kiko is a small red fox. He has big ears and black feet. Kiko can run fast, and he can jump. He can't fly, but his friend Pipi can. Pipi is a blue bird. Kiko and Pipi are good friends.
+q: Hewan apakah Kiko? | Rubah / Burung / Kelinci
+q: Apa yang TIDAK bisa dilakukan Kiko? | Terbang / Berlari / Melompat
+q: Apa warna Pipi? | Biru / Merah / Hitam
+q: Seperti apa telinga Kiko? | Besar / Kecil / Biru
+t: Tulis satu hal yang bisa kamu lakukan dan satu yang tidak bisa. | I can swim. I can't ride a horse.
+
+== Days and time | Hari dan waktu
+goal: Menyebut hari dan jam.
+note: Untuk jam gunakan "It is ... o'clock". Pakai "at" untuk jam dan "on" untuk hari. Nama hari selalu diawali huruf besar.
+ex: It is seven o'clock. = Sekarang pukul tujuh.
+ex: The class is on Monday at nine. = Kelasnya hari Senin pukul sembilan.
+w: day = hari
+w: week = minggu
+w: today = hari ini
+w: tomorrow = besok
+w: Monday = Senin
+w: Tuesday = Selasa
+w: Wednesday = Rabu
+w: Thursday = Kamis
+w: Friday = Jumat
+w: Saturday = Sabtu
+w: Sunday = Minggu (hari)
+w: morning = pagi
+w: evening = malam
+w: time = waktu
+s: What time is it? = Jam berapa sekarang?
+s: It is seven o'clock. = Sekarang pukul tujuh. || It's seven o'clock.
+s: Today is Monday. = Hari ini hari Senin.
+s: My class is at nine. = Kelas saya pukul sembilan.
+s: See you on Friday. = Sampai jumpa hari Jumat.
+s: Tomorrow is my birthday. = Besok ulang tahun saya.
+s: I am free on Sunday. = Saya luang pada hari Minggu. || I'm free on Sunday. || On Sunday I am free.
+s: The shop is open today. = Toko itu buka hari ini. || Today the shop is open.
+s: Good evening, everyone. = Selamat malam, semuanya.
+s: There are seven days in a week. = Ada tujuh hari dalam seminggu.
+g: The class is ___ nine o'clock. | at / on / in | Jam memakai "at".
+g: See you ___ Friday. | on / at / to | Hari memakai "on".
+g: What ___ is it? It is six. | time / day / year | "What time" menanyakan jam.
+g: ___ is eight o'clock. | It / He / This time | Jam selalu memakai "it".
+g: Today is Monday. ___ is Tuesday. | Tomorrow / Today / Morning | Sehari setelah hari ini adalah "tomorrow".
+g: The party is ___ Saturday at seven. | on / at / in | Nama hari memakai "on".
+g: I am free in the ___. | morning / Monday / o'clock | "In the" dipakai dengan bagian hari seperti "morning".
+g: What day ___ today? | is / are / am | "Day" tunggal, jadi "is".
+r: See you!
+l: Jon: Hi, Maya! Is the English class today?
+l: Maya: No, today is Tuesday. The class is on Wednesday.
+l: Jon: What time?
+l: Maya: At four o'clock.
+l: Jon: And the movie?
+l: Maya: The movie is on Saturday evening, at seven.
+l: Jon: Great. See you tomorrow!
+q: Hari apa percakapan ini terjadi? | Selasa / Rabu / Sabtu
+q: Pukul berapa kelas bahasa Inggrisnya? | Empat / Tujuh / Sembilan
+q: Kapan filmnya? | Sabtu malam / Rabu sore / Selasa pagi
+q: Apa yang mereka lakukan besok? | Ikut kelas bahasa Inggris / Menonton film / Pergi ke pesta
+t: Tulis hari ini hari apa dan jam berapa sekarang. | Today is Friday. It is eight o'clock.
+
+== Clothes and weather | Pakaian dan cuaca
+goal: Membicarakan cuaca dan pakaian.
+note: Cuaca selalu diawali "It is": It is hot, It is raining. "These" untuk benda jamak yang dekat dan "those" untuk yang jauh. "Shoes" dan "pants" selalu dianggap jamak.
+ex: It is cold today. = Hari ini dingin.
+ex: These shoes are new. = Sepatu ini baru.
+w: shirt = kemeja
+w: pants = celana
+w: shoes = sepatu
+w: hat = topi
+w: jacket = jaket
+w: dress = gaun
+w: socks = kaus kaki
+w: sunny = cerah
+w: rainy = hujan
+w: windy = berangin
+w: cloudy = berawan
+w: cold = dingin
+w: weather = cuaca
+w: wear = memakai
+s: It is sunny today. = Hari ini cerah. || It's sunny today. || Today it is sunny.
+s: How is the weather? = Bagaimana cuacanya?
+s: These shoes are new. = Sepatu ini baru.
+s: I wear a jacket. = Saya memakai jaket.
+s: Your hat is nice. = Topimu bagus.
+s: It is cold and windy. = Cuacanya dingin dan berangin. || It's cold and windy.
+s: Take your umbrella. = Bawa payungmu.
+s: Those pants are too big. = Celana itu terlalu besar.
+s: She has a yellow dress. = Dia (perempuan) punya gaun kuning.
+s: Where are my socks? = Di mana kaus kaki saya?
+g: ___ is hot today. | It / The / They | Cuaca memakai "it".
+g: These shoes ___ old. | are / is / am | "Shoes" jamak, jadi "are".
+g: (dekat) ___ socks are clean. | These / This / That | Benda jamak yang dekat memakai "these".
+g: (jauh) ___ shirts are nice. | Those / That / This | Benda jamak yang jauh memakai "those".
+g: Where ___ my pants? | are / is / am | "Pants" selalu jamak.
+g: It is cold. I wear a ___. | jacket / table / window | Saat dingin orang memakai jaket.
+g: It is ___. Take an umbrella. | rainy / sunny / happy | Payung dibawa saat hujan.
+g: ___ hat is new. | This / These / Those | "Hat" tunggal, jadi "this".
+r: A rainy day
+l: Mom: It is rainy and cold today, Nino.
+l: Nino: But I have a new hat!
+l: Mom: A hat is not good for the rain. Where is your umbrella?
+l: Nino: It is under my bed.
+l: Mom: Good. And wear your blue jacket.
+l: Nino: Okay. Are these my shoes?
+l: Mom: No, those are your father's shoes!
+q: Bagaimana cuacanya? | Hujan dan dingin / Cerah dan panas / Berawan dan panas
+q: Di mana payung Nino? | Di bawah tempat tidur / Di dalam tas / Di dapur
+q: Apa warna jaket Nino? | Biru / Merah / Hitam
+q: Sepatu itu milik siapa? | Ayah Nino / Nino / Ibu Nino
+t: Tulis cuaca hari ini dan pakaian yang kamu pakai. | It is hot and sunny today. I wear a white shirt.
+
+== In the classroom | Di kelas
+goal: Memahami dan memberi instruksi sederhana.
+note: Untuk memberi instruksi, mulai langsung dengan kata kerja: Open your book. Untuk melarang, tambahkan "Don't": Don't run. Tambahkan "please" supaya sopan.
+ex: Listen, please. = Tolong dengarkan.
+ex: Don't open the window. = Jangan buka jendelanya.
+w: open = membuka
+w: close = menutup
+w: listen = mendengarkan
+w: read = membaca
+w: write = menulis
+w: look = melihat
+w: sit = duduk
+w: stand = berdiri
+w: speak = berbicara
+w: repeat = mengulang
+w: question = pertanyaan
+w: answer = jawaban
+w: understand = mengerti
+w: help = membantu
+s: Open your book, please. = Tolong buka bukumu. || Please open your book.
+s: Listen and repeat. = Dengarkan dan ulangi.
+s: Don't run in the class. = Jangan berlari di kelas. || Do not run in the class.
+s: Please sit down. = Silakan duduk. || Sit down, please.
+s: I don't understand. = Saya tidak mengerti. || I do not understand.
+s: Can you help me? = Bisakah kamu membantu saya?
+s: Write your name here. = Tulis namamu di sini.
+s: Look at the picture. = Lihat gambarnya.
+s: I have a question. = Saya punya pertanyaan.
+s: Please speak slowly. = Tolong bicara pelan-pelan. || Speak slowly, please.
+g: ___ the door, please. | Close / Closes / Closing | Instruksi memakai kata kerja dasar.
+g: ___ speak Indonesian in this class. | Don't / Not / No | Larangan diawali "don't".
+g: Look ___ the picture. | at / to / on | "Look" selalu diikuti "at" sebelum benda yang dilihat.
+g: Please sit ___. | down / under / in | "Sit down" berarti duduk.
+g: Listen ___ the teacher. | to / at / on | "Listen" diikuti "to".
+g: ___ you help me? | Can / Are / Is | Minta bantuan dengan "Can you...?".
+g: I ___ understand the question. | don't / am not / not | Kata kerja biasa dinegatifkan dengan "don't".
+g: Please ___ your name. | write / listen / jump | Nama ditulis, jadi "write".
+r: The first lesson
+l: Teacher: Good morning, class. Please sit down.
+l: Teacher: Open your books and look at page ten. There is a picture of a fox.
+l: Riko: Sorry, I don't understand. What page?
+l: Teacher: Page ten. Now listen and repeat: "The fox can run."
+l: Class: The fox can run!
+l: Teacher: Very good. Now write the answer. Don't speak, please.
+q: Halaman berapa yang harus dibuka? | Sepuluh / Dua / Dua belas
+q: Gambar apa yang ada di halaman itu? | Rubah / Kucing / Burung
+q: Mengapa Riko bertanya? | Dia tidak mengerti / Dia lapar / Dia terlambat
+q: Apa larangan guru saat menulis jawaban? | Berbicara / Duduk / Membaca
+t: Tulis dua instruksi yang biasa dikatakan guru di kelas. | Open your book, please. Don't run in the class.

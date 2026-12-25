@@ -1,0 +1,560 @@
+== A tale well told | Seni bercerita
+goal: Combine narrative tenses to tell a vivid story.
+note: Use the past simple for the main events, the past continuous for the background, the past perfect for earlier events, and the past perfect continuous (had been + -ing) for a longer activity that led up to a moment in the past.
+ex: We had been driving for hours when the engine died. = Kami sudah berkendara berjam-jam ketika mesinnya mati.
+ex: The sun was setting as we arrived. = Matahari sedang terbenam ketika kami tiba.
+w: plot = alur cerita = the main events of a story
+w: character = tokoh = a person in a story
+w: twist = kejutan cerita = an unexpected change in a story
+w: setting = latar = the place and time of a story
+w: glance = melirik = to look quickly
+w: whisper = berbisik = to speak very quietly
+w: wander = berkelana = to walk without a clear purpose
+w: vanish = lenyap = to disappear suddenly
+w: reveal = mengungkap = to make something known
+w: breathtaking = menakjubkan = extremely beautiful or impressive
+w: eerie = menyeramkan = strange and frightening
+w: hesitate = ragu-ragu = to pause before acting
+w: eventually = pada akhirnya = in the end, after some time
+w: meanwhile = sementara itu = at the same time
+s: We had been driving for hours when the engine died. = Kami sudah berkendara berjam-jam ketika mesinnya mati. || When the engine died, we had been driving for hours.
+s: She hesitated before opening the letter. = Dia ragu sebelum membuka surat itu. || Before opening the letter, she hesitated.
+s: The streets were empty because everyone had left. = Jalanan kosong karena semua orang sudah pergi. || Because everyone had left, the streets were empty.
+s: He glanced at the clock and stood up. = Dia melirik jam lalu berdiri.
+s: Meanwhile, the guests were getting impatient. = Sementara itu, para tamu mulai tidak sabar. || The guests, meanwhile, were getting impatient.
+s: Nobody had expected such a twist. = Tidak ada yang menduga kejutan seperti itu.
+s: The old house had been standing empty for decades. = Rumah tua itu sudah kosong selama puluhan tahun. || For decades the old house had been standing empty.
+s: Eventually, the truth was revealed. = Pada akhirnya kebenaran terungkap. || The truth was eventually revealed.
+s: The view from the top was breathtaking. = Pemandangan dari puncak sungguh menakjubkan. || From the top, the view was breathtaking.
+s: I was about to leave when the phone rang. = Saya baru mau pergi ketika telepon berdering. || When the phone rang, I was about to leave.
+g: They ___ for two hours before help arrived. | had been waiting / have been waiting / were waited | A longer activity before a past moment takes the past perfect continuous.
+g: It was dark, and the wind ___ through the trees. | was howling / had howled / has howled | Background description takes the past continuous.
+g: As soon as she saw him, she ___ away. | ran / was running / had run | A quick main event takes the past simple.
+g: His hands were dirty because he ___ in the garden. | had been working / has worked / works | The earlier activity explains the past result.
+g: I ___ about to call you when you texted. | was / had / did | "Be about to" means "on the point of doing something".
+g: By midnight, most of the guests ___. | had gone / have gone / were go | "By" + a past time takes the past perfect.
+g: While he ___ the room, the lights flickered. | was crossing / had crossed / crossed been | "While" introduces an action in progress.
+g: She told us how she ___ the painting years earlier. | had found / has found / finds | An event before another past event takes the past perfect.
+r: The last guest
+l: The hotel had been closed for the season, and Martin was enjoying the silence. He had just locked the front door when he heard footsteps upstairs. He froze. All the guests had checked out that morning; he had counted the keys himself. Holding a torch, he climbed the stairs. The door of room nine, which had been shut for years, was standing open. Inside, an elderly woman was sitting by the window. "You're late with the tea," she said without turning around. Martin glanced at the calendar on the wall. It showed the right day and the right month, but the year was 1962.
+q: Why did the footsteps surprise Martin? | He believed every guest had left / He was afraid of thieves / He had forgotten his keys
+q: What was unusual about room nine? | It had been closed for years / It had no window / It was still occupied by a family
+q: How did the woman react to him? | As if she had been expecting him / With fear / With an apology
+q: What does the calendar suggest? | He may have stepped into the past / The hotel was badly cleaned / It was the wrong month
+t: Write the opening of a mysterious story (5 or 6 sentences) using at least three narrative tenses. | Rain was falling as Dita walked home. She had been working late, and the streets were empty. Suddenly, a phone rang in an old booth. The booth had been broken for years. She hesitated, then picked it up. "Finally," whispered a voice that sounded exactly like hers.
+
+== By then | Menjelang nanti
+goal: Talk about actions in progress or completed at a future time.
+note: Future continuous (will be + -ing) describes an action in progress at a future moment. Future perfect (will have + V3) describes something completed before a future moment, often with "by". Use the present, not "will", after when, as soon as, and by the time.
+ex: This time tomorrow, I'll be flying. = Besok jam segini saya sedang terbang.
+ex: By 2030, she will have graduated. = Pada 2030 dia sudah lulus.
+w: innovation = inovasi = a new idea or method
+w: sustainable = berkelanjutan = able to continue without harming the environment
+w: renewable = terbarukan = that can be replaced naturally
+w: artificial = buatan = made by people, not natural
+w: device = perangkat = a machine or tool for a purpose
+w: launch = meluncurkan = to start or introduce something new
+w: expand = memperluas = to become or make larger
+w: replace = menggantikan = to take the place of something
+w: obsolete = usang = no longer used because something better exists
+w: breakthrough = terobosan = an important discovery
+w: predictable = mudah ditebak = happening in a way you expect
+w: challenge = tantangan = something difficult that tests you
+w: shortage = kekurangan pasokan = a situation where there is not enough
+w: generation = generasi = people born around the same time
+s: This time next week, I will be lying on a beach. = Minggu depan jam segini saya sedang berbaring di pantai. || I will be lying on a beach this time next week. || This time next week, I'll be lying on a beach.
+s: By Friday, we will have finished the report. = Pada hari Jumat laporannya sudah selesai kami kerjakan. || We will have finished the report by Friday. || By Friday, we'll have finished the report.
+s: Will you be using the car tonight? = Apakah kamu akan memakai mobilnya malam ini? || Tonight, will you be using the car?
+s: Many jobs will have disappeared by then. = Banyak pekerjaan sudah akan hilang saat itu. || By then, many jobs will have disappeared.
+s: I will call you as soon as I land. = Saya akan meneleponmu begitu mendarat. || As soon as I land, I will call you. || I'll call you as soon as I land.
+s: Scientists are close to a major breakthrough. = Para ilmuwan hampir mencapai terobosan besar.
+s: Renewable energy is becoming cheaper every year. = Energi terbarukan makin murah setiap tahun. || Every year renewable energy is becoming cheaper.
+s: Don't call at nine; we will be having dinner. = Jangan menelepon pukul sembilan; kami sedang makan malam. || Don't call at nine; we'll be having dinner.
+s: They will have been married for fifty years in June. = Juni nanti mereka genap menikah lima puluh tahun. || In June they will have been married for fifty years.
+s: The company plans to launch a new device. = Perusahaan itu berencana meluncurkan perangkat baru.
+g: At eight tonight, I ___ the match, so don't call. | will be watching / will have watched / watch been | An action in progress at a future moment.
+g: By the time you arrive, we ___ dinner. | will have finished / will be finish / finished | Completed before a future moment.
+g: I'll text you when I ___ home. | get / will get / will be getting | After "when" with future meaning, use the present.
+g: In ten years, people ___ very different cars. | will be driving / will have drive / are drove | An activity in progress in the future.
+g: She ___ the book by next Monday. | will have read / will be reading been / reads | "By" + a future time takes the future perfect.
+g: ___ you be passing the post office today? | Will / Do / Have | The future continuous is a polite way to ask about plans.
+g: By 2050, the population ___ even more. | will have grown / will be grow / grew | Completed growth before 2050.
+g: We can leave as soon as he ___ ready. | is / will be / is being | Use the present after "as soon as".
+r: The city in 2050
+l: Presenter: Dr. Halim, what will our cities look like in 2050?
+l: Dr. Halim: By then, most cities will have banned petrol cars. We'll be sharing small electric vehicles instead of owning them.
+l: Presenter: So private cars will have become obsolete?
+l: Dr. Halim: In city centers, yes. In rural areas, people will still be driving their own cars.
+l: Presenter: What worries you most?
+l: Dr. Halim: Water. Unless we act now, a third of large cities will be facing serious shortages.
+l: Presenter: Is there any good news?
+l: Dr. Halim: Certainly. Many roofs will have been turned into gardens, and the air will be cleaner than it has been for a century.
+q: What will most cities have done by 2050, according to Dr. Halim? | Banned petrol cars / Built more car parks / Stopped using electric vehicles
+q: Where will private cars still be common? | In rural areas / In city centers / Nowhere
+q: What is his main concern? | A lack of water / Air quality / The cost of electricity
+q: What will some roofs become? | Gardens / Car parks / Solar factories
+t: Describe your life in 2040 (5 sentences) using the future continuous and the future perfect. | By 2040, I will have finished my studies. I will be working as an architect. My parents will have retired. We will be living in a smaller city. I hope robots will be doing the housework.
+
+== If only I had known | Menyesali masa lalu
+goal: Imagine how the past could have been different.
+note: Third conditional: If + had + V3, would have + V3. It describes an unreal past and its unreal result. "Could have" shows a missed ability, and "might have" shows a possibility.
+ex: If I had studied, I would have passed. = Seandainya belajar, saya pasti lulus.
+ex: You could have told me! = Kamu bisa saja memberi tahu saya!
+w: consequence = konsekuensi = a result of an action
+w: mistake = kesalahan = something done wrong
+w: blame = menyalahkan = to say someone is responsible for something bad
+w: warning = peringatan = something that tells you about danger
+w: ignore = mengabaikan = to pay no attention to
+w: prevent = mencegah = to stop something from happening
+w: narrowly = nyaris = by only a small amount
+w: fate = takdir = a power believed to control events
+w: coincidence = kebetulan = things happening together by chance
+w: fortunate = beruntung = lucky
+w: survive = bertahan hidup = to continue to live after danger
+w: outcome = hasil akhir = the final result
+w: alternative = alternatif = another possible choice
+w: hindsight = melihat ke belakang = understanding an event only after it has happened
+s: If I had known, I would have helped you. = Seandainya tahu, saya pasti membantumu. || I would have helped you if I had known.
+s: She would have missed the flight if she had overslept. = Dia akan ketinggalan pesawat seandainya kesiangan. || If she had overslept, she would have missed the flight.
+s: You could have been seriously injured. = Kamu bisa saja terluka parah.
+s: If they had listened, this would not have happened. = Seandainya mereka mendengarkan, ini tidak akan terjadi. || This would not have happened if they had listened. || If they had listened, this wouldn't have happened.
+s: We might have won with a better plan. = Kita mungkin menang dengan rencana yang lebih baik. || With a better plan, we might have won.
+s: What would you have done in my place? = Apa yang akan kamu lakukan di posisi saya? || In my place, what would you have done?
+s: He ignored every warning he was given. = Dia mengabaikan setiap peringatan yang diberikan.
+s: It was a strange coincidence that we met. = Kebetulan yang aneh kita bertemu.
+s: Don't blame yourself for the outcome. = Jangan salahkan dirimu atas hasilnya. || Do not blame yourself for the outcome.
+s: In hindsight, it was a terrible idea. = Kalau dipikir lagi, itu ide yang buruk. || It was a terrible idea in hindsight.
+g: If you ___ me, I would have come. | had called / called have / would have called | The if-clause takes "had" + V3.
+g: She would have ___ the job if she had applied. | got / get / getting | "Would have" is followed by V3.
+g: If we had left earlier, we ___ the train. | wouldn't have missed / didn't miss / won't have missed | An unreal past result: "wouldn't have" + V3.
+g: He ___ have died, but the doctors saved him. | could / can / will | "Could have" describes a danger that did not happen.
+g: What would have happened if nobody ___ the fire? | had noticed / noticed had / would notice | The if-clause takes the past perfect.
+g: If it ___ for your help, I would have failed. | hadn't been / wasn't been / isn't | "If it hadn't been for" means "without".
+g: I would have written if I ___ your address. | had had / would have / have had | The past perfect of "have" is "had had".
+g: They ___ have heard us; the music was very loud. | might not / might to not / mustn't | "Might not have" expresses a past possibility.
+r: A missed train
+l: On a cold morning in 1998, Elena spilled coffee on her shirt. If she hadn't gone back to change, she would have caught the 8:15 train. Annoyed, she waited for the next one and sat beside a man who was reading a book she loved. They talked all the way to the city. If the train had been on time, their conversation would have ended there, but it stopped in a tunnel for two hours. Today, Elena and Marco have three children and a shelf full of coffee cups. "If I had been more careful," she says, "I would have been on time for work, and late for my life."
+q: Why did Elena miss the 8:15 train? | She went back to change her shirt / She overslept / It left early
+q: What started her conversation with Marco? | A book / A coffee / A delay announcement
+q: How did the delay affect them? | It gave them more time to talk / It made them argue / It made Marco miss his stop
+q: What does Elena mean by "late for my life"? | She would never have met Marco / She would have lost her job / She would have been unhappy at work
+t: Describe a moment that changed your life and what would have happened otherwise (5 sentences). | In 2019 I moved to Bandung for work. If I had stayed in my hometown, I would have taken over my father's shop. I would never have learned to code. I might not have met my best friend. I am glad I took the risk.
+
+== I wish things were different | Penyesalan dan keinginan
+goal: Express wishes and mix past causes with present results.
+note: I wish + past simple (about now): I wish I were taller. I wish + past perfect (about the past): I wish I had listened. I wish + would (to complain about someone's behavior): I wish you would stop. Mixed conditional: If I had studied medicine, I would be a doctor now.
+ex: I wish I could speak French. = Andai saya bisa berbahasa Prancis.
+ex: If I had slept, I wouldn't be tired now. = Seandainya tidur, sekarang saya tidak akan lelah.
+w: ashamed = malu (merasa bersalah) = feeling bad about something you did
+w: envy = iri = to wish you had what someone else has
+w: grateful = bersyukur = feeling thanks
+w: homesick = rindu rumah = sad because you are far from home
+w: ambition = ambisi = a strong wish to achieve something
+w: sacrifice = pengorbanan = giving up something important for something else
+w: courage = keberanian = the ability to face fear
+w: dilemma = dilema = a difficult choice between two things
+w: settle down = hidup menetap = to begin to live a quieter, steadier life
+w: miss out on = melewatkan kesempatan = to lose a chance to enjoy something
+w: guilty = bersalah = having done something wrong
+w: content = puas = quietly happy with what you have
+w: desperate = putus asa = having almost no hope
+w: long for = mendambakan = to want something very much
+s: I wish I could speak French fluently. = Andai saya bisa berbahasa Prancis dengan lancar.
+s: She wishes she had accepted the offer. = Dia menyesal tidak menerima tawaran itu.
+s: I wish you would stop interrupting me. = Tolong berhentilah menyela saya.
+s: If only I had more time! = Andai saja saya punya lebih banyak waktu!
+s: If I had saved money, I would own a house now. = Seandainya dulu menabung, sekarang saya punya rumah. || I would own a house now if I had saved money. || If I had saved money, I would now own a house.
+s: He wishes he weren't so shy. = Dia berharap tidak sepemalu itu.
+s: I felt homesick during my first month abroad. = Saya rindu rumah selama bulan pertama di luar negeri. || During my first month abroad, I felt homesick.
+s: We are grateful for everything you did. = Kami bersyukur atas semua yang kamu lakukan. || We're grateful for everything you did.
+s: It is time we went home. = Sudah waktunya kita pulang. || It's time we went home.
+s: She would rather stay in tonight. = Dia lebih suka di rumah malam ini. || Tonight she would rather stay in.
+g: I wish I ___ taller. | were / am / would be | A wish about the present takes a past form.
+g: I wish I ___ that email last night. | hadn't sent / didn't sent / haven't sent | A regret about the past takes the past perfect.
+g: I wish it ___ raining! | would stop / stops / will stop | "Would" expresses impatience with a situation.
+g: If I had taken that job, I ___ in Tokyo now. | would be living / would have living / will live | Past cause, present result.
+g: If only I ___ how to swim! | knew / know / have known | "If only" about the present takes the past simple.
+g: It's high time you ___ a haircut. | got / get / will get | "It's time" + subject takes the past simple.
+g: I'd rather you ___ anyone. | didn't tell / don't told / not tell | "I'd rather" + another subject takes the past simple.
+g: If she weren't so stubborn, she ___ years ago. | would have apologized / would apologizing / will have apologized | Permanent character, past result.
+r: Letters to an advice column
+l: Dear Aunt Vera, I gave up a scholarship abroad to stay near my boyfriend. We broke up six months later. If I had gone, I would be finishing my degree now. My friends post photos from universities all over the world, and I envy them. I wish I had been braver. Is it too late? Signed, Stuck.
+l: Dear Stuck, we all wish we could rewrite a chapter or two. But regret is only useful if it points somewhere. You say you wish you had been braver, so what would a brave person do this week? Scholarships open every year. I'd rather you spent an hour on one application than another evening looking at other people's photos. It's time you stopped asking whether it is too late. Warmly, Vera.
+q: What does "Stuck" regret? | Turning down a scholarship / Ending a relationship / Posting photos online
+q: What would she be doing now if she had gone? | Completing her degree / Living with her boyfriend / Looking for a job
+q: What is Vera's view of regret? | It should lead to action / It is always harmful / It should be shared with friends
+q: What does Vera recommend? | Working on an application / Deleting her accounts / Contacting her ex-boyfriend
+t: Write about three wishes: one about now, one about the past, and one about someone's behavior. Explain each. | I wish I lived closer to the sea, because the city makes me tired. I wish I had learned the piano as a child. I also wish my neighbor would stop playing loud music at midnight.
+
+== It is said that | Berita dan layanan
+goal: Report general beliefs and services with advanced passives.
+note: Use "It is said that..." or "She is said to be..." to report what people believe without naming the source. Causative: have/get something done means someone else does it for you. I had my hair cut (someone cut it for me).
+ex: He is believed to be in Spain. = Dia diyakini berada di Spanyol.
+ex: I had my car repaired. = Saya memperbaikkan mobil (di bengkel).
+w: source = sumber = where information comes from
+w: headline = judul berita = the title of a news story
+w: broadcast = menyiarkan = to send out on radio or TV
+w: claim = mengklaim = to say something is true without proof
+w: allegedly = konon (dituduhkan) = said to be true but not proven
+w: investigate = menyelidiki = to try to find the facts
+w: official = pejabat = a person with a position of authority
+w: witness = saksi = a person who saw an event
+w: estimate = memperkirakan = to guess an amount using information
+w: bias = keberpihakan = an unfair preference
+w: reliable source = sumber tepercaya = a place you can trust for information
+w: publish = menerbitkan = to print or post for the public
+w: spread = menyebar = to reach more and more people
+w: verify = memverifikasi = to check that something is true
+s: He is said to be the richest man in town. = Konon dia orang terkaya di kota.
+s: It is believed that the fire started in the kitchen. = Diyakini bahwa api berawal dari dapur.
+s: I need to have my passport renewed. = Saya perlu memperpanjang paspor. || I need to get my passport renewed.
+s: She had her portrait painted. = Potretnya dilukis oleh orang lain. || She got her portrait painted.
+s: Thousands are thought to have joined the march. = Ribuan orang diperkirakan ikut pawai.
+s: The story spread before anyone verified it. = Berita itu menyebar sebelum ada yang memverifikasinya. || Before anyone verified it, the story spread.
+s: We are having the kitchen redecorated. = Dapur kami sedang direnovasi. || We're having the kitchen redecorated.
+s: The suspect is reported to have left the country. = Tersangka dilaporkan telah meninggalkan negara itu.
+s: Always check who published the article. = Selalu periksa siapa yang menerbitkan artikel itu.
+s: A witness claimed to have seen the driver. = Seorang saksi mengaku melihat pengemudinya.
+g: She ___ to be a genius. | is said / says / is saying | Reporting passive: be said + to.
+g: It ___ that sugar is addictive. | is believed / believes / is believing | "It is believed that" reports a general opinion.
+g: I'm going to have my hair ___. | cut / cutting / to cut | Causative: have + object + V3.
+g: He is thought ___ the money last year. | to have stolen / to steal / stealing | For an earlier event, use "to have" + V3.
+g: Where did you get your bike ___? | fixed / fix / to fix | "Get something done" takes V3.
+g: The painting is estimated ___ worth a million dollars. | to be / being / is | "Be estimated to be".
+g: We had our roof ___ after the storm. | repaired / repair / repairing | Someone else repaired it for us.
+g: There ___ to be a secret tunnel under the castle. | is said / says / said is | "There is said to be" reports a rumor.
+r: Real or fake?
+l: Last week, a photo of a shark swimming on a flooded highway was shared two million times. The animal was said to have escaped from an aquarium. In fact, the same shark has appeared after almost every major storm since 2011. The image is believed to have been created by combining a road scene with a magazine photo. Why does it keep spreading? Dramatic images are often shared before they are checked. Before you post, ask three questions: who published this, when was it taken, and has it been verified by a reliable source? If you can't answer, don't press "share".
+q: What is the truth about the shark photo? | It was edited from two images / It was taken last week / It shows an escaped animal
+q: Why has the photo been seen before? | It reappears after big storms / The aquarium uses it in advertisements / It won a prize in 2011
+q: Why does it spread so easily, according to the text? | It is dramatic and people don't check it / Officials share it / It is funny
+q: What is the main purpose of the text? | To encourage checking before sharing / To warn people about sharks / To advertise a news site
+t: Write a short news report (5 sentences) about a strange event, using at least two reporting passives. | A large pink cloud was seen over the town on Sunday. It is believed to have come from a paint factory. Several residents reported a sweet smell. No one is thought to have been hurt. Officials are investigating the cause.
+
+== Details that define | Kalimat yang kaya detail
+goal: Add precise detail with advanced relative clauses.
+note: Prepositions can go before "which" and "whom" in formal English: the topic about which she spoke. "Which" can refer to a whole idea: He was late, which annoyed everyone. Reduced clauses drop the pronoun: the man sitting there; the car parked outside.
+ex: She won, which surprised us all. = Dia menang, dan itu mengejutkan kami semua.
+ex: People living nearby heard it. = Orang-orang yang tinggal di dekat situ mendengarnya.
+w: heritage = warisan budaya = traditions and buildings from the past
+w: ancestor = leluhur = a family member who lived long ago
+w: custom = adat = something people traditionally do
+w: diverse = beragam = including many different types
+w: identity = identitas = who a person or group is
+w: ceremony = upacara = a formal traditional event
+w: belief = kepercayaan = something you think is true
+w: generous portion = porsi besar = a large serving of food
+w: preserve = melestarikan = to keep something in its original state
+w: extinct = punah = no longer existing
+w: dialect = dialek = a regional form of a language
+w: rural = pedesaan = of the countryside
+w: craftsman = perajin = a person skilled at making things by hand
+w: origin = asal-usul = where something began
+s: The people living nearby heard everything. = Orang-orang yang tinggal di dekat situ mendengar semuanya. || The people who live nearby heard everything.
+s: He arrived late, which annoyed the guests. = Dia datang terlambat, yang membuat para tamu kesal.
+s: The village, most of which is very old, is protected. = Desa itu, yang sebagian besarnya sangat tua, dilindungi.
+s: This is the tradition for which the island is famous. = Inilah tradisi yang membuat pulau itu terkenal. || This is the tradition which the island is famous for. || This is the tradition that the island is famous for.
+s: She has two sons, both of whom are musicians. = Dia punya dua putra, keduanya musisi.
+s: Songs written in dying languages must be preserved. = Lagu yang ditulis dalam bahasa yang hampir punah harus dilestarikan.
+s: Whoever finds the ring can keep it. = Siapa pun yang menemukan cincinnya boleh menyimpannya.
+s: The reason why they left remains a mystery. = Alasan mereka pergi tetap menjadi misteri. || The reason they left remains a mystery.
+s: Many local customs are slowly disappearing. = Banyak adat setempat perlahan menghilang. || Slowly, many local customs are disappearing. || Many local customs are disappearing slowly.
+s: The dance has its origins in an ancient ceremony. = Tarian itu berasal dari sebuah upacara kuno.
+g: The colleague with ___ I share an office is on leave. | whom / who / which | After a preposition, use "whom" for people.
+g: She passed the exam, ___ made her parents proud. | which / that / what | "Which" can refer to a whole clause.
+g: The bridge ___ in 1890 is still in use. | built / building / was built | A reduced passive clause uses V3.
+g: Anyone ___ to join should sign up today. | wishing / wished / wishes | A reduced active clause uses "-ing".
+g: He wrote ten novels, three of ___ became films. | which / them / that | Quantity + "of which" for things.
+g: The hotel in ___ we stayed was charming. | which / where / that | After a preposition, use "which".
+g: I'll give it to ___ needs it most. | whoever / whomever is / who ever does | "Whoever" is the subject of "needs".
+g: ___ you need is a long holiday. | What / That / Which | "What" means "the thing that".
+r: The last speaker
+l: In a small coastal village lives Ibu Sarah, a woman of eighty-nine who is believed to be the last fluent speaker of her language. The songs her grandmother taught her, many of which describe winds and tides, have never been written down. That is changing. Students working with a local university visit her every month, recording stories which would otherwise be lost. The language has eleven words for "wave", each of which describes a different danger. "Young people used to be ashamed of it," she says, "which made me sad." Now her great-grandson, with whom she lives, greets her in the old language every morning.
+q: What makes Ibu Sarah special? | She may be the last fluent speaker of a language / She has written many songs / She teaches at a university
+q: What are the students doing? | Recording her stories / Learning to fish / Building a school
+q: Why does the language have many words for "wave"? | Each one names a different danger / The people love poetry / The words come from different villages
+q: What has changed among young people? | One of them now uses the language daily / They have all left the village / They are more ashamed than before
+t: Describe a tradition from your region (5 sentences) using at least three relative clauses. | Every year my town holds a boat race which attracts thousands of visitors. The boats, most of which are painted red, are over a century old. The families living by the river cook for everyone. My uncle, who won twice, now trains young rowers. It is a tradition of which we are very proud.
+
+== It must have been | Menebak masa lalu
+goal: Make deductions and criticisms about the past.
+note: Must have + V3: I'm sure it happened. Can't have / couldn't have + V3: I'm sure it didn't. Might/may/could have + V3: perhaps it happened. Should have + V3: it was the right thing, but it didn't happen. Needn't have + V3: it wasn't necessary.
+ex: You must have dropped it. = Kamu pasti menjatuhkannya.
+ex: You should have told me. = Seharusnya kamu memberi tahu saya.
+w: archaeologist = arkeolog = a person who studies ancient remains
+w: ancient = kuno = from a very long time ago
+w: theory = teori = an idea that explains something
+w: ruins = reruntuhan = the remains of old buildings
+w: abandon = meninggalkan = to leave for ever
+w: puzzle = teka-teki = something hard to understand
+w: assume = berasumsi = to think something is true without proof
+w: conclude = menyimpulkan = to decide after thinking
+w: treasure = harta karun = valuable objects such as gold
+w: tomb = makam = a large grave
+w: collapse = runtuh = to fall down suddenly
+w: remains = sisa-sisa = the parts left after the rest has gone
+w: civilization = peradaban = an organized society and its culture
+w: trace = jejak = a small sign that something existed
+s: You must have left it on the train. = Kamu pasti meninggalkannya di kereta.
+s: She can't have known about the plan. = Dia tidak mungkin tahu tentang rencana itu.
+s: They might have taken a different route. = Mereka mungkin mengambil rute lain.
+s: I should have listened to your advice. = Seharusnya saya mendengarkan saranmu.
+s: You needn't have bought so much food. = Kamu sebenarnya tidak perlu membeli makanan sebanyak itu.
+s: The city may have been abandoned after a flood. = Kota itu mungkin ditinggalkan setelah banjir. || After a flood, the city may have been abandoned.
+s: He shouldn't have shouted at her. = Seharusnya dia tidak membentaknya.
+s: How could they have moved such huge stones? = Bagaimana mereka bisa memindahkan batu sebesar itu?
+s: Experts concluded that the tomb was empty. = Para ahli menyimpulkan bahwa makam itu kosong.
+s: There was no trace of the ancient city. = Tidak ada jejak kota kuno itu.
+g: The ground is wet. It ___ last night. | must have rained / must rain / should have rained | A strong deduction about the past.
+g: He ___ have finished already. He only started a minute ago! | can't / must / should | We are sure it did not happen.
+g: I'm not sure, but she ___ have missed the bus. | might / must to / can | A past possibility.
+g: You ___ have told me earlier. Now it's too late. | should / must / might not | Criticism of a past action.
+g: I ___ have worried. Everything was fine. | needn't / mustn't / can't | It was not necessary to worry.
+g: They must ___ been very rich to build this. | have / had / has | A modal is always followed by "have".
+g: She ___ have eaten the cake. She's allergic to nuts. | couldn't / must / needn't | Impossible, given the evidence.
+g: I ___ gone to bed earlier. I'm exhausted. | should have / must have / should had | Regret about a past action.
+r: The stones of Baru
+l: Guide: Nobody knows for certain who built these walls. The stones weigh up to forty tons, so the builders must have used ropes and wooden rollers.
+l: Visitor: Couldn't they have used animals?
+l: Guide: They can't have used horses, because there weren't any on the island at that time.
+l: Visitor: Why did they leave?
+l: Guide: There are two theories. The wells may have dried up, or there might have been a war. But we've found no weapons, so it can't have been a very violent end.
+l: Visitor: And this hole in the wall?
+l: Guide: Ah. In 1910, a treasure hunter used dynamite. He shouldn't have done that. All he found was a broken pot.
+q: Why does the guide rule out horses? | There were none on the island then / They were too weak / They were sacred animals
+q: Why is a violent war considered unlikely? | No weapons have been found / The walls are too strong / The wells were full
+q: What does the guide think of the treasure hunter? | He acted wrongly / He was a skilled scientist / He was lucky
+q: What did the treasure hunter discover? | A broken pot / Gold / A tomb
+t: Think of an unsolved mystery, big or small. Write 5 sentences with past modals. | My lunch disappeared from the office fridge. Someone must have taken it by mistake. It can't have been Rudi, because he was on holiday. It might have been the new intern. I should have written my name on the box.
+
+== He insisted on paying | Menyampaikan maksud
+goal: Use precise reporting verbs with the right pattern.
+note: Verb + to: offer, promise, threaten, refuse. Verb + object + to: remind, encourage, persuade, warn. Verb + -ing: admit, deny, recommend. Verb + preposition + -ing: insist on, apologize for, accuse someone of, congratulate someone on.
+ex: She reminded me to call. = Dia mengingatkan saya untuk menelepon.
+ex: He apologized for being late. = Dia minta maaf karena terlambat.
+w: persuade = membujuk = to make someone agree to do something
+w: encourage = menyemangati = to give someone confidence to do something
+w: remind = mengingatkan = to help someone remember
+w: threaten = mengancam = to say you will cause harm
+w: accuse = menuduh = to say someone did something wrong
+w: insist = bersikeras = to say firmly that something must happen
+w: recommend = merekomendasikan = to say something is good or suitable
+w: negotiate = bernegosiasi = to discuss in order to agree
+w: compromise = kompromi = an agreement where each side gives up something
+w: conflict = konflik = a serious disagreement
+w: concern = kekhawatiran = a feeling of worry
+w: demand = menuntut = to ask for something strongly
+w: settle = menyelesaikan (sengketa) = to end an argument
+w: objection = keberatan = a reason for disagreeing
+s: He insisted on paying for dinner. = Dia bersikeras membayar makan malam.
+s: She persuaded me to change my mind. = Dia membujuk saya untuk berubah pikiran.
+s: They accused him of stealing the documents. = Mereka menuduhnya mencuri dokumen.
+s: I apologized for arriving late. = Saya minta maaf karena datang terlambat.
+s: He denied breaking the window. = Dia menyangkal memecahkan jendela.
+s: Remind me to send the email. = Ingatkan saya untuk mengirim surelnya.
+s: The union threatened to go on strike. = Serikat pekerja mengancam akan mogok.
+s: My teacher encouraged me to apply. = Guru saya menyemangati saya untuk mendaftar.
+s: Both sides reached a compromise. = Kedua pihak mencapai kompromi.
+s: She congratulated us on winning the contract. = Dia mengucapkan selamat atas kontrak yang kami menangkan.
+g: He offered ___ us to the airport. | to drive / driving / drive | Offer + to.
+g: She reminded me ___ the door. | to lock / locking / lock | Remind + object + to.
+g: They accused her ___ lying. | of / for / on | Accuse someone of + -ing.
+g: He denied ___ the vase. | breaking / to break / break | Deny + -ing.
+g: I insist on ___ the manager. | seeing / to see / see | Insist on + -ing.
+g: She warned us ___ there alone. | not to go / to not going / don't go | Warn + object + not to.
+g: He apologized for ___ my name. | forgetting / to forget / forget | Apologize for + -ing.
+g: I recommend ___ the museum early. | visiting / to visiting / visit to | Recommend + -ing.
+r: The noisy restaurant
+l: When residents of Mill Lane complained about noise from a new restaurant, the owner, Mr. Costa, denied breaking any rules. The residents accused him of ignoring their emails and threatened to contact the city council. Mr. Costa insisted on meeting them in person, and a local teacher offered to lead the discussion. For the first hour, nobody agreed on anything. Then the teacher encouraged each side to name one thing it needed. The residents demanded quiet after ten; Mr. Costa needed his outdoor tables. In the end, he promised to close the terrace at ten, and the residents agreed to withdraw their complaint. He also apologized for not answering sooner, and invited everyone to dinner.
+q: What did Mr. Costa deny? | Breaking rules / Receiving emails / Owning the restaurant
+q: What helped the two sides move forward? | Each named one essential need / The council made a decision / Mr. Costa closed the restaurant
+q: What did the residents get? | A quiet terrace after ten / Free meals every week / A new road
+q: Which word best describes the ending? | A compromise / A defeat / A threat
+t: Describe a disagreement and how it was solved (5 sentences) using at least four reporting verbs. | My brother accused me of losing his charger. I denied touching it. Our mother suggested checking the car, and we found it there. He apologized for shouting. I agreed to forget about it, and he offered to buy ice cream.
+
+== The right amount | Artikel dan jumlah
+goal: Use articles and quantifiers accurately.
+note: Use no article for general plurals and uncountable nouns: Dogs are loyal. Use "the" when we know which one. "Few" and "little" mean "not enough"; "a few" and "a little" mean "some". "Each" and "every" take a singular verb. "Neither" and "either" refer to two things.
+ex: Few people agreed. = Hanya sedikit yang setuju.
+ex: The rich pay more tax. = Orang kaya membayar pajak lebih banyak.
+w: economy = ekonomi = the system of money and trade
+w: tax = pajak = money paid to the government
+w: income = pendapatan = money you earn
+w: debt = utang = money you owe
+w: budget = anggaran = a plan for spending money
+w: invest = berinvestasi = to put money into something to make a profit
+w: profit = laba = money gained in business
+w: poverty = kemiskinan = the state of being poor
+w: majority = mayoritas = more than half
+w: average = rata-rata = the usual or middle amount
+w: increase = kenaikan = a rise in number or amount
+w: decline = penurunan = a fall in number or quality
+w: wealth = kekayaan = a large amount of money or property
+w: unemployment = pengangguran = the state of people having no jobs
+s: Few people understood the question. = Hanya sedikit orang yang memahami pertanyaannya.
+s: The majority of students work part-time. = Sebagian besar mahasiswa bekerja paruh waktu.
+s: Every member has the right to vote. = Setiap anggota berhak memilih.
+s: Neither of the answers is correct. = Kedua jawaban itu tidak ada yang benar.
+s: Unemployment has fallen for the third year. = Pengangguran turun selama tiga tahun berturut-turut. || For the third year, unemployment has fallen.
+s: We have very little money left. = Uang kami tinggal sedikit sekali.
+s: The unemployed need better support. = Para penganggur butuh dukungan yang lebih baik.
+s: A great deal of money was wasted. = Banyak sekali uang yang terbuang.
+s: Life in the capital is expensive. = Hidup di ibu kota itu mahal. || In the capital, life is expensive.
+s: Most of the profit came from exports. = Sebagian besar laba berasal dari ekspor.
+g: ___ happiness cannot be bought. | (no article) / The / A | General uncountable nouns take no article.
+g: She has ___ friends here, so she feels lonely. | few / a few / little | "Few" means "not enough" with countable nouns.
+g: We still have ___ time. Let's have a coffee. | a little / little / a few | "A little" means "some", with uncountable nouns.
+g: Each of the students ___ a laptop. | has / have / having | "Each" takes a singular verb.
+g: ___ rich should help those in need. | The / A / Some of | "The" + adjective names a group of people.
+g: He plays ___ violin beautifully. | the / an / some | Musical instruments usually take "the".
+g: Neither of my parents ___ a car. | drives / are driving / drive to | In formal English, "neither of" takes a singular verb.
+g: There is ___ evidence to support that claim. | little / few / many | "Evidence" is uncountable; "little" means "almost none".
+r: The basic income experiment
+l: In 2017, a small town gave each of its two hundred poorest adults a monthly payment with no conditions. Few experts expected success, and a number of critics predicted that most of them would stop working. After two years, the results surprised both sides. Very few participants had left their jobs, and most of those who had were studying. A great deal of the money was spent on food, rent, and school supplies; little went on alcohol. However, neither side could claim total victory. The payments reduced stress and debt, but they had almost no effect on unemployment. "A little security goes a long way," said one mother, "but it doesn't build a factory."
+q: What did critics predict? | Most people would stop working / Debt would increase / The town would grow
+q: What happened to most participants who left their jobs? | They were studying / They moved away / They retired
+q: What did the payments fail to change? | Unemployment / Stress / Debt
+q: What does the mother's comment suggest? | Payments help, but they don't create jobs / Factories are dangerous / The money was wasted
+t: Describe how people in your country spend money (5 sentences) using at least four quantifiers. | Most families spend a great deal of their income on food. Few young people can afford a house. Many of my friends spend a little every day on coffee. Almost every household pays for the internet. Neither of my parents likes buying things online.
+
+== Remember to stop | Bentuk yang mengubah arti
+goal: Notice how -ing and to can change the meaning of a verb.
+note: Remember to do = don't forget; remember doing = have a memory. Stop to do = pause in order to; stop doing = end an activity. Try to do = make an effort; try doing = experiment. Regret to say = be sorry to announce; regret saying = be sorry about the past.
+ex: He stopped to smoke. = Dia berhenti sejenak untuk merokok.
+ex: He stopped smoking. = Dia berhenti merokok.
+w: addiction = kecanduan = being unable to stop a habit
+w: willpower = kekuatan tekad = the ability to control yourself
+w: routine = rutinitas = the usual things you do
+w: concentrate = berkonsentrasi = to give all your attention
+w: distract = mengalihkan perhatian = to take attention away
+w: procrastinate = menunda-nunda = to delay what you should do
+w: motivate = memotivasi = to make someone want to do something
+w: productive = produktif = achieving a lot
+w: anxiety = kecemasan = a feeling of worry or fear
+w: cope with = mengatasi = to deal with something difficult
+w: balance = keseimbangan = a good mix of different things
+w: give in = mengalah = to stop resisting
+w: reward = imbalan = something you get for doing well
+w: consistent = konsisten = always behaving in the same way
+s: Remember to lock the door. = Ingat untuk mengunci pintu.
+s: I remember meeting her in Prague. = Saya ingat pernah bertemu dengannya di Praha.
+s: We stopped to buy some water. = Kami berhenti untuk membeli air.
+s: Try turning it off and on again. = Coba matikan lalu nyalakan lagi.
+s: I regret telling him the secret. = Saya menyesal menceritakan rahasia itu kepadanya.
+s: She is used to working at night. = Dia terbiasa bekerja di malam hari. || She's used to working at night.
+s: He can't help laughing when he is nervous. = Dia tidak bisa menahan tawa saat gugup. || When he is nervous, he can't help laughing. || He can't help laughing when he's nervous.
+s: It is no use complaining about the weather. = Percuma mengeluh soal cuaca. || It's no use complaining about the weather.
+s: This room needs cleaning. = Kamar ini perlu dibersihkan.
+s: Small rewards keep me motivated. = Imbalan kecil membuat saya tetap termotivasi.
+g: Don't forget ___ the dog before you go out. | to feed / feeding / feed | A task you must not forget: "to".
+g: I'll never forget ___ the northern lights. | seeing / to see / see | A memory of the past: "-ing".
+g: He stopped ___ because his doctor told him to. | smoking / to smoke / smoke | He ended the habit.
+g: If the window won't open, try ___ it. | pushing / to pushing / push it | An experiment: "try" + "-ing".
+g: We regret ___ you that the flight is canceled. | to inform / informing / inform | Formal bad news: "regret to inform".
+g: I'm not used to ___ on the left. | driving / drive / drove | "Be used to" + "-ing" means "be accustomed to".
+g: They went on ___ even after the bell rang. | talking / to talk / talk | "Go on doing" means "continue".
+g: It's worth ___ the extra money. | paying / to pay / pay | "Be worth" + "-ing".
+r: The two-minute rule
+l: For years, I tried to become a morning runner and failed. I would remember to set the alarm, then forget why I had wanted to. A psychologist I met on a train suggested trying something smaller. "Stop relying on willpower," she said. "Make the habit take two minutes." So instead of running, I just put on my shoes and stepped outside. Some mornings I went back in. But most days, once I was out, I couldn't help going a little further. I remember feeling silly at first. I don't regret starting so small, though: last Sunday I stopped to tie my shoe at the tenth kilometer.
+q: What was the writer's original problem? | Being unable to keep a habit / Not owning running shoes / Having a health problem
+q: What is the "two-minute rule"? | Make a new habit very small at first / Run for two minutes only / Wake up two minutes earlier
+q: What usually happened once the writer was outside? | They ran further than planned / They went back to bed / They met the psychologist
+q: What does the last sentence show? | The writer can now run long distances / The writer has given up / The writer needs new shoes
+t: Describe a habit you want to start or stop (5 sentences) using remember, try, stop, or used to. | I want to stop checking my phone in bed. I have tried leaving it in the kitchen. I must remember to buy an alarm clock. I am not used to falling asleep in silence. I regret losing so many hours of sleep.
+
+== Building an argument | Menyusun argumen
+goal: Link ideas logically in formal writing.
+note: Contrast: whereas, while, nevertheless. Reason: due to + noun, since + clause. Result: consequently, as a result. Purpose: in order to, so that. Addition: furthermore, moreover. Watch the grammar: some connectors join clauses, others begin a new sentence.
+ex: He is shy, whereas his sister is outgoing. = Dia pemalu, sedangkan saudarinya supel.
+ex: I spoke slowly so that they could follow. = Saya bicara pelan supaya mereka bisa mengikuti.
+w: whereas = sedangkan = used to compare two different facts
+w: nevertheless = namun demikian = in spite of that
+w: furthermore = lebih lanjut = in addition (formal)
+w: consequently = akibatnya = as a result
+w: argument = argumen = a reason that supports an opinion
+w: convincing = meyakinkan = able to make you believe
+w: issue = persoalan = an important topic or problem
+w: factor = faktor = one of the things that affects a result
+w: significant = signifikan = large or important enough to notice
+w: contribute = berkontribusi = to help cause or achieve something
+w: urban = perkotaan = of a city
+w: policy = kebijakan = an official plan of action
+w: tackle = menangani = to try to deal with a problem
+w: valid = sah = based on good reasons
+s: The plan is expensive. Nevertheless, it is worth it. = Rencananya mahal. Namun demikian, itu sepadan. || The plan is expensive. Nevertheless, it's worth it.
+s: She spoke slowly so that everyone could follow. = Dia berbicara pelan supaya semua orang bisa mengikuti. || So that everyone could follow, she spoke slowly.
+s: Whereas cities grow, villages are shrinking. = Kota berkembang, sedangkan desa menyusut. || Villages are shrinking, whereas cities grow.
+s: The delay was due to technical problems. = Keterlambatan itu disebabkan masalah teknis.
+s: Several factors contribute to air pollution. = Beberapa faktor menyebabkan polusi udara.
+s: That is a valid argument, but I disagree. = Itu argumen yang masuk akal, tetapi saya tidak setuju. || That's a valid argument, but I disagree.
+s: Since nobody objected, the policy was approved. = Karena tidak ada yang keberatan, kebijakan itu disetujui. || The policy was approved since nobody objected.
+s: Governments must tackle this issue together. = Pemerintah harus menangani persoalan ini bersama-sama. || Together, governments must tackle this issue.
+s: Furthermore, the cost has doubled. = Lebih lanjut, biayanya sudah dua kali lipat. || The cost, furthermore, has doubled.
+s: We left early in order to avoid traffic. = Kami berangkat lebih awal untuk menghindari macet. || In order to avoid traffic, we left early.
+g: He works hard, ___ his brother is lazy. | whereas / despite / furthermore | "Whereas" contrasts two clauses.
+g: The match was canceled ___ heavy rain. | due to / since / because | "Due to" is followed by a noun phrase.
+g: Speak clearly ___ people can understand you. | so that / in order to / because of | "So that" is followed by a clause.
+g: The evidence is weak. ___, many people believe it. | Nevertheless / Consequently / Moreover | A surprising contrast.
+g: Prices rose sharply. ___, sales fell. | Consequently / Nevertheless / Whereas | A logical result.
+g: ___ you're here, let's begin. | Since / Due to / So that | "Since" can mean "because".
+g: The app is free. ___, it works offline. | Moreover / However / Consequently | Adds another point in the same direction.
+g: I wrote it down ___ forget. | so as not to / so that not / for not | A negative purpose: "so as not to".
+r: Should city centers be car-free?
+l: Urban planners increasingly argue that private cars should be removed from city centers. Supporters point out that streets without cars are safer and quieter; furthermore, shops in pedestrian zones often report higher sales. Critics, on the other hand, claim that such policies ignore people with disabilities and those who live where public transport is poor. This is a valid concern. Nevertheless, it is an argument for better design rather than for more cars. Several cities allow access for disabled drivers and deliveries, whereas everyone else uses trams or bicycles. Consequently, the question is no longer whether car-free centers can work, but who should be consulted when they are planned.
+q: What do supporters say about shops? | Their sales often rise / They have to move / They become noisier
+q: How does the writer respond to the critics? | Their concern is fair, but design can solve it / Their concern is completely false / Their concern proves the policy fails
+q: What solution do several cities use? | Special access for certain drivers / Free taxis for everyone / Closing the shops early
+q: What does the writer think is the key question now? | Who should be involved in planning / Whether car-free centers can work / How to sell more cars
+t: Write an argument (6 sentences) for or against homework, using at least four formal connectors. | Homework is often criticized. Nevertheless, it helps students practice alone. Furthermore, parents can see what their children learn. However, too much of it causes stress, whereas short tasks are effective. Consequently, schools should limit homework so that children can rest.
+
+== What I mean is | Memberi penekanan
+goal: Emphasize the information that matters most.
+note: Cleft sentences highlight one part: It was Tom who called. What I need is sleep. Add "do/does/did" before the verb for emphasis: I do like it! "So" + adjective, "such" + (a) + noun: so good; such a good day.
+ex: What matters is effort. = Yang penting adalah usaha.
+ex: I did tell you! = Saya memang sudah bilang!
+w: emphasize = menekankan = to give special importance to
+w: impression = kesan = an idea or feeling about someone or something
+w: audience = hadirin = the people who watch or listen
+w: speech = pidato = a formal talk
+w: gesture = gerak tubuh = a movement that shows meaning
+w: humor = humor = the quality of being funny
+w: inspire = mengilhami = to give someone a wish to do something
+w: engage = melibatkan = to attract and keep interest
+w: rehearse = berlatih (tampil) = to practice before a performance
+w: persuasive = persuasif = able to make people agree
+w: pause = jeda = a short stop
+w: enthusiasm = antusiasme = a strong feeling of interest
+w: memorable = berkesan = easy to remember
+w: feedback = umpan balik = opinions about how well you did
+s: What I need is a good night's sleep. = Yang saya butuhkan adalah tidur nyenyak semalam. || A good night's sleep is what I need.
+s: It was her voice that impressed the judges. = Suaranyalah yang membuat para juri terkesan.
+s: I do understand how you feel. = Saya sungguh mengerti perasaanmu.
+s: It was such a memorable evening. = Malam itu sungguh berkesan.
+s: The speech was so long that people fell asleep. = Pidatonya begitu panjang sampai orang-orang tertidur.
+s: What surprised me most was the silence. = Yang paling mengejutkan saya adalah keheningannya. || The silence was what surprised me most.
+s: He did warn you about the dog. = Dia memang sudah memperingatkanmu soal anjing itu.
+s: All I want is an honest answer. = Yang saya inginkan hanyalah jawaban jujur. || An honest answer is all I want.
+s: Good speakers use pauses to engage the audience. = Pembicara yang baik memakai jeda untuk menarik perhatian hadirin. || To engage the audience, good speakers use pauses.
+s: Your feedback is exactly what I needed. = Umpan balikmu persis yang saya butuhkan.
+g: ___ I love about this city is the food. | What / That / Which | "What I love... is" highlights the information after "is".
+g: It was in 2015 ___ they met. | that / when that / what | "It was... that" highlights the time.
+g: I ___ enjoy the show, honestly! | did / was / have | "Did" adds emphasis in the past.
+g: It was ___ a beautiful song that I cried. | such / so / very | "Such" + a + adjective + noun.
+g: The test was ___ hard that nobody passed. | so / such / too much | "So" + adjective + "that".
+g: ___ was my brother who broke it, not me. | It / He / There | A cleft sentence begins with "It was".
+g: She ___ look tired today. Is she okay? | does / do / is | "Does" + base verb for emphasis with "she".
+g: ___ I did was call the police. | What / It / Which | "What I did was..." highlights an action.
+r: How to be remembered
+l: Mentor: Your slides are fine, Laras. What worries me is the first minute.
+l: Laras: But I do explain the agenda!
+l: Mentor: Exactly. It's the agenda that puts people to sleep. What an audience wants is a reason to care.
+l: Laras: So how should I start?
+l: Mentor: With the story you told me yesterday, about your grandmother selling cakes to pay for your school. It was such a powerful story that I told my wife.
+l: Laras: Isn't it too personal?
+l: Mentor: It's the personal details that people remember. Nobody goes home talking about slide twelve.
+l: Laras: All right. What I'll do is rehearse it tonight and send you a recording.
+q: What does the mentor see as the problem? | The opening of the talk / The design of the slides / The length of the talk
+q: What does he suggest she begin with? | A personal story / The agenda / A statistic
+q: How do we know the story affected him? | He repeated it to his wife / He cried / He wrote it down
+q: What will Laras do next? | Practice and send a recording / Remove slide twelve / Call her grandmother
+t: Write the opening of a speech on a topic you love (5 or 6 sentences) with at least two emphatic structures. | What I remember most about my childhood is the smell of old books. It was my grandfather who took me to the library every Saturday. We were poor, but I did feel rich in that building. Libraries are not just rooms full of paper. What they offer is a second chance.

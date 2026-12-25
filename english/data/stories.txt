@@ -1,0 +1,204 @@
+== pre-a1 | The Red Umbrella | Payung merah yang tertukar
+Rubi: Hello! Is this your umbrella? = Halo! Ini payungmu?
+Tono: No. My umbrella is blue. = Bukan. Payung saya biru.
+? Apa warna payung Tono? | Biru / Merah / Hitam
+Rubi: Oh, sorry! This umbrella is red. = Oh, maaf! Payung ini merah.
+Lady: Excuse me. That is my umbrella! = Permisi. Itu payung saya!
+? Apa jawaban sopan dari Rubi? | Here you are. / I am an umbrella. / Good night.
+Lady: Thank you. What is your name? = Terima kasih. Siapa namamu?
+? Rubi memperkenalkan diri. Pilih yang tepat. | My name is Rubi. / Your name is Rubi. / I have Rubi.
+Lady: You are very kind, Rubi. Here is an apple for you. = Kamu baik sekali, Rubi. Ini apel untukmu.
+Rubi: Thank you! I like apples. = Terima kasih! Saya suka apel.
+? Apa yang diberikan wanita itu? | Apel / Payung / Buku
+
+== pre-a1 | Where Is Momo? | Mencari kucing yang hilang
+Sari: Momo! Where are you? = Momo! Kamu di mana?
+Dad: Is she in the kitchen? = Apakah dia di dapur?
+Sari: No, she isn't. = Tidak ada.
+? Siapa Momo? | Kita belum tahu / Ayah Sari / Guru Sari
+Dad: Look under the bed. = Lihat di bawah tempat tidur.
+Sari: There are two shoes and a book. No cat. = Ada dua sepatu dan sebuah buku. Tidak ada kucing.
+? Jadi, siapa Momo? | Seekor kucing / Seekor anjing / Seorang teman
+Dad: What is that on the window? = Apa itu di jendela?
+Sari: It is a bird. The bird is looking at your hat. = Itu burung. Burung itu sedang melihat topi Ayah.
+? Di mana kamu harus mencari berikutnya? | In the hat / In the river / At school
+Sari: Momo is in your hat! = Momo ada di dalam topi Ayah!
+Dad: Good morning, Momo. That is my new hat... = Selamat pagi, Momo. Itu topi baru Ayah...
+? Bagaimana perasaan Ayah tentang topinya? | Kurang senang / Lapar / Takut burung
+
+== a1 | One Ticket to Solo | Salah peron di stasiun
+Clerk: Good morning. How can I help you? = Selamat pagi. Ada yang bisa saya bantu?
+? Beli tiket dengan sopan. | I'd like a ticket to Solo, please. / Give Solo. / I am a ticket.
+Clerk: The train leaves at ten from platform two. = Keretanya berangkat pukul sepuluh dari peron dua.
+Laras: Thank you. How much is it? = Terima kasih. Berapa harganya?
+Clerk: Fifteen dollars, please. = Lima belas dolar.
+? Dari peron mana kereta berangkat? | Peron dua / Peron sepuluh / Peron lima belas
+Laras: Excuse me, is this platform two? = Permisi, apakah ini peron dua?
+Man: No, this is platform three. Go up the stairs and turn left. = Bukan, ini peron tiga. Naik tangga lalu belok kiri.
+? Ke mana Laras harus pergi? | Naik tangga, lalu ke kiri / Turun tangga, lalu ke kanan / Lurus saja
+Laras: Oh no, it's five to ten! = Aduh, sudah pukul sepuluh kurang lima!
+Man: I'm going to Solo too. Let's run! = Saya juga ke Solo. Ayo lari!
+? Berapa menit lagi kereta berangkat? | Lima menit / Sepuluh menit / Dua menit
+Laras: We are on the train! Thank you so much. = Kita sudah di kereta! Terima kasih banyak.
+
+== a1 | The Birthday Soup | Hadiah masakan pertama
+Bram: It's Mom's birthday. I'm going to cook soup for her. = Hari ini ulang tahun Ibu. Aku akan memasak sup untuknya.
+Nia: You? Can you cook? = Kamu? Memangnya bisa masak?
+? Pilih jawaban jujur Bram. | No, but I can learn. / Yes, I am a soup. / I cooked tomorrow.
+Nia: What do we need? = Kita butuh apa?
+Bram: Some carrots, an onion, and some chicken. = Wortel, bawang bombai, dan ayam.
+? Bahan mana yang TIDAK disebut? | Eggs / Carrots / Chicken
+Nia: How much salt did you put in? = Kamu masukkan berapa banyak garam?
+Bram: Ten spoons. Is that okay? = Sepuluh sendok. Tidak apa-apa?
+? Apa masalahnya? | Garamnya terlalu banyak / Airnya kurang panas / Ayamnya habis
+Mom: What smells so... interesting? = Bau apa ini, kok... menarik?
+Bram: Happy birthday, Mom! It's soup! = Selamat ulang tahun, Bu! Ini sup!
+Mom: It's the best present. And now, let's go to a restaurant! = Ini hadiah terbaik. Sekarang, ayo ke restoran!
+? Mengapa Ibu mengajak ke restoran? | Supnya terlalu asin / Restorannya milik Nia / Supnya sudah habis
+
+== a2 | The Lost Wallet | Dompet yang tertinggal di bus
+Nina: I think I left my wallet on the bus. = Sepertinya dompetku tertinggal di bus.
+? Pilih tanggapan yang paling membantu. | Let's call the bus company. / You should buy a bus. / That's not my problem.
+Officer: Lost and found, good afternoon. = Bagian barang hilang, selamat siang.
+Nina: Hello. I've lost my wallet. It was on bus number twelve. = Halo. Dompet saya hilang. Tadi ada di bus nomor dua belas.
+Officer: Could you describe it, please? = Bisa jelaskan ciri-cirinya?
+? Pilih deskripsi yang paling berguna. | It's brown, and there's a photo inside. / I like riding the bus. / It is a wallet.
+Officer: Someone has just brought one in. What is in the photo? = Seseorang baru saja mengantarkan satu dompet. Foto apa di dalamnya?
+Nina: It's me and my dog. He's wearing a hat. = Foto saya dan anjing saya. Dia memakai topi.
+? Mengapa petugas bertanya tentang fotonya? | Untuk memastikan dompet itu milik Nina / Karena dia suka anjing / Karena fotonya rusak
+Officer: That's the one. We close at five. = Betul, ini dompetnya. Kami tutup pukul lima.
+Nina: I'll be there in twenty minutes. Thank you! = Saya sampai dua puluh menit lagi. Terima kasih!
+? Apa yang akan dilakukan Nina? | Mengambil dompetnya / Membeli dompet baru / Naik bus nomor lima
+
+== a2 | A Night in the Museum | Terkunci di museum
+Guard: Is anybody there? The museum closed an hour ago. = Ada orang di sana? Museum sudah tutup satu jam yang lalu.
+Yoga: I'm here! I was looking at the ship when the lights went out. = Saya di sini! Saya sedang melihat kapal ketika lampu padam.
+? Apa yang sedang dilakukan Yoga saat lampu padam? | Melihat kapal / Tidur / Mencari penjaga
+Guard: You shouldn't be here. How did you get past the door? = Kamu seharusnya tidak di sini. Bagaimana kamu bisa lewat pintu itu?
+Yoga: I didn't. I have been here since four o'clock. = Tidak lewat. Saya di sini sejak pukul empat.
+? Apa yang sebenarnya terjadi? | Yoga tidak keluar saat museum tutup / Yoga masuk diam-diam di malam hari / Yoga bekerja di sana
+Guard: You must be hungry. I have a few biscuits. = Kamu pasti lapar. Saya punya beberapa biskuit.
+Yoga: Thank you. Is it true that the museum is haunted? = Terima kasih. Benarkah museum ini berhantu?
+Guard: Of course not. I've worked here for ninety years. = Tentu tidak. Saya sudah bekerja di sini sembilan puluh tahun.
+? Apa yang aneh dari ucapan penjaga? | Sembilan puluh tahun terlalu lama / Biskuitnya sudah basi / Museumnya baru dibuka
+Yoga: Ninety... years? = Sembilan puluh... tahun?
+? Pilih kalimat Yoga berikutnya yang paling masuk akal. | I think I'll wait outside! / Can I have your job? / I like biscuits more than ships.
+
+== b1 | The Interview | Wawancara yang tidak biasa
+Ms. Park: Thank you for coming. Why do you want to work here? = Terima kasih sudah datang. Mengapa Anda ingin bekerja di sini?
+? Pilih jawaban terbaik. | I've always been interested in design, and I admire your work. / Because my mother told me to come. / I want to work since yesterday.
+Ms. Park: What would you do if a customer shouted at you? = Apa yang akan Anda lakukan kalau pelanggan membentak Anda?
+? Lengkapi: "I ___ calm and listen first." | would stay / will stayed / stayed would
+Ms. Park: Good. Have you ever worked in a team? = Bagus. Pernahkah Anda bekerja dalam tim?
+Adit: Yes. Last year we organized a festival, although we had no budget. = Pernah. Tahun lalu kami mengadakan festival, meskipun tidak punya anggaran.
+? Apa yang membuat festival itu sulit? | Tidak ada anggaran / Tidak ada tim / Tidak ada pengunjung
+Ms. Park: By the way, the man who served you coffee is our director. = Omong-omong, pria yang menyajikan kopi untuk Anda adalah direktur kami.
+Adit: Really? He told me he was new here. = Sungguh? Dia bilang dia orang baru di sini.
+Ms. Park: He says that to everyone. He said you had thanked him twice. = Dia bilang begitu kepada semua orang. Katanya Anda berterima kasih dua kali.
+? Apa tujuan sebenarnya sang direktur? | Melihat bagaimana pelamar memperlakukan orang lain / Belajar membuat kopi / Mencari pekerjaan baru
+Ms. Park: Could you start on Monday? = Bisakah Anda mulai hari Senin?
+
+== b1 | The Wrong Number | Persahabatan dari salah sambung
+Voice: Hello, Lisa? It's Grandpa. = Halo, Lisa? Ini Kakek.
+Ayu: I'm sorry, you must have the wrong number. = Maaf, sepertinya Kakek salah sambung.
+? Bagaimana Ayu menanggapi? | Dengan sopan / Dengan marah / Dengan berbohong
+Voice: Oh dear. I've been trying to reach her all week. = Aduh. Kakek mencoba menghubunginya sepanjang minggu ini.
+? Pilih tanggapan yang penuh empati. | That must be frustrating. Can I help you find her number? / You should learn to use a phone. / I don't care about Lisa.
+Voice: Would you? It's written on a card, but my eyes aren't what they used to be. = Kamu mau? Nomornya tertulis di kartu, tetapi mata Kakek sudah tidak seperti dulu.
+? Apa arti "my eyes aren't what they used to be"? | Penglihatannya menurun / Matanya berganti warna / Dia kehilangan kartunya
+Ayu: Read me the numbers slowly. Is the last one a one or a seven? = Bacakan angkanya pelan-pelan. Yang terakhir satu atau tujuh?
+Voice: Ah! It's a seven. I had been calling you instead of her. = Ah! Tujuh. Selama ini Kakek menelepon kamu, bukan dia.
+? Apa sumber masalahnya? | Angka tujuh terbaca sebagai satu / Lisa mengganti nomornya / Teleponnya rusak
+Voice: Thank you, dear. If I ever get lonely, may I call the wrong number again? = Terima kasih, Nak. Kalau Kakek kesepian, boleh salah sambung lagi?
+Ayu: Any time, Grandpa. = Kapan saja, Kek.
+
+== b2 | The Viral Video | Kebenaran di balik video
+Tara: Have you seen the clip of the waiter throwing soup? It's had three million views. = Sudah lihat klip pelayan melempar sup? Sudah tiga juta kali ditonton.
+Joel: I have, but I'm told it was edited. = Sudah, tetapi katanya video itu sudah disunting.
+? What does Joel suggest? | The video may be misleading / The soup was delicious / The waiter is his friend
+Tara: Edited how? He's clearly throwing it. = Disunting bagaimana? Jelas-jelas dia melemparnya.
+Joel: Apparently, a child had fallen and knocked the tray. If they'd shown the first ten seconds, nobody would have blamed him. = Rupanya ada anak jatuh dan menyenggol nampannya. Seandainya sepuluh detik pertama ditampilkan, tidak ada yang akan menyalahkannya.
+? What was cut from the video? | The cause of the accident / The waiter's apology / The price of the meal
+Tara: Oh no. I shared it. I even wrote an angry comment. = Aduh. Aku ikut membagikannya. Aku bahkan menulis komentar marah.
+? Which reply is both honest and kind? | You couldn't have known, but you can still correct it. / You must have been stupid. / It doesn't matter at all; it's only his life.
+Tara: He's said to have lost his job over it. = Katanya dia kehilangan pekerjaan karena itu.
+Joel: Then what he needs now is people sharing the full version. = Kalau begitu, yang dia butuhkan sekarang adalah orang-orang yang membagikan versi lengkapnya.
+? What will Tara most likely do? | Post the complete video and a correction / Delete her account and say nothing / Complain to the restaurant
+Tara: I wish I'd waited ten seconds before I clicked. = Andai aku menunggu sepuluh detik sebelum mengeklik.
+
+== b2 | The Inheritance | Wasiat Bibi Clara
+Lawyer: Your aunt left you the house, on one condition. = Bibi Anda mewariskan rumahnya kepada Anda, dengan satu syarat.
+Milo: Only one? That doesn't sound like Aunt Clara. = Cuma satu? Itu tidak seperti Bibi Clara.
+? What does Milo imply about his aunt? | She usually made many demands / She was very generous / She hated houses
+Lawyer: You are to have dinner with your brother there, every Sunday, for a year. = Anda harus makan malam dengan saudara Anda di sana, setiap Minggu, selama setahun.
+Milo: We haven't spoken since 2015. She knew that. = Kami tidak bicara sejak 2015. Bibi tahu itu.
+? Why did Aunt Clara most likely set this condition? | To bring the brothers back together / To sell the house faster / To test their cooking
+Lawyer: Should either of you miss a Sunday, the house goes to a donkey sanctuary. = Bila salah satu absen pada hari Minggu, rumah itu diberikan kepada suaka keledai.
+? "Should either of you miss..." means the same as... | If either of you misses... / Both of you should miss... / You had better miss...
+Milo: She must have been laughing when she wrote that. = Dia pasti tertawa saat menulis itu.
+Lawyer: She was. Your brother said exactly the same thing this morning. = Memang. Saudara Anda mengatakan hal yang persis sama pagi ini.
+? What does this last detail show? | The brothers are more alike than they think / The lawyer is lying / The brother has refused
+Milo: Sunday, you say? I suppose I'd better learn to make her soup. = Hari Minggu, ya? Sepertinya aku harus belajar membuat supnya.
+
+== c1 | The Ghostwriter | Penulis di balik nama besar
+Editor: The memoir is magnificent. The senator has hardly changed a word. = Memoar ini luar biasa. Sang senator hampir tidak mengubah sepatah kata pun.
+Ines: That's what worries me. Chapter four never happened. = Itulah yang membuatku khawatir. Bab empat tidak pernah terjadi.
+? What is Ines's problem? | The book contains something false / The senator dislikes the book / The book is too short
+Editor: You mean the flood? He told you about it himself, didn't he? = Maksudmu banjir itu? Dia sendiri yang menceritakannya, bukan?
+Ines: He did. Not until I checked the records did I realize the village had been empty for years. = Benar. Baru setelah memeriksa arsip aku sadar desa itu sudah kosong bertahun-tahun.
+? How did Ines discover the truth? | By examining official records / By visiting the senator's home / By reading chapter four again
+Editor: Your contract requires that you not discuss the content. = Kontrakmu mensyaratkan agar kamu tidak membicarakan isinya.
+? Which response is diplomatic yet firm? | I understand, but I can't put my work to something I know to be untrue. / Whatever, I'll burn it. / Contracts are for losers.
+Editor: Suppose we called it "a story my father told me". = Bagaimana kalau kita sebut "kisah yang diceritakan ayahku".
+Ines: So the lie becomes a memory. That's rather elegant, and rather horrible. = Jadi kebohongannya menjadi kenangan. Itu cukup elegan, dan cukup mengerikan.
+? What is Ines's attitude to the suggestion? | She sees its cleverness but finds it wrong / She fully approves / She does not understand it
+Ines: Cut the chapter, or find someone else to finish the book. = Hapus bab itu, atau cari orang lain untuk menyelesaikan bukunya.
+? What does Ines finally do? | She sets a clear condition / She accepts the compromise / She apologizes
+
+== c1 | The Vote | Satu suara penentu
+Chair: Six in favor, six against. Dr. Amari, yours is the deciding vote. = Enam setuju, enam menolak. Dr. Amari, suara Anda yang menentukan.
+Amari: Before I cast it, may I ask who conducted the safety assessment? = Sebelum memberikan suara, boleh saya tahu siapa yang melakukan penilaian keselamatan?
+? Why does Amari delay? | She wants to know how reliable the evidence is / She has forgotten the topic / She wants to leave early
+Chair: The company that would build the dam. = Perusahaan yang akan membangun bendungan itu.
+Amari: I see. And nobody found that remarkable? = Begitu. Dan tidak ada yang merasa itu ganjil?
+? What is Amari pointing out? | A conflict of interest / A spelling mistake / A lack of money
+Member: With respect, had we waited for a perfect report, we'd have waited forever. = Dengan segala hormat, seandainya menunggu laporan sempurna, kita akan menunggu selamanya.
+? What type of argument is the member using? | Practicality over certainty / An appeal to tradition / A personal attack only
+Amari: I'm not asking for perfection. I'm asking that it be independent. = Saya tidak meminta kesempurnaan. Saya meminta agar laporan itu independen.
+Chair: So your vote is no? = Jadi suara Anda "tidak"?
+Amari: My vote is "not yet". I propose that we postpone the decision by three months. = Suara saya "belum". Saya mengusulkan agar keputusan ditunda tiga bulan.
+? How would you describe her solution? | A middle course that demands better evidence / A total rejection / A surrender to the majority
+Chair: All those in favor of the postponement? Thirteen. Well, that's a first. = Yang setuju dengan penundaan? Tiga belas. Wah, ini baru pertama kali.
+
+== c2 | The Critic's Dinner | Makan malam dengan kritikus
+Host: You must be the gentleman who called my last novel "brave". = Anda pasti tuan yang menyebut novel terakhir saya "berani".
+Critic: I'm flattered that you remember. = Saya tersanjung Anda mengingatnya.
+? In a review, what might "brave" politely suggest? | The book did not succeed / The book is about war / The author is a soldier
+Host: How could I forget? My publisher had it framed. For the bathroom. = Mana mungkin lupa? Penerbit saya membingkainya. Untuk kamar mandi.
+Critic: Then I have been read more attentively than most of my colleagues. = Kalau begitu, saya dibaca lebih saksama daripada kebanyakan rekan saya.
+? How does the critic respond to the insult? | He turns it into a compliment to himself / He leaves the room / He fails to notice it
+Host: Do try the fish. I'm told it is not entirely unlike salmon. = Silakan coba ikannya. Konon rasanya tidak sepenuhnya berbeda dari salmon.
+? What does "not entirely unlike salmon" imply? | It hardly resembles salmon / It is excellent salmon / It is certainly salmon
+Critic: Might I ask what you're working on now? = Boleh saya tahu apa yang sedang Anda kerjakan sekarang?
+Host: A comedy. A critic comes to dinner and is never seen again. = Komedi. Seorang kritikus datang makan malam dan tidak pernah terlihat lagi.
+? Which reply best keeps the game going? | How ambitious. I do hope someone notices. / Help! Call the police. / I don't like comedies.
+Host: More wine? = Tambah anggurnya?
+Critic: After you. I insist. = Anda duluan. Saya memaksa.
+? Why does the critic insist? | He playfully pretends to suspect poison / He dislikes wine / He is being formal at a funeral
+
+== c2 | The Last Translator | Kata yang tidak bisa diterjemahkan
+Archivist: The machine renders the whole poem in a second. We only need you for one word. = Mesin menerjemahkan seluruh puisi dalam sedetik. Kami hanya butuh Anda untuk satu kata.
+Vera: It is always one word. = Selalu satu kata.
+? What does Vera's reply suggest? | The hardest part is often a single nuance / She is tired of poetry / The machine is slow
+Archivist: The machine offers "homesickness", but the poet never left home. = Mesin menawarkan "rindu rumah", tetapi penyairnya tidak pernah meninggalkan rumah.
+Vera: No. This is the longing you feel for a place while you are still standing in it. = Bukan. Ini kerinduan pada suatu tempat ketika kita masih berdiri di sana.
+? Which situation best illustrates the word? | Watching your last evening in a house you love / Being bored on holiday / Missing a train
+Archivist: Is there an English word for that? = Adakah kata bahasa Inggris untuk itu?
+Vera: There is an English silence for it. Leave a line empty. = Ada keheningan bahasa Inggris untuk itu. Kosongkan satu baris.
+? What is Vera's solution? | To express the meaning through a gap / To invent a long explanation / To accept "homesickness"
+Archivist: They'll think it's a mistake. = Orang akan mengira itu kesalahan.
+Vera: The careless ones will. The others will stop, and look around the room they are in. = Yang ceroboh, ya. Yang lain akan berhenti dan memandangi ruangan tempat mereka berada.
+? What does Vera hope the empty line will do? | Make attentive readers feel the longing themselves / Save space on the page / Prove the machine wrong
+Archivist: And if someone asks who translated it? = Dan kalau ada yang bertanya siapa penerjemahnya?
+Vera: Tell them it was a joint effort. The machine did the words. = Katakan itu kerja sama. Mesinnya mengerjakan kata-katanya.
+? What does she leave unsaid? | That she did the part beyond words / That the machine did everything / That the poet was wrong
