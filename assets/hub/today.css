@@ -1,0 +1,17 @@
+.today{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:20px}
+.today article{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--edge);border-radius:18px;padding:clamp(17px,1.8vw,26px)}
+.today .label{font-size:13px;font-weight:700;color:var(--muted)}
+.today .word{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 2px;font:400 clamp(30px,3vw,40px)/1.25 var(--serif)}
+.today .word span{min-width:0;overflow-wrap:anywhere}
+.today .word [lang=ja]{font-family:'Noto Sans JP',sans-serif;font-weight:700}
+.today .word button{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--edge);border-radius:50%;color:var(--red)}
+.today .word button:hover{background:var(--bg)}
+.today svg.speak{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.today p{color:var(--muted)}.today p b{color:var(--ink)}.today .example{margin-top:8px}
+.today .go{background:var(--action);color:var(--actionText);border-color:var(--action)}
+.today .go .label,.today .go p{color:inherit;opacity:.88}
+.today .go h3{font:400 clamp(25px,2.4vw,32px)/1.2 var(--serif);margin:6px 0}
+.today .go .meter{background:color-mix(in srgb,var(--actionText) 26%,transparent);margin:14px 0 0}.today .go .meter i{background:var(--actionText)}
+.today .go a{margin-top:auto;padding-top:16px;font-weight:750;min-height:44px;display:flex;align-items:flex-end;gap:8px;color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:880px){.today{grid-template-columns:1fr 1fr}.today .go{grid-column:1/-1;order:-1}}
+@media(max-width:520px){.today{grid-template-columns:1fr;gap:12px}}

@@ -1,0 +1,578 @@
+== Unfinished time | Sudah lama
+goal: Membedakan pengalaman, kejadian selesai, dan hal yang masih berlangsung.
+note: Present perfect menghubungkan masa lalu dengan sekarang: I have lived here for ten years (dan masih tinggal di sini). Simple past untuk kejadian yang sudah selesai: I lived there in 2015. Pakai "for" + lamanya waktu dan "since" + titik awalnya.
+ex: I have known her since 2018. = Saya mengenalnya sejak 2018.
+ex: He worked there for two years. = Dia bekerja di sana selama dua tahun (sudah tidak lagi).
+w: since = sejak
+w: recently = baru-baru ini
+w: so far = sejauh ini
+w: career = karier
+w: graduate = lulus kuliah
+w: apply for = melamar (pekerjaan)
+w: colleague = rekan kerja
+w: skill = keterampilan
+w: improve = meningkatkan
+w: achieve = mencapai
+w: although = meskipun
+w: situation = situasi
+w: decision = keputusan
+w: relationship = hubungan
+s: I have lived here for ten years. = Saya sudah tinggal di sini selama sepuluh tahun. || I've lived here for ten years.
+s: She has worked there since 2020. = Dia bekerja di sana sejak 2020. || She's worked there since 2020. || Since 2020 she has worked there.
+s: We haven't met since the wedding. = Kami belum bertemu sejak pernikahan itu. || We have not met since the wedding.
+s: How long have you known each other? = Sudah berapa lama kalian saling kenal?
+s: He graduated two years ago. = Dia lulus dua tahun yang lalu. || Two years ago he graduated.
+s: My English has improved a lot recently. = Bahasa Inggris saya banyak meningkat baru-baru ini. || Recently my English has improved a lot.
+s: So far, everything has gone well. = Sejauh ini semuanya berjalan lancar. || Everything has gone well so far.
+s: I have applied for three jobs this month. = Saya sudah melamar tiga pekerjaan bulan ini. || This month I have applied for three jobs. || I've applied for three jobs this month.
+s: She made a difficult decision last year. = Dia membuat keputusan sulit tahun lalu. || Last year she made a difficult decision.
+s: Have you ever worked with difficult colleagues? = Pernahkah kamu bekerja dengan rekan yang sulit?
+g: I have lived here ___ 2015. | since / for / from | "Since" diikuti titik awal waktu.
+g: She has been ill ___ three days. | for / since / during | "For" diikuti lamanya waktu.
+g: They ___ married in 2010. | got / have got / have been | Waktu selesai yang pasti memakai simple past.
+g: How long ___ you had this car? | have / did / do | Keadaan yang masih berlangsung: present perfect.
+g: I ___ my keys. I can't open the door now. | have lost / lost ago / was losing | Akibatnya masih terasa sekarang.
+g: ___ you see the news last night? | Did / Have / Were | "Last night" memakai simple past.
+g: He ___ here since Monday. | hasn't been / wasn't / isn't | "Since" menuntut present perfect.
+g: It's the best film I ___. | have ever seen / ever saw have / am ever seeing | Superlatif + present perfect dengan "ever".
+r: Ten years in one job
+l: Interviewer: You have worked for the same company since 2014. Why do you want to leave now?
+l: Yulia: I have learned a lot there, and my colleagues are wonderful. But my job hasn't changed for years.
+l: Interviewer: What have you achieved so far?
+l: Yulia: I started as an assistant. In 2018, I became a team leader, and since then our sales have doubled.
+l: Interviewer: Impressive. Have you ever managed a budget?
+l: Yulia: Yes. Last year I managed a budget of half a million dollars.
+l: Interviewer: And how long have you studied French?
+l: Yulia: For six months. I'm still a beginner, but I practice every day.
+q: Mengapa Yulia ingin pindah kerja? | Pekerjaannya tidak berkembang / Rekan kerjanya tidak ramah / Gajinya dipotong
+q: Kapan dia menjadi pemimpin tim? | Tahun 2018 / Tahun 2014 / Tahun lalu
+q: Apa yang terjadi sejak dia memimpin tim? | Penjualan naik dua kali lipat / Anggaran dipotong / Banyak rekan keluar
+q: Bagaimana kemampuan bahasa Prancisnya? | Masih pemula / Sangat fasih / Belum pernah belajar
+t: Ceritakan sesuatu yang sudah lama kamu lakukan (4 kalimat, pakai "for" dan "since"). | I have played the guitar since 2019. I started because my cousin had a band. I have practiced almost every day for six years. So far, I have performed at two weddings.
+
+== What have you been doing? | Belakangan ini
+goal: Menekankan kegiatan yang terus berlangsung sampai sekarang.
+note: Present perfect continuous: have/has been + "-ing". Bentuk ini menekankan lamanya kegiatan atau kegiatannya sendiri. Bentuk biasa menekankan hasil: I have written three emails. Kata kerja keadaan (know, like, own) tidak memakai "-ing".
+ex: I've been waiting for an hour. = Saya sudah menunggu selama satu jam.
+ex: She has written ten pages. = Dia sudah menulis sepuluh halaman.
+w: lately = akhir-akhir ini
+w: exhausted = kelelahan
+w: stressed = tertekan
+w: deadline = tenggat waktu
+w: project = proyek
+w: search for = mencari
+w: train = berlatih
+w: practice = latihan
+w: progress = kemajuan
+w: habit = kebiasaan
+w: sweat = berkeringat
+w: gather = mengumpulkan
+w: whole = seluruh
+w: patient = sabar
+s: I have been waiting for an hour. = Saya sudah menunggu selama satu jam. || I've been waiting for an hour.
+s: What have you been doing lately? = Apa saja kesibukanmu akhir-akhir ini?
+s: She has been working on this project since May. = Dia mengerjakan proyek ini sejak Mei. || She's been working on this project since May.
+s: It has been raining all day. = Hujan turun sepanjang hari. || It's been raining all day.
+s: You look exhausted. Have you been running? = Kamu tampak kelelahan. Habis lari?
+s: He has been learning to cook. = Dia sedang belajar memasak belakangan ini. || He's been learning to cook.
+s: They have finished half of the work. = Mereka sudah menyelesaikan separuh pekerjaan. || They've finished half of the work.
+s: How long have you been studying English? = Sudah berapa lama kamu belajar bahasa Inggris?
+s: I haven't been sleeping well recently. = Tidur saya kurang nyenyak akhir-akhir ini. || I have not been sleeping well recently. || Recently I haven't been sleeping well.
+s: We have been searching for a new apartment. = Kami sedang mencari apartemen baru. || We've been searching for a new apartment.
+g: I ___ for this bus since six. | have been waiting / am waiting / wait | Kegiatan dari masa lalu sampai sekarang.
+g: She ___ three books this year. | has written / has been writing / writes | Jumlah hasil yang selesai memakai bentuk biasa.
+g: Your eyes are red. Have you ___? | been crying / cried been / being cry | Kegiatan yang baru saja berlangsung dan terlihat bekasnya.
+g: I ___ him for years. | have known / have been knowing / am knowing | "Know" tidak memakai "-ing".
+g: How long ___ been learning English? | have you / are you / did you | Pola: How long have you been + "-ing".
+g: He has been ___ all morning. | cooking / cooked / cook | Setelah "has been" pakai "-ing".
+g: They ___ been listening to me at all. | haven't / aren't / didn't | Negatif: "haven't been".
+g: I'm tired because I ___ well lately. | haven't been sleeping / don't slept / am not slept | "Lately" cocok dengan present perfect continuous.
+r: The marathon plan
+l: Coach: You look exhausted, Danu. What have you been doing?
+l: Danu: I've been training for the marathon. I've been running every morning since January.
+l: Coach: How far have you run this week?
+l: Danu: I've run sixty kilometers.
+l: Coach: Sixty? That's too much. Have you been sleeping enough?
+l: Danu: Not really. I've been finishing a project at work, so I've been going to bed at two.
+l: Coach: Then your body hasn't had time to recover. Rest for three days. A good habit needs patience.
+q: Untuk apa Danu berlatih? | Maraton / Lomba sepeda / Pertandingan bola
+q: Berapa jarak yang sudah dia tempuh minggu ini? | Enam puluh kilometer / Tiga puluh kilometer / Dua kilometer
+q: Mengapa Danu kurang tidur? | Menyelesaikan proyek kerja / Berlatih di malam hari / Menonton film
+q: Apa saran pelatihnya? | Istirahat tiga hari / Berlari lebih jauh / Berhenti bekerja
+t: Ceritakan kesibukanmu akhir-akhir ini dalam 4 kalimat. | Lately, I have been learning to bake bread. I have been watching videos every night. So far, I have made five loaves. My family has been very patient.
+
+== Stop talking, start doing | Kerja dan niat
+goal: Memilih bentuk "-ing" atau "to" setelah kata kerja.
+note: Setelah enjoy, avoid, finish, mind, suggest, dan setelah semua preposisi, pakai "-ing". Setelah want, decide, hope, plan, agree, refuse, manage, pakai "to" + kata kerja. "To" juga menjelaskan tujuan: I called to say sorry.
+ex: She avoided answering. = Dia menghindari menjawab.
+ex: He refused to pay. = Dia menolak membayar.
+w: avoid = menghindari
+w: decide = memutuskan
+w: refuse = menolak
+w: agree = setuju
+w: manage to = berhasil (melakukan)
+w: suggest = menyarankan
+w: afford = mampu membayar
+w: quit = berhenti
+w: interview = wawancara
+w: salary = gaji
+w: employee = karyawan
+w: responsible = bertanggung jawab
+w: instead of = alih-alih
+w: goal = tujuan
+s: She decided to quit her job. = Dia memutuskan berhenti dari pekerjaannya.
+s: I am interested in learning design. = Saya tertarik belajar desain. || I'm interested in learning design.
+s: He refused to answer the question. = Dia menolak menjawab pertanyaan itu.
+s: They suggested taking the train. = Mereka menyarankan naik kereta.
+s: We can't afford to buy a house. = Kami tidak mampu membeli rumah. || We cannot afford to buy a house.
+s: Try to avoid eating late at night. = Usahakan hindari makan larut malam.
+s: I managed to finish before the deadline. = Saya berhasil selesai sebelum tenggat.
+s: He left without saying goodbye. = Dia pergi tanpa pamit.
+s: I called to thank you. = Saya menelepon untuk berterima kasih.
+s: Walk instead of taking a taxi. = Jalan kaki saja alih-alih naik taksi. || Instead of taking a taxi, walk.
+g: I enjoy ___ with people. | working / to work / work | "Enjoy" diikuti "-ing".
+g: She hopes ___ a scholarship. | to get / getting / get | "Hope" diikuti "to".
+g: He is good at ___ problems. | solving / to solve / solve | Setelah preposisi pakai "-ing".
+g: They agreed ___ us. | to help / helping / help | "Agree" diikuti "to".
+g: I went to the shop ___ some milk. | to buy / for buy / buying to | Tujuan dinyatakan dengan "to".
+g: Have you finished ___ the report? | writing / to write / write | "Finish" diikuti "-ing".
+g: She left without ___ anyone. | telling / to tell / tell | "Without" adalah preposisi.
+g: We managed ___ a table. | to find / finding / find | "Manage" diikuti "to".
+r: The job offer
+l: Email from Tasya to her sister: I finally did it! I decided to apply for the job at the design studio, and yesterday they invited me to an interview. I was so nervous that I forgot to turn off my phone, and Mom called in the middle of it. Luckily, the manager laughed. She asked about my goals, and I managed to answer without crying. They offered me the job today! The salary is lower, but I can't stand doing the same work every day. I've agreed to start in March. Would you mind helping me choose some clothes?
+q: Apa yang terjadi saat wawancara? | Ponselnya berbunyi / Dia terlambat / Dia menangis
+q: Bagaimana reaksi manajer? | Tertawa / Marah / Menghentikan wawancara
+q: Mengapa Tasya menerima gaji yang lebih rendah? | Bosan dengan pekerjaan yang sama / Kantornya lebih dekat / Disuruh ibunya
+q: Apa yang diminta Tasya dari saudaranya? | Membantu memilih pakaian / Meminjamkan uang / Menulis lamaran
+t: Tulis tentang rencana kariermu (4 kalimat, pakai "decide to", "avoid", atau "interested in"). | I have decided to become a nurse. I am interested in helping people. I want to study in another city. I will avoid spending too much money.
+
+== If I were you | Seandainya
+goal: Membicarakan situasi khayalan dan memberi nasihat.
+note: Second conditional: If + simple past, would + kata kerja dasar, untuk hal yang tidak nyata atau kecil kemungkinannya sekarang. "If I were you" dipakai untuk nasihat. "Could" berarti "akan bisa" dan "might" berarti "mungkin akan".
+ex: If I had wings, I would fly. = Seandainya punya sayap, saya akan terbang.
+ex: If I were you, I'd apologize. = Kalau jadi kamu, saya akan minta maaf.
+w: imagine = membayangkan
+w: lottery = lotere
+w: wealthy = kaya
+w: donate = menyumbang
+w: charity = badan amal
+w: opportunity = kesempatan
+w: choice = pilihan
+w: honest = jujur
+w: apologize = meminta maaf
+w: lie = berbohong
+w: secret = rahasia
+w: trust = memercayai
+w: brave = berani
+w: regret = menyesal
+s: If I were you, I would apologize. = Kalau jadi kamu, saya akan minta maaf. || I would apologize if I were you. || If I were you, I'd apologize.
+s: What would you do if you won the lottery? = Apa yang akan kamu lakukan kalau menang lotere? || If you won the lottery, what would you do?
+s: If she had more time, she would travel. = Kalau punya lebih banyak waktu, dia akan bepergian. || She would travel if she had more time.
+s: I would tell you if I knew. = Saya akan memberitahumu kalau saya tahu. || If I knew, I would tell you.
+s: He could win if he trained harder. = Dia bisa menang kalau berlatih lebih keras. || If he trained harder, he could win.
+s: Imagine living without electricity. = Bayangkan hidup tanpa listrik.
+s: I wouldn't lie to my best friend. = Saya tidak akan berbohong kepada sahabat saya. || I would not lie to my best friend.
+s: If we didn't have phones, we would talk more. = Kalau tidak punya ponsel, kita akan lebih banyak mengobrol. || We would talk more if we didn't have phones.
+s: Would you keep the money? = Apakah kamu akan menyimpan uang itu?
+s: You can trust her with a secret. = Kamu bisa memercayakan rahasia kepadanya.
+g: If I ___ rich, I would help more people. | were / am / would be | Bagian "if" khayalan memakai bentuk lampau.
+g: She ___ call him if she had his number. | would / will / did | Akibat khayalan memakai "would".
+g: If you ___ a million dollars, what would you buy? | had / have / would have | Setelah "if" pakai simple past.
+g: If I were you, I ___ accept the offer. | wouldn't / don't / won't | Nasihat khayalan: "wouldn't".
+g: He might feel better if he ___ more. | slept / sleeps / would sleep | Bagian "if" tidak memakai "would".
+g: If they lived closer, we ___ see them more often. | could / can / are able | "Could" berarti akan bisa.
+g: What ___ you do if you saw a ghost? | would / do / will | Pertanyaan khayalan memakai "would".
+g: If it ___ so expensive, I would buy it. | weren't / isn't / won't be | Bentuk khayalan negatif: "weren't".
+r: The lost wallet
+l: Mika: I found a wallet on the bus this morning. There's five hundred dollars in it.
+l: Andre: Wow! If I found that much money, I'd be tempted to keep it.
+l: Mika: Really? If you lost your wallet, wouldn't you want it back?
+l: Andre: You're right. Is there a name inside?
+l: Mika: No, only a photo of an old woman and a library card.
+l: Andre: If I were you, I'd take it to the library. They could find the owner by the card number.
+l: Mika: That's brilliant! I wouldn't have thought of that.
+q: Di mana dompet itu ditemukan? | Di bus / Di perpustakaan / Di jalan
+q: Apa isi dompet selain uang? | Foto dan kartu perpustakaan / Paspor dan kunci / Kartu nama
+q: Apa argumen Mika untuk mengembalikannya? | Pemiliknya pasti ingin dompetnya kembali / Takut ditangkap polisi / Uangnya hanya sedikit
+q: Apa saran Andre? | Membawanya ke perpustakaan / Menyimpan uangnya / Memasang iklan
+t: Apa yang akan kamu lakukan kalau punya libur satu tahun penuh? (4 kalimat) | If I had a year off, I would travel across Indonesia. I would learn to dive. If I had enough money, I would take my parents too. I might write a book about it.
+
+== How it is made | Bagaimana dibuat
+goal: Menjelaskan proses dan fakta dengan kalimat pasif.
+note: Passive voice: be + V3. Dipakai saat pelakunya tidak penting atau tidak diketahui: The window was broken. Bentuk "be" menunjukkan waktunya: is made, was made, has been made, will be made. Pelaku disebut dengan "by".
+ex: Batik is made in Java. = Batik dibuat di Jawa.
+ex: The letter was written by my aunt. = Surat itu ditulis oleh bibi saya.
+w: produce = memproduksi
+w: invent = menciptakan
+w: discover = menemukan (pertama kali)
+w: design = merancang
+w: material = bahan
+w: cotton = katun
+w: leather = kulit (bahan)
+w: wood = kayu
+w: steel = baja
+w: deliver = mengantarkan
+w: export = mengekspor
+w: process = proses
+w: machine = mesin
+w: traditional = tradisional
+s: This bag is made of leather. = Tas ini terbuat dari kulit.
+s: The telephone was invented in the nineteenth century. = Telepon diciptakan pada abad kesembilan belas. || In the nineteenth century the telephone was invented.
+s: Coffee is grown in many countries. = Kopi ditanam di banyak negara. || In many countries coffee is grown.
+s: My bike has been stolen. = Sepeda saya dicuri.
+s: The package will be delivered tomorrow. = Paketnya akan diantar besok. || Tomorrow the package will be delivered.
+s: When was this temple built? = Kapan candi ini dibangun?
+s: The song was written by a teenager. = Lagu itu ditulis oleh seorang remaja.
+s: English is spoken all over the world. = Bahasa Inggris dipakai di seluruh dunia. || All over the world English is spoken.
+s: The meeting was canceled. = Rapatnya dibatalkan.
+s: These shoes are designed for running. = Sepatu ini dirancang untuk lari.
+g: Rice ___ in Asia. | is grown / grows by / is grow | Fakta umum pasif: is + V3.
+g: The Eiffel Tower ___ in 1889. | was completed / completed / is completed | Pasif lampau: was + V3.
+g: The road ___ next month. | will be repaired / will repair / is repair | Pasif masa depan: will be + V3.
+g: This picture was painted ___ my uncle. | by / from / with | Pelaku disebut dengan "by".
+g: My car ___ been stolen! | has / is / was | Pasif present perfect: has been + V3.
+g: The table is made ___ wood. | of / by / in | Bahan yang masih terlihat: "made of".
+g: The windows ___ every week. | are cleaned / clean / are cleaning | "Windows" menerima tindakan.
+g: ___ the letters sent yesterday? | Were / Did / Have | Pertanyaan pasif lampau jamak: "Were".
+r: From bean to bar
+l: Chocolate is loved everywhere, but few people know how it is made. First, cacao fruits are cut from the trees by hand. The beans are removed and covered with banana leaves for about six days. Then they are dried in the sun and sent to a factory. There, they are roasted at a high temperature and pressed into a paste. Sugar and milk are added later. The first chocolate bar was produced in England in 1847. Before that, chocolate was only drunk. Today more than four million tons of cacao are grown every year.
+q: Bagaimana buah kakao dipetik? | Dengan tangan / Dengan mesin / Dengan tongkat listrik
+q: Berapa lama bijinya ditutup daun pisang? | Sekitar enam hari / Satu hari / Dua bulan
+q: Kapan cokelat batangan pertama dibuat? | Tahun 1847 / Tahun 1947 / Tahun 1748
+q: Bagaimana cokelat dikonsumsi sebelum itu? | Diminum / Dimakan mentah / Dijadikan obat oles
+t: Jelaskan cara sesuatu dibuat memakai kalimat pasif (4 kalimat). | First, the soybeans are washed. Then they are boiled and dried. After that, yeast is added. Finally, the tempeh is wrapped in banana leaves.
+
+== He said, she said | Menyampaikan ucapan
+goal: Menyampaikan kembali perkataan orang lain.
+note: Saat melaporkan ucapan, waktu biasanya mundur satu langkah: "I am tired" menjadi He said he was tired. Will menjadi would, can menjadi could. "Say" tanpa orang, "tell" dengan orang. Pertanyaan yang dilaporkan memakai urutan kalimat biasa.
+ex: She told me she was busy. = Dia bilang kepada saya bahwa dia sibuk.
+ex: He asked where I lived. = Dia bertanya di mana saya tinggal.
+w: mention = menyebutkan
+w: explain = menjelaskan
+w: complain = mengeluh
+w: warn = memperingatkan
+w: admit = mengakui
+w: deny = menyangkal
+w: rumor = desas-desus
+w: argue = berdebat
+w: misunderstand = salah paham
+w: opinion = pendapat
+w: truth = kebenaran
+w: journalist = wartawan
+w: announce = mengumumkan
+w: reason = alasan
+s: She said that she was tired. = Dia bilang bahwa dia lelah.
+s: He told me he would come. = Dia bilang kepada saya bahwa dia akan datang.
+s: They asked me where I lived. = Mereka bertanya di mana saya tinggal.
+s: The doctor told him to rest. = Dokter menyuruhnya istirahat.
+s: She asked if I spoke French. = Dia bertanya apakah saya bisa berbahasa Prancis.
+s: He admitted that he had made a mistake. = Dia mengakui bahwa dia telah berbuat salah.
+s: My boss warned us not to be late. = Atasan memperingatkan kami supaya tidak terlambat.
+s: The customer complained about the service. = Pelanggan itu mengeluhkan pelayanannya.
+s: What did she say to you? = Apa yang dia katakan kepadamu?
+s: Nobody told me the truth. = Tidak ada yang mengatakan kebenaran kepada saya.
+g: "I am hungry." He said he ___ hungry. | was / is been / be | Present mundur menjadi past.
+g: "I will call you." She said she ___ call me. | would / will be / can | "Will" menjadi "would".
+g: She ___ me that she was leaving. | told / said / spoke | "Tell" diikuti orangnya.
+g: He asked me where ___. | I worked / did I work / worked I | Pertanyaan laporan memakai urutan kalimat biasa.
+g: "Can you swim?" He asked ___ I could swim. | if / that / what | Pertanyaan ya/tidak memakai "if".
+g: The teacher told us ___ quiet. | to be / be / being | Perintah dilaporkan dengan "to".
+g: She told him ___ touch it. | not to / to not to / don't | Larangan dilaporkan dengan "not to".
+g: "I have finished." He said he ___ finished. | had / has been / have | Present perfect menjadi past perfect.
+r: The office rumor
+l: Wulan: Have you heard? Bagas said the company was closing!
+l: Hendra: Really? Who told him that?
+l: Wulan: He said that Lia had told him.
+l: Hendra: But I asked Lia this morning. She said she had only mentioned the cafeteria. It's closing for two days because of repairs.
+l: Wulan: Oh no. I've already told everyone on the third floor.
+l: Hendra: What did they say?
+l: Wulan: Two people asked me whether they should look for new jobs.
+l: Hendra: You'd better go and tell them the truth.
+q: Apa yang sebenarnya akan ditutup? | Kantin / Perusahaan / Lantai tiga
+q: Mengapa tempat itu ditutup? | Sedang diperbaiki / Tidak ada pembeli / Terjadi kebakaran
+q: Siapa yang salah menyampaikan berita kepada Wulan? | Bagas / Lia / Hendra
+q: Apa yang sebaiknya dilakukan Wulan? | Memberi tahu yang sebenarnya / Mencari pekerjaan baru / Menemui Bagas
+t: Ceritakan kembali percakapan yang baru kamu alami (4 kalimat, pakai said, told, asked). | My mother asked me if I had eaten. I told her that I was not hungry. She said she had cooked soup. She told me to eat before it got cold.
+
+== People who matter | Klausa relatif
+goal: Memberi informasi tambahan tentang orang, benda, dan tempat.
+note: "Who" untuk orang, "which" atau "that" untuk benda, "where" untuk tempat, "whose" untuk kepemilikan. Kalau informasinya hanya tambahan, beri koma dan jangan pakai "that": My brother, who lives in Bali, is a chef.
+ex: The man who called is my uncle. = Pria yang menelepon itu paman saya.
+ex: This is the cafe where we met. = Ini kafe tempat kami bertemu.
+w: generous = murah hati
+w: reliable = bisa diandalkan
+w: selfish = egois
+w: stubborn = keras kepala
+w: confident = percaya diri
+w: ambitious = ambisius
+w: personality = kepribadian
+w: respect = menghormati
+w: admire = mengagumi
+w: support = mendukung
+w: neighborhood = lingkungan tempat tinggal
+w: stranger = orang asing
+w: hero = pahlawan
+w: volunteer = sukarelawan
+s: The woman who lives next door is a pilot. = Wanita yang tinggal di sebelah adalah pilot.
+s: This is the book that changed my life. = Ini buku yang mengubah hidup saya. || This is the book which changed my life.
+s: That is the school where my parents met. = Itu sekolah tempat orang tua saya bertemu. || That's the school where my parents met.
+s: I have a friend whose father is a chef. = Saya punya teman yang ayahnya koki.
+s: She is someone I really admire. = Dia orang yang sangat saya kagumi. || She's someone I really admire.
+s: People who are reliable are hard to find. = Orang yang bisa diandalkan sulit ditemukan.
+s: The phone that I bought is already broken. = Ponsel yang saya beli sudah rusak. || The phone I bought is already broken. || The phone which I bought is already broken.
+s: My uncle, who is seventy, still surfs. = Paman saya, yang berumur tujuh puluh, masih berselancar.
+s: He is stubborn but very generous. = Dia keras kepala tetapi sangat murah hati. || He's stubborn but very generous.
+s: Do you know anyone who can fix this? = Apakah kamu kenal orang yang bisa memperbaiki ini?
+g: The girl ___ won the race is my cousin. | who / which / whose | Orang sebagai pelaku: "who".
+g: This is the house ___ I was born. | where / which / who | Tempat: "where".
+g: I met a man ___ dog can sing. | whose / who / which | Kepemilikan: "whose".
+g: The movie ___ we saw was boring. | that / who / where | Benda: "that".
+g: My laptop, ___ is very old, still works. | which / that / who | Informasi tambahan dengan koma memakai "which".
+g: The people ___ work here are friendly. | who / which / whose | Orang: "who".
+g: Is that the restaurant ___ you told me about? | that / where / whose | "Told me about" butuh objek: "that".
+g: Sunday is the day ___ I relax. | when / which / who | Waktu: "when".
+r: The neighbor nobody knew
+l: Mr. Darto, who lived at the end of our street, never spoke to anyone. The children who played outside were afraid of him. One night, a fire started in the house where my best friend lived. Everyone was shouting, but the man who ran inside was Mr. Darto. He came out carrying my friend's little sister, whose room was on the second floor. Later we learned that he had been a firefighter for thirty years. Now there is a bench on our street which has his name on it.
+q: Mengapa anak-anak takut kepada Mr. Darto? | Dia tidak pernah bicara dengan siapa pun / Dia sering marah / Dia punya anjing galak
+q: Siapa yang diselamatkannya? | Adik perempuan sahabat penulis / Penulis / Sahabat penulis
+q: Apa pekerjaannya dulu? | Pemadam kebakaran / Polisi / Dokter
+q: Bagaimana warga mengenangnya? | Bangku yang memakai namanya / Jalan yang memakai namanya / Patung
+t: Gambarkan orang yang kamu kagumi (4 kalimat, pakai who, whose, atau where). | I admire my aunt, who raised three children alone. She is a nurse whose patients love her. The hospital where she works is very busy. She is someone I can always trust.
+
+== It must be true | Menebak
+goal: Menyimpulkan kemungkinan dari petunjuk yang ada.
+note: "Must" + kata kerja dasar: hampir pasti benar. "Can't": hampir pasti tidak benar. "Might", "may", "could": mungkin. Contoh: He must be tired (dia pasti lelah). She can't be at home (dia tidak mungkin di rumah).
+ex: She must be rich. = Dia pasti kaya.
+ex: That can't be true. = Itu tidak mungkin benar.
+w: clue = petunjuk
+w: evidence = bukti
+w: mystery = misteri
+w: detective = detektif
+w: suspect = tersangka
+w: guess = menebak
+w: certain = yakin
+w: possible = mungkin (adj)
+w: obvious = jelas
+w: disappear = menghilang
+w: footprint = jejak kaki
+w: solve = memecahkan
+w: crime = kejahatan
+w: innocent = tidak bersalah
+s: She must be very tired. = Dia pasti sangat lelah.
+s: That can't be true. = Itu tidak mungkin benar. || That cannot be true.
+s: He might be at the library. = Dia mungkin di perpustakaan.
+s: They must know each other. = Mereka pasti saling kenal.
+s: It could be a mistake. = Itu bisa jadi kesalahan.
+s: There must be another way out. = Pasti ada jalan keluar lain.
+s: You can't be serious! = Kamu pasti bercanda!
+s: The detective found an important clue. = Detektif itu menemukan petunjuk penting.
+s: She may not know the answer. = Dia mungkin tidak tahu jawabannya.
+s: The answer is quite obvious. = Jawabannya cukup jelas.
+g: The lights are on. They ___ be at home. | must / can't / shouldn't | Buktinya kuat: "must".
+g: He just ate three pizzas. He ___ be hungry. | can't / must / might | Tidak mungkin: "can't".
+g: I'm not sure where Ana is. She ___ be at work. | might / must / can't | Tidak yakin: "might".
+g: It ___ be Tom at the door. He's in Paris. | can't / must / may | Tidak mungkin karena dia di Paris.
+g: You worked all night! You ___ be exhausted. | must / can't / couldn't | Kesimpulan yang hampir pasti.
+g: She must ___ a doctor. Look at her white coat. | be / is / being | Setelah "must" pakai bentuk dasar.
+g: He ___ not like fish. He didn't eat any. | may / can / must to | "May not" berarti mungkin tidak.
+g: That ___ be the right key. It doesn't fit. | can't / must / might | Buktinya menunjukkan tidak mungkin.
+r: The missing cake
+l: Inspector Ines: So the cake disappeared between three and four o'clock. Who was in the house?
+l: Dad: Only the three of us. And the dog.
+l: Inspector Ines: It can't be Mom. She was at the market. Dad, you have chocolate on your shirt. It might be you.
+l: Dad: This is coffee! And look, there are crumbs under the table.
+l: Inspector Ines: Hmm. The thief must be short.
+l: Dad: The dog's nose is white. It could be sugar.
+l: Inspector Ines: Case closed! Wait, why is Biscuit looking at you, Dad?
+q: Mengapa Ibu tidak mungkin pelakunya? | Dia sedang di pasar / Dia tidak suka kue / Dia sedang tidur
+q: Noda apa di kemeja Ayah menurut pengakuannya? | Kopi / Cokelat / Gula
+q: Mengapa pelakunya diduga pendek? | Remahnya ada di bawah meja / Jejak kakinya kecil / Pintunya rendah
+q: Petunjuk apa yang mengarah ke anjing? | Hidungnya putih / Dia tidur / Dia menggonggong
+t: Lihat ke luar jendela atau sebuah foto. Tulis 4 kesimpulan memakai must, might, atau can't. | The street is wet, so it must be raining. The man might be waiting for a friend. He can't be a tourist because he knows everyone. The shop must be closed.
+
+== Before that happened | Sebelum itu
+goal: Mengurutkan dua kejadian di masa lalu.
+note: Past perfect: had + V3, untuk kejadian yang terjadi lebih dulu daripada kejadian lampau lain. When I arrived, the train had left (keretanya sudah berangkat sebelum saya tiba). Sering dipakai dengan by the time, already, before, dan after.
+ex: The film had started when we arrived. = Filmnya sudah mulai ketika kami tiba.
+ex: I realized I had forgotten my wallet. = Saya sadar dompet saya tertinggal.
+w: realize = menyadari
+w: by the time = pada saat
+w: miss = ketinggalan
+w: embarrassed = malu
+w: relieved = lega
+w: disappointed = kecewa
+w: surprised = terkejut
+w: nervous = gugup
+w: lock = mengunci
+w: steal = mencuri
+w: ambulance = ambulans
+w: injured = terluka
+w: rescue = menyelamatkan
+w: luckily = untungnya
+s: The train had left when we arrived. = Keretanya sudah berangkat ketika kami tiba. || When we arrived, the train had left.
+s: I realized I had forgotten my wallet. = Saya sadar dompet saya tertinggal.
+s: She had never seen the sea before. = Dia belum pernah melihat laut sebelumnya.
+s: By the time he called, I had gone to bed. = Saat dia menelepon, saya sudah tidur. || I had gone to bed by the time he called.
+s: They were hungry because they hadn't eaten. = Mereka lapar karena belum makan. || Because they hadn't eaten, they were hungry.
+s: After she had finished, she went home. = Setelah selesai, dia pulang. || She went home after she had finished.
+s: Luckily, nobody was injured. = Untungnya tidak ada yang terluka.
+s: Had you met him before the party? = Apakah kamu sudah mengenalnya sebelum pesta itu?
+s: I was embarrassed because I had fallen. = Saya malu karena terjatuh. || Because I had fallen, I was embarrassed.
+s: Someone had stolen her bag. = Seseorang telah mencuri tasnya.
+g: When I got home, my family ___ dinner. | had already eaten / already eat / has already eaten | Makan terjadi lebih dulu: had + V3.
+g: She was sad because she ___ her ring. | had lost / has lost / loses | Kehilangan terjadi sebelum dia sedih.
+g: By the time we arrived, the shop ___. | had closed / has closed / closes | "By the time" + lampau: past perfect.
+g: He ___ never flown before that trip. | had / has / was | Sebelum titik lampau: "had never".
+g: I didn't watch it because I ___ it before. | had seen / have seen / saw had | Menonton terjadi lebih dulu.
+g: After they ___ the house, they locked it. | had left / have left / leaving | Setelah "after", kejadian pertama memakai past perfect.
+g: We ___ to the station and bought tickets. | went / had gone been / have gone | Urutan kejadian biasa cukup simple past.
+g: ___ you finished when she came? | Had / Have / Did | Pertanyaan past perfect: "Had you...?".
+r: The worst first day
+l: On my first day at the new school, everything went wrong. By the time I woke up, my parents had already left for work. I ran to the bus stop, but the bus had gone. I arrived forty minutes late and walked into the classroom. Everyone stared at me. Then I realized that I had put on two different shoes. I was so embarrassed that I wanted to disappear. Suddenly, a boy in the front row lifted his foot. He was wearing two different shoes too! He had done it on purpose, just to make me laugh. We have been friends ever since.
+q: Mengapa penulis terlambat? | Bangun kesiangan dan ketinggalan bus / Bus mogok / Salah masuk kelas
+q: Mengapa dia malu? | Sepatunya berbeda / Dia lupa tasnya / Dia jatuh
+q: Mengapa anak laki-laki itu memakai sepatu berbeda? | Supaya penulis tertawa / Dia juga salah / Itu aturan sekolah
+q: Bagaimana hubungan mereka sekarang? | Masih berteman / Tidak pernah bertemu lagi / Bermusuhan
+t: Ceritakan pengalaman memalukan atau lucu (4 kalimat, pakai "had" + V3). | When I arrived at the party, everyone had gone home. I had read the wrong date. I was embarrassed, but my friend had saved some cake for me. We ate it together.
+
+== Isn't it? | Bertanya dengan halus
+goal: Memakai question tag dan pertanyaan tidak langsung.
+note: Question tag membalik bentuk kalimat: You are ready, aren't you? She doesn't smoke, does she? Pertanyaan tidak langsung lebih sopan dan memakai urutan kalimat biasa: Could you tell me where the bank is?
+ex: It's cold, isn't it? = Dingin, ya?
+ex: Do you know what time it is? = Apakah kamu tahu sekarang jam berapa?
+w: wonder = bertanya-tanya
+w: confirm = memastikan
+w: actually = sebenarnya
+w: anyway = omong-omong
+w: exactly = persis
+w: definitely = pasti
+w: agreeable = menyenangkan (orang)
+w: chat = obrolan santai
+w: topic = topik
+w: interrupt = menyela
+w: pretend = berpura-pura
+w: familiar = tidak asing
+w: opposite = kebalikan
+w: curious = ingin tahu
+s: It is a beautiful day, isn't it? = Hari yang indah, ya? || It's a beautiful day, isn't it?
+s: You don't eat meat, do you? = Kamu tidak makan daging, kan?
+s: Could you tell me where the bank is? = Bisa beri tahu saya di mana banknya?
+s: I wonder what she is thinking. = Saya penasaran apa yang dia pikirkan. || I wonder what she's thinking.
+s: Do you know how long it takes? = Apakah kamu tahu berapa lama waktunya?
+s: They have left already, haven't they? = Mereka sudah pergi, kan? || They have already left, haven't they?
+s: We have met before, haven't we? = Kita pernah bertemu, kan? || We've met before, haven't we?
+s: Can you explain why he is angry? = Bisakah kamu jelaskan mengapa dia marah? || Can you explain why he's angry?
+s: Sorry to interrupt, but I have a question. = Maaf menyela, tetapi saya punya pertanyaan.
+s: Your face looks familiar. = Wajahmu tidak asing.
+g: She is your sister, ___ she? | isn't / is / doesn't | Kalimat positif, tag negatif.
+g: You can swim, ___ you? | can't / don't / can | "Can" menjadi "can't".
+g: They didn't come, ___ they? | did / didn't / do | Kalimat negatif, tag positif.
+g: He lives here, ___ he? | doesn't / isn't / does | Kata kerja biasa memakai "doesn't".
+g: Could you tell me where ___? | the station is / is the station / does the station | Pertanyaan tidak langsung memakai urutan biasa.
+g: Do you know what time ___? | the shop opens / does the shop open / opens the shop | Tidak ada "does" di dalam pertanyaan tidak langsung.
+g: Let's go, ___ we? | shall / will / do | "Let's" selalu memakai "shall we".
+g: I wonder ___ he will come. | if / that / does | Ya atau tidak: "if".
+r: Small talk at the bus stop
+l: Man: It's hot today, isn't it?
+l: Woman: Terrible! It wasn't this bad yesterday, was it?
+l: Man: No, it wasn't. Excuse me, do you know when the next bus comes?
+l: Woman: In ten minutes, I think. You're not from here, are you?
+l: Man: No, I moved here last week. Your face looks familiar, though. We've met before, haven't we?
+l: Woman: I don't think so. Wait, you live on Cedar Street, don't you?
+l: Man: Yes! How did you know?
+l: Woman: I'm your landlord. I wonder if you've read my message about the rent.
+q: Topik apa yang membuka percakapan? | Cuaca / Bus / Uang sewa
+q: Sudah berapa lama pria itu tinggal di sana? | Sekitar seminggu / Setahun / Sejak kecil
+q: Siapa sebenarnya wanita itu? | Pemilik rumah sewanya / Tetangganya / Sopir bus
+q: Apa isi pesan wanita itu? | Tentang uang sewa / Tentang jadwal bus / Tentang pesta
+t: Tulis obrolan ringan 4 baris dengan minimal dua question tag. | Nice weather, isn't it? Yes, it's lovely. You work here, don't you? No, I'm just visiting my sister.
+
+== Get up and go on | Phrasal verbs
+goal: Memakai phrasal verbs sehari-hari.
+note: Phrasal verb adalah kata kerja + partikel dengan arti khusus: give up (menyerah), look after (merawat). Kata ganti objek diletakkan di tengah jika kata kerjanya bisa dipisah: turn it off, bukan "turn off it". Yang tidak bisa dipisah tetap utuh: look after her.
+ex: Don't give up! = Jangan menyerah!
+ex: Please turn it down. = Tolong kecilkan suaranya.
+w: give up = menyerah
+w: look after = merawat
+w: look forward to = menantikan
+w: find out = mencari tahu
+w: turn down = menolak (tawaran)
+w: put off = menunda
+w: run out of = kehabisan
+w: get along with = akur dengan
+w: set up = mendirikan
+w: carry on = melanjutkan
+w: break down = mogok
+w: throw away = membuang
+w: pick up = menjemput
+w: grow out of = kekecilan (pakaian)
+s: Don't give up so easily. = Jangan menyerah semudah itu. || Do not give up so easily.
+s: Who looks after your children? = Siapa yang merawat anak-anakmu?
+s: We have run out of milk. = Kita kehabisan susu. || We've run out of milk.
+s: I am looking forward to seeing you. = Saya tidak sabar bertemu denganmu. || I'm looking forward to seeing you.
+s: My car broke down on the way here. = Mobil saya mogok di jalan ke sini. || On the way here my car broke down.
+s: She turned down the job offer. = Dia menolak tawaran kerja itu. || She turned the job offer down.
+s: They put off the meeting until Friday. = Mereka menunda rapat sampai Jumat. || They put the meeting off until Friday.
+s: Can you pick me up at six? = Bisakah kamu menjemput saya pukul enam? || At six, can you pick me up?
+s: Do you get along with your neighbors? = Apakah kamu akur dengan tetanggamu?
+s: He set up a small business. = Dia mendirikan usaha kecil. || He set a small business up.
+g: The music is loud. Please ___. | turn it down / turn down it / down turn it | Kata ganti diletakkan di tengah.
+g: I'm looking forward to ___ you. | meeting / meet / met | "Look forward to" diikuti "-ing".
+g: We've run ___ of sugar. | out / off / down | "Run out of" berarti kehabisan.
+g: She takes ___ her mother. They look the same. | after / off / over | "Take after" berarti mirip orang tua.
+g: He gave ___ smoking last year. | up / in / out | "Give up" berarti berhenti dari kebiasaan.
+g: I need to find ___ what happened. | out / up / on | "Find out" berarti mencari tahu.
+g: They put ___ the trip because of the storm. | off / on / up | "Put off" berarti menunda.
+g: Please look ___ my cat while I'm away. | after / in / up | "Look after" berarti merawat.
+r: A cafe on wheels
+l: Three years ago, Putri lost her job and almost gave up on her dream. Then she found out that her uncle was selling an old van. She bought it, cleaned it up, and set up a mobile cafe. At first, things went badly. The van broke down twice, and one day she ran out of coffee before nine o'clock. A bank turned down her request for a loan. But she carried on. Now she gets along well with her regular customers, and she is looking forward to opening a second van next month.
+q: Apa yang dibeli Putri dari pamannya? | Mobil van tua / Kafe / Mesin kopi
+q: Masalah apa yang terjadi di awal? | Van mogok dua kali / Pelanggan marah / Pamannya berubah pikiran
+q: Bagaimana tanggapan bank? | Menolak pinjamannya / Menyetujui pinjamannya / Menunda jawabannya
+q: Apa rencana Putri bulan depan? | Membuka van kedua / Menjual vannya / Kembali ke pekerjaan lama
+t: Tulis cerita pendek dengan minimal 3 phrasal verbs. | Last month my motorcycle broke down. I almost gave up, but my brother picked me up. We found out the problem together. Now I look after it every week.
+
+== On the other hand | Menyampaikan pendapat
+goal: Menyusun pendapat dengan kata penghubung yang tepat.
+note: "Although" + kalimat lengkap. "Despite" + kata benda atau "-ing". "However" memulai kalimat baru dan diikuti koma. Sebab: because + kalimat, because of + kata benda. Akibat: so, therefore.
+ex: Although it rained, we went out. = Meskipun hujan, kami tetap keluar.
+ex: Despite the rain, we went out. = Meskipun hujan, kami tetap keluar.
+w: however = akan tetapi
+w: despite = walaupun ada
+w: therefore = oleh karena itu
+w: advantage = kelebihan
+w: disadvantage = kekurangan
+w: society = masyarakat
+w: technology = teknologi
+w: social media = media sosial
+w: influence = pengaruh
+w: benefit = manfaat
+w: effect = dampak
+w: in my opinion = menurut saya
+w: for example = misalnya
+w: in addition = selain itu
+s: Although it was raining, we went out. = Meskipun hujan, kami tetap keluar. || We went out although it was raining.
+s: Despite the noise, I slept well. = Walaupun bising, tidur saya nyenyak. || I slept well despite the noise.
+s: In my opinion, exams are not fair. = Menurut saya, ujian itu tidak adil. || In my opinion, exams aren't fair.
+s: The flight was canceled because of the storm. = Penerbangan dibatalkan karena badai. || Because of the storm, the flight was canceled.
+s: It is cheap. However, the quality is poor. = Itu murah. Akan tetapi, kualitasnya buruk. || It's cheap. However, the quality is poor.
+s: On the other hand, it saves a lot of time. = Di sisi lain, itu menghemat banyak waktu. || It saves a lot of time, on the other hand.
+s: Social media has a strong influence on teenagers. = Media sosial berpengaruh kuat pada remaja.
+s: The main advantage is the low price. = Kelebihan utamanya adalah harganya yang murah. || The low price is the main advantage.
+s: I agree with you to some extent. = Saya setuju denganmu sampai batas tertentu. || To some extent, I agree with you.
+s: He was tired, so he left early. = Dia lelah, jadi dia pulang lebih awal.
+g: ___ he was sick, he went to work. | Although / Despite / However | "Although" diikuti kalimat lengkap.
+g: ___ the cold weather, they swam in the lake. | Despite / Although / Because | "Despite" diikuti kata benda.
+g: The food was good. ___, the service was slow. | However / Although / Despite | "However" menghubungkan dua kalimat terpisah.
+g: We were late ___ the traffic. | because of / because / so | "Because of" diikuti kata benda.
+g: She didn't study, ___ she failed. | so / because / although | "So" menunjukkan akibat.
+g: Despite ___ hard, he lost. | training / he trained / train | "Despite" diikuti "-ing".
+g: I like the city. ___, my wife prefers the village. | On the other hand / In addition / For example | Dua hal yang berlawanan.
+g: It's cheap. ___, it's easy to use. | In addition / For example / Despite | Menambah alasan yang searah.
+r: Should phones be banned at school?
+l: Many schools have banned phones, and in my opinion this is only partly right. On the one hand, phones can be a serious distraction. In one school, students' test scores went up after a ban. In addition, children talked to each other more during breaks. On the other hand, phones are useful tools. For example, students can look up words or contact their parents in an emergency. Although a total ban is simple, it doesn't teach responsibility. Therefore, I believe phones should be allowed at school but kept in bags during lessons.
+q: Apa pendapat utama penulis? | Ponsel boleh dibawa tetapi disimpan saat pelajaran / Ponsel harus dilarang total / Ponsel boleh dipakai kapan saja
+q: Apa yang terjadi di satu sekolah setelah larangan? | Nilai siswa naik / Orang tua protes / Siswa pindah sekolah
+q: Manfaat ponsel apa yang disebut? | Menghubungi orang tua saat darurat / Bermain gim saat istirahat / Mengurangi biaya sekolah
+q: Mengapa penulis tidak setuju dengan larangan total? | Tidak mengajarkan tanggung jawab / Terlalu mahal / Sulit diawasi guru
+t: Tulis pendapatmu tentang belajar daring (5 kalimat, pakai minimal 3 kata penghubung). | In my opinion, online learning has many advantages. For example, students can study anywhere. However, it can be lonely. Although videos are useful, a real teacher is better. Therefore, schools should use both.

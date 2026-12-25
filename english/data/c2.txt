@@ -1,0 +1,543 @@
+== Shades of meaning | Nuansa sinonim
+goal: Choose between near-synonyms with precision.
+note: Synonyms are rarely identical. They differ in connotation (slim is a compliment, skinny is not), intensity (upset, distraught), formality (kid, child), and collocation (a strong tea, a powerful engine). At this level the question is not "Is it correct?" but "What does it suggest?"
+ex: He is thrifty. / He is stingy. = Dia hemat. / Dia pelit.
+ex: They were curious. / They were nosy. = Mereka ingin tahu. / Mereka usil.
+w: thrifty = hemat = careful with money (positive)
+w: stingy = pelit = unwilling to spend (negative)
+w: frail = ringkih = weak and easily hurt
+w: notorious = terkenal buruk = famous for something bad
+w: renowned = tersohor = famous for something good
+w: childlike = polos seperti anak = innocent in a pleasant way
+w: childish = kekanak-kanakan = immature and annoying
+w: assertive = tegas = confident in expressing opinions
+w: overbearing = suka menguasai = too controlling
+w: meticulous = sangat teliti = extremely careful about detail
+w: distraught = sangat terguncang = extremely upset
+w: solitude = kesendirian yang damai = being alone, seen as pleasant
+w: loneliness = kesepian = sadness from being alone
+w: connotation = konotasi = a feeling or idea that a word suggests
+s: She is thrifty, whereas her brother is simply stingy. = Dia hemat, sedangkan saudaranya memang pelit.
+s: The region is notorious for its corruption. = Wilayah itu terkenal buruk karena korupsinya.
+s: He enjoys solitude but fears loneliness. = Dia menikmati kesendirian, tetapi takut kesepian.
+s: Her meticulous notes saved the investigation. = Catatannya yang sangat teliti menyelamatkan penyelidikan itu.
+s: There is a fine line between assertive and overbearing. = Beda antara tegas dan suka menguasai itu tipis. || There's a fine line between assertive and overbearing.
+s: The painter kept a childlike sense of wonder. = Pelukis itu mempertahankan rasa takjub yang polos.
+s: They were distraught at the news. = Mereka sangat terguncang mendengar berita itu.
+s: Words carry connotations that dictionaries miss. = Kata membawa konotasi yang luput dari kamus.
+s: She is renowned for her work on coral reefs. = Dia tersohor karena karyanya tentang terumbu karang. || She's renowned for her work on coral reefs.
+s: Calling him careful would be an understatement. = Menyebutnya hati-hati masih kurang tepat.
+g: The scientist is ___ for her groundbreaking research. | renowned / notorious / infamous | "Renowned" is positive; the others are negative.
+g: Stop being so ___ and share your toys! | childish / childlike / youthful | "Childish" criticizes immature behavior.
+g: She has a ___ figure. (a compliment) | slender / scrawny / skinny | "Slender" suggests elegance.
+g: He was ___ when his house burned down. | distraught / miffed / bothered | Only "distraught" is strong enough.
+g: Which word criticizes someone's spending habits? ___ | miserly / frugal / economical | "Miserly" is negative; the others are neutral or positive.
+g: I crave ___ after a noisy week. | solitude / loneliness / isolation | "Solitude" is chosen and pleasant.
+g: The guard was ___, checking every bag twice. | meticulous / fussy eater / picky | "Meticulous" praises careful work.
+g: The ___ of tobacco advertising is now widely condemned. | glamorization / glamour / glamorous | The noun naming the process fits "the... of".
+r: On being called "nice"
+l: A friend once described my writing as "nice", and I have never entirely forgiven him. Nice is what we say of biscuits and distant cousins. It began life, oddly enough, as an insult: in the fourteenth century a nice person was a fool. Over the years the word drifted through "fussy" and "precise" before settling, exhausted, into its present state of vague approval. My friend, naturally, meant no harm. But that is precisely the trouble. An insult at least implies attention; "nice" suggests that the speaker has glanced at the thing, found nothing on fire, and moved on. Call my sentences clumsy, overwrought, or perverse, and I shall be wounded and grateful. Call them nice, and I shall smile, thank you, and strike you from the will.
+q: Why does the writer dislike the word "nice"? | It implies indifference / It is an old insult still felt today / It is too formal
+q: What is said about the history of the word? | Its meaning changed greatly / It was always positive / It was invented recently
+q: Why might "clumsy" be preferable to the writer? | It shows the reader paid attention / It is more polite / It is closer to the truth
+q: How should "strike you from the will" be read? | As a comic exaggeration / As a legal threat / As a sign of real hatred
+t: Choose two near-synonyms and explain the difference in 5 or 6 sentences, with examples. | "Cheap" and "inexpensive" both describe a low price, yet they are not interchangeable. "Inexpensive" is neutral, even flattering: an inexpensive restaurant may be a discovery. "Cheap" often hints at poor quality. If I call a gift cheap, I insult the giver. The price is the same; the verdict is not.
+
+== Ask not what | Retorika
+goal: Recognize and create rhetorical effects.
+note: Key devices: anaphora (repeating an opening), tricolon (groups of three), antithesis (balanced opposites), rhetorical questions, and fronting (moving an element to the start: Gone are the days when...). They work through rhythm, so read them aloud.
+ex: Gone are the days of cheap oil. = Berlalu sudah masa minyak murah.
+ex: We came, we listened, we learned. = Kami datang, kami menyimak, kami belajar.
+w: rhetoric = retorika = the art of persuasive language
+w: eloquent = fasih dan memikat = able to express ideas beautifully
+w: orator = orator = a skilled public speaker
+w: rally = menggalang = to bring people together to support something
+w: provoke = memancing = to cause a strong reaction
+w: conviction = keyakinan kuat = a strong belief
+w: hollow = hampa = without real meaning or value
+w: resonate = menggugah = to seem meaningful to someone
+w: cliche = klise = a phrase used so often that it is boring
+w: poignant = mengharukan = causing sadness or sympathy
+w: manipulate = memanipulasi = to control cleverly and unfairly
+w: sincerity = ketulusan = honesty of feeling
+w: cadence = irama = the rise and fall of the voice
+w: stir = membangkitkan = to cause an emotion
+s: Gone are the days when a letter took a month. = Berlalu sudah masa ketika surat butuh sebulan.
+s: We asked for bread, and they gave us speeches. = Kami meminta roti, mereka memberi pidato.
+s: Such was her eloquence that nobody moved. = Begitu fasihnya dia sampai tidak ada yang bergerak.
+s: Easy it was not, but worthwhile it certainly was. = Mudah memang tidak, tetapi sepadan sudah pasti.
+s: His promises rang hollow after the scandal. = Janjinya terdengar hampa setelah skandal itu. || After the scandal, his promises rang hollow.
+s: Who among us has never been afraid? = Siapa di antara kita yang tidak pernah takut?
+s: The speech resonated far beyond the hall. = Pidato itu menggugah jauh melampaui aula.
+s: It is not the critic who counts. = Bukan si pengkritik yang penting. || It isn't the critic who counts.
+s: Great rhetoric can stir or manipulate a crowd. = Retorika hebat bisa membangkitkan atau memanipulasi massa.
+s: On the hill stood a single, silent tree. = Di atas bukit berdiri sebatang pohon yang sunyi. || A single, silent tree stood on the hill.
+g: ___ are the days when children played in the street. | Gone / Going / Went | Fronted participle: "Gone are the days".
+g: ___ was the force of the blast that windows broke a mile away. | Such / So / What | "Such was... that" is a formal inversion.
+g: So powerful ___ that people wept. | was the speech / the speech was / did the speech | "So" + adjective in front triggers inversion.
+g: On the wall ___ a portrait of the founder. | hung / did hang / it hung | Fronted place expressions invert with simple verbs.
+g: "I came, I saw, I conquered" is an example of a ___. | tricolon / simile / euphemism | Three parallel parts form a tricolon.
+g: "It was the best of times, it was the worst of times" relies on ___. | antithesis / understatement / irony | Balanced opposites are called antithesis.
+g: A question that expects no answer is ___. | rhetorical / hypothetic / theoretical | A rhetorical question makes a point.
+g: ___ though it may seem, he was telling the truth. | Strange / Strangely / As strange | Adjective + "though" + subject + verb.
+r: A speech to the graduating class
+l: They will tell you to follow your passion. I followed mine, and it led me to a flat with no heating. They will tell you to be yourselves. Which self, I wonder? The one who rises at dawn, or the one who promised to? They will tell you that failure is a gift, usually from the comfort of their success. I bring no such wrapping paper. Failure is failure; it is cold, it is dull, and it does not send thank-you notes. But here is what they forget to mention. It is also survivable. Gone, one morning, is the shame. Left on the table is a plain fact: you are still here, and the work is still waiting. So go. Not boldly, if you cannot manage boldly. Go badly, go late, go in the wrong shoes. But go.
+q: What does the speaker think of typical graduation advice? | It is too easy and comfortable / It is always harmful / It should be repeated more often
+q: Which device structures the opening? | Repetition of "They will tell you" / A detailed statistic / A quotation from a poet
+q: What is the speaker's real message about failure? | It is unpleasant, but you can get through it / It is a hidden blessing / It can be avoided by planning
+q: What is the effect of the final sentences? | They encourage imperfect action / They mock the graduates / They recommend waiting
+t: Write a short persuasive speech (6 to 8 sentences) with a tricolon, an anaphora, and one inverted sentence. | We are told that one person cannot change a river. We are told that plastic is the price of progress. We are told to wait. I say we have waited, we have watched, and we have worried long enough. Never has a problem been so visible or so solvable. Pick up one bottle. Then pick up the phone, call the mayor, and ask why you had to.
+
+== Not exactly thrilled | Ironi dan understatement
+goal: Detect and use irony, understatement, and euphemism.
+note: English speakers often say less than they mean. Litotes uses a negative: "not bad" may mean excellent. British understatement: "slightly inconvenient" for a disaster. Euphemism softens: "let go" for fired. Irony means the opposite of the literal words, so context and tone matter.
+ex: He is not the brightest. = Dia bukan orang yang paling pintar.
+ex: Lovely weather! (in a storm) = Cuaca yang indah! (saat badai)
+w: irony = ironi = a meaning opposite to the literal words
+w: understatement = pernyataan yang mengecilkan = saying less than the full truth
+w: euphemism = eufemisme = a mild word for something unpleasant
+w: sarcasm = sarkasme = irony used to hurt or mock
+w: deadpan = tanpa ekspresi = pretending to be serious while joking
+w: wry = getir jenaka = amused and slightly bitter
+w: witty = cerdas dan jenaka = funny in a clever way
+w: mock = mengejek = to laugh at unkindly
+w: subtle = halus = not obvious
+w: exaggerate = melebih-lebihkan = to make something seem greater than it is
+w: absurd = absurd = completely unreasonable or silly
+w: self-deprecating = merendahkan diri sendiri = making jokes about yourself
+w: parody = parodi = a humorous imitation
+w: tongue-in-cheek = tidak serius = meant as a joke though it sounds serious
+s: He was not exactly thrilled to see us. = Dia tidak bisa dibilang senang melihat kami. || He wasn't exactly thrilled to see us.
+s: That went well, she said as the cake collapsed. = Lancar sekali, katanya ketika kue itu ambruk.
+s: Her humor is dry, subtle, and slightly cruel. = Humornya kering, halus, dan sedikit kejam.
+s: The company has let forty people go. = Perusahaan itu merumahkan empat puluh orang.
+s: It was no small achievement. = Itu bukan pencapaian kecil.
+s: I am not unfamiliar with the problem. = Saya bukannya tidak tahu masalah itu. || I'm not unfamiliar with the problem.
+s: His deadpan delivery fooled the entire audience. = Gaya bicaranya yang datar mengecoh seluruh hadirin.
+s: The review was meant to be tongue-in-cheek. = Ulasan itu dimaksudkan sebagai gurauan.
+s: Losing the house was a bit of a setback. = Kehilangan rumah itu sedikit menghambat (diucapkan dengan mengecilkan).
+s: Sarcasm rarely survives translation. = Sarkasme jarang selamat dalam terjemahan.
+g: "Your cooking is... interesting." The speaker probably ___. | dislikes it / loves it / wants the recipe | "Interesting" after a pause is often a polite criticism.
+g: "Not bad at all!" usually means ___. | very good / quite poor / average at best | Litotes: a negative used for praise.
+g: "Between jobs" is a euphemism for ___. | unemployed / overworked / promoted | It softens the idea of having no job.
+g: "Oh, brilliant," he said, looking at his flat tire. This is ___. | ironic / literal / euphemistic | The words mean the opposite.
+g: "She passed away" is a euphemism for "she ___". | died / moved house / fainted | It is a gentle way to speak of death.
+g: He is ___ no means a fool. | by / with / in | "By no means" means "not at all".
+g: "We are experiencing some turbulence," said the pilot as bags flew. This is ___. | understatement / exaggeration / parody | The words are far weaker than the reality.
+g: "I'm no Einstein" is an example of ___ humor. | self-deprecating / slapstick / surreal | The speaker makes fun of themselves.
+r: Review: The Grand Harbour Hotel
+l: One star is perhaps ungenerous, for the Grand Harbour is not without its charms. The sea view, for instance, can be enjoyed by anyone prepared to stand on the bath. The heating is admirably democratic: every room is equally cold. Breakfast was an adventure. I had assumed that eggs came in only two colors, and I am grateful for the correction. When I mentioned the water coming through the ceiling, the manager assured me that many guests found it soothing. The bed deserves a paragraph of its own, but my back has asked me not to relive it. Would I return? Let us say that I have added the hotel to the list of places I am glad to have survived. My wife, who booked it, is speaking to me again.
+q: What does "admirably democratic" really mean here? | The whole hotel is cold / Guests can vote on the temperature / The heating is excellent
+q: What is implied about the eggs? | They were a worrying color / They were delicious / They were served late
+q: What is the reviewer's overall opinion? | The hotel is dreadful / The hotel is charming / The hotel is average
+q: What technique is used throughout? | Polite language with an opposite meaning / Direct complaints / Technical description
+t: Write an ironic review of a terrible service or product (6 sentences). Never say directly that it is bad. | The bus company clearly believes that passengers need more time to think. My bus arrived a mere fifty minutes late. The seat had been thoughtfully warmed by a leaking engine. The driver, a man of few words, shared none of them with us. I especially enjoyed the unplanned tour of the industrial area. I shall treasure the memory, and I shall walk next time.
+
+== Read between the lines | Idiom tingkat lanjut
+goal: Handle less transparent idioms and allusions.
+note: Advanced idioms often come from sport, sailing, the Bible, or history: "to cross the Rubicon" (to pass the point of no return), "a red herring" (a misleading clue). Native speakers also play with them, bending the form for effect. Know the original before you bend it.
+ex: That argument is a red herring. = Argumen itu cuma pengalih perhatian.
+ex: He opened a can of worms. = Dia membuka kotak masalah.
+w: a red herring = pengalih perhatian = a misleading clue
+w: a double-edged sword = pedang bermata dua = something with good and bad effects
+w: open a can of worms = memicu masalah rumit = to create a situation full of problems
+w: the elephant in the room = masalah yang dihindari semua orang = an obvious problem nobody mentions
+w: move the goalposts = mengubah aturan seenaknya = to change the rules unfairly
+w: a Pyrrhic victory = kemenangan yang merugikan = a win that costs too much
+w: sit on the laurels = terlena oleh prestasi = to stop trying after success
+w: a storm in a teacup = ribut soal kecil = much anger about something unimportant
+w: play devil's advocate = sengaja membantah = to argue the other side for the sake of discussion
+w: take with a grain of salt = tidak percaya mentah-mentah = to doubt something a little
+w: the tip of the iceberg = puncak gunung es = a small visible part of a big problem
+w: cross the Rubicon = melewati titik tanpa kembali = to take a decision that cannot be undone
+w: a foregone conclusion = hasil yang sudah pasti = a result that is certain in advance
+w: at a crossroads = di persimpangan = at a point of important decision
+s: Let me play devil's advocate for a moment. = Izinkan saya sengaja membantah sebentar.
+s: We need to discuss the elephant in the room. = Kita perlu membahas masalah yang dihindari semua orang.
+s: Fame is something of a double-edged sword. = Ketenaran itu semacam pedang bermata dua.
+s: Take his advice with a grain of salt. = Jangan telan mentah-mentah sarannya.
+s: These cases are only the tip of the iceberg. = Kasus-kasus ini hanya puncak gunung es. || These cases are the tip of the iceberg only.
+s: The result was a foregone conclusion. = Hasilnya sudah bisa dipastikan sejak awal.
+s: They keep moving the goalposts. = Mereka terus mengubah aturannya.
+s: The missing key turned out to be a red herring. = Kunci yang hilang itu ternyata cuma pengalih perhatian.
+s: The whole affair was a storm in a teacup. = Semua itu cuma ribut soal kecil.
+s: Asking about money opened a can of worms. = Bertanya soal uang memicu masalah rumit.
+g: They won the case, but the costs ruined them. It was a ___ victory. | Pyrrhic / Spartan / Trojan | A Pyrrhic victory costs the winner too much.
+g: That statistic is a red ___; ignore it. | herring / flag / tape | "Red herring" means misleading clue.
+g: Once he signed, he had ___ the Rubicon. | crossed / burned / drained | The idiom is "cross the Rubicon".
+g: Don't rest on your ___. | laurels / roses / medals | "Rest on your laurels" means to stop trying.
+g: Every time we agree, they move the ___. | goalposts / finish / fences | The idiom comes from football.
+g: I'm playing devil's ___ here, but what if we fail? | advocate / lawyer / friend | The fixed phrase is "devil's advocate".
+g: You must learn to read between the ___. | lines / words / pages | "Read between the lines" means to find hidden meaning.
+g: Free shipping was the ___ that broke the budget's back. | straw / stone / stick | A playful version of "the straw that broke the camel's back".
+r: The quiet meeting
+l: The board of Harrow & Finch met on Tuesday to discuss the color of the new logo. For fifty minutes, grown adults debated two shades of green. It was, by any measure, a storm in a teacup, and everyone at the table knew it. The elephant in the room sat patiently beside the coffee machine: sales had halved, and the bank had stopped returning calls. Only Nadira, the youngest director, was willing to open that particular can of worms. "I'll play devil's advocate," she said. "What if there is no company left to put the logo on?" The silence was instructive. The chairman observed that her figures should be taken with a grain of salt. Six weeks later, the logo was unveiled in a very tasteful green, above a sign that read: Closing Down.
+q: Why did the board discuss the logo at such length? | To avoid the real problem / Because the logo was urgent / Because the bank asked for it
+q: What was "the elephant in the room"? | The company's financial crisis / The coffee machine / Nadira's age
+q: How did the chairman respond to Nadira? | He cast doubt on her numbers / He supported her openly / He resigned
+q: What makes the ending ironic? | The trivial issue was solved while the company died / The logo was the wrong color / The bank bought the company
+t: Write a scene from a meeting or family dinner (6 to 8 sentences) using at least four advanced idioms. | Everyone praised the soup, which told me something was wrong. My aunt's divorce was the elephant in the room. My uncle mentioned lawyers, and that opened a can of worms. "Take whatever he says with a grain of salt," she replied. My cousin played devil's advocate, as usual. By dessert it had become a storm in a teacup, or so we pretended. The invitation to her new flat, however, suggested that she had crossed the Rubicon.
+
+== On closer inspection | Argumen akademik
+goal: Build, qualify, and challenge complex arguments.
+note: Strong academic writing concedes before it counters: Granted, ...; Admittedly, ...; While it is true that..., it does not follow that... It distinguishes claim, evidence, and warrant (the reason why the evidence supports the claim), and names weaknesses such as a false dichotomy or circular reasoning.
+ex: Granted, the sample was small. = Memang, sampelnya kecil.
+ex: It does not follow that he is guilty. = Itu tidak berarti dia bersalah.
+w: premise = premis = a statement on which an argument is based
+w: fallacy = sesat pikir = a mistake in reasoning
+w: refute = membantah dengan bukti = to prove that something is wrong
+w: concede = mengakui (dalam debat) = to admit that something is true
+w: rebuttal = sanggahan = an argument against another argument
+w: empirical = empiris = based on observation or experiment
+w: paradigm = paradigma = a typical way of thinking
+w: anecdotal = berdasarkan cerita pribadi = based on personal stories, not research
+w: underlying = mendasari = real but not immediately obvious
+w: plausible = masuk akal = seeming likely to be true
+w: circular reasoning = penalaran melingkar = an argument that assumes what it tries to prove
+w: scrutiny = pemeriksaan ketat = careful and critical examination
+w: skeptical = skeptis = having doubts
+w: undermine = melemahkan = to make something weaker
+s: Granted, the evidence is limited. = Memang, buktinya terbatas.
+s: It does not follow that the theory is false. = Itu tidak berarti teorinya salah. || It doesn't follow that the theory is false.
+s: Her argument rests on a questionable premise. = Argumennya bertumpu pada premis yang diragukan.
+s: The claim collapses under closer scrutiny. = Klaim itu runtuh saat diperiksa lebih teliti. || Under closer scrutiny, the claim collapses.
+s: Anecdotal evidence can hardly refute a large study. = Cerita pribadi sulit membantah penelitian besar.
+s: He conceded the point without abandoning his position. = Dia mengakui poin itu tanpa meninggalkan posisinya. || Without abandoning his position, he conceded the point.
+s: The underlying assumption is rarely questioned. = Asumsi yang mendasarinya jarang dipertanyakan.
+s: This is, at best, a partial explanation. = Paling bagus, ini penjelasan sebagian. || At best, this is a partial explanation.
+s: Critics remain skeptical of the entire paradigm. = Para kritikus tetap skeptis terhadap seluruh paradigma itu.
+s: Far from settling the debate, it reopened it. = Alih-alih menyelesaikan perdebatan, itu malah membukanya lagi.
+g: ___, the method has flaws; even so, it works. | Admittedly / Consequently / Likewise | "Admittedly" introduces a concession.
+g: "You're either with us or against us" is a false ___. | dichotomy / premise only / analogy of | It pretends only two options exist.
+g: The study has been widely ___, yet people still quote it. | discredited / discredit / uncredited | "Discredited" means shown to be unreliable.
+g: Be that as it may, the argument does not ___ water. | hold / keep / carry | "Hold water" means to be logical.
+g: The author fails to ___ account of cultural differences. | take / make / give | "Take account of" means to consider.
+g: Correlation ___, there is no proof of a causal link. | aside / apart of / beside | "X aside" means "except for X".
+g: The theory, ___ elegant, is difficult to test. | albeit / despite / whereas | "Albeit" means "although" before an adjective.
+g: The results lend ___ to the hypothesis. | credence / credit card / believing | "Lend credence to" means to make more believable.
+r: The trouble with "natural"
+l: Few words do so much work with so little evidence as "natural". The argument usually runs as follows: a product is natural; therefore it is safe; therefore it is good. Neither step survives inspection. Arsenic is natural, as are earthquakes; insulin, for most of those whose lives depend on it, is made in a laboratory. Admittedly, defenders of the term rarely mean that everything in nature is benign. What they appear to mean is that long use offers a kind of test, and here they have a point: a plant eaten for three thousand years has at least not killed its customers quickly. But this is an argument from experience, not from nature, and it should be judged as such. To call something natural is to describe where it came from. It tells us nothing, in itself, about where it will take us.
+q: What does the writer aim to show? | "Natural" does not prove safety or value / Natural products are dangerous / Laboratories produce better food
+q: Why is insulin mentioned? | As something artificial yet beneficial / As a natural poison / As an example of advertising
+q: What does the writer concede to the other side? | Long use can be a form of evidence / All plants are safe / Science cannot be trusted
+q: What does the last sentence contrast? | Origin and effect / Past and present medicine / Science and tradition
+t: Take a popular belief and challenge it in 6 to 8 sentences: concede something, then counter with reasons. | It is often said that we use only ten percent of our brains. Admittedly, the idea is appealing, since it promises hidden potential. Yet brain scans show activity in almost every region, even during sleep. It would, moreover, be strange for evolution to preserve such a costly organ for nothing. Believers may reply that few of us think as well as we could. That is plausible, but it is a claim about habits, not anatomy. We do not need a new brain; we need better use of the one we have.
+
+== Hereinafter | Bahasa hukum dan resmi
+goal: Interpret and simplify legal and bureaucratic English.
+note: Legal English values precision over grace: shall (obligation), hereby, notwithstanding (in spite of), pursuant to (according to), null and void. Plain-language reformers ask writers to replace it: "in the event that" becomes "if". Being able to translate between the two is a real C2 skill.
+ex: Notwithstanding clause 4... = Meskipun ada klausul 4...
+ex: The tenant shall pay... = Penyewa wajib membayar...
+w: notwithstanding = meskipun demikian = in spite of (formal)
+w: pursuant to = berdasarkan (aturan) = in accordance with (legal)
+w: hereby = dengan ini = by means of this statement
+w: null and void = batal demi hukum = having no legal force
+w: jurisdiction = yurisdiksi = the area where a legal authority has power
+w: plaintiff = penggugat = the person who starts a legal case
+w: defendant = tergugat = the person accused in court
+w: precedent = preseden = an earlier decision used as a guide
+w: litigation = proses pengadilan = the process of taking a case to court
+w: waive = melepaskan (hak) = to give up a right voluntarily
+w: stipulate = menetapkan (syarat) = to state as a requirement
+w: loophole = celah hukum = a gap in a law
+w: deem = menganggap = to consider or judge
+w: bureaucracy = birokrasi = complicated official rules and processes
+s: The contract shall be deemed null and void. = Kontrak itu dianggap batal demi hukum.
+s: I hereby declare that the information is correct. = Dengan ini saya menyatakan informasi tersebut benar.
+s: The defendant waived his right to a lawyer. = Tergugat melepaskan haknya atas pengacara.
+s: They exploited a loophole in the tax code. = Mereka memanfaatkan celah dalam undang-undang pajak.
+s: The ruling sets a dangerous precedent. = Putusan itu menjadi preseden yang berbahaya.
+s: Payment is due notwithstanding any dispute. = Pembayaran tetap jatuh tempo meskipun ada sengketa. || Notwithstanding any dispute, payment is due.
+s: The agreement stipulates that notice be given in writing. = Perjanjian itu menetapkan bahwa pemberitahuan diberikan secara tertulis.
+s: The matter falls outside our jurisdiction. = Perkara itu di luar yurisdiksi kami.
+s: Litigation is slow, costly, and unpredictable. = Proses pengadilan itu lambat, mahal, dan sulit ditebak.
+s: Plain language is a form of respect. = Bahasa yang sederhana adalah bentuk penghormatan.
+g: ___ to section 12, visitors must register. | Pursuant / According / Following of | "Pursuant to" cites a legal rule.
+g: The tenant ___ not sublet the property. | shall / will to / would | In contracts, "shall" expresses obligation.
+g: A clearer version of "in the event that" is ___. | if / whenever that / because | Plain English prefers "if".
+g: The clause was declared null and ___. | void / empty / vain | The fixed legal pair is "null and void".
+g: The court ruled in favor ___ the plaintiff. | of / to / for | "In favor of" is the fixed phrase.
+g: He was found guilty ___ fraud. | of / for / with | "Guilty of" + crime.
+g: The company reserves the ___ to change its prices. | right / rights of / law | "Reserve the right to" is standard.
+g: Goods must be returned within 14 days of ___ thereof. | receipt / receiving it / recipe | "Receipt thereof" means "receiving them".
+r: Translated into English
+l: Original: "The Hirer shall, notwithstanding any prior verbal communication to the contrary, be deemed liable for any and all damage howsoever caused during the period of hire."
+l: Plain version: "You must pay for any damage while you have the car, even if someone told you otherwise."
+l: Lawyers sometimes object that the second version is less precise. In one respect they are right: "howsoever caused" removes an argument about whose fault it was. But precision that the reader cannot follow protects only one of the two parties. In several countries, courts have begun to agree, ruling that terms which an ordinary customer could not reasonably understand are not binding. The bureaucrat's paragraph, designed to close every loophole, may turn out to be the biggest loophole of all.
+q: What does the original clause make the customer responsible for? | All damage, whatever the cause / Only damage caused by the customer / Damage reported verbally
+q: What does the writer concede to lawyers? | The original can be more exact in one point / Plain language is illegal / Customers prefer legal terms
+q: What have some courts decided? | Incomprehensible terms may not apply / Verbal agreements are always valid / Hire cars must be insured
+q: What is the irony in the last sentence? | Complex wording may destroy its own legal effect / Bureaucrats write too little / Loopholes are always intentional
+t: Write one bureaucratic sentence about a simple household rule, then translate it into plain English and explain what was lost or gained (6 sentences). | "Residents shall refrain from the consumption of any foodstuffs not deemed to be their own property." In plain English: "Don't eat other people's food." The first version sounds serious, and it covers drinks and snacks as well. The second is clearer and, frankly, more likely to be obeyed. What is lost is a little precision. What is gained is a reader.
+
+== The sound of prose | Gaya sastra
+goal: Appreciate and imitate literary style.
+note: Writers shape meaning through rhythm, sentence length, imagery, and point of view. Short sentences speed up; long ones slow down. Free indirect style blends the narrator with a character's thoughts without quotation marks: She looked at the bill. Ridiculous. Who did they think she was?
+ex: The house held its breath. = Rumah itu menahan napas.
+ex: Rain again. Of course. = Hujan lagi. Tentu saja.
+w: imagery = pencitraan = descriptive language that creates pictures
+w: narrator = narator = the person who tells a story
+w: melancholy = kemurungan = deep and gentle sadness
+w: fleeting = sekejap = lasting a very short time
+w: serene = tenteram = calm and peaceful
+w: vivid = hidup dan jelas = producing clear images in the mind
+w: linger = berlama-lama = to stay longer than necessary
+w: murmur = bergumam = to speak in a low, soft voice
+w: dusk = senja = the time just before night
+w: silhouette = siluet = a dark shape against a light background
+w: ephemeral = fana = lasting only a short time (literary)
+w: nostalgia = nostalgia = a longing for the past
+w: barren = gersang = where nothing grows
+w: glimmer = kerlip = a faint, unsteady light
+s: Dusk settled over the harbor like dust. = Senja turun di atas pelabuhan seperti debu. || Over the harbor dusk settled like dust.
+s: The old house seemed to hold its breath. = Rumah tua itu seolah menahan napas.
+s: She lingered at the door, saying nothing. = Dia berlama-lama di pintu tanpa berkata apa-apa. || Saying nothing, she lingered at the door.
+s: His smile was fleeting, but I kept it. = Senyumnya sekejap, tetapi saya menyimpannya.
+s: Somewhere a radio murmured to itself. = Entah di mana sebuah radio bergumam sendiri. || A radio murmured to itself somewhere.
+s: The fields lay barren under a white sky. = Ladang terhampar gersang di bawah langit putih. || Under a white sky, the fields lay barren.
+s: There was a glimmer of light, then none. = Ada seberkas cahaya, lalu tiada.
+s: Every room smelled of oranges and goodbye. = Setiap ruangan beraroma jeruk dan perpisahan.
+s: The narrator knows more than she admits. = Sang narator tahu lebih banyak daripada yang dia akui.
+s: Nostalgia is memory with the pain removed. = Nostalgia adalah kenangan yang dibuang rasa sakitnya.
+g: "The wind whispered through the pines" is an example of ___. | personification / a simile / litotes | A human action is given to the wind.
+g: "Her voice was like gravel" is a ___. | simile / metaphor / paradox | A comparison with "like" is a simile.
+g: A light that is weak and unsteady ___. | glimmers / glares / blazes | "Glimmer" suggests faintness.
+g: To speed up a tense scene, a writer would most likely use ___. | short sentences / long subordinate clauses / footnotes | Short sentences create pace.
+g: "He would go. No, he wouldn't. Who was he fooling?" This is ___. | free indirect style / reported speech / stage directions | The character's thoughts appear without quotation marks.
+g: The cherry blossom is a symbol of ___ beauty. | ephemeral / permanent / barren | "Ephemeral" means short-lived.
+g: She ___ the letter, as if it might burn her. | dropped / had been dropping / was dropped | A single sudden action takes the past simple.
+g: "Deafening silence" is an ___. | oxymoron / alliteration / anecdote | Two contradictory words are combined.
+r: The ferry
+l: The last ferry left at six, and he had known it would. That was the whole point of arriving at five past. He set the suitcase down on the wet boards and watched the lights grow small, first a town, then a brooch, then nothing. Well. That was that. He had tried, hadn't he? No one could say he hadn't tried. Behind him the ticket man was pulling down the shutter with the tenderness of someone closing a book on a sleeping child. "There's another in the morning," the man said. He said it kindly, which was unbearable. The sea went on turning its pages. In the suitcase, wrapped in two sweaters, was the clock she had asked him to bring, and even through the leather, even through the wool, he could hear it.
+q: Why did the man miss the ferry? | He arrived late on purpose / The ferry left early / He forgot his ticket
+q: Whose thoughts are in "He had tried, hadn't he?" | The man's, trying to convince himself / The ticket man's / The woman's
+q: Why is the ticket man's kindness "unbearable"? | It removes the man's excuse / It is false / It is in another language
+q: What does the ticking clock most likely suggest? | Guilt that cannot be silenced / A broken present / The time of the next ferry
+t: Write a short scene (6 to 8 sentences) in which an object reveals what a character refuses to say. | She had washed his cup again. It stood on the shelf, handle to the left, the way he liked it. Three months. The neighbors had stopped bringing soup. On Sundays she made enough coffee for two and drank it all, standing, before it could become a question. Today her sister picked the cup up. "Not that one," she said, too quickly, and turned on the tap.
+
+== A river of thought | Metafora konseptual
+goal: Notice the hidden metaphors that shape thinking.
+note: We rarely notice conceptual metaphors: time is money (spend, waste, save time), argument is war (attack a point, defend a claim), ideas are food (digest, half-baked). Changing the metaphor changes the policy: is crime a beast to hunt or a virus to treat?
+ex: I can't digest all this data. = Saya tidak sanggup mencerna semua data ini.
+ex: His claims are indefensible. = Klaimnya tidak bisa dipertahankan.
+w: metaphor = metafora = describing one thing as if it were another
+w: analogy = analogi = a comparison that explains something
+w: framework = kerangka = a structure of ideas
+w: abstract = abstrak = existing as an idea, not a physical thing
+w: tangible = berwujud = that can be touched or clearly seen
+w: half-baked = mentah (ide) = not properly thought out
+w: embody = mewujudkan = to be a clear example of an idea
+w: evoke = membangkitkan (kesan) = to bring a feeling or image to mind
+w: ingrained = mendarah daging = firmly fixed and hard to change
+w: intuitive = intuitif = understood without conscious thinking
+w: reframe = membingkai ulang = to present an idea in a different way
+w: pervasive = meresap di mana-mana = existing in every part of something
+w: literal = harfiah = in the basic, usual meaning
+w: blur = mengaburkan = to make less clear
+s: We talk about time as if it were money. = Kita membicarakan waktu seolah-olah itu uang.
+s: Her argument was demolished in five minutes. = Argumennya dihancurkan dalam lima menit. || In five minutes, her argument was demolished.
+s: That is a half-baked idea at best. = Paling bagus, itu ide yang masih mentah. || At best, that is a half-baked idea. || That's a half-baked idea at best.
+s: The metaphor is so ingrained that we miss it. = Metafora itu begitu mendarah daging sampai kita tidak menyadarinya.
+s: Reframing the question changed the answer. = Membingkai ulang pertanyaannya mengubah jawabannya.
+s: Words can blur the line between fact and fear. = Kata-kata bisa mengaburkan batas antara fakta dan ketakutan.
+s: An apt analogy can make the abstract tangible. = Analogi yang pas bisa membuat yang abstrak jadi nyata.
+s: He took what I said far too literally. = Dia mengartikan ucapan saya terlalu harfiah.
+s: The smell of rain evokes my childhood. = Aroma hujan membangkitkan kenangan masa kecil saya.
+s: She embodies everything the movement stands for. = Dia mewujudkan semua yang diperjuangkan gerakan itu.
+g: "She shot down every idea" treats discussion as ___. | combat / a journey / a building | "Shoot down" comes from war.
+g: "Their marriage is going nowhere" treats love as ___. | a journey / a machine / a plant | "Going nowhere" is about travel.
+g: "The foundations of the theory are shaky" treats theories as ___. | buildings / food / money | Foundations belong to buildings.
+g: That's ___ for thought. | food / drink / fuel oil | "Food for thought" means something worth considering.
+g: The minister promised to ___ inflation. | tackle / tickle / stumble | A sporting metaphor meaning "deal with".
+g: As a metaphor, "a flood of refugees" is criticized because it ___. | presents people as a disaster / is grammatically wrong / is too formal | Metaphors carry judgments.
+g: Prices ___ last month. (sudden increase) | soared / crept / dipped | "Soar" means to fly up quickly.
+g: I need time to ___ the news. | digest / chew off / swallow up to | "Digest" means to absorb mentally.
+r: Beast or virus?
+l: In a simple experiment, two groups of people read about rising crime in an imaginary city. The reports contained identical statistics and differed in a single word. For the first group, crime was a "beast" preying on the city; for the second, it was a "virus" infecting it. Asked what should be done, readers of the first version were more inclined to recommend police and prisons, while readers of the second leaned toward tackling poverty and improving schools. When asked what had influenced them, hardly anyone mentioned the metaphor; nearly all pointed to the numbers, which were the same. Follow-up studies have found weaker effects, so a degree of caution is wise. Still, the possibility is unsettling. We think of metaphors as decoration on the surface of thought. It may be that they are closer to its plumbing: out of sight, and deciding where everything goes.
+q: What was the only difference between the two reports? | The metaphor for crime / The statistics / The name of the city
+q: How did the "virus" group tend to respond? | With social solutions / With harsher punishment / With no opinion
+q: Why is the participants' explanation interesting? | They were unaware of the word's influence / They refused to answer / They had noticed the metaphor at once
+q: What does the "plumbing" image suggest about metaphors? | They guide thinking invisibly / They are dirty / They are easily repaired
+t: Pick an abstract idea (memory, love, work, the internet) and explore two competing metaphors for it (6 to 8 sentences). | We often call the internet a web, and sometimes a highway. On a highway, what matters is speed and getting somewhere. In a web, what matters is connection, but also the possibility of being trapped. The first metaphor invites us to ask who builds the lanes. The second invites us to ask who the spider is. Neither is true, and both are useful. I suspect the question we ask next depends on the picture we chose first.
+
+== Might as well | Modalitas tingkat lanjut
+goal: Master subtle uses of modal verbs.
+note: "May as well / might as well" = there is no reason not to. "Will" for typical behavior: He will sit there for hours. "Would" for past habits. "Should" for surprise: Who should walk in but Tom! "Needn't", "dare", and "ought to" add further shades. "Can" for criticism: You can be so stubborn.
+ex: We might as well walk. = Kita jalan kaki saja sekalian.
+ex: Boys will be boys. = Namanya juga anak laki-laki.
+w: inevitable = tak terelakkan = certain to happen
+w: feasible = bisa dilaksanakan = possible to do
+w: conceivable = dapat dibayangkan = possible to imagine
+w: obligation = kewajiban = something you must do
+w: reluctant = enggan = not willing
+w: inclined = cenderung ingin = likely or wanting to do something
+w: dare = berani (melakukan) = to be brave enough
+w: compel = memaksa = to force someone to do something
+w: discretion = kebijaksanaan sendiri = the freedom to decide
+w: prerogative = hak istimewa = a special right
+w: exempt = dikecualikan = free from a duty
+w: compulsory = wajib = that must be done by law or rule
+w: optional = opsional = that you can choose to do
+w: hypothetical = pengandaian = based on imagined situations
+s: We might as well start without them. = Kita mulai saja tanpa mereka. || Without them, we might as well start.
+s: He would sit there for hours, humming. = Dulu dia biasa duduk di sana berjam-jam sambil bersenandung. || For hours he would sit there, humming.
+s: You can be remarkably stubborn at times. = Kadang-kadang kamu bisa keras kepala sekali. || At times you can be remarkably stubborn.
+s: Who should walk in but my former boss! = Siapa sangka, yang masuk malah mantan atasan saya!
+s: I dare not ask what it cost. = Saya tidak berani bertanya berapa harganya.
+s: You need not have worried after all. = Ternyata kamu tidak perlu khawatir. || After all, you need not have worried. || You needn't have worried after all.
+s: That will be the postman. = Itu pasti tukang pos. || That'll be the postman.
+s: Try as he might, he could not sleep. = Sekeras apa pun mencoba, dia tidak bisa tidur. || Try as he might, he couldn't sleep.
+s: She may be rich, but she is not happy. = Dia boleh saja kaya, tetapi tidak bahagia. || She may be rich, but she isn't happy. || She may be rich, but she's not happy.
+s: Attendance is optional, though strongly encouraged. = Kehadiran tidak wajib, meskipun sangat dianjurkan.
+g: The bus isn't coming. We ___ walk. | might as well / may good / would as well | "Might as well": there is no better option.
+g: There's someone at the door. That ___ be Mia; she said she'd come at six. | will / shall / dare | "Will" for a confident assumption about the present.
+g: Every summer, my grandfather ___ tell us the same story. | would / should / might have | "Would" for repeated past habits.
+g: How ___ you speak to me like that! | dare / can to / need | "How dare you" expresses outrage.
+g: Hard ___ he might, he couldn't open it. | as / though that / like | "Hard as he might (try)" is a concessive structure.
+g: You ___ to have seen her face! | ought / should / must | "Ought" is followed by "to".
+g: She ___ be difficult, but she's always fair. | may / must / shall | "May... but" concedes a point.
+g: I was about to leave when who ___ appear but Leo. | should / would / might be | "Who should appear but..." expresses surprise.
+r: My father's car
+l: My father would talk to his car. He would pat the dashboard on cold mornings and murmur encouragement, and the car, a green thing older than my sister, would cough and agree. "You might as well buy a new one," my mother used to say. He might have, too, had he ever been inclined to do what might as well be done. When it finally died, on a hill, in the rain, he sat behind the wheel for some time. None of us dared speak. "Well," he said at last, "she needn't have made such a drama of it." That will be thirty years ago now. Last winter my own car refused to start. I was alone; nobody could have heard me. I shan't tell you what I said to it. But it started.
+q: What does "would talk to his car" describe? | A repeated habit in the past / A single conversation / A plan for the future
+q: How did the father react to the death of the car? | With hidden sadness and humor / With anger at the family / With complete indifference
+q: What does "That will be thirty years ago now" express? | An estimate about time / A promise / A future event
+q: What does the ending imply? | The narrator has inherited the father's habit / The narrator bought the green car / The narrator dislikes driving
+t: Describe a person's habits, past or present, in 6 to 8 sentences. Use at least five different modal meanings. | My grandmother would never sit while others ate. You might as well have asked the sea to sit. She could be terrifying with a spoon. We dared not refuse a second plate. She may have been small, but the kitchen obeyed her. That will be why I still cook too much rice. I ought to write her recipes down, though she would laugh at the idea.
+
+== Get to grips with | Partikel dan preposisi mahir
+goal: Command advanced phrasal and prepositional patterns.
+note: Many advanced verbs, nouns, and adjectives lock onto one preposition: indifferent to, adept at, prone to, a flair for, on the verge of, in keeping with. Three-part phrasal verbs (come up against, do away with) cannot be separated.
+ex: She is adept at languages. = Dia mahir berbahasa.
+ex: We must do away with this rule. = Aturan ini harus kita hapus.
+w: do away with = menghapuskan (aturan, kebiasaan) = to get rid of
+w: come up against = berhadapan dengan (kendala) = to have to deal with a problem
+w: get to grips with = mulai menguasai = to begin to understand or deal with
+w: prone to = rentan terhadap = likely to suffer from
+w: adept at = mahir dalam = skilled at
+w: oblivious to = tidak sadar akan = not noticing
+w: on the verge of = di ambang = very close to
+w: live up to = memenuhi (harapan) = to be as good as expected
+w: put up with = tahan menghadapi = to tolerate
+w: indifferent to = tidak peduli terhadap = having no interest in
+w: brush up on = mengasah lagi = to improve a skill you have partly forgotten
+w: phase out = menghentikan bertahap = to stop using something gradually
+w: conducive to = mendukung terciptanya = making something likely to happen
+w: a flair for = bakat dalam = a natural ability for
+s: The film did not live up to expectations. = Film itu tidak memenuhi harapan. || The film didn't live up to expectations.
+s: I cannot put up with this noise any longer. = Saya tidak tahan lagi dengan kebisingan ini. || I can't put up with this noise any longer.
+s: The species is on the verge of extinction. = Spesies itu di ambang kepunahan.
+s: He was completely oblivious to the danger. = Dia sama sekali tidak menyadari bahayanya.
+s: Plastic bags are being phased out. = Kantong plastik sedang dihentikan secara bertahap.
+s: I need to brush up on my French. = Saya perlu mengasah lagi bahasa Prancis saya.
+s: A noisy office is hardly conducive to deep thinking. = Kantor yang bising sulit mendukung pemikiran mendalam.
+s: She has a flair for telling stories. = Dia berbakat bercerita.
+s: We came up against stronger opposition than expected. = Kami menghadapi perlawanan lebih kuat dari perkiraan.
+s: Young drivers are more prone to accidents. = Pengemudi muda lebih rentan kecelakaan.
+g: He is indifferent ___ criticism. | to / of / with | The adjective pattern is "indifferent to".
+g: They were ___ the verge of tears. | on / at / in | The phrase is "on the verge of".
+g: It's time to do away ___ paper forms. | with / from / of | "Do away with" means abolish.
+g: The design is in keeping ___ the old town. | with / to / of | "In keeping with" means "matching".
+g: She takes pride ___ her work. | in / of / on | "Take pride in" but "be proud of".
+g: The plan fell ___ at the last minute. | through / down with / over to | "Fall through" means fail to happen.
+g: I was taken ___ by his honesty. | aback / behind / apart from | "Taken aback" means surprised.
+g: The blame lies ___ the management. | with / at / on to | "The blame lies with" + person or group.
+r: Handover notes
+l: To whoever inherits this desk: congratulations, and my condolences. You will need to get to grips with the filing system, which was designed by someone with a flair for hiding things. The printer is prone to sulking; do not raise your voice in its presence. You will come up against Mr. Pell in Accounts, who is oblivious to deadlines but far from indifferent to cake. The office itself is hardly conducive to thought before ten, so brush up on your headphones. As for the famous "temporary" spreadsheet, I inherited it from a predecessor who was on the verge of doing away with it in 2009. I trust you will live up to this tradition. Do not put up with the chair. I did, for eleven years, and I am now writing to you from a physiotherapist's waiting room.
+q: What is the general tone of the notes? | Affectionately humorous / Bitterly angry / Strictly formal
+q: How can one win over Mr. Pell? | With cake / With strict deadlines / With loud arguments
+q: What is implied about the spreadsheet? | Everyone plans to replace it, but nobody does / It was deleted in 2009 / It works perfectly
+q: What is the most practical advice given? | Replace the chair / Avoid the printer completely / Arrive before ten
+t: Write handover notes for your job, home, or hobby (6 to 8 sentences) with at least five advanced prepositional phrases. | You will soon get to grips with the garden, though it may not return the favor. The roses are prone to drama. The cat is oblivious to fences and indifferent to instructions. The neighbor has a flair for giving advice, and you must simply put up with it. Do away with the plastic flamingo if you dare. The old gate is on the verge of collapse. I hope you live up to the tomatoes.
+
+== In someone else's shoes | Mengubah sudut pandang
+goal: Adapt one message to different readers and purposes.
+note: At C2, style is a choice. The same facts can inform, console, warn, or sell. Consider audience, purpose, and distance; then adjust vocabulary, sentence length, person (you, we, one), and what you leave out. Omission is as meaningful as inclusion.
+ex: To a child: The star got tired. = Untuk anak: Bintangnya kelelahan.
+ex: To an expert: The star exhausted its hydrogen. = Untuk ahli: Bintang itu kehabisan hidrogen.
+w: tailor = menyesuaikan = to adapt for a particular purpose
+w: layperson = orang awam = someone without expert knowledge
+w: convey = menyampaikan (makna) = to communicate an idea or feeling
+w: condense = memadatkan = to express in fewer words
+w: elaborate = menguraikan = to give more detail
+w: gist = intisari = the main idea
+w: digress = menyimpang dari topik = to move away from the main subject
+w: patronizing = menggurui = treating someone as if they are stupid
+w: empathy = empati = the ability to share another person's feelings
+w: candid = jujur terbuka = honest and direct
+w: lucid = jernih (penjelasan) = clear and easy to understand
+w: verbatim = kata demi kata = using exactly the same words
+w: accessible = mudah dipahami = easy to understand or reach
+w: impartial = tidak memihak = not supporting one side
+s: A good writer tailors the message to the reader. = Penulis yang baik menyesuaikan pesan dengan pembaca.
+s: Give me the gist, not the whole story. = Beri saya intisarinya saja, bukan seluruh ceritanya.
+s: Simple language need not be patronizing. = Bahasa sederhana tidak harus menggurui.
+s: Her explanation was lucid and refreshingly candid. = Penjelasannya jernih dan jujur menyegarkan.
+s: But I digress; let us return to the facts. = Tetapi saya menyimpang; mari kembali ke faktanya. || But I digress; let's return to the facts.
+s: What you leave out matters just as much. = Yang kamu hilangkan sama pentingnya.
+s: The report condenses ten years of research. = Laporan itu memadatkan sepuluh tahun penelitian.
+s: Translating verbatim often kills the joke. = Menerjemahkan kata demi kata sering mematikan leluconnya.
+s: Could you elaborate on that last point? = Bisakah Anda menguraikan poin terakhir itu?
+s: Empathy begins where certainty ends. = Empati bermula di tempat kepastian berakhir.
+g: Which sentence best suits a six-year-old? ___ | Your body is fighting the germs. / The immune response is under way. / Antibodies are proliferating. | Familiar words and a simple image suit a child.
+g: Which opening best suits a letter of condolence? ___ | I was so sorry to hear about your loss. / As per the recent death... / Cheer up! | Warmth and simplicity matter most here.
+g: A summary should be ___. | concise / exhaustive / verbatim | A summary leaves out detail.
+g: Explaining a joke to an expert comedian would be ___. | patronizing / lucid / impartial | It treats the person as if they knew nothing.
+g: "One might argue" is more ___ than "I think". | impersonal / emotional / candid | "One" creates distance.
+g: A mediator must above all be ___. | impartial / biased / persuasive | A mediator supports neither side.
+g: He read the statement ___, without changing a word. | verbatim / roughly / in brief | "Verbatim" means word for word.
+g: To make a text more accessible, you would ___. | shorten sentences / add jargon / remove headings | Short sentences are easier to follow.
+r: One storm, three voices
+l: The bulletin: Winds of up to 140 kilometers per hour are expected along the coast from 18:00. Residents of zones A and B are instructed to leave by noon. Shelters are open at the locations listed below.
+l: The grandmother, to a small boy: The wind is going to be very silly tonight, so we're having an adventure. You may bring one friend. Yes, the elephant counts. We'll hear it roar, and we'll roar back.
+l: The columnist, a week later: We are good at storms, on this coast. We board the windows, we count the candles, we tell the children it is a game. It is the third day we are bad at, when the cameras leave, and the insurance form asks us to list, in order of value, everything we have lost.
+q: What is the main purpose of the bulletin? | To make people act / To calm children / To criticize the authorities
+q: How does the grandmother handle the danger? | She turns it into a game without denying it / She hides that anything will happen / She repeats the official text
+q: What is the columnist's real subject? | The neglected aftermath of the disaster / The strength of the wind / The behavior of children
+q: Which detail links the second and third voices? | Telling children it is a game / The number of the zones / The time of the storm
+t: Tell one piece of news in three voices: an official notice, a message to a child, and a personal reflection (7 to 9 sentences). | The town swimming pool will close permanently on 30 June. Season tickets will be refunded. Guess what, Lila? The pool is going to sleep for a very long time, so on Saturday we'll wave goodbye and eat ice cream on the steps. I learned to float there, held up by my father's two fingers. I remember the moment I realized he had let go. It is only a rectangle of blue water. But one likes to know where one first stayed up.
+
+== The last station | Puncak penguasaan
+goal: Bring everything together: precision, tone, structure, and voice.
+note: There is no level after C2, only practice. Mastery means noticing: why this word and not another, why this order, why this silence. Keep reading above your comfort, writing below your ambition, and asking native and non-native speakers alike what they heard, not what you meant.
+ex: What I meant is not always what I said. = Maksud saya tidak selalu sama dengan ucapan saya.
+ex: Mastery is a direction, not a place. = Penguasaan adalah arah, bukan tempat.
+w: mastery = penguasaan penuh = complete skill or knowledge
+w: proficiency = kecakapan = a high degree of skill
+w: nuance = nuansa = a very small difference in meaning
+w: articulate = pandai mengungkapkan = able to express ideas clearly
+w: discern = membedakan dengan jeli = to notice something not obvious
+w: aptitude = bakat = natural ability to learn
+w: tenacity = keuletan = determination not to give up
+w: versatile = serbabisa = able to do many different things
+w: humility = kerendahan hati = not thinking you are better than others
+w: culmination = puncak pencapaian = the final and highest point
+w: enrich = memperkaya = to improve by adding something
+w: transcend = melampaui = to go beyond a limit
+w: lifelong = seumur hidup = lasting all your life
+w: threshold = ambang pintu = the point where something begins
+s: Mastery is less a place than a direction. = Penguasaan lebih merupakan arah daripada tempat.
+s: The more fluent I became, the more I listened. = Makin fasih saya, makin banyak saya menyimak. || I listened more the more fluent I became.
+s: Never again will I fear a blank page. = Tidak akan pernah lagi saya takut pada halaman kosong.
+s: Only by failing did I discern the nuance. = Hanya dengan gagal saya bisa menangkap nuansanya. || I discerned the nuance only by failing.
+s: Learning a language is a lifelong conversation. = Belajar bahasa adalah percakapan seumur hidup.
+s: Had I given up, I would have missed all this. = Seandainya menyerah, saya akan melewatkan semua ini. || I would have missed all this had I given up.
+s: What counts is not perfection but tenacity. = Yang penting bukan kesempurnaan, melainkan keuletan.
+s: Humility keeps an articulate person worth hearing. = Kerendahan hati membuat orang yang pandai bicara layak didengar.
+s: This is not the end but a threshold. = Ini bukan akhir, melainkan ambang pintu. || This isn't the end but a threshold.
+s: Go on: say something only you could say. = Ayo, katakan sesuatu yang hanya bisa kamu katakan.
+g: Not until I lived abroad ___ my own language. | did I hear / I heard / had I hear | "Not until" triggers inversion in the main clause.
+g: It is imperative that every voice ___ heard. | be / is to / been | The subjunctive follows "imperative that".
+g: ___ it not been for my teacher, I would have stopped. | Had / If / Were | Inverted third conditional.
+g: He speaks as though he ___ the only expert alive. | were / is being / be | An unreal comparison takes "were".
+g: Her style is ___ simple; it took years to achieve. | deceptively / deceptive / deceiving | An adverb modifies the adjective "simple".
+g: The essay, ___ of which I agree with, is beautifully written. | little / few / a little bit | "Little of which" refers to an uncountable whole.
+g: So subtle ___ that most readers missed it. | was the hint / the hint was / did the hint | Fronted "so" + adjective triggers inversion.
+g: There is no ___ in pretending to understand. | point / sense of / worth | "There is no point in" + "-ing".
+r: What the fox said at the end of the line
+l: "Is this the last station?" asked the traveler. The fox, who had been dozing on a stack of dictionaries, opened one eye. "It is the last one on the map." "Then I've arrived." "You've arrived at the edge of the map," said the fox, "which is not quite the same thing." The traveler looked back along the track. Far away stood the small platform where she had once been unable to buy a ticket, order soup, or say her own name without rehearsing it. She thought of the storms she had described badly, the jokes she had understood a day late, the letter she had finally written without a dictionary. "What do I do now?" "What you were always going to do," said the fox, moving over to make room. "Listen. Then say something. And when somebody gets off the train down there, frightened and holding a phrasebook upside down, go and say hello."
+q: What does the fox mean by "the edge of the map"? | Courses end, but learning goes on / The traveler is lost / The train has broken down
+q: What do the traveler's memories have in common? | They show her progress in the language / They are all failures she regrets / They took place on trains
+q: What does the fox finally ask of her? | To help the next beginner / To return to the first station / To write a dictionary
+q: Which earlier moment does the ending echo? | The very first lesson, saying hello / The storm / The unwritten letter
+t: Write a letter to yourself on the first day you started learning English (8 to 10 sentences). Use the full range of what you have learned. | Dear beginner, you are about to say "I am" for the first time, and you will get it wrong. Never mind. No sooner will you have learned one tense than another will appear, smiling. What nobody tells you is that confusion is a kind of progress. There will be days when you might as well be talking to the wall. Talk to it anyway. Had I waited until I was ready, I would still be waiting. One evening you will laugh at a joke before you have translated it. Hold on to that evening. It is not the end of the line; it is where the view begins.

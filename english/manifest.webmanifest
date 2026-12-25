@@ -1,17 +1,17 @@
 {
-  "name": "Duolingo Browser Port",
-  "short_name": "Duolingo",
-  "start_url": "./index.html",
+  "id": "./",
+  "name": "English Sidequest | ilyxx.dev",
+  "short_name": "Sidequest",
+  "description": "Belajar bahasa Inggris dari Pre-A1 sampai C2.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#131f22",
-  "theme_color": "#131f22",
-  "description": "Browser reconstruction of the Duolingo Android app",
+  "background_color": "#faf9f4",
+  "theme_color": "#fffefa",
+  "categories": ["education"],
   "icons": [
-    {
-      "src": "assets/android-images/drawable-nodpi-v4/square_duo.png",
-      "sizes": "201x200",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }

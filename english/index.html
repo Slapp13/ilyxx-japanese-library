@@ -1,105 +1,34 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#131f22"><meta name="color-scheme" content="dark light"><title>Duolingo · Belajar Bahasa</title>
-<style>
-/* Duolingo dark tokens (APK values-night/colors.xml, juicy* palette) */
-:root{
-  --green:#58cc02;--green-dark:#58a700;--green-night:#93d333;--green-night-dark:#79b933;
-  --blue:#1cb0f6;--blue-night:#49c0f8;--blue-dark:#1899d6;
-  --ink:#4b4b4b;--muted:#777777;--line:#e5e5e5;--red:#ff4b4b;--red-night:#ee5555;--gold:#ffc800;--bg:#ffffff;
-  --snow:#ffffff;--polar:#f7f7f7;--swan:#e5e5e5;--hare:#afafaf;--wolf:#777777;--eel:#4b4b4b;
-  --card:#ffffff;--card2:#f7f7f7;
-}
-body.dark{
-  --bg:#131f22;--snow:#131f22;--polar:#202f36;--swan:#37464f;--hare:#52656d;--wolf:#dce6ec;--eel:#f1f7fb;
-  --ink:#f1f7fb;--muted:#afbec5;--line:#37464f;--card:#202f36;--card2:#182328;
-  --green:#93d333;--green-dark:#79b933;--blue:#49c0f8;--red:#ee5555;--gold:#ffc800;
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Duolingo Sans",ui-rounded,system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;border:0;cursor:pointer;background:transparent}button:disabled{cursor:default}
-#app{min-height:100dvh;background:var(--bg)}
-.shell{max-width:720px;margin:auto;padding-bottom:92px;background:var(--bg);min-height:100dvh}
-.topbar{position:sticky;top:0;z-index:5;height:64px;background:var(--bg);border-bottom:2px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px}
-.brand{display:flex;align-items:center;gap:9px;font-size:19px;color:var(--green);letter-spacing:.2px}
-.brand-mark{width:28px;height:28px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:#fff;font-size:18px}
-.stats{display:flex;gap:13px;font-size:14px}
-.stat{display:flex;align-items:center;gap:4px;white-space:nowrap}
-.muted{color:var(--muted);font-weight:600}
-.content{padding:18px 18px 28px}
-.course-card{border:2px solid var(--line);border-radius:18px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:15px;background:var(--card)}
-.course-card h1{font-size:23px;margin:3px 0;color:var(--ink)}
-.course-card p{margin:4px 0;color:var(--muted);font-size:14px}
-.course-icon{font-size:48px}
-.quest{margin-top:16px;border:2px solid var(--line);border-radius:18px;padding:16px;background:var(--card)}
-.quest-head{display:flex;align-items:center;justify-content:space-between}
-.quest h2{font-size:17px;margin:0;color:var(--ink)}
-.quest-row{display:flex;align-items:center;gap:12px;margin-top:14px}
-.quest-icon{width:42px;height:42px;border-radius:50%;background:#3a2a00;display:grid;place-items:center;font-size:21px}
-.quest-copy{flex:1}.quest-copy b{display:block;font-size:14px;color:var(--ink)}.quest-copy small{color:var(--muted);font-weight:600}
-.quest-bar{height:8px;background:var(--swan);border-radius:10px;margin-top:8px;overflow:hidden}
-.quest-fill{height:100%;background:var(--gold);border-radius:10px}
-.path-title{display:flex;align-items:center;justify-content:space-between;margin:27px 2px 8px}
-.path-title h2{margin:0;font-size:20px}.path-title button{background:none;color:var(--blue);font-size:13px}
-.path{border-radius:20px;background:transparent;border:0;padding:17px 12px 25px;overflow:hidden}
-.unit{position:relative;margin-bottom:20px;padding:16px 12px 14px;border-radius:16px;background:transparent;border:0}
-.unit:last-child{margin-bottom:0}
-.unit-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.unit-head b{font-size:16px}.unit-head small{font-size:12px;color:var(--muted)}
-.nodes{display:flex;justify-content:space-around;align-items:center;position:relative}
-.nodes:before{content:'';position:absolute;left:11%;right:11%;top:29px;border-top:5px dotted var(--swan)}
-.node{position:relative;z-index:1;width:62px;height:62px;border-radius:50%;background:var(--card);border:3px solid var(--swan);box-shadow:0 5px 0 var(--swan);font-size:26px}
-.node.done{background:var(--gold);border-color:#dba900;box-shadow:0 5px 0 #dba900;color:#fff}
-.node.current{background:var(--green);border-color:var(--green-dark);box-shadow:0 5px 0 var(--green-dark);color:#fff;animation:pulse 1.8s infinite}
-.node.locked{filter:none;opacity:1;background:var(--swan);border-color:#4a5a62;box-shadow:0 5px 0 #4a5a62;color:var(--hare)}
-.node-label{font-size:11px;color:var(--muted);text-align:center;margin-top:8px}.node-wrap{display:grid;justify-items:center}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:6;height:76px;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:center;gap:0}
-.nav-btn{background:transparent;color:#52656d;flex:1;max-width:145px;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.nav-btn span{font-size:22px}.nav-btn.active{color:var(--blue)}
-.lesson{max-width:680px;margin:auto;padding:14px 18px 110px;min-height:100dvh;background:var(--bg)}
-.lesson-top{display:flex;align-items:center;gap:12px;height:48px}
-.close{background:none;font-size:26px;color:var(--hare);padding:0 5px}
-.progress{height:13px;flex:1;background:var(--swan);border-radius:20px;overflow:hidden}
-.progress-fill{height:100%;background:var(--green);border-radius:20px;transition:width .25s}
-.lesson-hearts{white-space:nowrap;color:var(--red);font-size:14px}
-.lesson-main{max-width:540px;margin:30px auto 0}
-.coach{text-align:center;font-size:66px;line-height:1;margin:5px 0 20px;animation:bob 2s infinite}
-.prompt-kicker{color:var(--ink);font-size:14px;margin-bottom:8px}
-.prompt{font-size:26px;margin:0 0 22px;line-height:1.2;color:var(--ink)}
-.answer-box{min-height:64px;border-bottom:2px solid var(--swan);padding:12px 5px;font-size:21px;color:var(--ink);margin-bottom:20px}
-.answer-box.empty{color:var(--hare);font-size:16px;font-weight:600}
-.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.choice{background:var(--card);border:2px solid var(--swan);border-bottom-width:4px;border-radius:13px;padding:15px;text-align:left;min-height:58px;color:var(--ink)}
-.choice.selected{border-color:#3f85a7;background:#1a3442;color:var(--blue)}
-.choice.correct{background:#1f3a1a;border-color:var(--green-dark)}
-.word-bank{display:flex;flex-wrap:wrap;gap:9px;min-height:64px;border-bottom:2px solid var(--swan);padding:5px 0 15px;margin-bottom:18px}
-.word{background:var(--card);border:2px solid var(--swan);border-bottom-width:4px;border-radius:10px;padding:10px 13px;color:var(--ink)}
-.word.used{display:none}
-.speaker-controls{display:flex;align-items:end;justify-content:center;gap:16px;margin:24px 0 18px}
-.audio-btn{display:grid;place-items:center;width:99px;height:99px;border-radius:22px;background:var(--blue);color:#131f22;font-size:34px;box-shadow:0 5px 0 #1899d6}
-.audio-btn-slow{width:66px;height:66px;border-radius:18px;font-size:25px}
-.text-input{width:100%;border:2px solid var(--swan);border-radius:12px;padding:16px;font:inherit;font-size:18px;outline:none;background:var(--card);color:var(--ink)}
-.text-input:focus{border-color:var(--blue)}
-.feedback{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:16px calc((100% - 680px)/2 + 18px);background:#202f36;border-top:2px solid var(--green)}
-.feedback.bad{background:#2a1f22;border-color:var(--red)}
-.feedback-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.feedback b{font-size:17px;color:var(--green)}.feedback.bad b{color:var(--red)}
-.feedback small{display:block;color:var(--muted);margin-top:3px}
-.primary{background:var(--green);color:#131f22;border:0;border-bottom:4px solid var(--green-dark);border-radius:12px;padding:13px 24px;min-width:140px;font-weight:800;letter-spacing:.5px}
-.primary:disabled{opacity:.45}
-.secondary{background:transparent;border:2px solid var(--swan);border-bottom-width:4px;border-radius:12px;padding:12px 18px;color:var(--blue);font-weight:800}
-.result{text-align:center;padding-top:70px}
-.result .big{font-size:82px}
-.result h1{font-size:29px;color:var(--gold)}
-.result-card{border:2px solid var(--line);border-radius:18px;padding:17px;margin:24px auto;max-width:410px;text-align:left;background:var(--card)}
-.result-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink)}
-.result-line:last-child{border:0}
-@keyframes bob{50%{transform:translateY(-8px)}}@keyframes pulse{50%{transform:scale(1.05)}}
-@media(max-width:420px){.stats{gap:7px;font-size:12px}.course-card{padding:15px}.choice-grid{grid-template-columns:1fr}.prompt{font-size:23px}.feedback{padding:14px 18px}.feedback-inner{align-items:stretch}.feedback .primary{min-width:115px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="assets.css">
-</head><body class="dark"><div id="app"></div><script src="vendor/package/rive.js"></script><script src="vendor/lottie_light.min.js"></script><script src="assets/lottie-data.js"></script><script src="assets/lottie-sad-data.js"></script><script src="game.js"></script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
-<!-- Duolingo server domains (from APK 6.106.5): android-api.duolingo.com / android-api.duolingo.cn, www.duolingo.com, api.duolingo.com, goals-api.duolingo.com, metrics.duolingo.com, stories.duolingo.com, simg-ssl.duolingo.com, tts-data.duolingo.com, duolingo-leaderboards-prod.duolingo.com, duolingo-achievements-prod.duolingo.com -->
-</body></html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Sidequest | ilyxx.dev</title>
+<meta name="description" content="Game belajar bahasa Inggris gratis. Jawabanmu menjadi jembatan kereta, dan setiap kata menghidupkan kembali sebuah planet. Pre-A1 sampai C2.">
+<link rel="canonical" href="https://ilyxx.dev/english/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ilyxx.dev/english/">
+<meta property="og:title" content="English Sidequest | ilyxx.dev">
+<meta property="og:description" content="Kereta ini hanya bisa berjalan di atas kata-kata yang kamu tahu. Belajar bahasa Inggris dari nol sampai C2.">
+<meta property="og:image" content="https://ilyxx.dev/english/icons/icon-512.png">
+<meta name="theme-color" content="#1d3fa8">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="preload" href="./fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("jlpt_n3_theme");if(t==="light"||t==="paper"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/ilyxx-id.css?v=6">
+<link rel="stylesheet" href="./app.css">
+<script defer src="../assets/ilyxx-id.js?v=6"></script>
+<script type="module" src="./js/app.mjs"></script>
+<script defer src="../assets/ily-sensei-core.js?v=20261210a"></script>
+<script defer src="../assets/ily-sensei-bridge.js?v=20261210a" data-sensei-base="../ily-sensei/"></script>
+</head>
+<body>
+<div id="app"><p class="loading">Menyiapkan kereta</p></div>
+<noscript><p class="loading">Aktifkan JavaScript untuk membuka pelajaran.</p></noscript>
+<dialog id="sheet" class="sheet"></dialog>
+<div id="toast" role="status"></div>
+<script>if("serviceWorker"in navigator&&isSecureContext)addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(e){console.warn("Mode offline tidak aktif",e)})})</script>
+</body>
+</html>

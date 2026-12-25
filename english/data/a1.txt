@@ -1,0 +1,593 @@
+== My day | Rutinitasku
+goal: Menceritakan kegiatan sehari-hari.
+note: Simple present dipakai untuk kebiasaan. Dengan he, she, dan it, kata kerja ditambah "-s" atau "-es": I get up, she gets up. Kata seperti always, usually, sometimes, never diletakkan sebelum kata kerja utama.
+ex: I usually wake up at six. = Saya biasanya bangun pukul enam.
+ex: She goes to school by bus. = Dia pergi ke sekolah naik bus.
+w: wake up = bangun tidur
+w: take a shower = mandi
+w: have breakfast = sarapan
+w: go to work = berangkat kerja
+w: come home = pulang ke rumah
+w: go to bed = pergi tidur
+w: cook = memasak
+w: clean = membersihkan
+w: always = selalu
+w: usually = biasanya
+w: sometimes = kadang-kadang
+w: never = tidak pernah
+w: early = lebih awal
+w: late = terlambat
+s: I wake up at six every day. = Saya bangun pukul enam setiap hari. || Every day I wake up at six.
+s: She takes a shower in the morning. = Dia (perempuan) mandi di pagi hari. || In the morning she takes a shower.
+s: We have breakfast together. = Kami sarapan bersama.
+s: He never drinks coffee. = Dia (laki-laki) tidak pernah minum kopi.
+s: My mother cooks dinner. = Ibu saya memasak makan malam.
+s: They usually come home at five. = Mereka biasanya pulang pukul lima.
+s: I always clean my room on Sunday. = Saya selalu membersihkan kamar pada hari Minggu.
+s: He goes to bed late. = Dia (laki-laki) tidur larut malam.
+s: What time do you get up? = Jam berapa kamu bangun?
+s: Sometimes I read before bed. = Kadang-kadang saya membaca sebelum tidur. || I sometimes read before bed.
+g: She ___ up at five. | gets / get / getting | "She" membuat kata kerja mendapat "-s".
+g: I ___ to work by bus. | go / goes / going | "I" memakai kata kerja dasar.
+g: My father ___ coffee every morning. | drinks / drink / is drink | "My father" sama dengan "he", jadi "drinks".
+g: He ___ TV in the evening. | watches / watch / watchs | Setelah bunyi "ch", tambahkan "-es".
+g: We ___ late for school. | are never / never are / never do | "Never" diletakkan setelah are.
+g: I ___ breakfast at seven. | usually have / have usually / usually has | Kata keterangan frekuensi berada sebelum kata kerja.
+g: They ___ home at six. | come / comes / coming | "They" memakai kata kerja dasar.
+g: She goes to bed ___ ten. | at / on / in | Jam memakai "at".
+r: Bima's busy day
+l: Bima is a baker. He wakes up at three in the morning, and he takes a shower. He never has breakfast at home. He goes to work by bicycle and makes bread. The shop opens at six. Bima usually comes home at noon. In the afternoon he cleans the house and sometimes sleeps. He always goes to bed at eight.
+q: Apa pekerjaan Bima? | Pembuat roti / Sopir / Guru
+q: Bagaimana Bima pergi bekerja? | Naik sepeda / Naik bus / Jalan kaki
+q: Pukul berapa tokonya buka? | Enam / Tiga / Delapan
+q: Apa yang tidak pernah dilakukan Bima di rumah? | Sarapan / Tidur siang / Bersih-bersih
+t: Tulis tiga kalimat tentang rutinitas pagimu. | I wake up at six. I take a shower and have breakfast. I go to school at seven.
+
+== Jobs | Pekerjaan
+goal: Bertanya dan menjawab tentang pekerjaan.
+note: Untuk bertanya dan menyangkal, pakai "do/don't" dengan I, you, we, they, dan "does/doesn't" dengan he, she, it. Setelah "does", kata kerja kembali ke bentuk dasar tanpa "-s".
+ex: Does she work here? = Apakah dia bekerja di sini?
+ex: He doesn't like his job. = Dia tidak suka pekerjaannya.
+w: doctor = dokter
+w: nurse = perawat
+w: driver = sopir
+w: farmer = petani
+w: police officer = polisi
+w: office = kantor
+w: hospital = rumah sakit
+w: factory = pabrik
+w: work = bekerja
+w: job = pekerjaan
+w: boss = atasan
+w: money = uang
+w: busy = sibuk
+w: company = perusahaan
+s: What do you do? = Apa pekerjaanmu?
+s: I work in an office. = Saya bekerja di kantor.
+s: She is a nurse at a hospital. = Dia (perempuan) perawat di rumah sakit. || She's a nurse at a hospital.
+s: Does he work on Saturday? = Apakah dia (laki-laki) bekerja pada hari Sabtu?
+s: My uncle doesn't have a job. = Paman saya tidak punya pekerjaan. || My uncle does not have a job.
+s: Where does your sister work? = Di mana saudara perempuanmu bekerja?
+s: Farmers work very hard. = Petani bekerja sangat keras.
+s: The boss is busy today. = Atasannya sibuk hari ini. || Today the boss is busy.
+s: He drives a bus. = Dia (laki-laki) mengemudikan bus.
+s: I don't work at night. = Saya tidak bekerja di malam hari. || I do not work at night.
+g: ___ she work in a bank? | Does / Do / Is | "She" memakai "does" dalam pertanyaan.
+g: He doesn't ___ coffee. | like / likes / liking | Setelah "doesn't", kata kerja kembali ke bentuk dasar.
+g: Where ___ they work? | do / does / are | "They" memakai "do".
+g: My sister is ___ engineer. | an / a / the an | Pekerjaan butuh a/an, dan "engineer" diawali vokal.
+g: I ___ work on Sunday. | don't / doesn't / am not | "I" memakai "don't".
+g: Does he drive a taxi? Yes, he ___. | does / do / drives | Jawaban singkat mengulang "does".
+g: What does your father ___? | do / does / work | "What does he do?" menanyakan pekerjaan.
+g: She works ___ a hospital. | in / on / to | Bekerja di dalam suatu tempat: "in".
+r: Two jobs
+l: Sinta: What do you do, Alex?
+l: Alex: I am a teacher, but I also drive a taxi at night.
+l: Sinta: Two jobs! Do you like them?
+l: Alex: I love teaching. I don't like driving at night, but I need the money.
+l: Sinta: Does your wife work too?
+l: Alex: Yes, she does. She is a doctor. She works in a big hospital, and she is always busy.
+q: Apa pekerjaan Alex di malam hari? | Sopir taksi / Guru / Dokter
+q: Mengapa Alex punya dua pekerjaan? | Dia butuh uang / Dia bosan / Istrinya tidak bekerja
+q: Pekerjaan mana yang disukai Alex? | Mengajar / Menyetir / Keduanya
+q: Di mana istri Alex bekerja? | Di rumah sakit / Di sekolah / Di kantor polisi
+t: Tulis pekerjaan seorang anggota keluargamu dan tempat kerjanya. | My uncle is a farmer. He works in the fields, and he doesn't work on Friday.
+
+== Around town | Di sekitar kota
+goal: Bertanya dan memberi petunjuk arah.
+note: "There is" untuk satu, "there are" untuk banyak. Dalam kalimat negatif dan pertanyaan, benda jamak memakai "any". Letak tempat: next to (di sebelah), between (di antara), opposite (di seberang).
+ex: Is there a bank near here? = Apakah ada bank di dekat sini?
+ex: There aren't any shops. = Tidak ada toko.
+w: street = jalan
+w: bank = bank
+w: market = pasar
+w: park = taman
+w: library = perpustakaan
+w: station = stasiun
+w: left = kiri
+w: right = kanan
+w: straight = lurus
+w: next to = di sebelah
+w: between = di antara
+w: near = dekat
+w: far = jauh
+w: corner = sudut jalan
+s: Is there a bank near here? = Apakah ada bank di dekat sini?
+s: Turn left at the corner. = Belok kiri di sudut jalan. || At the corner, turn left.
+s: Go straight for two blocks. = Jalan lurus dua blok.
+s: The library is next to the park. = Perpustakaan ada di sebelah taman.
+s: The station is not far. = Stasiunnya tidak jauh. || The station isn't far.
+s: There are two markets in this town. = Ada dua pasar di kota ini. || In this town there are two markets.
+s: Excuse me, where is the museum? = Permisi, di mana museumnya?
+s: It is on your right. = Itu ada di sebelah kananmu. || It's on your right.
+s: The bank is between the shop and the cafe. = Bank itu di antara toko dan kafe.
+s: There isn't a hospital here. = Tidak ada rumah sakit di sini. || There is not a hospital here. || There is no hospital here.
+g: There ___ a park near my house. | is / are / have | Satu taman: "there is".
+g: Are there ___ shops here? | any / a / some of | Pertanyaan dengan benda jamak memakai "any".
+g: The cafe is ___ the bank and the park. | between / next / opposite of | "Between" untuk posisi di antara dua tempat.
+g: Turn right ___ the corner. | at / in / to | Titik di jalan memakai "at".
+g: The school is next ___ the library. | to / of / at | Ungkapannya "next to".
+g: There ___ any trains today. | aren't / isn't / don't | "Trains" jamak dan negatif: "aren't".
+g: Go ___ for one block. | straight / between / near | "Go straight" berarti jalan lurus.
+g: ___ there a station in this town? | Is / Are / Does | Satu stasiun: "Is there a...?".
+r: Lost in town
+l: Tourist: Excuse me. Is there a library near here?
+l: Girl: Yes, there is. Go straight and turn left at the bank.
+l: Tourist: Is it far?
+l: Girl: No, it is five minutes on foot. The library is opposite the park, next to a small cafe.
+l: Tourist: Is there a station near the library?
+l: Girl: No, there isn't. The station is behind the market. It is far from here.
+q: Di mana turis harus belok kiri? | Di bank / Di taman / Di pasar
+q: Berapa lama berjalan ke perpustakaan? | Lima menit / Sepuluh menit / Satu jam
+q: Apa yang ada di sebelah perpustakaan? | Kafe kecil / Stasiun / Bank
+q: Di mana stasiunnya? | Di belakang pasar / Di seberang taman / Di sebelah bank
+t: Tulis petunjuk arah singkat dari rumahmu ke sebuah tempat. | Go straight and turn right at the school. The market is next to the bank.
+
+== Shopping | Belanja
+goal: Bertanya harga dan jumlah saat berbelanja.
+note: "How much" untuk harga dan benda yang tidak bisa dihitung (water, rice). "How many" untuk benda yang bisa dihitung (apples, shirts). Kata "it" untuk satu benda dan "them" untuk banyak benda.
+ex: How much is this shirt? = Berapa harga kemeja ini?
+ex: How many apples do you want? = Kamu mau berapa apel?
+w: buy = membeli
+w: sell = menjual
+w: price = harga
+w: cheap = murah
+w: expensive = mahal
+w: size = ukuran
+w: pay = membayar
+w: cash = uang tunai
+w: change = uang kembalian
+w: shop = toko
+w: customer = pelanggan
+w: try on = mencoba (pakaian)
+w: clothes = pakaian
+w: discount = diskon
+s: How much is this shirt? = Berapa harga kemeja ini?
+s: How much are these shoes? = Berapa harga sepatu ini?
+s: Can I try it on? = Boleh saya coba?
+s: It is too expensive. = Itu terlalu mahal. || It's too expensive.
+s: Do you have a smaller size? = Apakah ada ukuran yang lebih kecil?
+s: I want to buy a present. = Saya mau membeli hadiah.
+s: Can I pay with a card? = Bisa bayar pakai kartu?
+s: Here is your change. = Ini uang kembaliannya.
+s: How many bags do you need? = Kamu butuh berapa tas?
+s: I will take them. = Saya ambil yang itu (jamak). || I'll take them.
+g: How ___ is this bag? | much / many / price | Harga selalu ditanyakan dengan "how much".
+g: How ___ eggs do you want? | many / much / any | Telur bisa dihitung, jadi "how many".
+g: How much ___ these socks? | are / is / do | "These socks" jamak, jadi "are".
+g: How ___ sugar do we need? | much / many / few | Gula tidak bisa dihitung.
+g: I like this hat. I will take ___. | it / them / he | "This hat" tunggal, jadi "it".
+g: I like these shoes. Can I try ___ on? | them / it / they | "These shoes" jamak, jadi "them".
+g: This phone is ___ expensive. | too / to / two | "Too" berarti terlalu.
+g: ___ I pay in cash? | Can / Do / Am | "Can I" dipakai untuk meminta izin.
+r: The blue jacket
+l: Clerk: Hello. Can I help you?
+l: Yusuf: Yes. How much is this blue jacket?
+l: Clerk: It is forty dollars.
+l: Yusuf: Hmm, that is expensive. Is there a discount?
+l: Clerk: Yes, today it is thirty dollars. What size are you?
+l: Yusuf: Medium. Can I try it on?
+l: Clerk: Of course.
+l: Yusuf: It is perfect. I will take it. Here is fifty dollars.
+q: Berapa harga jaket setelah diskon? | Tiga puluh dolar / Empat puluh dolar / Lima puluh dolar
+q: Ukuran apa yang dipilih Yusuf? | Sedang / Kecil / Besar
+q: Berapa uang kembaliannya? | Dua puluh dolar / Sepuluh dolar / Tiga puluh dolar
+q: Apa yang dilakukan Yusuf sebelum membeli? | Mencoba jaketnya / Menelepon teman / Melihat sepatu
+t: Tulis dua pertanyaan yang kamu ajukan saat membeli pakaian. | How much is this shirt? Can I try it on?
+
+== At the restaurant | Di restoran
+goal: Memesan makanan dengan sopan.
+note: "I would like" (I'd like) lebih sopan daripada "I want". Pakai "some" untuk makanan atau minuman dalam jumlah tidak pasti: some rice, some water. Tawarkan sesuatu dengan "Would you like...?".
+ex: I'd like some soup, please. = Saya mau sup.
+ex: Would you like some tea? = Apakah Anda mau teh?
+w: menu = menu
+w: waiter = pelayan
+w: order = memesan
+w: bill = tagihan
+w: soup = sup
+w: vegetables = sayuran
+w: meat = daging
+w: dessert = makanan penutup
+w: spicy = pedas
+w: salty = asin
+w: delicious = lezat
+w: glass = gelas
+w: plate = piring
+w: full = kenyang
+s: I would like some soup, please. = Saya mau sup. || I'd like some soup, please.
+s: Can I see the menu? = Boleh saya lihat menunya?
+s: Would you like some tea? = Apakah Anda mau teh?
+s: The bill, please. = Tolong tagihannya.
+s: This food is delicious. = Makanan ini lezat.
+s: Is it spicy? = Apakah itu pedas?
+s: A table for two, please. = Tolong meja untuk dua orang.
+s: I don't eat meat. = Saya tidak makan daging. || I do not eat meat.
+s: What would you like to drink? = Anda mau minum apa?
+s: She would like a glass of water. = Dia (perempuan) mau segelas air. || She'd like a glass of water.
+g: I would ___ some rice. | like / likes / want to | "Would like" adalah pasangan tetap.
+g: ___ you like a dessert? | Would / Are / Does | Menawarkan sesuatu memakai "would you like".
+g: Can I have ___ water? | some / an / many | Air tidak bisa dihitung, jadi "some".
+g: I'd like ___ apple juice. | an / a / two of | "Apple" diawali bunyi vokal.
+g: What would you like ___? | to eat / eat / eating | Setelah "would like" pakai "to" + kata kerja.
+g: A glass ___ milk, please. | of / with / for | "A glass of" berarti segelas.
+g: The soup is too ___. | salty / salt / salts | Setelah "is too" pakai kata sifat.
+g: We ___ like the bill, please. | would / are / do would | Permintaan sopan memakai "would".
+r: Dinner for two
+l: Waiter: Good evening. Are you ready to order?
+l: Nadia: Yes. I would like the chicken soup, please. Is it spicy?
+l: Waiter: No, it isn't. And for you, sir?
+l: Raka: I don't eat meat. Do you have any vegetables?
+l: Waiter: Yes, we have fried vegetables with rice.
+l: Raka: Great. I'd like that and some tea.
+l: Nadia: Just water for me. And two desserts, please!
+q: Apa yang dipesan Nadia? | Sup ayam / Sayur goreng / Nasi goreng
+q: Mengapa Raka memilih sayuran? | Dia tidak makan daging / Dia sedang sakit / Supnya habis
+q: Apa minuman Raka? | Teh / Air / Kopi
+q: Berapa makanan penutup yang dipesan? | Dua / Satu / Tidak ada
+t: Tulis pesanan makanan dan minuman yang sopan. | I would like some fried rice and a glass of tea, please.
+
+== Hobbies | Hobi
+goal: Berbicara tentang kegiatan yang disukai.
+note: Setelah like, love, enjoy, dan hate, kata kerja memakai bentuk "-ing": I like reading. Kata ganti objek: me, you, him, her, it, us, them.
+ex: I love playing guitar. = Saya suka sekali main gitar.
+ex: She enjoys it. = Dia menikmatinya.
+w: music = musik
+w: movie = film
+w: game = permainan
+w: sing = bernyanyi
+w: dance = menari
+w: draw = menggambar
+w: paint = melukis
+w: play = bermain
+w: watch = menonton
+w: travel = bepergian
+w: free time = waktu luang
+w: boring = membosankan
+w: fun = seru
+w: enjoy = menikmati
+s: I like reading comics. = Saya suka membaca komik.
+s: She loves dancing. = Dia (perempuan) sangat suka menari.
+s: What do you do in your free time? = Apa yang kamu lakukan di waktu luang?
+s: He enjoys playing chess. = Dia (laki-laki) menikmati bermain catur.
+s: I hate waking up early. = Saya benci bangun pagi.
+s: Do you like listening to music? = Apakah kamu suka mendengarkan musik?
+s: My friends play football with me. = Teman-teman saya main sepak bola dengan saya.
+s: We watch movies on Friday night. = Kami menonton film pada Jumat malam. || On Friday night we watch movies.
+s: This game is really fun. = Permainan ini seru sekali.
+s: She teaches them painting. = Dia (perempuan) mengajari mereka melukis.
+g: I enjoy ___ pictures. | drawing / draw / to drawing | Setelah "enjoy" pakai "-ing".
+g: She loves ___. | singing / sing / sings | Setelah "love" pakai "-ing".
+g: This is Budi. I play chess with ___. | him / he / his | Setelah "with" pakai kata ganti objek "him".
+g: That is my sister. I love ___. | her / she / hers | Kata ganti objek dari "she" adalah "her".
+g: Do you like ___ movies? | watching / watches / watched | Setelah "like" pakai "-ing" untuk hobi.
+g: My parents love music. I often sing for ___. | them / they / their | Kata ganti objek dari "they" adalah "them".
+g: He hates ___ early. | getting up / get up / gets up | Setelah "hate" pakai "-ing".
+g: Can you help ___? We are lost. | us / we / our | Kata ganti objek dari "we" adalah "us".
+r: A chess club
+l: Tara loves playing chess. Her brother Leo doesn't like it. He thinks chess is boring. Leo enjoys drawing and listening to music. On Saturday, Tara goes to the chess club in the library. There are ten people in the club. Mr. Hasan teaches them. He is seventy-five, and he never loses! Tara likes him very much.
+q: Apa pendapat Leo tentang catur? | Membosankan / Seru / Mudah
+q: Apa hobi Leo? | Menggambar dan mendengarkan musik / Bermain catur / Membaca di perpustakaan
+q: Di mana klub caturnya? | Di perpustakaan / Di sekolah / Di rumah Mr. Hasan
+q: Siapa yang tidak pernah kalah? | Mr. Hasan / Tara / Leo
+t: Tulis dua hal yang kamu suka lakukan dan satu yang tidak kamu suka. | I like watching movies and playing games. I don't like cleaning my room.
+
+== I can do it | Sekolah dan kemampuan
+goal: Membicarakan kemampuan dan seberapa baik melakukannya.
+note: "Can" + kata kerja dasar + kata keterangan cara: She can sing well. "Good" adalah kata sifat untuk benda atau orang, sedangkan "well" menerangkan kata kerja. "Good at" diikuti benda atau kata kerja "-ing".
+ex: He speaks English well. = Dia berbicara bahasa Inggris dengan baik.
+ex: I am good at math. = Saya pandai matematika.
+w: learn = belajar
+w: teach = mengajar
+w: subject = mata pelajaran
+w: math = matematika
+w: science = sains
+w: history = sejarah
+w: homework = pekerjaan rumah
+w: exam = ujian
+w: easy = mudah
+w: difficult = sulit
+w: well = dengan baik
+w: badly = dengan buruk
+w: quickly = dengan cepat
+w: good at = pandai dalam
+s: She can speak three languages. = Dia (perempuan) bisa berbicara tiga bahasa.
+s: I am good at math. = Saya pandai matematika. || I'm good at math.
+s: He sings very well. = Dia (laki-laki) bernyanyi dengan sangat baik.
+s: This exam is difficult. = Ujian ini sulit.
+s: Can you play the piano? = Bisakah kamu bermain piano?
+s: I can't cook at all. = Saya sama sekali tidak bisa memasak. || I cannot cook at all.
+s: My favorite subject is history. = Mata pelajaran favorit saya sejarah. || History is my favorite subject.
+s: Do your homework first. = Kerjakan PR-mu dulu.
+s: She learns quickly. = Dia (perempuan) belajar dengan cepat.
+s: He is not good at drawing. = Dia (laki-laki) tidak pandai menggambar. || He isn't good at drawing. || He's not good at drawing.
+g: She sings ___. | well / good / nice | Kata kerja "sings" diterangkan oleh "well".
+g: He is a ___ student. | good / well / goodly | Kata benda "student" diterangkan oleh "good".
+g: I am good ___ science. | at / in the / on | Pasangannya "good at".
+g: They can ___ English. | speak / speaks / to speak | Setelah "can" pakai kata kerja dasar tanpa "to".
+g: He runs very ___. | quickly / quick a / quicked | Cara melakukan sesuatu memakai kata keterangan.
+g: My sister is good at ___. | cooking / cook / cooks | Setelah "at" pakai bentuk "-ing".
+g: ___ your brother swim? | Can / Does can / Is | Pertanyaan kemampuan memakai "can".
+g: I speak French ___. (buruk) | badly / bad / worse | Bentuk kata keterangan dari "bad" adalah "badly".
+r: The school show
+l: Teacher: The school show is on Friday. What can you do, Gilang?
+l: Gilang: I can play the guitar, but I can't sing well.
+l: Teacher: And you, Mira?
+l: Mira: I can sing! I am also good at dancing.
+l: Teacher: Wonderful. Mira can sing, and Gilang can play the guitar.
+l: Gilang: But we have a math exam on Friday morning!
+l: Teacher: Don't worry. The show is in the evening.
+q: Apa yang bisa dimainkan Gilang? | Gitar / Piano / Catur
+q: Apa keahlian Mira selain bernyanyi? | Menari / Matematika / Menggambar
+q: Kapan ujian matematikanya? | Jumat pagi / Jumat malam / Kamis pagi
+q: Kapan acaranya? | Jumat malam / Jumat pagi / Sabtu malam
+t: Tulis dua kemampuanmu dan satu hal yang belum bisa kamu lakukan. | I can speak two languages. I am good at drawing. I can't drive a car.
+
+== Right now | Sedang apa?
+goal: Menceritakan apa yang sedang terjadi.
+note: Untuk kejadian yang sedang berlangsung, pakai am, is, atau are + kata kerja "-ing". Bandingkan: "I work here" (kebiasaan) dan "I am working" (sekarang). Kata know, like, want biasanya tidak memakai "-ing".
+ex: She is talking on the phone. = Dia sedang menelepon.
+ex: What are you doing? = Kamu sedang apa?
+w: now = sekarang
+w: wait = menunggu
+w: talk = mengobrol
+w: call = menelepon
+w: laugh = tertawa
+w: cry = menangis
+w: sleep = tidur
+w: walk = berjalan kaki
+w: carry = membawa
+w: hold = memegang
+w: noise = suara bising
+w: outside = di luar
+w: moment = saat
+w: quiet = tenang
+s: What are you doing? = Kamu sedang apa?
+s: I am waiting for the bus. = Saya sedang menunggu bus. || I'm waiting for the bus.
+s: She is talking on the phone. = Dia (perempuan) sedang menelepon. || She's talking on the phone.
+s: The baby is sleeping. = Bayinya sedang tidur.
+s: They are playing outside. = Mereka sedang bermain di luar. || They're playing outside.
+s: Why is he crying? = Mengapa dia (laki-laki) menangis?
+s: It is raining now. = Sekarang sedang hujan. || It's raining now. || Now it is raining.
+s: We are not watching TV. = Kami tidak sedang menonton TV. || We aren't watching TV. || We're not watching TV.
+s: Are you listening to me? = Apakah kamu mendengarkan saya?
+s: He is carrying a heavy box. = Dia (laki-laki) sedang membawa kotak berat. || He's carrying a heavy box.
+g: She ___ a book now. | is reading / reads / reading | "Now" menandakan sedang berlangsung: is + "-ing".
+g: They ___ football at the moment. | are playing / play / is playing | "They" memakai "are" + "-ing".
+g: I ___ to school every day. | walk / am walking / walking | "Every day" menunjukkan kebiasaan.
+g: What ___ you doing? | are / do / is | Pertanyaan untuk "you" memakai "are".
+g: Be quiet! The baby ___. | is sleeping / sleeps / sleep | Kejadian sedang berlangsung saat ini.
+g: I ___ the answer. | know / am knowing / knowing | "Know" tidak dipakai dalam bentuk "-ing".
+g: He ___ TV. He is cooking. | isn't watching / doesn't watching / not watch | Negatifnya: isn't + "-ing".
+g: Look! It ___. | is raining / rains / rain | "Look!" menandakan kejadian saat ini.
+r: A video call
+l: Omar: Hi, Fitri! What are you doing?
+l: Fitri: I'm making a cake. It's my mother's birthday today.
+l: Omar: Nice! What is that noise?
+l: Fitri: My brothers are playing in the living room. And you?
+l: Omar: I'm sitting in the park. It's sunny, and people are walking their dogs.
+l: Fitri: You are lucky. It is raining here.
+q: Mengapa Fitri membuat kue? | Ibunya ulang tahun / Dia lapar / Omar akan datang
+q: Dari mana suara bising itu? | Adik dan kakaknya yang bermain / Hujan / Anjing di taman
+q: Di mana Omar? | Di taman / Di dapur / Di ruang tamu
+q: Bagaimana cuaca di tempat Fitri? | Hujan / Cerah / Berangin
+t: Tulis tiga kalimat tentang yang sedang terjadi di sekitarmu. | I am sitting in my room. My sister is watching TV. It is raining outside.
+
+== Getting there | Transportasi
+goal: Membicarakan perjalanan dan jadwal kendaraan.
+note: "By" untuk jenis kendaraan: by bus, by train. Jalan kaki memakai "on foot". Pakai "at" untuk jam, "on" untuk hari dan tanggal, dan "in" untuk bulan, tahun, serta bagian hari.
+ex: I go to work by train. = Saya berangkat kerja naik kereta.
+ex: The bus leaves at eight. = Busnya berangkat pukul delapan.
+w: train = kereta
+w: plane = pesawat
+w: bicycle = sepeda
+w: motorcycle = sepeda motor
+w: boat = perahu
+w: ticket = tiket
+w: airport = bandara
+w: stop = halte
+w: leave = berangkat
+w: arrive = tiba
+w: fast = cepat
+w: slow = lambat
+w: on foot = jalan kaki
+w: trip = perjalanan
+s: How do you go to school? = Kamu ke sekolah naik apa?
+s: I go to work by train. = Saya berangkat kerja naik kereta.
+s: The bus leaves at eight. = Busnya berangkat pukul delapan.
+s: What time does the train arrive? = Jam berapa keretanya tiba?
+s: Two tickets to Bandung, please. = Tolong dua tiket ke Bandung.
+s: The airport is far from my house. = Bandaranya jauh dari rumah saya.
+s: We go to the market on foot. = Kami ke pasar jalan kaki.
+s: This train is very slow. = Kereta ini sangat lambat.
+s: My flight is on Monday morning. = Penerbangan saya Senin pagi.
+s: Where is the bus stop? = Di mana halte busnya?
+g: I go to school ___ bus. | by / with / on a the | Jenis kendaraan memakai "by".
+g: The train leaves ___ six o'clock. | at / on / in | Jam memakai "at".
+g: My birthday is ___ March. | in / on / at | Bulan memakai "in".
+g: The trip is ___ 5 May. | on / in / at | Tanggal memakai "on".
+g: We go home ___ foot. | on / by / with | Jalan kaki adalah "on foot".
+g: The bus arrives ___ the station at ten. | at / to / on | "Arrive" diikuti "at" untuk tempat seperti stasiun.
+g: What time ___ the plane leave? | does / do / is | "The plane" sama dengan "it", jadi "does".
+g: I travel ___ the morning. | in / on / at | Bagian hari memakai "in the".
+r: The slow train
+l: Clerk: Good morning. Can I help you?
+l: Hana: Yes. What time is the next train to Yogyakarta?
+l: Clerk: There is a fast train at nine and a slow train at half past nine.
+l: Hana: How much is the fast train?
+l: Clerk: It is twenty dollars. The slow train is twelve.
+l: Hana: What time does the slow train arrive?
+l: Clerk: At six in the evening.
+l: Hana: That's okay. I have a good book. One ticket for the slow train, please.
+q: Pukul berapa kereta lambat berangkat? | Setengah sepuluh / Pukul sembilan / Pukul enam
+q: Berapa harga kereta cepat? | Dua puluh dolar / Dua belas dolar / Sembilan dolar
+q: Kapan kereta lambat tiba? | Pukul enam sore / Pukul enam pagi / Pukul sembilan
+q: Mengapa Hana tidak keberatan naik kereta lambat? | Dia punya buku bagus / Dia tidak punya uang / Dia ingin tidur
+t: Tulis cara kamu pergi ke sekolah atau kantor dan jam berangkatnya. | I go to work by motorcycle. I leave home at seven and arrive at half past seven.
+
+== Yesterday I was | Kemarin
+goal: Membicarakan keadaan di masa lalu.
+note: Bentuk lampau "am" dan "is" adalah "was". Bentuk lampau "are" adalah "were". Negatifnya "wasn't" dan "weren't". Untuk bertanya, pindahkan was atau were ke depan.
+ex: I was at home yesterday. = Kemarin saya di rumah.
+ex: Were you tired? = Apakah kamu lelah?
+w: yesterday = kemarin
+w: last night = tadi malam
+w: last week = minggu lalu
+w: ago = yang lalu
+w: party = pesta
+w: beach = pantai
+w: mountain = gunung
+w: holiday = liburan
+w: beautiful = indah
+w: crowded = ramai
+w: empty = kosong
+w: noisy = berisik
+w: alone = sendirian
+w: child = anak kecil
+s: I was at home yesterday. = Kemarin saya di rumah. || Yesterday I was at home.
+s: Where were you last night? = Kamu di mana tadi malam?
+s: The beach was beautiful. = Pantainya indah.
+s: They were not at the party. = Mereka tidak ada di pesta. || They weren't at the party.
+s: Was the movie good? = Apakah filmnya bagus?
+s: We were very tired. = Kami sangat lelah.
+s: She was a teacher ten years ago. = Sepuluh tahun lalu dia (perempuan) seorang guru. || Ten years ago she was a teacher.
+s: The hotel wasn't expensive. = Hotelnya tidak mahal. || The hotel was not expensive.
+s: There were many people. = Ada banyak orang.
+s: I was alone last week. = Saya sendirian minggu lalu. || Last week I was alone.
+g: I ___ sick yesterday. | was / were / am | "I" di masa lalu memakai "was".
+g: They ___ late last night. | were / was / are | "They" di masa lalu memakai "were".
+g: ___ you at school yesterday? | Were / Was / Did | "You" memakai "were".
+g: The food ___ good. It was terrible. | wasn't / weren't / isn't | Kalimat kedua lampau dan negatif: "wasn't".
+g: There ___ a concert last week. | was / were / is | Satu konser di masa lalu: "there was".
+g: Where ___ your parents on Sunday? | were / was / are been | "Your parents" jamak: "were".
+g: He was here two hours ___. | ago / last / before | "Two hours ago" berarti dua jam yang lalu.
+g: Was it cold? No, it ___. | wasn't / weren't / didn't | Jawaban singkat mengikuti "was".
+r: How was your holiday?
+l: Vina: Hi, Sam! Where were you last week?
+l: Sam: I was in Bali with my family.
+l: Vina: How was it?
+l: Sam: The beach was beautiful, but it was very crowded. There were people everywhere!
+l: Vina: Was the hotel good?
+l: Sam: It was small and noisy, but it wasn't expensive. And the food was delicious.
+l: Vina: Were your children happy?
+l: Sam: Yes, they were. My wife and I were tired!
+q: Di mana Sam minggu lalu? | Di Bali / Di gunung / Di rumah
+q: Apa masalah di pantainya? | Terlalu ramai / Terlalu kotor / Terlalu dingin
+q: Seperti apa hotelnya? | Kecil dan berisik / Mahal dan besar / Tenang dan murah
+q: Siapa yang lelah? | Sam dan istrinya / Anak-anaknya / Vina
+t: Tulis tiga kalimat tentang di mana kamu kemarin dan bagaimana keadaannya. | Yesterday I was at the beach. It was sunny and crowded. My friends were very happy.
+
+== What happened? | Cerita masa lalu
+goal: Menceritakan kejadian yang sudah selesai.
+note: Kebanyakan kata kerja lampau mendapat "-ed": walk, walked. Beberapa tidak beraturan: go, went; have, had; see, saw. Setelah "did" dan "didn't", kata kerja kembali ke bentuk dasar.
+ex: We watched a movie. = Kami menonton film.
+ex: I didn't go to school. = Saya tidak pergi ke sekolah.
+w: visited = mengunjungi (lampau)
+w: watched = menonton (lampau)
+w: played = bermain (lampau)
+w: went = pergi (lampau)
+w: ate = makan (lampau)
+w: saw = melihat (lampau)
+w: bought = membeli (lampau)
+w: came = datang (lampau)
+w: weekend = akhir pekan
+w: museum = museum
+w: then = lalu
+w: after = setelah
+w: before = sebelum
+w: finally = akhirnya
+s: We visited my grandmother last weekend. = Kami mengunjungi nenek saya akhir pekan lalu. || Last weekend we visited my grandmother.
+s: I went to the market. = Saya pergi ke pasar.
+s: She bought a new phone. = Dia (perempuan) membeli ponsel baru.
+s: Did you see the movie? = Apakah kamu menonton filmnya?
+s: They didn't come to class. = Mereka tidak datang ke kelas. || They did not come to class.
+s: We ate dinner at a restaurant. = Kami makan malam di restoran.
+s: What did you do yesterday? = Apa yang kamu lakukan kemarin?
+s: He played games after school. = Dia (laki-laki) bermain gim setelah sekolah. || After school he played games.
+s: I saw a snake in the garden. = Saya melihat ular di kebun.
+s: Finally, we arrived home. = Akhirnya kami tiba di rumah. || We finally arrived home.
+g: We ___ to the beach last Sunday. | went / go / goed | "Go" berubah menjadi "went".
+g: She ___ TV last night. | watched / watches / watch | "Last night" menandakan lampau.
+g: I didn't ___ breakfast. | have / had / has | Setelah "didn't" pakai kata kerja dasar.
+g: ___ you call me yesterday? | Did / Do / Were | Pertanyaan lampau memakai "did".
+g: He ___ a cat in the street. | saw / seed / see | Bentuk lampau "see" adalah "saw".
+g: They ___ come to the party. | didn't / weren't / don't came | Negatif lampau kata kerja biasa: "didn't".
+g: Where did she ___? | go / went / goes | Setelah "did" pakai bentuk dasar.
+g: I ___ this shirt two days ago. | bought / buy / buyed | Bentuk lampau "buy" adalah "bought".
+r: A strange Saturday
+l: Last Saturday, I went to the museum with my cousin. We saw old ships and a big gold crown. After that, we ate noodles near the station. Then it started to rain, and we didn't have an umbrella. We ran to a small shop and waited. A black cat came and sat on my bag. Finally, the rain stopped. We went home, but the cat came with us! Now it lives in my house.
+q: Apa yang mereka lihat di museum? | Kapal tua dan mahkota emas / Kucing hitam / Kereta tua
+q: Mengapa mereka lari ke toko? | Hujan turun / Mereka lapar / Kucing mengejar mereka
+q: Di mana kucing itu duduk? | Di atas tas penulis / Di atas payung / Di atas meja
+q: Di mana kucing itu sekarang? | Di rumah penulis / Di toko / Di museum
+t: Ceritakan akhir pekan lalu dalam tiga kalimat. | Last weekend I visited my uncle. We cooked fish and played cards. Then I went home by bus.
+
+== Plans | Rencana
+goal: Membicarakan rencana masa depan.
+note: "Be going to" + kata kerja dasar dipakai untuk rencana yang sudah diputuskan: I am going to study. Bentuk am, is, are mengikuti subjeknya. Ajakan bisa memakai "Let's" + kata kerja dasar.
+ex: I'm going to visit my aunt. = Saya akan mengunjungi bibi saya.
+ex: Let's go! = Ayo pergi!
+w: plan = rencana
+w: next week = minggu depan
+w: next month = bulan depan
+w: soon = segera
+w: invite = mengundang
+w: celebrate = merayakan
+w: stay = tinggal
+w: meet = bertemu
+w: start = mulai
+w: finish = selesai
+w: idea = ide
+w: maybe = mungkin
+w: ready = siap
+w: future = masa depan
+s: I am going to visit my aunt. = Saya akan mengunjungi bibi saya. || I'm going to visit my aunt.
+s: What are you going to do tomorrow? = Apa yang akan kamu lakukan besok?
+s: She is going to start a new job. = Dia (perempuan) akan memulai pekerjaan baru. || She's going to start a new job.
+s: Let's meet at the station. = Ayo bertemu di stasiun.
+s: We are not going to stay long. = Kami tidak akan tinggal lama. || We aren't going to stay long. || We're not going to stay long.
+s: Are they going to come? = Apakah mereka akan datang?
+s: That is a great idea. = Itu ide yang bagus. || That's a great idea.
+s: He is going to be a doctor. = Dia (laki-laki) akan menjadi dokter. || He's going to be a doctor.
+s: Maybe we can go next week. = Mungkin kita bisa pergi minggu depan. || Maybe next week we can go.
+s: I am ready to go. = Saya siap pergi. || I'm ready to go.
+g: I ___ going to study tonight. | am / is / do | "I" memakai "am going to".
+g: She is going to ___ a car. | buy / buys / buying | Setelah "going to" pakai kata kerja dasar.
+g: ___ they going to travel? | Are / Do / Is | "They" memakai "are".
+g: We ___ going to eat here. It's too noisy. | aren't / don't / isn't | Negatif untuk "we": "aren't going to".
+g: Let's ___ a movie. | watch / to watch / watching | Setelah "let's" pakai kata kerja dasar.
+g: What ___ he going to do? | is / does / are | "He" memakai "is".
+g: They are going ___ a party next week. | to have / have / having to | Polanya "going to" + kata kerja.
+g: Look at the clouds! It ___ rain. | is going to / goes to / going to | Prediksi dari bukti yang terlihat: "is going to".
+r: The surprise party
+l: Dina: Next Friday is Eko's birthday. Let's have a party!
+l: Reza: Great idea. Is he going to be at home?
+l: Dina: No, he is going to work until six. We are going to wait in his house.
+l: Reza: I'm going to make a cake.
+l: Dina: You? You can't cook!
+l: Reza: Okay, I'm going to buy a cake.
+l: Dina: Good. And don't tell Eko!
+q: Kapan ulang tahun Eko? | Jumat depan / Besok / Sabtu depan
+q: Mengapa Eko pulang setelah pukul enam? | Dia bekerja / Dia berbelanja / Dia belajar
+q: Apa yang akhirnya akan dilakukan Reza? | Membeli kue / Membuat kue / Mengundang Eko
+q: Apa yang dirahasiakan dari Eko? | Pestanya / Pekerjaannya / Rumahnya
+t: Tulis tiga rencanamu untuk minggu depan. | Next week I am going to meet my friends. We are going to watch a movie. I am going to start a new book.

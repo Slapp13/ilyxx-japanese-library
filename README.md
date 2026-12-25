@@ -28,6 +28,19 @@ Asisten AI untuk belajar, menulis, pemrograman, matematika, analisis gambar, dan
 
 **[Mulai percakapan dengan Ily Sensei →](https://ilyxx.dev/ily-sensei/)**
 
+## English Sidequest
+
+Game belajar bahasa Inggris. Jawaban pemain menjadi jembatan kereta 3D, dan setiap kata yang dikuasai menghidupkan satu benda di planet. Pre-A1 sampai C2: 7 level, 84 unit, 504 pelajaran, 1.176 kosakata, 840 kalimat, 672 soal tata bahasa, 84 bacaan, dan 14 cerita interaktif. **[Mulai belajar →](https://ilyxx.dev/english/)**
+
+- Materi ada di `english/data/*.txt` dan bisa disunting langsung sebagai teks.
+- Setelah mengubah materi, jalankan `node english/tools/check-content.mjs` dan `node english/tools/check-exercises.mjs`.
+- Naikkan `VERSION` di `english/sw.js` setiap kali isi folder `english/` berubah.
+- Dunia 3D memakai mesin WebGL2 sendiri di `english/js/world/`, tanpa pustaka luar. Perangkat tanpa WebGL2 otomatis memakai tampilan daftar.
+- Font (Lilita One dan Nunito, lisensi OFL) ada di `english/fonts/`. Sumber dan lisensi suara ada di `english/audio/CREDITS.md`.
+- Tampilan lama bergaya papan stasiun tersimpan di branch dan tag `ui-papan-stasiun`.
+- Model, maskot, ikon, musik, dan efek suara semuanya dibuat dengan kode (`models.mjs`, `art.mjs`, `music.mjs`, `audio.mjs`).
+- Progres disimpan di `localStorage`. Pengenalan suara memakai layanan bawaan browser.
+
 ## Japanese Library
 
 | Materi | Isi | Akses |
