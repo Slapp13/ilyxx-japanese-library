@@ -5,10 +5,13 @@ import { fox, icon, scene, OUTFITS } from "./art.mjs";
 import { sfx, say, hush, canSpeak, hasRecorder } from "./audio.mjs";
 import * as ex from "./exercises.mjs";
 import { play, noteHtml, passageHtml } from "./session.mjs";
+import { music } from "./music.mjs";
+import { world } from "./world/stage.mjs";
+import { showMap, snapshot, stationOf } from "./map.mjs";
 
 const app = $("#app");
 const S = () => store.state;
-let stopSession = null;
+let stopSession = null, closeMap = null;
 const TABS = [["home", "Belajar", "home"], ["practice", "Latihan", "dumbbell"], ["quests", "Misi", "target"], ["shop", "Toko", "bag"], ["profile", "Profil", "user"]];
 const go = (hash) => { if (location.hash === `#${hash}`) route(); else location.hash = hash; };
 const name = () => window.IlyxxID?.get?.()?.name || "";
@@ -35,13 +38,20 @@ function stats() {
   const { streak, xp, gems } = S(), alive = streak.last === today();
   return `<div class="stats"><span class="stat flame ${alive ? "" : "off"}" title="Streak">${icon("flame", 21)}<b>${streak.count}</b><span class="sr"> hari streak</span></span><span class="stat gem" title="Permata">${icon("gem", 20)}<b>${nf.format(gems)}</b><span class="sr"> permata</span></span><span class="stat bolt" title="XP">${icon("bolt", 20)}<b>${nf.format(xp)}</b><span class="sr"> XP</span></span></div>`;
 }
-function frame(tab, main, aside = "") {
-  document.body.className = "";
-  app.innerHTML = `<div class="shell"><nav class="nav" aria-label="Navigasi English Sidequest"><a class="brand" href="../" aria-label="Kembali ke ilyxx.dev">${icon("back", 18)}<span>ilyxx<em>.dev</em></span></a><p class="product">English Sidequest</p>${TABS.map(([id, label, ic]) => `<a class="tab" href="#${id}" ${id === tab ? 'aria-current="page"' : ""}>${icon(ic)}<span>${label}</span></a>`).join("")}</nav><div class="column"><header class="top"><a class="hub" href="../" aria-label="Kembali ke ilyxx.dev">${icon("back", 20)}</a>${stats()}</header>${store.storageWorks ? "" : `<p class="warn" role="alert">Browser ini tidak mengizinkan penyimpanan, jadi progresmu hilang saat halaman ditutup.</p>`}<main id="main" tabindex="-1">${main}</main></div><aside class="side">${aside || side()}</aside></div>`;
+const dock = (tab) => `<nav class="dock" aria-label="Navigasi English Sidequest">${TABS.map(([id, label, ic]) => `<a class="tab" href="#${id}" ${id === tab ? 'aria-current="page"' : ""}>${icon(ic)}<span>${label}</span></a>`).join("")}</nav>`;
+const hud = (extra = "") => `<header class="hud"><a class="brand" href="../" aria-label="Kembali ke ilyxx.dev">${icon("back", 18)}<span>ilyxx<em>.dev</em></span></a>${stats()}<div class="tools">${extra}<button type="button" class="tool" data-music aria-pressed="${S().settings.music}" aria-label="Musik">${icon("music", 20)}</button></div></header>`;
+const warning = () => (store.storageWorks ? "" : `<p class="warn" role="alert">Browser ini tidak mengizinkan penyimpanan, jadi progresmu hilang saat halaman ditutup.</p>`);
+// Halaman menu: panel di sisi kanan, planet tetap hidup di sisi kiri.
+function frame(tab, main) {
+  document.body.className = "on-page"; closeMap?.(); closeMap = null;
+  const planet = S().onboarded && world.available() ? world.showPlanet() : null;
+  if (planet) { const at = LEVELS.findIndex((level) => level.id === S().level) * 12, open = frame.station ?? at; planet.sync({ ...snapshot(), jump: true }); planet.sendTrain(open, true); planet.focus(open, { dist: tab === "shop" ? 6.5 : 17 }); if (planet.cam.dist > 40) planet.cam.dist = 40; music.play("map", Math.floor(open / 12)); }
+  app.innerHTML = `<div class="screen">${hud()}${dock(tab)}<div class="page">${warning()}<main id="main" tabindex="-1">${main}</main></div></div>`;
+  const page = $(".page"); if (planet) world.cover(0, innerWidth >= 1000 ? page.offsetWidth + 24 : 0);
 }
 function side() {
   const quests = store.dailyQuests(), done = S().days[today()] || 0, goal = S().settings.goal;
-  return `<section class="card"><div class="card-head"><h2>Target hari ini</h2><b>${done} / ${goal} XP</b></div>${bar(percent(done, goal), "Target harian")}<p class="hint">${done >= goal ? "Target tercapai. Sisanya bonus!" : `Tinggal ${goal - done} XP lagi.`}</p></section><section class="card"><div class="card-head"><h2>Misi harian</h2><a href="#quests">Lihat</a></div>${quests.map(questRow).join("")}</section>${week()}`;
+  return `<section class="card"><div class="card-head"><h2>Target hari ini</h2><b>${done} / ${goal} XP</b></div>${bar(percent(done, goal), "Target harian")}<p class="hint">${done >= goal ? "Target tercapai. Sisanya bonus!" : `Tinggal ${goal - done} XP lagi.`}</p></section><section class="card"><div class="card-head"><h2>Misi harian</h2><a href="#quests">Lihat</a></div>${quests.map(questRow).join("")}</section>`;
 }
 function week() {
   const names = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
@@ -79,12 +89,21 @@ function pathHtml(unit, offset, next) {
 }
 async function home() {
   if (!S().onboarded) return welcome();
+  if (S().settings.view === "list" || !world.available()) return listHome();
+  closeMap?.(); closeMap = null; document.body.className = "on-map";
+  app.innerHTML = `<div class="screen" id="map">${hud(`<button type="button" class="tool" id="globe" aria-label="Lihat seluruh planet">${icon("globe", 20)}</button><button type="button" class="tool" data-view="list" aria-label="Tampilkan sebagai daftar">${icon("list", 20)}</button>`)}${warning()}<div class="levels" role="group" aria-label="Pilih level">${LEVELS.map((item, i) => `<button type="button" data-jump="${i}" aria-pressed="${item.id === S().level}" style="--tone:${item.color}">${item.code}${S().passed[item.id] ? icon("check", 14) : store.isOpen(item.id) ? "" : icon("lock", 13)}</button>`).join("")}</div><div id="pins"></div><div id="word-bubble" class="word-bubble" hidden></div><aside class="side-card">${side()}</aside><main id="main" tabindex="-1"><section class="ticket" id="ticket" aria-live="polite"><p class="loading">Menyiapkan peron…</p></section></main>${dock("home")}</div>`;
+  const stop = await showMap({ lessonOpen, unitOpen, nextLesson, start: (path) => depart(path), askExam, stillHere: () => currentRoute() === "home" && Boolean($("#map")) });
+  if (currentRoute() === "home" && $("#map")) closeMap = stop; else stop();
+  return undefined;
+}
+function depart(path) { frame.station = stationOf(path.split("/")[0]); sfx("whistle"); setTimeout(() => go(`lesson/${path}`), S().settings.motion ? 650 : 0); }
+async function listHome() {
   const level = levelOf(S().level) || LEVELS[0];
   frame("home", `<p class="loading">Menyiapkan jalur…</p>`);
   const units = await loadLevel(level.id);
   if (currentRoute() !== "home") return undefined;
   const next = nextLesson(units), done = store.levelDone(level.id), total = units.length * LESSONS.length, passed = S().passed[level.id], isLast = level.id === "c2";
-  $("#main").innerHTML = `<div class="levels" role="group" aria-label="Pilih level">${LEVELS.map((item) => `<button type="button" data-level="${item.id}" aria-pressed="${item.id === level.id}" style="--tone:${item.color}">${item.code}${S().passed[item.id] ? icon("check", 14) : store.isOpen(item.id) ? "" : icon("lock", 13)}</button>`).join("")}</div>
+  $("#main").innerHTML = `${world.available() ? `<button type="button" class="btn small ghost to-map" data-view="map">${icon("globe", 18)} Buka peta planet</button>` : ""}<div class="levels" role="group" aria-label="Pilih level">${LEVELS.map((item) => `<button type="button" data-level="${item.id}" aria-pressed="${item.id === level.id}" style="--tone:${item.color}">${item.code}${S().passed[item.id] ? icon("check", 14) : store.isOpen(item.id) ? "" : icon("lock", 13)}</button>`).join("")}</div>
   <section class="hero" style="--tone:${level.color}">${scene(level.scene)}<div class="hero-text"><p>${level.code} · ${level.name}</p><h1>${level.place}</h1><span>${level.text}</span></div></section>
   <div class="level-progress"><div>${bar(percent(done, total), `Kemajuan level ${level.code}`)}<small>${done} dari ${total} pelajaran</small></div>${next && store.isOpen(level.id) ? `<button type="button" class="btn" data-lesson="${next.unit.id}/${LESSONS[next.index].id}">${done ? "Lanjutkan" : "Mulai"}</button>` : ""}</div>
   ${store.isOpen(level.id) ? "" : `<section class="card locked-level"><div><h2>Level ${level.code} masih terkunci</h2><p>Lulus ujian level sebelumnya, atau langsung coba ujian ${LEVELS[order(level.id) - 1].code} kalau kamu merasa sudah bisa.</p></div><button type="button" class="btn" data-exam="${LEVELS[order(level.id) - 1].id}">Coba ujian ${LEVELS[order(level.id) - 1].code}</button></section>`}
@@ -101,27 +120,42 @@ async function lessonSheet(path) {
   const skip = lessonId === "challenge" && store.unitDone(unitId) < 5 && best === undefined;
   const about = { words1: "7 kata baru, lengkap dengan suara dan ejaannya.", words2: "7 kata berikutnya dari unit ini.", sentences: "Menerjemahkan, menyusun, dan menyimak 10 kalimat.", grammar: "Penjelasan singkat, lalu 11 soal.", reading: "Satu bacaan, 4 pertanyaan, dan satu tugas menulis.", challenge: "14 soal campuran dengan 3 nyawa. Lulus untuk membuka unit berikutnya." }[lessonId];
   const dialog = sheet(`<p class="eyebrow">Unit ${unit.index + 1} · ${esc(unit.title)}</p><h2>${lesson.name}</h2><p>${open ? about : "Selesaikan perhentian sebelumnya untuk membuka yang ini."}</p>${skip && open ? `<p class="tip">Sudah menguasai unit ini? Kamu boleh langsung mengerjakan tantangannya.</p>` : ""}${best !== undefined ? `<p class="tip">Akurasi terbaikmu ${best}%</p>` : ""}${open ? `<button type="button" class="btn wide" id="start-lesson">${best !== undefined ? "Ulangi" : "Mulai"} · +${reward(lessonId, best !== undefined)} XP</button>` : `<button type="button" class="btn wide" disabled>${icon("lock", 18)} Terkunci</button>`}`);
-  $("#start-lesson", dialog)?.addEventListener("click", () => { closeSheet(); go(`lesson/${path}`); });
+  $("#start-lesson", dialog)?.addEventListener("click", () => { closeSheet(); depart(path); });
 }
 const reward = (lessonId, again) => (again ? 5 : lessonId === "challenge" ? 20 : lessonId === "reading" ? 15 : 10);
 
+function askExam(id) {
+  const level = levelOf(id), dialog = sheet(`${fox("think", { size: 110 })}<h2>Ujian level ${level.code}</h2><p>Hening menjaga ujung ${level.place}. 24 soal dari 12 stasiun, 5 nyawa, dan soal yang salah tidak diulang.</p><button type="button" class="btn wide" id="start-exam">Mulai ujian</button>`);
+  $("#start-exam", dialog).onclick = () => { dialog.close(); sfx("whistle"); frame.station = order(id) * 12 + 11; go(`exam/${id}`); };
+}
+
 /* ---------- Sesi ---------- */
+// Tirai lingkaran untuk pindah dari planet ke perjalanan.
+function curtain() { if (!S().settings.motion || !world.ready) return; const veil = document.createElement("div"); veil.className = "curtain"; veil.setAttribute("aria-hidden", "true"); document.body.append(veil); setTimeout(() => veil.remove(), 900); }
+function rideOf(level, options = {}) {
+  if (!world.available()) return null;
+  curtain(); closeMap?.(); closeMap = null;
+  return world.showRide({ level: Math.max(0, order(level)), seed: 1 + Math.floor(Math.random() * 60), onEvent: (name, detail) => { sfx({ bite: "bite" }[name] || name, detail); }, ...options });
+}
 function session(options) {
   closeSheet();
   document.body.className = "in-session";
-  stopSession = play(app, { retry: true, onExit: () => go(options.back || "home"), onMuted: () => toast("Soal audio dimatikan. Nyalakan lagi di Pengaturan."), ...options, onFinish: (result) => { stopSession = null; options.onFinish(result); }, onFail: (result) => { stopSession = null; (options.onFail || (() => {}))(result); } });
+  const level = options.level || S().level, ride = rideOf(level, { boss: options.boss ? options.items.length : 0 });
+  if (ride) { world.cover(innerHeight * 0.45); music.play(options.boss ? "boss" : "ride", order(level)); }
+  stopSession = play(app, { retry: true, ride, cover: (pixels) => world.cover(pixels), onCombo: (combo) => music.heat(combo), onExit: () => go(options.back || "home"), onMuted: () => toast("Soal audio dimatikan. Nyalakan lagi di Pengaturan."), ...options, onFinish: (result) => { stopSession = null; options.onFinish(result); }, onFail: (result) => { stopSession = null; (options.onFail || (() => {}))(result); } });
 }
+const settleView = () => { const box = $(".result .card-box"); if (world.scene?.kind === "ride" && box) world.cover(innerHeight - box.getBoundingClientRect().top); };
 function complete({ xp, accuracy, title, text, back = "home", extra = "", buttons = "", seconds, combo = 0, cheer = true }) {
   const gained = store.addXP(xp), badges = store.newBadges();
   sfx("finish");
   document.body.className = "in-session";
   const time = seconds === undefined ? "" : `<div><b>${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}</b><span>Waktu</span></div>`;
-  app.innerHTML = `<main class="result" id="main" tabindex="-1">${S().settings.motion ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 22 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 7) * 0.12}s;--c:var(--c${i % 4})"></i>`).join("")}</div>` : ""}${fox(cheer ? "cheer" : "happy", { size: 170 })}<h1>${title}</h1><p>${text}</p><div class="score"><div><b>+${xp}</b><span>XP</span></div>${accuracy === undefined ? "" : `<div><b>${accuracy}%</b><span>Akurasi</span></div>`}${combo > 2 ? `<div><b>${combo}</b><span>Beruntun</span></div>` : ""}${time}</div>${gained.streakUp ? `<p class="gain">${icon("flame", 22)} Streak ${S().streak.count} hari!</p>` : ""}${gained.goalMet ? `<p class="gain">${icon("gem", 20)} Target harian tercapai, +10 permata</p>` : ""}${badges.map((badge) => `<p class="gain">${icon("star", 20)} Lencana baru: ${badge.name}, +25 permata</p>`).join("")}${extra}<div class="row">${buttons}<button type="button" class="btn" id="continue">Lanjut</button></div></main>`;
+  app.innerHTML = `<main class="result" id="main" tabindex="-1">${S().settings.motion ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 22 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 7) * 0.12}s;--c:var(--c${i % 4})"></i>`).join("")}</div>` : ""}<div class="card-box">${fox(cheer ? "cheer" : "happy", { size: 170 })}<h1>${title}</h1><p>${text}</p><div class="score"><div><b>+${xp}</b><span>XP</span></div>${accuracy === undefined ? "" : `<div><b>${accuracy}%</b><span>Akurasi</span></div>`}${combo > 2 ? `<div><b>${combo}</b><span>Beruntun</span></div>` : ""}${time}</div>${gained.streakUp ? `<p class="gain">${icon("flame", 22)} Streak ${S().streak.count} hari!</p>` : ""}${gained.goalMet ? `<p class="gain">${icon("gem", 20)} Target harian tercapai, +10 permata</p>` : ""}${badges.map((badge) => `<p class="gain">${icon("star", 20)} Lencana baru: ${badge.name}, +25 permata</p>`).join("")}${extra}<div class="row">${buttons}<button type="button" class="btn" id="continue">Lanjut</button></div></div></main>`; settleView();
   const next = $("#continue"); next.onclick = () => go(back); next.focus({ preventScroll: true });
 }
 function failed({ title, text, again, back = "home" }) {
   document.body.className = "in-session";
-  app.innerHTML = `<main class="result" id="main" tabindex="-1">${fox("sad", { size: 160 })}<h1>${title}</h1><p>${text}</p><div class="row"><button type="button" class="btn ghost" id="leave">Kembali</button><button type="button" class="btn" id="again">Coba lagi</button></div></main>`;
+  app.innerHTML = `<main class="result" id="main" tabindex="-1"><div class="card-box">${fox("sad", { size: 160 })}<h1>${title}</h1><p>${text}</p><div class="row"><button type="button" class="btn ghost" id="leave">Kembali</button><button type="button" class="btn" id="again">Coba lagi</button></div></div></main>`; settleView();
   $("#leave").onclick = () => go(back); $("#again").onclick = again; $("#again").focus({ preventScroll: true });
 }
 
@@ -130,7 +164,7 @@ async function runLesson(unitId, lessonId) {
   if (!unit || index < 0 || !lessonOpen(unit, index)) return go("home");
   const hard = lessonId === "challenge";
   return session({
-    items: ex.lesson(unit, lessonId), hearts: hard ? 3 : 0, retry: !hard,
+    items: ex.lesson(unit, lessonId), hearts: hard ? 3 : 0, retry: !hard, level: unit.level, boss: hard,
     onFinish(result) {
       const first = store.finishLesson(unitId, lessonId, result.accuracy);
       S().count.lessons += 1; store.track("lessons");
@@ -139,10 +173,10 @@ async function runLesson(unitId, lessonId) {
       if (hard && first) { S().count.challenges += 1; S().gems += 15; }
       store.save();
       const last = hard && unit.index === units.length - 1;
-      complete({ xp: reward(lessonId, !first) + (result.accuracy === 100 ? 5 : 0), accuracy: result.accuracy, seconds: result.seconds, combo: result.bestCombo, title: hard ? "Unit selesai!" : result.accuracy === 100 ? "Tanpa salah!" : "Pelajaran selesai!", text: hard ? (last ? "Semua unit di level ini sudah kamu lewati. Saatnya ujian level." : `Unit ${unit.index + 2} sekarang terbuka. Kamu juga dapat 15 permata.`) : result.accuracy >= 80 ? "Kerja bagus. Kata dan kalimatnya akan muncul lagi di Review." : "Soal yang tadi salah akan muncul lagi di Review." });
+      complete({ xp: reward(lessonId, !first) + (result.accuracy === 100 ? 5 : 0), accuracy: result.accuracy, seconds: result.seconds, combo: result.bestCombo, title: hard ? "Hening mundur!" : result.accuracy === 100 ? "Tanpa salah!" : "Pelajaran selesai!", text: hard ? (last ? "Semua unit di level ini sudah kamu lewati. Saatnya ujian level." : `Unit ${unit.index + 2} sekarang terbuka. Kamu juga dapat 15 permata.`) : result.accuracy >= 80 ? "Kerja bagus. Kata dan kalimatnya akan muncul lagi di Review." : "Soal yang tadi salah akan muncul lagi di Review." });
       home.jump = true;
     },
-    onFail: () => failed({ title: "Nyawamu habis", text: "Tidak apa-apa. Ulangi pelajaran di unit ini, lalu coba lagi.", again: () => runLesson(unitId, lessonId) }),
+    onFail: () => failed({ title: "Kata-katamu dimakan Hening", text: "Tidak apa-apa. Ulangi pelajaran di stasiun ini, lalu rebut kembali.", again: () => runLesson(unitId, lessonId) }),
   });
 }
 async function runExam(levelId) {
@@ -150,7 +184,7 @@ async function runExam(levelId) {
   if (!level) return go("home");
   const units = await loadLevel(levelId);
   return session({
-    items: ex.exam(units), hearts: 5, retry: false,
+    items: ex.exam(units), hearts: 5, retry: false, level: levelId, boss: true,
     onFinish(result) {
       const first = !S().passed[levelId], next = LEVELS[order(levelId) + 1];
       S().passed[levelId] = { date: today(), score: Math.max(result.accuracy, S().passed[levelId]?.score || 0) };
@@ -168,11 +202,11 @@ async function runExam(levelId) {
 async function placement(index = 0) {
   const level = LEVELS[index], units = await loadLevel(level.id);
   session({
-    items: ex.placement(units), retry: false,
+    items: ex.placement(units), retry: false, level: level.id,
     onExit: () => (index ? placed(index) : go("home")),
     onFinish(result) {
       if (result.firstTry >= 4 && index < LEVELS.length - 1) {
-        app.innerHTML = `<main class="result" id="main" tabindex="-1">${fox("cheer", { size: 150 })}<h1>${level.code} terlewati</h1><p>Lanjut ke soal ${LEVELS[index + 1].code}. Makin lama makin sulit, jadi wajar kalau ada yang belum tahu.</p><div class="row"><button type="button" class="btn ghost" id="stop">Cukup sampai sini</button><button type="button" class="btn" id="more">Lanjut</button></div></main>`;
+        app.innerHTML = `<main class="result" id="main" tabindex="-1"><div class="card-box">${fox("cheer", { size: 150 })}<h1>${level.code} terlewati</h1><p>Lanjut ke soal ${LEVELS[index + 1].code}. Makin lama makin sulit, jadi wajar kalau ada yang belum tahu.</p><div class="row"><button type="button" class="btn ghost" id="stop">Cukup sampai sini</button><button type="button" class="btn" id="more">Lanjut</button></div></div></main>`; settleView();
         $("#stop").onclick = () => placed(index + 1); $("#more").onclick = () => placement(index + 1); $("#more").focus({ preventScroll: true });
       } else placed(index);
     },
@@ -183,16 +217,29 @@ function placed(index) {
   LEVELS.slice(0, index + 1).forEach((item) => { if (!state.open.includes(item.id)) state.open.push(item.id); });
   state.level = level.id; state.onboarded = true; store.save(); home.jump = true;
   document.body.className = "in-session";
-  app.innerHTML = `<main class="result" id="main" tabindex="-1">${fox("happy", { size: 160 })}<h1>Kamu mulai dari ${level.code}</h1><p>${level.name}: ${level.text} ${index ? "Semua level di bawahnya juga terbuka kalau mau mengulang." : ""}</p><div class="row"><button type="button" class="btn" id="continue">Buka jalurku</button></div></main>`;
+  app.innerHTML = `<main class="result" id="main" tabindex="-1"><div class="card-box">${fox("happy", { size: 160 })}<h1>Kamu mulai dari ${level.code}</h1><p>${level.name}: ${level.text} ${index ? "Semua level di bawahnya juga terbuka kalau mau mengulang." : ""}</p><div class="row"><button type="button" class="btn" id="continue">Buka jalurku</button></div></div></main>`; settleView();
   $("#continue").onclick = () => go("home"); $("#continue").focus({ preventScroll: true });
 }
 function welcome() {
   document.body.className = "in-session";
-  const who = name();
-  app.innerHTML = `<main class="welcome" id="main" tabindex="-1"><a class="brand" href="../">${icon("back", 18)}<span>ilyxx<em>.dev</em></span></a><div class="welcome-art">${scene("village")}${fox("cheer", { size: 190, label: "Rubah merah, teman belajarmu" })}</div><h1>${who ? `Halo, ${esc(who)}!` : "Hello!"} Siap belajar bahasa Inggris?</h1><p>Tujuh level dari Pre-A1 sampai C2: 504 pelajaran, 14 cerita, dan semuanya gratis.</p><fieldset><legend>Target harian</legend><div class="goals">${[[15, "Santai"], [30, "Rutin"], [50, "Serius"], [100, "Ngebut"]].map(([xp, label]) => `<label><input type="radio" name="goal" value="${xp}" ${xp === S().settings.goal ? "checked" : ""}><span><b>${label}</b>${xp} XP</span></label>`).join("")}</div></fieldset><div class="row"><button type="button" class="btn" id="from-zero">Mulai dari nol</button><button type="button" class="btn ghost" id="test-me">Cek levelku dulu</button></div></main>`;
-  const goal = () => { S().settings.goal = Number($("input[name=goal]:checked").value); store.save(); };
-  $("#from-zero").onclick = () => { goal(); S().onboarded = true; store.save(); home.jump = true; go("home"); };
-  $("#test-me").onclick = () => { goal(); go("placement"); };
+  const planet = world.available() ? world.showPlanet() : null, wide = innerWidth >= 1000;
+  if (planet) { planet.sync({ stations: new Array(84).fill(0), learned: {}, jump: true }); planet.sendTrain(0, true); planet.focus(8, { dist: 76, jump: true }); world.cover(wide ? 0 : innerHeight * 0.5, wide ? innerWidth * -0.46 : 0); music.play("map", 4); }
+  const who = name(), scenes = [
+    [`${who ? `Halo, ${esc(who)}.` : "Halo, Masinis."} Planet ini dulu penuh kata.`, "Setiap pohon, rumah, dan kota di sini tumbuh dari kata yang diingat orang."],
+    ["Lalu Hening datang dan memakan semuanya.", "Dunia memudar menjadi kertas kosong. Tinggal satu kereta yang masih jalan, dan rubah ini masinisnya."],
+    ["Relnya putus. Hanya kata yang bisa menyambungnya.", "Jawabanmu menjadi jembatan. Setiap kata bahasa Inggris yang kamu kuasai menghidupkan kembali satu bagian planet."],
+  ];
+  let at = 0;
+  const show = () => {
+    const last = at === scenes.length;
+    app.innerHTML = `<main class="welcome" id="main" tabindex="-1"><a class="brand" href="../">${icon("back", 18)}<span>ilyxx<em>.dev</em></span></a><div class="intro">${planet && !last ? "" : fox("cheer", { size: 120, label: "Rubah merah, masinis kereta kata" })}${last ? `<h1>Seberapa jauh kamu mau jalan tiap hari?</h1><fieldset><legend class="sr">Target harian</legend><div class="goals">${[[15, "Santai"], [30, "Rutin"], [50, "Serius"], [100, "Ngebut"]].map(([xp, label]) => `<label><input type="radio" name="goal" value="${xp}" ${xp === S().settings.goal ? "checked" : ""}><span><b>${label}</b>${xp} XP</span></label>`).join("")}</div></fieldset><div class="row start"><button type="button" class="btn" id="from-zero">Mulai dari nol</button><button type="button" class="btn ghost" id="test-me">Cek levelku dulu</button></div>` : `<h1>${scenes[at][0]}</h1><p>${scenes[at][1]}</p><div class="row start"><button type="button" class="btn" id="onward">Lanjut</button><button type="button" class="btn ghost" id="skip-intro">Lewati cerita</button></div>`}<ol class="dots" aria-hidden="true">${[0, 1, 2, 3].map((i) => `<li class="${i === at ? "on" : ""}"></li>`).join("")}</ol></div></main>`;
+    if (planet) { if (at === 1) planet.focus(30, { dist: 58 }); if (at === 2) planet.focus(0, { dist: 11 }); if (last) planet.focus(0, { dist: 15 }); }
+    if (!last) { $("#onward").onclick = () => { at += 1; sfx("whoosh"); show(); }; $("#skip-intro").onclick = () => { at = scenes.length; show(); }; $("#onward").focus({ preventScroll: true }); return; }
+    const goal = () => { S().settings.goal = Number($("input[name=goal]:checked").value); store.save(); };
+    $("#from-zero").onclick = () => { goal(); S().onboarded = true; store.save(); home.jump = true; depart("pre-a1-1/words1"); };
+    $("#test-me").onclick = () => { goal(); go("placement"); };
+  };
+  show();
 }
 
 /* ---------- Latihan ---------- */
@@ -204,11 +251,11 @@ const openUnits = async () => {
 function practice() {
   const due = store.dueKeys().length;
   const cards = [
-    ["review", "repeat", "Review", due ? `${due} soal menunggu diulang` : "Belum ada yang jatuh tempo", due],
+    ["review", "repeat", "Review", due ? `${due} soal, siram kata yang mulai layu` : "Belum ada kata yang layu", due],
     ["stories", "page", "Cerita", `${Object.keys(S().stories).length} dari 14 cerita selesai`],
     ["listening", "sound", "Menyimak", canSpeak() ? "10 soal suara dari unit yang sudah dibuka" : "Browser ini tidak punya suara bahasa Inggris"],
     ["speaking", "mic", "Berbicara", hasRecorder ? "Ucapkan 8 kalimat, langsung dinilai" : "Dengarkan dan tirukan 8 kalimat"],
-    ["sprint", "bolt", "Kilat 60 Detik", `Skor terbaik ${S().count.sprint}`],
+    ["sprint", "bolt", "Kilat 60 Detik", `Balapan tiga rel. Skor terbaik ${S().count.sprint}`],
     ["words", "search", "Kamus", "Cari 1.176 kata dan artinya"],
     ["grammar", "book", "Buku tata bahasa", "84 penjelasan, bisa dibaca kapan saja"],
   ];
@@ -217,7 +264,7 @@ function practice() {
 async function review() {
   const items = await ex.review(store.dueKeys().slice(0, 15));
   if (!items.length) { frame("practice", `<section class="empty">${fox("sleep", { size: 160 })}<h1>Semua sudah diulang</h1><p>Kata dan kalimat dari pelajaranmu akan muncul lagi di sini tepat sebelum kamu lupa.</p><a class="btn" href="#home">Ambil pelajaran baru</a></section>`); return; }
-  session({ items: shuffle(items), back: "practice", onFinish(result) {
+  session({ items: shuffle(items), back: "practice", level: LEVELS.find((level) => items[0].key?.startsWith(`${level.id}-`))?.id, onFinish(result) {
     if (!result.answered) return go("practice");
     S().count.reviews += 1; store.track("review");
     return complete({ xp: 10, accuracy: result.accuracy, seconds: result.seconds, combo: result.bestCombo, back: "practice", title: "Review selesai!", text: store.dueKeys().length ? `Masih ada ${store.dueKeys().length} soal kalau mau lanjut.` : "Ingatanmu makin kuat. Tidak ada yang tersisa hari ini." });
@@ -235,25 +282,37 @@ async function drill(kind) {
 async function sprint() {
   const pool = (await openUnits()).flatMap((unit) => unit.words);
   document.body.className = "in-session";
-  app.innerHTML = `<div class="session"><header class="session-top"><a class="icon-btn" href="#practice" aria-label="Keluar">${icon("close")}</a><div class="bar"><i style="width:100%"></i></div><span class="hearts">${icon("bolt", 22)} <b id="points">0</b></span></header><main class="session-main" id="stage"><section class="empty">${fox("think", { size: 140 })}<h1>Kilat 60 Detik</h1><p>Pilih arti yang benar secepatnya. Salah mengurangi 3 detik.</p><button type="button" class="btn" id="begin">Mulai</button></section></main></div>`;
-  let timer, points = 0, over = false;
-  stopSession = () => { over = true; clearInterval(timer); };
+  const ride = rideOf(S().level, { gaps: false, lanes: true }); if (ride) { world.cover(150); music.play("ride", order(S().level)); }
+  app.innerHTML = `<div class="session dash"><header class="session-top"><a class="icon-btn" href="#practice" aria-label="Keluar">${icon("close")}</a><div class="bar"><i style="width:100%"></i></div><span class="hearts">${icon("bolt", 22)} <b id="points">0</b></span></header><p class="dash-word" id="word" lang="en" aria-live="assertive"></p><div class="panel"><main class="session-main" id="stage"><section class="intro-dash"><h1>Kilat 60 Detik</h1><p>Belokkan kereta ke gerbang dengan arti yang benar. Pakai tombol panah, geser layar, atau ketuk pilihannya. Salah gerbang mengurangi 3 detik.</p><button type="button" class="btn" id="begin">Jalan!</button></section></main></div></div>`;
+  let timer, points = 0, streak = 0, over = false, choice = 1, now = null, swipe = null;
+  const end = { at: 0 }, stage = $("#stage");
+  const steer = (lane) => { choice = Math.max(0, Math.min(2, lane)); ride?.steer(choice - 1); $$(".lane", stage).forEach((button, i) => button.setAttribute("aria-pressed", i === choice)); sfx("tap"); };
+  const keys = (event) => { if (!now || event.target.closest?.("a")) return; const lane = { ArrowLeft: choice - 1, ArrowRight: choice + 1, a: choice - 1, d: choice + 1, 1: 0, 2: 1, 3: 2 }[event.key]; if (lane !== undefined) { event.preventDefault(); steer(lane); } };
+  const down = (event) => { swipe = event.clientX; }, up = (event) => { if (swipe !== null && now && Math.abs(event.clientX - swipe) > 36) steer(choice + Math.sign(event.clientX - swipe)); swipe = null; };
+  document.addEventListener("keydown", keys); app.addEventListener("pointerdown", down); app.addEventListener("pointerup", up);
+  const off = world.on((what) => { if (what === "frame" && now?.z && !now.done && ride && ride.run.z + 0.5 >= now.z) judge(); });
+  stopSession = () => { over = true; clearInterval(timer); clearTimeout(now?.timer); off(); document.removeEventListener("keydown", keys); app.removeEventListener("pointerdown", down); app.removeEventListener("pointerup", up); };
+  const draw = () => {
+    if (over) return; let word; do { word = sample(pool, 1)[0]; } while (word === now?.word);
+    const options = shuffle([word, ...sample(pool.filter((other) => other.id !== word.id && other.en !== word.en), 2)]), pace = 7 + Math.min(6, streak * 0.45);
+    now = { word, options, done: false, z: 0 }; ride?.speed(pace); if (ride) now.z = ride.gate(options.map((item) => item.id), pace * 2.1 + 3); else now.timer = 0;
+    $("#word").textContent = word.en; if (S().settings.listen) say(word.en);
+    stage.innerHTML = `<div class="lanes" role="group" aria-label="Pilih gerbang">${options.map((item, i) => `<button type="button" class="option lane" aria-pressed="${i === choice}">${esc(item.id)}</button>`).join("")}</div>`;
+    $$(".lane", stage).forEach((button, i) => { button.onclick = () => { steer(i); if (!ride) judge(); }; });
+  };
+  const judge = () => {
+    if (now.done || over) return; now.done = true; const ok = now.options[choice].id === now.word.id; ride?.judge(ok, choice - 1);
+    if (ok) { points += 1; streak += 1; $("#points").textContent = points; } else { streak = 0; end.at -= 3000; } music.heat(Math.min(6, streak)); sfx(ok ? "right" : "wrong");
+    $$(".lane", stage).forEach((button, i) => button.classList.add(...(now.options[i].id === now.word.id ? ["good"] : i === choice ? ["bad"] : ["dim"]))); setTimeout(draw, ok ? 260 : 700);
+  };
   $("#begin").onclick = () => {
-    let end = Date.now() + 60000, last = null;
-    const draw = () => {
-      let word; do { word = sample(pool, 1)[0]; } while (word === last); last = word;
-      const wrong = sample(pool.filter((other) => other.id !== word.id && other.en !== word.en), 1)[0];
-      $("#stage").innerHTML = `<div class="flash"><p lang="en">${esc(word.en)}</p></div><div class="duel">${shuffle([word.id, wrong.id]).map((text) => `<button type="button" class="option">${esc(text)}</button>`).join("")}</div>`;
-      $$(".option").forEach((button) => { button.onclick = () => { const ok = button.textContent === word.id; if (ok) { points += 1; $("#points").textContent = points; } else { end -= 3000; } sfx(ok ? "match" : "wrong"); draw(); }; });
-    };
-    draw();
+    end.at = Date.now() + 60000; sfx("whistle"); music.play("dash", order(S().level)); draw();
     timer = setInterval(() => {
-      const left = end - Date.now(); $(".session-top .bar i").style.width = `${Math.max(0, left / 600)}%`;
-      if (left > 0 || over) return;
-      clearInterval(timer); stopSession = null;
+      const left = end.at - Date.now(); $(".session-top .bar i").style.width = `${Math.max(0, left / 600)}%`; if (left > 0 || over) return;
+      stopSession(); stopSession = null; ride?.speed(2);
       const best = points > S().count.sprint; S().count.sprint = Math.max(points, S().count.sprint); store.track("sprint", points, "max");
       if (points) complete({ xp: Math.min(15, Math.ceil(points / 2)), title: best ? "Rekor baru!" : "Waktu habis!", text: `Skormu ${points}. ${best ? "Itu yang terbaik sejauh ini." : `Rekormu masih ${S().count.sprint}.`}`, back: "practice" });
-      else failed({ title: "Waktu habis!", text: "Belum ada jawaban yang benar. Coba sekali lagi.", again: sprint, back: "practice" });
+      else failed({ title: "Waktu habis!", text: "Belum ada gerbang yang benar. Coba sekali lagi.", again: sprint, back: "practice" });
     }, 100);
   };
 }
@@ -268,7 +327,8 @@ async function story(id) {
   if (!item || !store.isOpen(item.level)) return go("stories");
   const level = levelOf(item.level), cast = [...new Set(item.steps.filter((step) => step.who).map((step) => step.who))], asks = item.steps.filter((step) => step.ask).length;
   document.body.className = "in-session";
-  app.innerHTML = `<div class="session"><header class="session-top"><a class="icon-btn" href="#stories" aria-label="Keluar dari cerita">${icon("close")}</a><div class="bar"><i></i></div></header><main class="session-main story-main" id="stage" tabindex="-1"><div class="story-cover" style="--tone:${level.color}">${scene(level.scene)}<h1 lang="en">${esc(item.title)}</h1><p>${esc(item.about)}</p></div><div id="lines"></div></main><footer class="session-foot"><div class="foot-inner"><span class="hint">Ketuk kalimat untuk melihat artinya</span><button type="button" class="btn" id="go">Lanjut</button></div></footer></div>`;
+  app.innerHTML = `<div class="session"><header class="session-top"><a class="icon-btn" href="#stories" aria-label="Keluar dari cerita">${icon("close")}</a><div class="bar"><i></i></div></header><div class="panel"><main class="session-main story-main" id="stage" tabindex="-1"><div class="story-cover" style="--tone:${level.color}">${scene(level.scene)}<h1 lang="en">${esc(item.title)}</h1><p>${esc(item.about)}</p></div><div id="lines"></div></main><footer class="session-foot"><div class="foot-inner"><span class="hint">Ketuk kalimat untuk melihat artinya</span><button type="button" class="btn" id="go">Lanjut</button></div></footer></div></div>`;
+  const ride = rideOf(item.level, { gaps: false }); if (ride) { music.play("ride", order(item.level)); world.cover(innerHeight * 0.56); }
   let at = 0, right = 0; const lines = $("#lines"), button = $("#go");
   const step = () => {
     $(".bar i").style.width = `${(at / item.steps.length) * 100}%`;
@@ -326,7 +386,7 @@ async function guide(unitId) {
 /* ---------- Misi, toko, profil ---------- */
 function quests() {
   const list = store.dailyQuests();
-  frame("quests", `<h1>Misi</h1><section class="card quests"><div class="card-head"><h2>Misi harian</h2><small>Berganti tiap tengah malam</small></div>${list.map(questRow).join("")}</section><section class="card"><div class="card-head"><h2>Lencana</h2><b>${Object.keys(S().badges).length} / ${store.BADGES.length}</b></div><div class="badges">${store.BADGES.map((badge) => { const now = Math.min(badge.goal, badge.now()), won = S().badges[badge.id]; return `<div class="badge ${won ? "won" : ""}"><span>${icon("star", 26)}</span><div><b>${badge.name}</b><small>${badge.text}</small>${won ? "" : bar(percent(now, badge.goal), badge.name)}</div></div>`; }).join("")}</div></section>`, week());
+  frame("quests", `<h1>Misi</h1><section class="card quests"><div class="card-head"><h2>Misi harian</h2><small>Berganti tiap tengah malam</small></div>${list.map(questRow).join("")}</section><section class="card"><div class="card-head"><h2>Lencana</h2><b>${Object.keys(S().badges).length} / ${store.BADGES.length}</b></div><div class="badges">${store.BADGES.map((badge) => { const now = Math.min(badge.goal, badge.now()), won = S().badges[badge.id]; return `<div class="badge ${won ? "won" : ""}"><span>${icon("star", 26)}</span><div><b>${badge.name}</b><small>${badge.text}</small>${won ? "" : bar(percent(now, badge.goal), badge.name)}</div></div>`; }).join("")}</div></section>${week()}`);
 }
 function shop() {
   const { gems, outfits, wear, streak } = S();
@@ -342,7 +402,7 @@ async function profile() {
   <div class="numbers">${[[state.streak.best, "Streak terbaik"], [lessons, "dari 504 pelajaran"], [store.wordsLearned(), "Kata dipelajari"], [Object.keys(state.passed).length, "Level lulus"]].map(([value, label]) => `<div class="card"><b>${nf.format(value)}</b><small>${label}</small></div>`).join("")}</div>
   <section class="card"><h2>Kemampuan</h2><div class="skills">${Object.entries(SKILLS).map(([id, label]) => { const item = state.skills[id]; const value = item ? percent(item.c, item.t) : 0; return `<div><span>${label}</span>${bar(value, label)}<small>${item ? `${value}% dari ${nf.format(item.t)} soal` : "Belum mulai"}</small></div>`; }).join("")}</div></section>
   <section class="card"><h2>Level</h2><div class="passport">${LEVELS.map((level) => `<${state.passed[level.id] ? `a href="#certificate/${level.id}"` : "div"} class="stamp ${state.passed[level.id] ? "won" : ""}" style="--tone:${level.color}"><b>${level.code}</b><small>${state.passed[level.id] ? "Sertifikat" : `${percent(store.levelDone(level.id), 72)}%`}</small></${state.passed[level.id] ? "a" : "div"}>`).join("")}</div></section>
-  <section class="card"><h2>Tulisanku</h2>${writing.length ? writing.map(([id, text]) => { const unit = units.find((entry) => entry.id === id); return `<details class="essay"><summary><b>${levelOf(unit.level).code}</b> ${esc(unit.task.prompt)}</summary><p lang="en">${esc(text)}</p></details>`; }).join("") : `<p class="hint">Tugas menulis dari pelajaran Bacaan akan terkumpul di sini.</p>`}</section>`, week());
+  <section class="card"><h2>Tulisanku</h2>${writing.length ? writing.map(([id, text]) => { const unit = units.find((entry) => entry.id === id); return `<details class="essay"><summary><b>${levelOf(unit.level).code}</b> ${esc(unit.task.prompt)}</summary><p lang="en">${esc(text)}</p></details>`; }).join("") : `<p class="hint">Tugas menulis dari pelajaran Bacaan akan terkumpul di sini.</p>`}</section>${week()}`);
   $("#identity").onclick = () => { if (window.IlyxxID) window.IlyxxID.open(); else toast("Ilyxx ID gagal dimuat. Coba muat ulang halaman."); };
 }
 function settings() {
@@ -350,15 +410,15 @@ function settings() {
   const toggle = (key, label, text) => `<label class="setting"><span><b>${label}</b><small>${text}</small></span><input type="checkbox" role="switch" data-set="${key}" ${set[key] ? "checked" : ""}></label>`;
   const select = (key, label, list) => `<label class="setting"><span><b>${label}</b></span><select data-set="${key}">${list.map(([value, text]) => `<option value="${value}" ${String(set[key]) === String(value) ? "selected" : ""}>${text}</option>`).join("")}</select></label>`;
   frame("profile", `<a class="crumb" href="#profile">${icon("back", 18)} Profil</a><h1>Pengaturan</h1><section class="card"><h2>Belajar</h2>${select("goal", "Target harian", [[15, "Santai, 15 XP"], [30, "Rutin, 30 XP"], [50, "Serius, 50 XP"], [100, "Ngebut, 100 XP"]])}<div class="setting"><span><b>Tes penempatan</b><small>Lompat ke level yang pas untukmu</small></span><a class="btn small ghost" href="#placement">Mulai tes</a></div></section>
-  <section class="card"><h2>Suara</h2>${toggle("sound", "Efek suara", "Bunyi saat menjawab")}${toggle("listen", "Soal menyimak", "Matikan kalau sedang tidak bisa mendengar")}${toggle("speak", "Soal berbicara", "Butuh mikrofon. Suara diproses layanan bawaan browser")}${select("accent", "Aksen", [["en-US", "Amerika"], ["en-GB", "Inggris"], ["en-AU", "Australia"]])}${select("speed", "Kecepatan bicara", [[0.8, "Pelan"], [0.95, "Normal"], [1.1, "Cepat"]])}</section>
-  <section class="card"><h2>Tampilan</h2><label class="setting"><span><b>Tema</b><small>Berlaku di seluruh ilyxx.dev</small></span><select id="theme">${[["light", "Terang"], ["paper", "Kertas"], ["dark", "Gelap"]].map(([value, text]) => `<option value="${value}" ${value === theme ? "selected" : ""}>${text}</option>`).join("")}</select></label>${toggle("motion", "Animasi", "Gerakan rubah dan konfeti")}</section>
+  <section class="card"><h2>Suara</h2>${toggle("music", "Musik", "Ikut memanas saat kamu benar beruntun")}${toggle("sound", "Efek suara", "Bunyi saat menjawab")}${toggle("listen", "Soal menyimak", "Matikan kalau sedang tidak bisa mendengar")}${toggle("speak", "Soal berbicara", "Butuh mikrofon. Suara diproses layanan bawaan browser")}${select("accent", "Aksen", [["en-US", "Amerika"], ["en-GB", "Inggris"], ["en-AU", "Australia"]])}${select("speed", "Kecepatan bicara", [[0.8, "Pelan"], [0.95, "Normal"], [1.1, "Cepat"]])}</section>
+  <section class="card"><h2>Tampilan</h2><label class="setting"><span><b>Tema</b><small>Berlaku di seluruh ilyxx.dev</small></span><select id="theme">${[["light", "Terang"], ["paper", "Kertas"], ["dark", "Gelap"]].map(([value, text]) => `<option value="${value}" ${value === theme ? "selected" : ""}>${text}</option>`).join("")}</select></label>${toggle("motion", "Animasi", "Gerakan kamera, kereta, dan rubah")}${select("graphics", "Dunia 3D", [["auto", "Otomatis"], ["low", "Hemat baterai"], ["off", "Mati"]])}</section>
   <section class="card"><h2>Data</h2><p class="hint">Progres hanya tersimpan di browser ini. Unduh cadangan sebelum ganti perangkat.</p><div class="row start"><button type="button" class="btn small ghost" id="export">Unduh cadangan</button><button type="button" class="btn small ghost" id="import">Pulihkan cadangan</button><input type="file" id="file" accept="application/json,.json" hidden><button type="button" class="btn small danger" id="wipe">Hapus progres</button></div></section>`);
-  $$("[data-set]").forEach((field) => { field.onchange = () => { const key = field.dataset.set; set[key] = field.type === "checkbox" ? field.checked : typeof set[key] === "number" ? Number(field.value) : field.value; store.save(); applyMotion(); if (key === "accent" || key === "speed") say("Hello! Nice to meet you."); }; });
+  $$("[data-set]").forEach((field) => { field.onchange = () => { const key = field.dataset.set; set[key] = field.type === "checkbox" ? field.checked : typeof set[key] === "number" ? Number(field.value) : field.value; store.save(); applyMotion(); if (key === "music") music.refresh(); if (key === "graphics") { world.graphics(field.value); settings(); } if (key === "accent" || key === "speed") say("Hello! Nice to meet you."); }; });
   $("#theme").onchange = (event) => { document.documentElement.dataset.theme = event.target.value; try { localStorage.setItem("jlpt_n3_theme", event.target.value); } catch { /* Tema tetap berlaku untuk sesi ini. */ } themeColor(); };
   $("#export").onclick = () => download(new Blob([store.exportData()], { type: "application/json" }), `english-sidequest-${today()}.json`);
   $("#import").onclick = () => $("#file").click();
   $("#file").onchange = async (event) => { const file = event.target.files[0]; if (!file) return; try { store.importData(await file.text()); toast("Cadangan dipulihkan."); go("profile"); } catch (error) { toast(error instanceof SyntaxError ? "Berkas ini rusak atau bukan cadangan." : error.message); } };
-  $("#wipe").onclick = () => { const dialog = sheet(`${fox("sad", { size: 110 })}<h2>Hapus semua progres English?</h2><p>XP, streak, permata, dan tulisanmu di browser ini akan hilang. Ini tidak bisa dibatalkan.</p><button type="button" class="btn danger wide" id="sure">Hapus progres</button>`); $("#sure", dialog).onclick = () => { store.reset(); dialog.close(); home.jump = true; go("home"); }; };
+  $("#wipe").onclick = () => { const dialog = sheet(`${fox("sad", { size: 110 })}<h2>Hapus semua progres English?</h2><p>XP, streak, permata, dan tulisanmu di browser ini akan hilang. Ini tidak bisa dibatalkan.</p><button type="button" class="btn danger wide" id="sure">Hapus progres</button>`); $("#sure", dialog).onclick = () => { store.reset(); frame.station = undefined; dialog.close(); home.jump = true; go("home"); }; };
 }
 function download(blob, file) { const link = document.createElement("a"); link.href = URL.createObjectURL(blob); link.download = file; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 2000); }
 
@@ -382,7 +442,7 @@ const ROUTES = { home, practice, review, stories, story, listening: () => drill(
 const TITLES = { home: "Belajar", practice: "Latihan", stories: "Cerita", words: "Kamus", grammar: "Buku tata bahasa", quests: "Misi", shop: "Toko", profile: "Profil", settings: "Pengaturan" };
 const currentRoute = () => location.hash.slice(1).split("/")[0] || "home";
 async function route() {
-  stopSession?.(); stopSession = null; hush(); closeSheet();
+  stopSession?.(); stopSession = null; closeMap?.(); closeMap = null; hush(); closeSheet();
   const [id, ...args] = location.hash.slice(1).split("/");
   const page = ROUTES[id || "home"] || home;
   document.title = `${TITLES[id || "home"] ? `${TITLES[id || "home"]} · ` : ""}English Sidequest | ilyxx.dev`;
@@ -403,7 +463,9 @@ document.addEventListener("click", (event) => {
   else if ((button = hit("[data-lesson]"))) lessonSheet(button.dataset.lesson);
   else if ((button = hit("[data-guide]"))) guide(button.dataset.guide);
   else if ((button = hit("[data-level]"))) { S().level = button.dataset.level; store.save(); home.jump = true; home(); window.scrollTo(0, 0); }
-  else if ((button = hit("[data-exam]"))) { const level = levelOf(button.dataset.exam), dialog = sheet(`${fox("think", { size: 110 })}<h2>Ujian level ${level.code}</h2><p>24 soal campuran dari 12 unit. Kamu punya 5 nyawa dan soal yang salah tidak diulang.</p><button type="button" class="btn wide" id="start-exam">Mulai ujian</button>`); $("#start-exam", dialog).onclick = () => { dialog.close(); go(`exam/${level.id}`); }; }
+  else if ((button = hit("[data-exam]"))) askExam(button.dataset.exam);
+  else if ((button = hit("[data-view]"))) { S().settings.view = button.dataset.view; store.save(); home.jump = true; home(); }
+  else if ((button = hit("[data-music]"))) { S().settings.music = !S().settings.music; store.save(); button.setAttribute("aria-pressed", S().settings.music); music.refresh(); }
   else if ((button = hit("[data-certificate]"))) go(`certificate/${button.dataset.certificate}`);
   else if ((button = hit("[data-claim]"))) { const gems = store.claimQuest(button.dataset.claim); if (gems) { sfx("prize"); toast(`+${gems} permata`); route(); } }
   else if ((button = hit("[data-freeze]"))) { if (S().gems >= 200 && S().streak.freezes < 2) { S().gems -= 200; S().streak.freezes += 1; store.save(); sfx("prize"); shop(); toast("Pelindung streak siap dipakai."); } }
@@ -416,4 +478,5 @@ document.addEventListener("click", (event) => {
 });
 window.addEventListener("hashchange", route);
 window.addEventListener("ilyxx:profile", () => { if (currentRoute() === "profile") route(); });
+world.on((what) => { if (what === "lost") route(); });
 applyMotion(); themeColor(); route();

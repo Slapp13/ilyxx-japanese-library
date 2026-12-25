@@ -7,7 +7,7 @@ const fresh = () => ({
   done: {}, passed: {}, open: ["pre-a1"], review: {}, skills: {}, stories: {}, writing: {}, badges: {},
   quests: { day: "", n: {}, claimed: [] }, count: { lessons: 0, perfect: 0, challenges: 0, reviews: 0, spoken: 0, sprint: 0, combo: 0 },
   outfits: [], wear: { head: "", face: "", neck: "" },
-  settings: { goal: 30, sound: true, accent: "en-US", speed: 0.95, listen: true, speak: true, motion: true },
+  settings: { goal: 30, sound: true, accent: "en-US", speed: 0.95, listen: true, speak: true, motion: true, graphics: "auto", music: true, view: "map" },
 });
 
 const isObject = (value) => value && typeof value === "object" && !Array.isArray(value);

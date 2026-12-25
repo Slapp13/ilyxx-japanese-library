@@ -1,34 +1,55 @@
 import { state } from "./store.mjs";
 import { normalize } from "./util.mjs";
 
-// Efek suara dibuat langsung dengan Web Audio, tanpa berkas rekaman.
-let context;
-function tone(frequency, start, length, volume = 0.12, type = "sine") {
+// Efek suara dan musik dibuat langsung dengan Web Audio, tanpa berkas rekaman.
+let context, noiseBuffer;
+export const buses = {};
+export function audio() {
+  if (!context) {
+    context = new (window.AudioContext || window.webkitAudioContext)();
+    const limit = context.createDynamicsCompressor(); limit.connect(context.destination);
+    for (const [name, volume] of [["sfx", 1], ["music", 0]]) { buses[name] = context.createGain(); buses[name].gain.value = volume; buses[name].connect(limit); }
+    noiseBuffer = context.createBuffer(1, context.sampleRate, context.sampleRate); const data = noiseBuffer.getChannelData(0); for (let i = 0; i < data.length; i += 1) data[i] = Math.random() * 2 - 1;
+    document.addEventListener("visibilitychange", () => { if (document.hidden) context.suspend(); else context.resume(); });
+  }
+  if (context.state === "suspended" && !document.hidden) context.resume();
+  return context;
+}
+export function tone(frequency, at, length, volume = 0.12, type = "sine", bus = "sfx", slide = 0) {
   const osc = context.createOscillator(), gain = context.createGain();
-  const at = context.currentTime + start;
-  osc.type = type; osc.frequency.value = frequency;
-  gain.gain.setValueAtTime(0.0001, at);
-  gain.gain.exponentialRampToValueAtTime(volume, at + 0.012);
-  gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
-  osc.connect(gain).connect(context.destination);
-  osc.start(at); osc.stop(at + length + 0.02);
+  osc.type = type; osc.frequency.setValueAtTime(frequency, at); if (slide) osc.frequency.exponentialRampToValueAtTime(slide, at + length);
+  gain.gain.setValueAtTime(0.0001, at); gain.gain.exponentialRampToValueAtTime(volume, at + 0.012); gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+  osc.connect(gain).connect(buses[bus]); osc.start(at); osc.stop(at + length + 0.02);
 }
+export function hiss(at, length, volume, from, to = from, bus = "sfx", q = 0.8) {
+  const source = context.createBufferSource(), filter = context.createBiquadFilter(), gain = context.createGain();
+  source.buffer = noiseBuffer; source.loop = true; filter.type = "bandpass"; filter.Q.value = q; filter.frequency.setValueAtTime(from, at); filter.frequency.exponentialRampToValueAtTime(to, at + length);
+  gain.gain.setValueAtTime(0.0001, at); gain.gain.exponentialRampToValueAtTime(volume, at + length * 0.2); gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+  source.connect(filter).connect(gain).connect(buses[bus]); source.start(at, Math.random() * 0.5); source.stop(at + length + 0.02);
+}
+const LADDER = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760, 2093, 2349, 2637, 3136];
 const SOUNDS = {
-  tap: [[520, 0, 0.05, 0.05, "triangle"]],
-  right: [[659, 0, 0.14], [988, 0.09, 0.26]],
-  wrong: [[233, 0, 0.18, 0.1, "triangle"], [185, 0.12, 0.28, 0.1, "triangle"]],
-  match: [[784, 0, 0.12, 0.09]],
-  finish: [[523, 0, 0.18], [659, 0.12, 0.18], [784, 0.24, 0.18], [1047, 0.36, 0.5]],
-  prize: [[784, 0, 0.12], [1175, 0.1, 0.35]],
+  tap: (t) => tone(520, t, 0.05, 0.05, "triangle"),
+  right: (t) => { tone(659, t, 0.14); tone(988, t + 0.09, 0.26); },
+  wrong: (t) => { tone(233, t, 0.18, 0.1, "triangle"); tone(185, t + 0.12, 0.28, 0.1, "triangle"); },
+  match: (t) => tone(784, t, 0.12, 0.09),
+  finish: (t) => { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, t + i * 0.11, i === 4 ? 0.7 : 0.2, 0.1)); },
+  prize: (t) => { tone(784, t, 0.12); tone(1175, t + 0.1, 0.35); },
+  plank: (t, step = 1) => { tone(LADDER[Math.min(step - 1, LADDER.length - 1)], t, 0.22, 0.07); tone(190, t, 0.07, 0.12, "triangle", "sfx", 90); },
+  thud: (t) => { tone(150, t, 0.16, 0.14, "triangle", "sfx", 60); hiss(t, 0.09, 0.05, 500, 200); },
+  whistle: (t) => { for (const f of [622, 784, 932]) { tone(f, t, 0.16, 0.035, "sawtooth"); tone(f, t + 0.22, 0.6, 0.035, "sawtooth"); } hiss(t, 0.8, 0.03, 2600, 1800); },
+  fly: (t) => { hiss(t, 1.3, 0.14, 300, 3400); [523, 784, 1047, 1568].forEach((f, i) => tone(f, t + i * 0.09, 0.5, 0.05)); },
+  hit: (t) => { tone(320, t, 0.3, 0.16, "square", "sfx", 70); hiss(t, 0.25, 0.12, 1400, 200); },
+  bite: (t) => { tone(95, t, 0.6, 0.22, "sawtooth", "sfx", 42); hiss(t, 0.5, 0.1, 260, 90); },
+  boom: (t) => { tone(130, t, 0.9, 0.24, "sine", "sfx", 32); hiss(t, 1, 0.2, 1800, 120); [784, 988, 1175, 1568, 1976].forEach((f, i) => tone(f, t + 0.25 + i * 0.08, 0.7, 0.06)); },
+  grow: (t) => { [523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * 0.13, 0.4, 0.05, "triangle")); },
+  whoosh: (t) => hiss(t, 0.45, 0.07, 500, 1700),
 };
-export function sfx(name) {
+export function sfx(name, detail) {
   if (!state.settings.sound) return;
-  try {
-    context ||= new (window.AudioContext || window.webkitAudioContext)();
-    if (context.state === "suspended") context.resume();
-    SOUNDS[name].forEach((args) => tone(...args));
-  } catch { /* Suara hanya pelengkap. */ }
+  try { const ctx = audio(); SOUNDS[name](ctx.currentTime + 0.005, detail); } catch { /* Suara hanya pelengkap. */ }
 }
+export const duck = { until: 0 };
 
 const synth = window.speechSynthesis;
 const english = () => (synth ? synth.getVoices().filter((voice) => /^en([-_]|$)/i.test(voice.lang)) : []);
@@ -51,12 +72,13 @@ export function say(text, slow = false) {
     if (chosen) line.voice = chosen;
     line.lang = chosen?.lang || state.settings.accent;
     line.rate = slow ? 0.6 : state.settings.speed;
-    line.onend = () => done(true);
-    line.onerror = () => done(false);
+    line.onstart = () => { duck.until = Date.now() + 6000; };
+    line.onend = () => { duck.until = 0; done(true); };
+    line.onerror = () => { duck.until = 0; done(false); };
     synth.speak(line);
   });
 }
-export const hush = () => synth?.cancel();
+export const hush = () => { duck.until = 0; synth?.cancel(); };
 
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 export const canRecord = () => Boolean(Recognition) && state.settings.speak;

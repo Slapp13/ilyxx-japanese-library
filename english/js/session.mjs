@@ -16,6 +16,16 @@ export function noteHtml(unit) {
   return `<div class="note-card">${unit.notes.map((note) => `<p>${esc(note)}</p>`).join("")}<ul class="examples">${unit.examples.map((item) => `<li>${canSpeak() ? `<button type="button" class="sound tiny" data-say="${esc(item.en)}" aria-label="Putar contoh">${icon("sound", 16)}</button>` : ""}<span><b lang="en">${esc(item.en)}</b><small>${esc(item.id)}</small></span></li>`).join("")}</ul></div>`;
 }
 
+// Teks Inggris yang dieja oleh papan jembatan.
+function bridge(item, value) {
+  if (item.type === "learn") return item.words.map((word) => word.en).join(" ");
+  if (item.type === "note") return item.unit.title;
+  if (item.type === "passage") return item.unit.reading.title;
+  if (item.type === "write") return String(value || "Your own words").split(/\s+/).slice(0, 10).join(" ");
+  if (item.pairs) return item.pairs.map((pair) => pair.a).join(" ");
+  if (item.type === "gap") return item.text.replace(/\(.*?\)/g, "").replace(/___/g, item.answer).trim();
+  return item.after || (item.english || item.passage ? item.answer : item.say || item.audio || item.text);
+}
 /* options: { items, hearts, retry, onExit, onFinish, onFail, label } */
 export function play(root, options) {
   const queue = options.items.slice();
@@ -23,10 +33,11 @@ export function play(root, options) {
   const run = { index: 0, skipped: 0, hearts: options.hearts || 0, right: 0, firstTry: 0, wrongKeys: new Set(), combo: 0, bestCombo: 0, started: Date.now(), answered: 0 };
   let current, value = null, checked = false, closed = false;
 
-  root.innerHTML = `<div class="session"><header class="session-top"><button type="button" class="icon-btn" id="quit" aria-label="Keluar dari sesi">${icon("close")}</button><div class="bar" role="progressbar" aria-label="Kemajuan sesi" aria-valuemin="0" aria-valuemax="100"><i></i></div>${options.hearts ? `<span class="hearts" id="hearts"></span>` : ""}</header><main class="session-main" id="stage" tabindex="-1"></main><footer class="session-foot" id="foot"><div class="foot-inner"><div id="feedback" role="status"></div><div class="foot-actions"><button type="button" class="btn ghost" id="skip"></button><button type="button" class="btn" id="go">Periksa</button></div></div></footer><dialog class="sheet" id="quit-dialog"><form method="dialog">${fox("sad", { size: 96 })}<h2>Yakin mau keluar?</h2><p>Kemajuan di sesi ini tidak tersimpan.</p><button class="btn wide" value="stay">Lanjut belajar</button><button class="btn ghost wide" value="leave">Keluar</button></form></dialog></div>`;
+  root.innerHTML = `<div class="session"><header class="session-top"><button type="button" class="icon-btn" id="quit" aria-label="Keluar dari sesi">${icon("close")}</button><div class="bar" role="progressbar" aria-label="Kemajuan sesi" aria-valuemin="0" aria-valuemax="100"><i></i></div><span class="steam" id="steam" hidden></span>${options.hearts ? `<span class="hearts" id="hearts"></span>` : ""}</header>${options.boss ? `<div class="boss-bar" aria-hidden="true"><b>Hening</b><span><i></i></span></div>` : ""}<div class="panel"><main class="session-main" id="stage" tabindex="-1"></main><footer class="session-foot" id="foot"><div class="foot-inner"><div id="feedback" role="status"></div><div class="foot-actions"><button type="button" class="btn ghost" id="skip"></button><button type="button" class="btn" id="go">Periksa</button></div></div></footer></div><dialog class="sheet" id="quit-dialog"><form method="dialog">${fox("sad", { size: 96 })}<h2>Yakin mau keluar?</h2><p>Kemajuan di sesi ini tidak tersimpan.</p><button class="btn wide" value="stay">Lanjut belajar</button><button class="btn ghost wide" value="leave">Keluar</button></form></dialog></div>`;
   const stage = $("#stage", root), go = $("#go", root), skip = $("#skip", root), foot = $("#foot", root), feedback = $("#feedback", root), dialog = $("#quit-dialog", root);
 
-  const close = () => { closed = true; hush(); stopListening(); document.removeEventListener("keydown", keys); };
+  const ride = options.ride, panel = $(".panel", root), watch = ride && new ResizeObserver(() => options.cover(innerHeight - panel.getBoundingClientRect().top)); watch?.observe(panel);
+  const close = () => { closed = true; watch?.disconnect(); hush(); stopListening(); document.removeEventListener("keydown", keys); };
   const setReady = (ready) => { go.disabled = !ready; };
   const setValue = (next) => { value = next; setReady(Array.isArray(next) ? next.length > 0 : Boolean(next)); };
   const drawBar = () => {
@@ -44,6 +55,7 @@ export function play(root, options) {
     const retry = current.retry ? `<p class="retry">${icon("repeat", 16)} Coba lagi soal yang tadi salah</p>` : "";
     const head = (title) => `${retry}<h1 class="ask">${esc(title)}</h1>`;
     stage.innerHTML = VIEWS[current.type](current, head);
+    panel.classList.remove("rise", "tuck"); void panel.offsetWidth; panel.classList.add("rise");
     stage.scrollTop = 0; window.scrollTo(0, 0);
     BIND[current.type]?.(current);
     if (passive.has(current.type)) { go.textContent = "Lanjut"; setReady(true); checked = true; }
@@ -155,6 +167,7 @@ export function play(root, options) {
     return undefined;
   }
 
+  function pop(text, kind = "") { if (!ride) return; const box = document.createElement("p"); box.className = `burst ${kind}`; box.setAttribute("aria-hidden", "true"); box.textContent = text; $(".session", root).append(box); setTimeout(() => box.remove(), 1500); }
   function settle(ok, message = "", { gentle = false } = {}) {
     const item = current; checked = true; run.answered += 1; hush();
     const keys = item.pairs ? item.pairs.map((pair) => [pair.key, !item.missed.has(pair.key)]) : item.key ? [[item.key, ok]] : [];
@@ -168,16 +181,25 @@ export function play(root, options) {
       if (options.hearts) run.hearts -= 1;
       if (options.retry && !gentle && !item.pairs && (item.tries || 0) < 3) queue.push({ ...item, retry: true, tries: (item.tries || 0) + 1, options: item.options && shuffle(item.options), bank: item.bank && shuffle(item.bank) });
     }
+    const done = run.index === queue.length - 1, lost = options.hearts && run.hearts <= 0;
+    ride?.answer(ok, bridge(item, value), { combo: run.combo }); options.onCombo?.(run.combo);
+    if (lost) ride?.derail(); else if (done) ride?.arrive();
+    const steam = $("#steam", root); steam.hidden = run.combo < 2; steam.innerHTML = `${icon("bolt", 18)}<b>x${run.combo}</b>`; steam.classList.toggle("hot", run.combo >= 5);
+    if (options.boss) { $(".boss-bar i", root).style.width = `${Math.max(0, 100 - (run.right / scored) * 100)}%`; if (!ok) root.classList.add("splat"), setTimeout(() => root.classList.remove("splat"), 1300); }
+    if (ok) pop(run.combo % 5 === 0 ? `${run.combo} beruntun!` : run.combo > 1 ? `x${run.combo}` : "Tepat!", run.combo % 5 === 0 ? "big" : ""); else pop(options.boss ? "Kena gigit!" : "Awas!", "bad");
     save(); drawBar();
     const solution = item.after || item.answer || "";
     const title = ok ? (run.combo > 0 && run.combo % 5 === 0 ? `${run.combo} benar beruntun!` : PRAISE[Math.floor(Math.random() * PRAISE.length)]) : item.pairs ? "Selesai, tapi masih ada yang tertukar" : gentle ? "Tidak apa-apa, lanjut dulu" : "Belum tepat";
     const reveal = solution && (!ok || message || ["build", "type"].includes(item.type) || item.audio);
-    feedback.innerHTML = `<div class="fb">${fox(ok ? "cheer" : "sad", { size: 64 })}<div><b>${title}</b>${message ? `<p>${esc(message)}</p>` : ""}${reveal && item.type !== "gap" ? `<p>${ok ? "" : "Jawaban: "}<span ${item.after || item.english ? 'lang="en"' : ""}>${esc(solution)}</span></p>` : ""}${item.note ? `<p class="why">${esc(item.note)}</p>` : ""}</div></div>`;
+    feedback.innerHTML = `<div class="fb">${fox(ok ? "cheer" : "sad", { size: 64 })}<div><b>${title}</b>${message ? `<p>${esc(message)}</p>` : ""}${reveal && item.type !== "gap" && !(ride && item.type === "pick") ? `<p>${ok ? "" : "Jawaban: "}<span ${item.after || item.english ? 'lang="en"' : ""}>${esc(solution)}</span></p>` : ""}${item.note ? `<p class="why">${esc(item.note)}</p>` : ""}</div></div>`;
+    // Panel melipat supaya jembatannya terlihat; soal lengkapnya diringkas di umpan balik.
+    if (ride) { const full = item.type === "gap" ? [bridge(item)] : item.type === "pick" ? [item.audio || item.text, item.answer] : []; if (full.length) $(".fb b", feedback).insertAdjacentHTML("afterend", `<p class="recap">${full.map((text) => `<span>${esc(text)}</span>`).join(" → ")}</p>`); panel.classList.add("tuck"); }
     foot.classList.add(ok ? "is-good" : "is-bad"); go.hidden = false; skip.hidden = true; go.textContent = "Lanjut"; setReady(true);
     if (item.after && ok && item.type !== "speak" && state.settings.listen) say(item.after);
     go.focus({ preventScroll: true });
   }
-  function next() { if (options.hearts && run.hearts <= 0) { close(); return options.onFail(result()); } run.index += 1; hush(); return show(); }
+  function next() { if (passive.has(current.type) || (current.type === "write" && checked)) { ride?.answer(true, bridge(current, value), { combo: 0 }); if (run.index === queue.length - 1) ride?.arrive(); }
+    if (options.hearts && run.hearts <= 0) { close(); return options.onFail(result()); } run.index += 1; hush(); return show(); }
   const result = () => ({ ...run, scored, accuracy: Math.min(100, Math.round((run.firstTry / Math.max(1, scored - run.skipped - (options.items.some((item) => item.type === "write") ? 1 : 0))) * 100)), seconds: Math.round((Date.now() - run.started) / 1000) });
   function finish() { $(".bar i", root).style.width = "100%"; close(); options.onFinish(result()); }
 
