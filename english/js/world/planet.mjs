@@ -15,9 +15,9 @@ const UNIT = (TOTAL * R) / 84; // jarak antarstasiun dalam satuan dunia
 
 function nearest(d) {
   const lat = Math.asin(clamp(d[1], -1, 1)); let lon = Math.atan2(d[0], d[2]); if (lon < 0) lon += Math.PI * 2;
-  let best = 0, gap = 9;
-  for (let k = -1; k <= TURNS; k += 1) { const u = clamp((lon + k * Math.PI * 2) / (TURNS * Math.PI * 2)), off = Math.abs(lat - mix(FROM, TO, u)); if (off < gap) { gap = off; best = u; } }
-  return { u: best, distance: len(sub(d, dirAt(best))) * R };
+  let best = 0, gap = 9, other = 0, second = 9;
+  for (let k = -1; k <= TURNS; k += 1) { const u = clamp((lon + k * Math.PI * 2) / (TURNS * Math.PI * 2)), off = Math.abs(lat - mix(FROM, TO, u)); if (off < gap) { second = gap; other = best; gap = off; best = u; } else if (off < second) { second = off; other = u; } }
+  return { u: best, distance: len(sub(d, dirAt(best))) * R, other, share: second > 8 ? 0 : 0.5 * smooth(0.085, 0, second - gap + noise(d[0] * 7, d[1] * 7, d[2] * 7) * 0.02) };
 }
 const HILL = [1.0, 0.9, 0.5, 1.2, 0.35, 2.3, 2.6], SEA = [0.5, 0.45, -0.35, 0.55, 0.7, 0.75, 0.5];
 function ground(d) {
@@ -25,7 +25,7 @@ function ground(d) {
   const n = fbm(d[0] * 5.2 + 7, d[1] * 5.2, d[2] * 5.2), rough = mix(HILL[a], HILL[b], f), sea = mix(SEA[a], SEA[b], f);
   let h = n * 1.5 * (0.6 + rough * 0.4) + sea + Math.max(0, n) ** 2 * rough * 2.2;
   h = mix(RAIL, h, smooth(0.7, 2.7, near.distance));
-  return { h, s, a, b, f, distance: near.distance, n };
+  const s2 = sOf(near.other); return { h, s, a, b, f, distance: near.distance, n, s2, c: Math.min(6, Math.floor(clamp(s2 / 12, 0, 6.999))), share: near.share };
 }
 const poseAt = (s) => { const u = uOf(s), d = dirAt(u), ahead = dirAt(clamp(u + 0.0004)), back = dirAt(clamp(u - 0.0004)); return { pos: mul(d, R + RAIL), rot: qBasis(d, sub(ahead, back)), up: d }; };
 
@@ -34,7 +34,7 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
   /* Permukaan */
   const { points, faces } = sphere(6), info = points.map(ground), index = new Uint32Array(faces.length * 3), normals = points.map(() => [0, 0, 0]), at = points.map((q, i) => mul(q, R + info[i].h));
   faces.forEach((f, i) => { index.set(f, i * 3); let n = cross(sub(at[f[1]], at[f[0]]), sub(at[f[2]], at[f[0]])); if (dot(n, at[f[0]]) < 0) n = mul(n, -1); for (const k of f) { const o = normals[k]; o[0] += n[0]; o[1] += n[1]; o[2] += n[2]; } });
-  const shades = BIOMES.map((b) => ({ ground: b.ground.map(hex), high: hex(b.high), sand: hex(b.sand), water: hex(b.water) })), blend = (one, pick) => lerp3(pick(shades[one.a]), pick(shades[one.b]), one.f);
+  const shades = BIOMES.map((b) => ({ ground: b.ground.map(hex), high: hex(b.high), sand: hex(b.sand), water: hex(b.water) })), blend = (one, pick) => lerp3(lerp3(pick(shades[one.a]), pick(shades[one.b]), one.f), pick(shades[one.c]), one.share);
   /* Warna tanah dan kadar rumputnya. */
   function paint(q, one, steep) {
     const a = noise(q[0] * 11, q[1] * 11, q[2] * 11) * 0.5 + 0.5, b = noise(q[0] * 31, q[1] * 31, q[2] * 31) * 0.5 + 0.5; let c = lerp3(lerp3(blend(one, (s) => s.ground[0]), blend(one, (s) => s.ground[1]), smooth(0.25, 0.75, a)), blend(one, (s) => s.ground[2]), smooth(0.55, 0.9, b) * 0.6);
@@ -42,9 +42,11 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
   }
   const data = new Float32Array(points.length * 11);
   points.forEach((q, i) => { const n = norm(normals[i]), c = paint(q, info[i], 1 - dot(n, q)); data.set([...at[i], c[0], c[1], c[2], 8 + info[i].s / 1000, c[3], ...n], i * 11); });
-  const land = g.batch(g.mesh(data, index), 1, { shadow: false, dynamic: false }).add([0, 0, 0], [0, 0, 0, 1]);
-  const sea = g.batch(water(), 1, { shadow: false, dynamic: false }).add([0, 0, 0], [0, 0, 0, 1]);
-  function water() { const ball = sphere(6), wet = new Float32Array(ball.points.length * 11), keep = []; ball.points.forEach((q, i) => { const p = mul(q, R - 0.02), c = blend(info[i], (s) => s.water); wet.set([...p, ...c, 4 + info[i].s / 1000, clamp((-0.02 - info[i].h) / 0.75), ...q], i * 11); }); for (const f of ball.faces) if (f.some((i) => info[i].h < 0.05)) keep.push(...f); return g.mesh(wet, Uint32Array.from(keep)); }
+  const soil = g.mesh(data, index, true), land = g.batch(soil, 1, { shadow: false, dynamic: false }).add([0, 0, 0], [0, 0, 0, 1]);
+  const wave = water(), sea = g.batch(wave, 1, { shadow: false, dynamic: false }).add([0, 0, 0], [0, 0, 0, 1]);
+  function water() { const ball = sphere(6), wet = new Float32Array(ball.points.length * 11), keep = []; ball.points.forEach((q, i) => { const p = mul(q, R - 0.02), c = blend(info[i], (s) => s.water); wet.set([...p, ...c, 4 + info[i].s / 1000, clamp((-0.02 - info[i].h) / 0.75), ...q], i * 11); }); for (const f of ball.faces) if (f.some((i) => info[i].h < 0.05)) keep.push(...f); return g.mesh(wet, Uint32Array.from(keep), true); }
+  const lifeOf = (values, s) => { const x = clamp(s, 0, 83.99), i = Math.floor(x); return mix(values[i], values[Math.min(83, i + 1)], smooth(0.35, 0.65, x - i)); };
+  function setLife(values) { g.setLife(values); const each = (i) => { const one = info[i]; return one.share > 0.001 ? mix(lifeOf(values, one.s), lifeOf(values, one.s2), one.share) : lifeOf(values, one.s); }; soil.setLife(each); wave.setLife(each); }
   const rails = g.batch(railMesh(), 1, { shadow: false, dynamic: false }).add([0, 0, 0], [0, 0, 0, 1]);
   function railMesh() {
     const out = [], order = [], c = hex("#8d969d"), side = [[-0.026, 0.05], [-0.026, 0.108], [0.026, 0.108], [0.026, 0.05]];
@@ -52,7 +54,7 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
     return g.mesh(Float32Array.from(out), Uint32Array.from(order));
   }
   /* Benda: posisi dihitung sekali, digambar hanya yang menghadap kamera */
-  const props = [];
+  const props = [], homes = [];
   const spot = (s, offset) => {
     const p = poseAt(s), side = qRot(p.rot, [1, 0, 0]); let k = offset;
     for (let i = 0; i < 6; i += 1) { const d = norm(add(p.pos, side, k)), at = ground(d); if (at.h > 0.16) return { d, h: at.h }; k *= 0.72; }
@@ -62,7 +64,9 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
     const random = rng(station + 11), biome = BIOMES[Math.floor(station / 12)], level = Math.floor(station / 12);
     for (let j = 0; j < 14; j += 1) {
       const s = station + 0.04 + (j / 14) * 0.92 + random() * 0.03, home = random() < 0.24, kind = home ? biome.homes[Math.floor(random() * biome.homes.length)] : biome.trees[Math.floor(random() * biome.trees.length)];
-      const near = Math.abs(s - station - 0.5) < 0.12, side = near || random() < 0.5 ? -1 : 1, { d, h } = spot(s, side * (1.0 + random() * (home ? 1.4 : 3.6)));
+      const near = Math.abs(s - station - 0.5) < 0.12, side = near || random() < 0.5 ? -1 : 1, far_ = random(); let { d, h } = spot(s, side * (1.0 + far_ * (home ? 1.4 : 3.6)));
+      // Rumah tidak boleh saling menumpuk; pohon memberi jarak dari rumah.
+      for (let k = 0; k < 7 && homes.some((o) => len(sub(o, d)) * R < (home ? 1.55 : 0.95)); k += 1) ({ d, h } = spot(s + (k - 3) * 0.02, (k % 2 ? side : -side) * (near ? -side : 1) * (1.35 + k * 0.75))); if (home) homes.push(d);
       props.push({ kind, station, word: j, d, pos: mul(d, R + h - 0.03), rot: qMul(qBasis(d, [Math.sin(j * 2.4 + 1), 0.3, Math.cos(j * 2.4 + 1)]), qAxis([0, 1, 0], home ? 0 : random() * 6)), size: (home ? 0.95 : 0.85) + random() * 0.4, phase: random(), s });
     }
     for (let j = 0; j < 20; j += 1) {
@@ -106,7 +110,7 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
   return {
     kind: "planet", stationPoint: (i, lift = 1.5) => mul(poseAt(i + 0.5).up, R + RAIL + lift), cam,
     levelPoint: (i) => mul(dirAt(uOf(i * 12 + 6)), R + 2),
-    sync({ stations, learned, jump = false }) { life = stations.map((v) => (v <= 0 ? 0 : 0.6 + v * 0.4)); words = learned; strongest += 1; if (jump) shown = life.slice(); g.setLife(shown); },
+    sync({ stations, learned, jump = false }) { life = stations.map((v) => (v <= 0 ? 0 : 0.6 + v * 0.4)); words = learned; strongest += 1; if (jump) shown = life.slice(); setLife(shown); },
     focus(station, { dist = 17, jump = false } = {}) { cam.target = dirAt(uOf(station + 0.5)); cam.want = dist; cam.spin = [0, 0]; if (jump) { cam.d = cam.target; cam.dist = dist; cam.target = null; } },
     sendTrain(station, jump = false) { trainTo = station + 0.5; if (jump || Math.abs(trainTo - trainS) > 3) trainS = jump ? trainTo : trainTo - Math.sign(trainTo - trainS) * 1.2; },
     drag(dx, dy, height) { const k = (cam.dist * 0.75) / height / R; cam.target = null; cam.spin = [-dx * k, dy * k]; turnBy(cam.spin); },
@@ -116,7 +120,7 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
     celebrate(station) { const p = poseAt(station + 0.5); for (let i = 0; i < 40; i += 1) particles.spawn("star", add(p.pos, p.up, 0.8), add(mul(p.up, 2 + Math.random() * 2.5), norm([Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5]), 1.8), { life: 1.8, size: 0.2, gravity: 2.2, glow: 0.3 }); },
     update(dt, t, still_) {
       now = t;
-      if (shown.some((v, i) => Math.abs(v - life[i]) > 0.004)) { shown = shown.map((v, i) => (still_ ? life[i] : damp(v, life[i], 1.1, dt))); g.setLife(shown); }
+      if (shown.some((v, i) => Math.abs(v - life[i]) > 0.004)) { shown = shown.map((v, i) => (still_ ? life[i] : damp(v, life[i], 1.1, dt))); setLife(shown); }
       if (cam.target) { const k = 1 - Math.exp(-(still_ ? 99 : 2.6) * dt); cam.d = norm(add(mul(cam.d, 1 - k), cam.target, k)); if (len(sub(cam.d, cam.target)) < 0.002) cam.target = null; } else if (Math.abs(cam.spin[0]) + Math.abs(cam.spin[1]) > 1e-5) { cam.spin = mul([...cam.spin, 0], Math.exp(-4 * dt)).slice(0, 2); if (!cam.held) turnBy(cam.spin); }
       cam.dist = damp(cam.dist, cam.want, still_ ? 99 : 2.2, dt);
       const distance = trainTo - trainS; velocity = damp(velocity, clamp(distance * 1.6, -0.5, 0.5), 3, dt); trainS += velocity * dt; if (still_) trainS = trainTo;

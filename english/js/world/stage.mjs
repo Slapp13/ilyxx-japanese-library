@@ -8,7 +8,7 @@ import { state } from "../store.mjs";
 
 const lin = (c) => hex(c);
 const THEMES = {
-  light: { uSunCol: [1.72, 1.46, 1.08], uSkyCol: [0.46, 0.60, 0.84], uGroundCol: [0.31, 0.30, 0.25], uFogCol: lin("#dcebee"), uPaper: lin("#f7f2e6"), uInk: lin("#6d7680"), uEdge: lin("#ffc861"), night: 0, stars: 0, sky: [lin("#3f93cf"), lin("#d8ecf2")], tint: [1, 0.93, 0.74], space: [lin("#6fb7dc"), lin("#e2f0ee")], spaceStars: 0, sun: norm([-0.62, 0.62, 0.36]) },
+  light: { uSunCol: [1.72, 1.46, 1.08], uSkyCol: [0.46, 0.60, 0.84], uGroundCol: [0.31, 0.30, 0.25], uFogCol: lin("#dcebee"), uPaper: lin("#f7f2e6"), uInk: lin("#6d7680"), uEdge: lin("#ffc861"), night: 0, stars: 0, sky: [lin("#3f93cf"), lin("#d8ecf2")], tint: [1, 0.93, 0.74], space: [lin("#7cc3e6"), lin("#eef6ee")], spaceStars: 0, sun: norm([-0.62, 0.62, 0.36]) },
   paper: { uSunCol: [2.35, 1.22, 0.56], uSkyCol: [0.58, 0.50, 0.70], uGroundCol: [0.36, 0.26, 0.24], uFogCol: lin("#f6cfa2"), uPaper: lin("#f8ead0"), uInk: lin("#7d654f"), uEdge: lin("#ff9a4d"), night: 0.5, stars: 0.10, sky: [lin("#7f7fb4"), lin("#fbd3a0")], tint: [1, 0.70, 0.38], space: [lin("#b98fa6"), lin("#fbdcb4")], spaceStars: 0.05, sun: norm([-0.70, 0.34, 0.52]) },
   dark: { uSunCol: [0.62, 0.80, 1.30], uSkyCol: [0.20, 0.29, 0.54], uGroundCol: [0.09, 0.11, 0.20], uFogCol: lin("#21405c"), uPaper: lin("#4d6075"), uInk: lin("#131c28"), uEdge: lin("#ffcf8a"), night: 1, stars: 1, sky: [lin("#071230"), lin("#26496a")], tint: [0.86, 0.92, 1], space: [lin("#070d20"), lin("#17304a")], spaceStars: 1, sun: norm([-0.55, 0.62, 0.42]) },
 };

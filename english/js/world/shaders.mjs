@@ -6,7 +6,7 @@ precision highp float; precision highp int; precision highp sampler2DShadow;
 uniform mat4 uVP, uShadowVP; uniform vec3 uCam, uSun, uFocus; uniform float uTime, uBend, uFront, uPlanet, uGloom; uniform sampler2D uLife, uDetail;`;
 
 export const VERTEX = `${COMMON}
-layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor; layout(location=2) in vec4 aCol; layout(location=3) in float aMat;
+layout(location=0) in vec3 aPos; layout(location=1) in vec4 aSide; layout(location=2) in vec4 aCol; layout(location=3) in float aMat;
 layout(location=4) in vec3 iPos; layout(location=5) in vec4 iRot; layout(location=6) in vec3 iScl; layout(location=7) in vec4 iTint; layout(location=8) in vec4 iData;
 out vec3 vWorld, vNor, vCol, vLocal, vUV; out vec4 vShadow; out float vLife, vW; flat out int vMat; flat out float vGlow, vSeed;
 vec3 rot(vec4 q, vec3 v){ return v + 2.0*cross(q.xyz, cross(q.xyz, v) + q.w*v); }
@@ -14,11 +14,11 @@ float lifeAt(float s){ s = clamp(s, 0.0, 83.99); float a = texelFetch(uLife, ive
 float blob(vec3 p){ return 0.085*sin(p.y*6.0 + uTime*2.6)*sin(p.x*5.0 - uTime*1.9)*sin(p.z*5.5 + uTime*2.2) + 0.05*sin(p.x*9.0 + p.y*4.0 + uTime*3.4)*sin(p.z*8.0 - uTime*2.0) + 0.03*sin(uTime*2.0); }
 /* iData: x koordinat hidup (-1 = selalu hidup, -2 sampai -3 = nilai hidup 0 sampai 1), y fase, slot huruf, atau lengkung ekor, z 1 = tumbuh memantul, w menyala */
 void main(){
-  vMat = int(aMat + 0.5); vec3 p = aPos, nor = aNor; float s = iData.x;
+  vMat = int(aMat + 0.5); vec3 aNor = aSide.xyz, p = aPos, nor = aNor; float s = iData.x;
   if (vMat == 8 || vMat == 4) s = max(0.0, (aMat - float(vMat))*1000.0);
   bool field = vMat == 8 || vMat == 4;
   float life = 1.0, az = field ? aPos.z + iPos.z : iPos.z, ax = field ? aPos.x : iPos.x;
-  if (s > -0.5) life = uPlanet > 0.5 ? lifeAt(s) : smoothstep(-1.5, 2.5, uFront - az + sin(ax*0.9)*0.9 + sin(ax*2.3 + az)*0.4);
+  if (s > -0.5) life = uPlanet > 0.5 ? (aSide.w < -0.5 ? lifeAt(s) : aSide.w) : smoothstep(-1.5, 2.5, uFront - az + sin(ax*0.9)*0.9 + sin(ax*2.3 + az)*0.4);
   else if (s < -1.5) life = -s - 2.0;
   if (iData.z > 0.5) { float t = clamp(life*1.15 - fract(iData.y*7.3)*0.15, 0.0, 1.0), k = t <= 0.0 ? 0.0 : 1.0 - exp(-5.5*t)*cos(t*11.0); k = mix(k, 1.0, smoothstep(0.85, 1.0, t)); p *= vec3(mix(k*k, k, t), k, mix(k*k, k, t)); }
   vLocal = aPos; vW = aCol.a; vSeed = iData.y;
@@ -76,14 +76,14 @@ void main(){
   } else if (vMat == 0 || vMat == 3 || vMat == 2) ao = mix(0.66, 1.0, smoothstep(-0.02, 0.3, vLocal.y))*vW;
   float foam = 0.0;
   if (vMat == 4) {
-    vec2 q = uPlanet > 0.5 ? vWorld.xz*0.5 + vWorld.y*0.4 : vWorld.xz*0.5; float t = uTime*0.05; vec3 a = texture(uDetail, q*0.5 + vec2(t*2.0, t*0.4)).rga, b = texture(uDetail, q*0.83 - vec2(t*1.3, -t*0.7)).rga; vec2 slope = a.xy + b.xy - 1.0;
+    vec2 q = uPlanet > 0.5 ? vWorld.xz*0.5 + vWorld.y*0.4 : vWorld.xz*0.5; float t = uTime*0.05; vec3 a, b; if (uPlanet > 0.5) { a = tri(vWorld*0.21 + t*0.8, w8).rga; b = tri(vWorld*0.37 - t*0.6, w8).rga; } else { a = texture(uDetail, q*0.5 + vec2(t*2.0, t*0.4)).rga; b = texture(uDetail, q*0.83 - vec2(t*1.3, -t*0.7)).rga; } vec2 slope = a.xy + b.xy - 1.0;
     vec3 side = normalize(cross(up, vec3(0.31,0.2,0.93))); n = normalize(up + (side*slope.x + cross(up, side)*slope.y)*0.34); nv = max(dot(n, v), 0.0);
     float deep = clamp(vW, 0.0, 1.0); col = mix(mix(col, vec3(0.62,0.86,0.74), 0.55), col*0.55, smoothstep(0.0, 0.75, deep));
-    float cell = texture(uDetail, q*0.7 + slope*0.09 + t*0.5).b; foam = smoothstep(0.30, 0.05, deep + (cell - 0.35)*0.42 + 0.05*sin(uTime*1.3 + vWorld.x*0.7 + vWorld.z*0.5)); foam = max(foam, smoothstep(0.115, 0.04, cell)*0.22*(1.0 - deep*0.6)); gloss = 1.0;
+    float cell = uPlanet > 0.5 ? tri(vWorld*0.30 + vec3(slope, slope.x)*0.05 + t*0.3, w8).b : texture(uDetail, q*0.7 + slope*0.09 + t*0.5).b, reach = uPlanet > 0.5 ? 0.085 : 0.24; foam = smoothstep(reach, reach*0.2, deep + (cell - 0.35)*reach*1.3 + 0.03*sin(uTime*1.3 + vWorld.x*0.7 + vWorld.z*0.5)); foam = max(foam, smoothstep(0.10, 0.03, cell)*(uPlanet > 0.5 ? 0.09 : 0.18)*(1.0 - deep*0.5)); gloss = 1.0;
   }
   float ndl = dot(n, uSun), sun = max((ndl + wrap)/(1.0 + wrap), 0.0), sh = sun > 0.0 ? shade(n) : 0.0;
   vec3 light = mix(uGroundCol, uSkyCol, 0.5 + 0.5*dot(n, up))*ao + uSunCol*(smoothstep(0.0, 0.85, sun)*sh*mix(1.0, ao, 0.45));
-  if (vMat == 4) { vec3 r = reflect(-v, n); float f = 0.04 + 0.85*pow(1.0 - nv, 4.0); col = mix(col*light, around(r, up), f); float s = pow(max(dot(r, uSun), 0.0), 180.0)*sh; col += uSunCol*s*2.2; col = mix(col, vec3(0.93)*light, foam*0.85); glow = min(1.0, s*1.5); }
+  if (vMat == 4) { vec3 r = reflect(-v, n); float f = 0.04 + 0.85*pow(1.0 - nv, 4.0); col = mix(col*light, around(r, up), f); float s = pow(max(dot(r, uSun), 0.0), uPlanet > 0.5 ? 90.0 : 180.0)*sh; col += uSunCol*s*(uPlanet > 0.5 ? 0.6 : 2.2); col = mix(col, vec3(0.93)*light, foam*0.85); glow = min(1.0, s*1.5); }
   else col *= light;
   if (vMat == 1 || vMat == 11) col += vCol*vCol*uSunCol*(0.42*pow(max(dot(-v, uSun), 0.0), 2.5) + 0.04)*sh*vec3(1.0,1.05,0.45)*ao;
   if (vMat == 9 || vMat == 10) col += (uSkyCol*0.30 + uSunCol*0.45*max(dot(-v, uSun)*0.6 + 0.4, 0.0))*pow(1.0 - nv, 3.0)*ao*(vCol + 0.15);
@@ -135,7 +135,7 @@ precision highp float; layout(location=0) in vec4 aAt; layout(location=1) in vec
 uniform mat4 uVP; uniform vec3 uRight, uUp, uCam, uFocus; uniform float uBend, uPlanet, uFogNear, uFogFar; out vec2 vP; out vec4 vTone; flat out vec4 vKind; out float vFog;
 const vec2 Q[6] = vec2[6](vec2(-1,-1), vec2(1,-1), vec2(1,1), vec2(-1,-1), vec2(1,1), vec2(-1,1));
 void main(){ vec2 q = Q[gl_VertexID]; vP = q; vTone = aTone; vKind = aKind; float c = cos(aKind.y), s = sin(aKind.y); vec2 k = aKind.x > 1.5 && aKind.x < 2.5 ? vec2(q.x*aKind.w, q.y) : q; k = vec2(k.x*c - k.y*s, k.x*s + k.y*c);
-  vec3 w = aAt.xyz + (uRight*k.x + uUp*k.y)*aAt.w; vFog = smoothstep(uFogNear, uFogFar*1.15, length(uCam - aAt.xyz)); if (uPlanet < 0.5) { float d = aAt.z - uFocus.z, e = aAt.x - uFocus.x; w.y -= (d*d + e*e*0.6)*uBend; } gl_Position = uVP*vec4(w, 1.0); }`;
+  vec3 w = aAt.xyz + (uRight*k.x + uUp*k.y)*aAt.w*(aKind.x < 0.5 ? 1.0 : smoothstep(0.5, 3.4, length(uCam - aAt.xyz))); vFog = smoothstep(uFogNear, uFogFar*1.15, length(uCam - aAt.xyz)); if (uPlanet < 0.5) { float d = aAt.z - uFocus.z, e = aAt.x - uFocus.x; w.y -= (d*d + e*e*0.6)*uBend; } gl_Position = uVP*vec4(w, 1.0); }`;
 export const SPRITE_FRAGMENT = `#version 300 es
 precision highp float; in vec2 vP; in vec4 vTone; flat in vec4 vKind; in float vFog; out vec4 frag;
 uniform sampler2D uDetail; uniform vec3 uRight, uUp, uSun, uSunCol, uSkyCol, uFogCol;

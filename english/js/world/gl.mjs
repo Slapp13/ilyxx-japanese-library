@@ -23,7 +23,7 @@ function smoothNormals(data) {
 }
 function pack(data) { // 24 byte per titik
   const count = data.length / V, bytes = new ArrayBuffer(count * 24), f = new Float32Array(bytes), s = new Int8Array(bytes), u = new Uint8Array(bytes), byte = (v) => Math.max(0, Math.min(255, Math.round(v * 255)));
-  for (let i = 0; i < count; i += 1) { const a = i * V, b = i * 24; f[i * 6] = data[a]; f[i * 6 + 1] = data[a + 1]; f[i * 6 + 2] = data[a + 2]; for (let k = 0; k < 3; k += 1) { s[b + 12 + k] = Math.round(data[a + 8 + k] * 127); u[b + 16 + k] = byte(data[a + 3 + k]); } u[b + 19] = byte(data[a + 7]); f[i * 6 + 5] = data[a + 6]; }
+  for (let i = 0; i < count; i += 1) { const a = i * V, b = i * 24; f[i * 6] = data[a]; f[i * 6 + 1] = data[a + 1]; f[i * 6 + 2] = data[a + 2]; for (let k = 0; k < 3; k += 1) { s[b + 12 + k] = Math.round(data[a + 8 + k] * 127); u[b + 16 + k] = byte(data[a + 3 + k]); } s[b + 15] = -127; u[b + 19] = byte(data[a + 7]); f[i * 6 + 5] = data[a + 6]; }
   return bytes;
 }
 /* Titik yang sama persis dipakai bersama, sehingga kartu grafis bekerja jauh lebih sedikit. */
@@ -70,9 +70,11 @@ export function createGL(canvas) {
   const options = (filter, wrap) => { for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, filter], [gl.TEXTURE_MAG_FILTER, filter === gl.NEAREST ? filter : gl.LINEAR], [gl.TEXTURE_WRAP_S, wrap], [gl.TEXTURE_WRAP_T, wrap]]) gl.texParameteri(gl.TEXTURE_2D, key, value); };
 
   const N = 18; // float per benda: posisi 3, putaran 4, skala 3, warna 4, data 4
-  function mesh(data, index) { // data: lihat V di atas; index: daftar titik segitiga (opsional)
-    const buffer = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, buffer); let points = pack(index ? data : smoothNormals(data)); if (!index) ({ points, index } = weld(points)); gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
+  function mesh(data, index, keep) { // data: lihat V di atas; index: daftar titik segitiga (opsional)
+    const buffer = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, buffer); let points = pack(index ? data : smoothNormals(data)); const raw = keep ? new Int8Array(points) : null; if (!index) ({ points, index } = weld(points)); gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
     const item = { buffer, count: index.length, index: null };
+    // Nilai hidup per titik (0 sampai 1) bisa diperbarui untuk medan planet.
+    if (keep) item.setLife = (value) => { for (let i = 0; i < raw.length / 24; i += 1) raw[i * 24 + 15] = Math.round(value(i) * 127); gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.bufferSubData(gl.ARRAY_BUFFER, 0, raw); };
     { item.index = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, item.index); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, index, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null); }
     return item;
   }
@@ -82,7 +84,7 @@ export function createGL(canvas) {
     const bind = () => {
       gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, shape.buffer);
       for (let i = 0; i < 9; i += 1) gl.enableVertexAttribArray(i);
-      gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(1, 3, gl.BYTE, true, 24, 12); gl.vertexAttribPointer(2, 4, gl.UNSIGNED_BYTE, true, 24, 16); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 24, 20);
+      gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(1, 4, gl.BYTE, true, 24, 12); gl.vertexAttribPointer(2, 4, gl.UNSIGNED_BYTE, true, 24, 16); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 24, 20);
       if (shape.index) gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, shape.index);
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, dynamic ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
       [[4, 3, 0], [5, 4, 12], [6, 3, 28], [7, 4, 40], [8, 4, 56]].forEach(([at, size, offset]) => { gl.vertexAttribPointer(at, size, gl.FLOAT, false, N * 4, offset); gl.vertexAttribDivisor(at, 1); });
