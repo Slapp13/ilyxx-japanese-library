@@ -32,7 +32,7 @@ function start() {
 }
 // Tebakan awal dari ukuran layar dan perangkat; sisanya diukur saat berjalan.
 function rank() { const mode = state.settings.graphics, small = matchMedia("(max-width: 760px)").matches, weak = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 8) <= 4; let kept = null; try { kept = localStorage.getItem("ilyxx.english.tier"); } catch { /* penyimpanan ditutup */ } apply(mode === "low" ? 0 : mode === "high" ? 2 : kept !== null ? clamp(Number(kept) || 0, 0, 2) : small || weak ? 1 : 2); }
-function apply(next) { tier = next; const level = TIERS[tier]; g.quality({ samples: level.samples, post: level.post }); g.setShadow(level.shadow); ratio = Math.min(devicePixelRatio || 1, 1.75, Math.sqrt(1.9e6 / (innerWidth * innerHeight))) * level.ratio; }
+function apply(next) { tier = next; const level = TIERS[tier]; g.quality({ samples: level.samples, post: level.post, grass: level.detail }); g.setShadow(level.shadow); ratio = Math.min(devicePixelRatio || 1, 1.75, Math.sqrt(1.9e6 / (innerWidth * innerHeight))) * level.ratio; }
 function resize() { if (!g) return; const w = Math.max(2, Math.round(innerWidth * ratio)), h = Math.max(2, Math.round(innerHeight * ratio)); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } }
 // Menurunkan kualitas hanya kalau memang membuat gambar lebih lancar, lalu mengingatnya untuk kunjungan berikutnya.
 const trial = { samples: [], before: 0, from: 2, locked: false };

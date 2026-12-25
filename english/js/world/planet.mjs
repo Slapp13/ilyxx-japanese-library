@@ -80,7 +80,7 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
   /* Rumput per stasiun, dibuat saat pertama kali terlihat */
   const meadows = new Map(), DENSE = [430, 430, 170, 470, 330, 120, 70];
   function meadow(station) {
-    if (meadows.has(station)) return meadows.get(station); const random = rng(station + 900), want = Math.round(DENSE[Math.floor(station / 12)] * detail), item = g.batch(kit.shape("tuft"), Math.max(8, want), { shadow: false, dynamic: false }); item.visible = false;
+    if (meadows.has(station)) return meadows.get(station); const random = rng(station + 900), want = Math.round(DENSE[Math.floor(station / 12)] * detail), item = g.batch(kit.shape("tuft"), Math.max(8, want), { shadow: false, dynamic: false, thin: true }); item.visible = false;
     for (let i = 0; i < want; i += 1) { const p = poseAt(station + random()), d = norm(add(p.pos, qRot(p.rot, [1, 0, 0]), (random() < 0.5 ? -1 : 1) * (0.5 + random() ** 1.4 * 5))), one = ground(d); if (one.h < 0.2 || one.h > 2.1) continue; const c = paint(d, one, 0); if (c[3] < 0.55) continue; item.add(mul(d, R + one.h - 0.05), qMul(qBasis(d, [0.3, 0.2, 1]), qAxis([0, 1, 0], random() * 6)), 0.9 + random() * 0.6, [c[0], c[1], c[2], 1], one.s, random(), 1); }
     meadows.set(station, item); return item;
   }
@@ -99,7 +99,7 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
     const edge = Math.max(0.05, R / len(eye) - 0.18), far = len(eye) > 62;
     for (const p of props) {
       if (dot(p.d, view) < edge || (far && p.word === undefined && p.mark === undefined)) continue;
-      const kind = FAR.has(p.kind) && (detail < 0.4 || len(sub(p.pos, eye)) > 21) ? `${p.kind}_far` : p.kind;
+      const kind = FAR.has(p.kind) && (detail < 0.6 || len(sub(p.pos, eye)) > 19) ? `${p.kind}_far` : p.kind;
       if (p.word === undefined) { still.get(kind).add(p.pos, p.rot, p.size, null, p.s, p.phase); continue; }
       const w = words[p.station]?.[p.word]; // { s: kekuatan, due }
       still.get(kind).add(p.pos, p.rot, w ? p.size * (0.72 + Math.min(5, w.s) * 0.08) : p.size * 0.72, w?.due ? [0.55, 0.43, 0.28, 0.72] : null, w ? -3 : -2, p.phase);

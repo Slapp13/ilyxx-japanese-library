@@ -69,6 +69,7 @@ export function createGL(canvas) {
   const bindTexture = (unit, texture) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, texture); };
   const options = (filter, wrap) => { for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, filter], [gl.TEXTURE_MAG_FILTER, filter === gl.NEAREST ? filter : gl.LINEAR], [gl.TEXTURE_WRAP_S, wrap], [gl.TEXTURE_WRAP_T, wrap]]) gl.texParameteri(gl.TEXTURE_2D, key, value); };
 
+  const look = { samples: 4, post: true, grass: 1 };
   const N = 18; // float per benda: posisi 3, putaran 4, skala 3, warna 4, data 4
   function mesh(data, index, keep) { // data: lihat V di atas; index: daftar titik segitiga (opsional)
     const buffer = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, buffer); let points = pack(index ? data : smoothNormals(data)); const raw = keep ? new Int8Array(points) : null; if (!index) ({ points, index } = weld(points)); gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
@@ -79,7 +80,8 @@ export function createGL(canvas) {
     return item;
   }
   // ghost: benda yang hanya menjatuhkan bayangan (misalnya awan).
-  function batch(shape, capacity = 64, { shadow = true, dynamic = true, ghost = false } = {}) {
+  function batch(shape, capacity = 64, { shadow = true, dynamic = true, ghost = false, thin = false } = {}) {
+    const made = look.grass;
     const vao = gl.createVertexArray(), buffer = gl.createBuffer(); let data = new Float32Array(capacity * N), count = 0, dirty = true, room = capacity;
     const bind = () => {
       gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, shape.buffer);
@@ -92,7 +94,7 @@ export function createGL(canvas) {
     };
     bind();
     const self = {
-      shadow, ghost, visible: true, get count() { return count; }, get triangles() { return (shape.count / 3) * count; },
+      shadow, ghost, visible: true, get count() { return count; }, get triangles() { return (shape.count / 3) * (thin ? Math.floor(count * Math.min(1, look.grass / made)) : count); },
       clear() { count = 0; dirty = true; return self; },
       add(pos, rot, scale = 1, tint = null, life = -1, phase = 0, pop = 0, glow = 0) {
         if (count >= room) { room *= 2; const bigger = new Float32Array(room * N); bigger.set(data); data = bigger; bind(); }
@@ -105,10 +107,10 @@ export function createGL(canvas) {
         return self;
       },
       draw() {
-        if (!count || !self.visible) return;
+        const show = thin ? Math.floor(count * Math.min(1, look.grass / made)) : count; if (!show || !self.visible) return;
         gl.bindVertexArray(vao);
         if (dirty) { gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, count * N); dirty = false; }
-        if (shape.index) gl.drawElementsInstanced(gl.TRIANGLES, shape.count, gl.UNSIGNED_INT, 0, count); else gl.drawArraysInstanced(gl.TRIANGLES, 0, shape.count, count);
+        if (shape.index) gl.drawElementsInstanced(gl.TRIANGLES, shape.count, gl.UNSIGNED_INT, 0, show); else gl.drawArraysInstanced(gl.TRIANGLES, 0, shape.count, show);
       },
       free() { gl.deleteBuffer(buffer); gl.deleteVertexArray(vao); },
     };
@@ -170,7 +172,7 @@ export function createGL(canvas) {
 
   /* Kanvas antara: gambar halus (MSAA) lalu versi kabur dan pendar yang lebih kecil. */
   const target = () => ({ texture: gl.createTexture(), frame: gl.createFramebuffer(), w: 0, h: 0 }), scene = target(), soft = target(), glowA = target(), glowB = target();
-  const rough = { frame: gl.createFramebuffer(), color: gl.createRenderbuffer(), depth: gl.createRenderbuffer(), key: "" }, look = { samples: 4, post: true };
+  const rough = { frame: gl.createFramebuffer(), color: gl.createRenderbuffer(), depth: gl.createRenderbuffer(), key: "" };
   function fit(item, w, h) { if (item.w === w && item.h === h) return; item.w = w; item.h = h; bindTexture(4, item.texture); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); options(gl.LINEAR, gl.CLAMP_TO_EDGE); gl.bindFramebuffer(gl.FRAMEBUFFER, item.frame); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, item.texture, 0); }
   function prepare(w, h) {
     const samples = Math.min(look.samples, gl.getParameter(gl.MAX_SAMPLES)), key = [w, h, samples].join(); fit(scene, w, h); if (look.post) { fit(soft, Math.max(1, w >> 1), Math.max(1, h >> 1)); fit(glowA, Math.max(1, w >> 2), Math.max(1, h >> 2)); fit(glowB, Math.max(1, w >> 2), Math.max(1, h >> 2)); }

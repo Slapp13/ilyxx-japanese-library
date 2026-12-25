@@ -61,12 +61,12 @@ export function createRide(g, kit, { level = 0, seed = 1, gaps = true, lanes = f
       const shape = g.mesh(wet, Uint32Array.from(order)); item.shapes.push(shape); item.water = g.batch(shape, 1, { shadow: false, dynamic: false }).add([0, 0, z0], [0, 0, 0, 1], 1, null, 0);
     }
     const want = Math.round((level === 6 ? 130 : level === 5 ? 260 : level === 2 ? 420 : 1500) * detail);
-    if (want) { item.grass = g.batch(kit.shape("tuft"), want, { shadow: false, dynamic: false }); for (let i = 0; i < want; i += 1) { const z = z0 + random() * LEG, side = random() < 0.5 ? -1 : 1, x = bendX(z) + side * (0.52 + (lanes ? (random() < 0.4 ? 0.1 : 1.85) : 0) + random() ** 1.7 * 7.5); const h = height(x, z); if (h < -0.15) continue; const e = 0.2, slope = Math.hypot(height(x + e, z) - h, height(x, z + e) - h) / e; if (slope > 0.8) continue; const c = paint(x, z, h, slope); if (c[3] < 0.55) continue; item.grass.add([x, h - 0.01, z], qAxis([0, 1, 0], random() * 6.28), (0.75 + random() * 0.75) * mix(1, 0.75, smooth(1.4, 0.6, Math.abs(x - bendX(z)))), [c[0], c[1], c[2], 1], 0, random(), 1); } }
+    if (want) { item.grass = g.batch(kit.shape("tuft"), want, { shadow: false, dynamic: false, thin: true }); for (let i = 0; i < want; i += 1) { const z = z0 + random() * LEG, side = random() < 0.5 ? -1 : 1, x = bendX(z) + side * (0.52 + (lanes ? (random() < 0.4 ? 0.1 : 1.85) : 0) + random() ** 1.7 * 7.5); const h = height(x, z); if (h < -0.15) continue; const e = 0.2, slope = Math.hypot(height(x + e, z) - h, height(x, z + e) - h) / e; if (slope > 0.8) continue; const c = paint(x, z, h, slope); if (c[3] < 0.55) continue; item.grass.add([x, h - 0.01, z], qAxis([0, 1, 0], random() * 6.28), (0.75 + random() * 0.75) * mix(1, 0.75, smooth(1.4, 0.6, Math.abs(x - bendX(z)))), [c[0], c[1], c[2], 1], 0, random(), 1); } }
     chunks.set(k, item); return item;
   }
   const release = (item) => { item.ground.free(); item.water?.free(); item.grass?.free(); item.shapes.forEach((shape) => g.freeMesh(shape)); };
 
-  const run = { z: stopAt(0) - 9, x: 0, v: 0, to: stopAt(0), max: 9, front: stopAt(0) - 6, frontTo: stopAt(0) - 1, leg: 0, combo: 0, mood: "happy", moodUntil: 0, hop: 0, shake: 0, gloom: 0, aurora: 0, auroraTo: 0, flight: null, pendingCross: null, lane: 0, laneTo: 0, look: 0, boost: 0, boostTo: 0, bank: 0, flash: 0 };
+  const run = { z: stopAt(0) - 9, x: 0, v: 0, to: stopAt(0), max: 9, front: stopAt(0) - 6, frontTo: stopAt(0) - 1, leg: 0, combo: 0, mood: "happy", moodUntil: 0, hop: 0, shake: 0, gloom: 0, aurora: 0, auroraTo: 0, flight: null, pendingCross: null, lane: 0, laneTo: 0, look: 0, boost: 0, boostTo: 0, bank: 0, flash: 0, stop: 0, punch: 0 };
   const hush = boss ? { hp: boss, full: boss, pos: [0, 2.6, gapAt(0) + 4.5], hit: 0, bite: 0, dead: 0, phase: 1, size: spring(1), stretch: spring(0), slots: [..."AKSRITNE"].map((c, i) => g.label(c, 120 + i)) } : null;
   const cam = { eye: [3.4, 2.7, run.z - 6], at: [0, 0.8, run.z + 3], fov: 0.86, settle: 0, orbit: 0 };
   const clouds = Array.from({ length: 11 }, (_, i) => { const random = rng(i + 77), side = i % 2 ? 1 : -1; return { x: side * (7 + random() * 26), y: 6.6 + random() * 5.5, z: random() * 90, size: 1.5 + random() * 1.9, seed: i }; });
@@ -85,8 +85,8 @@ export function createRide(g, kit, { level = 0, seed = 1, gaps = true, lanes = f
     const k = Math.floor(run.z / LEG), key = `${k}|${finish}`; if (key === window_) { if (!chunks.has(k + 6)) chunk(k + 6); return; } window_ = key;
     for (const [id, item] of chunks) if (id < k - 1 || id > k + 7) { release(item); chunks.delete(id); }
     for (const id of plankSets.keys()) if (id < k - 2) plankSets.delete(id);
-    still.clear(still.names()); const thin = { sleeper: 1, grass: 1, rail: 1, wire: 1, flowers: 1, flowers2: 1 };
-    for (let i = k - 1; i <= k + 5; i += 1) { const item = chunk(i), far = i > k + 2; if (item.grass) item.grass.visible = i <= k + 2; for (const [kind, pos, rot, size, phase, pop] of item.props) { if (finish && Math.abs(pos[2] - finish) < 3 && Math.abs(pos[0] - bendX(pos[2])) < 3.4 && kind !== "sleeper" && kind !== "rail") continue; if (far && (kind === "flowers" || kind === "flowers2")) continue; const name = ((far || detail < 0.4) && FAR.has(kind) ? `${kind}_far` : kind) + (i > k + 1 || i < k ? "@" : ""); still.get(name, { shadow: !thin[kind] && !name.endsWith("@") }).add(pos, rot, size, null, 0, phase, pop); } }
+    still.clear(still.names()); const thin = { ...(detail < 0.6 ? { sheep: 1, fence: 1, pole: 1, post: 1, signal: 1, bush: 1, rock: 1 } : {}), sleeper: 1, grass: 1, rail: 1, wire: 1, flowers: 1, flowers2: 1 };
+    for (let i = k - 1; i <= k + 5; i += 1) { const item = chunk(i), far = i > k + 2; if (item.grass) item.grass.visible = i <= k + 2; for (const [kind, pos, rot, size, phase, pop] of item.props) { if (finish && Math.abs(pos[2] - finish) < 3 && Math.abs(pos[0] - bendX(pos[2])) < 3.4 && kind !== "sleeper" && kind !== "rail") continue; if (far && (kind === "flowers" || kind === "flowers2")) continue; const name = ((far || i > k + 1 || detail < 0.6) && FAR.has(kind) ? `${kind}_far` : kind) + (i > k + 1 || i < k ? "@" : ""); still.get(name, { shadow: !thin[kind] && !name.endsWith("@") }).add(pos, rot, size, null, 0, phase, pop); } }
     if (finish) still.get("station").add([bendX(finish), 0, finish], [0, 0, 0, 1], 1.4, null, 0);
   }
   /* Papan jembatan. Kata pertama ada di ujung jauh, jadi di layar kalimatnya terbaca dari atas ke bawah. */
@@ -126,7 +126,9 @@ export function createRide(g, kit, { level = 0, seed = 1, gaps = true, lanes = f
     judge(ok, lane) { const gate = gates.find((item) => !item.state); if (gate) { gate.state = ok ? 1 : 2; gate.lane = lane; gate.swing.v = 7; } const p = place(0.8); if (ok) { run.hop = 1; run.flash = 1; cheer(0.8, "cheer"); train.kick(0.8); particles.burst("star", add(p, [0, 1, 0]), 22, 3.8, { life: 0.8, size: 0.16, gravity: 4, tints: JOY }); } else { run.shake = 1; cheer(0.9, "sad"); particles.burst("cube", add(p, [0, 1, 0]), 16, 3.2, { life: 0.9, size: 0.12, gravity: 8, tint: [0.5, 0.35, 0.24, 1] }); } },
     speed(v) { run.max = v; },
     update(dt, t, calm) {
-      restock();
+      restock(); this.calm = calm;
+      // Jeda sekejap saat pukulan besar; guncangan dan zoom tetap berjalan dengan waktu nyata.
+      const real = dt; if (run.stop > 0) { run.stop -= real; if (!calm) dt *= 0.06; } run.shake = Math.max(0, run.shake - real * 1.7); run.punch = damp(run.punch, 0, 9, real);
       scene.clear(["plank", "board", "gate", "rope", "star"]);
       for (const [k, set] of plankSets) {
         let landed = 0;
@@ -140,7 +142,7 @@ export function createRide(g, kit, { level = 0, seed = 1, gaps = true, lanes = f
         if (landed === set.planks.length && !set.laid) {
           set.laid = true; run.leg = k + 1; run.pendingCross = null; run.to = run.finish ? finish : stopAt(k + 1); run.max = calm ? 60 : set.ok ? 11.5 + Math.min(run.combo, 8) * 0.9 + run.boost * 6 : 6.5;
           if (set.ok && run.combo && run.combo % 5 === 0 && !calm && !run.finish) { run.flight = { from: gapAt(k) - 2.4, to: gapAt(k) + LEG - 7.4, high: 3.8, spin: run.combo % 10 === 0 }; onEvent("fly"); }
-          if (set.ok && hush && !run.finish) { hush.hit = 1; hush.stretch.v -= 8; hush.hp = Math.max(1, hush.hp - 1); for (let i = 0; i < 16; i += 1) particles.spawn("star", add(set.planks[i % set.planks.length].to, [0, 0.4, 0]), mul(norm(sub(hush.pos, set.planks[i % set.planks.length].to)), 9 + i * 0.4), { life: 0.6, size: 0.2, drag: 0.1, tint: JOY[i % 5] }); onEvent("hit"); }
+          if (set.ok && hush && !run.finish) { hush.hit = 1; hush.stretch.v -= 8; hush.hp = Math.max(1, hush.hp - 1); for (let i = 0; i < 16; i += 1) particles.spawn("star", add(set.planks[i % set.planks.length].to, [0, 0.4, 0]), mul(norm(sub(hush.pos, set.planks[i % set.planks.length].to)), 9 + i * 0.4), { life: 0.6, size: 0.2, drag: 0.1, tint: JOY[i % 5] }); onEvent("hit"); run.stop = 0.09; run.punch = 0.10; run.shake = Math.max(run.shake, 0.55); }
         }
       }
       if (run.flight && run.z - 3.9 > run.flight.to) run.flight = null;
@@ -149,7 +151,7 @@ export function createRide(g, kit, { level = 0, seed = 1, gaps = true, lanes = f
       const before = run.x; run.x = slide.to(-run.laneTo * LANE, 95, 15, dt); run.bank = damp(run.bank, clamp(((run.x - before) / Math.max(dt, 0.001)) * -0.035, -0.32, 0.32), 14, dt);
       if (!gaps) run.frontTo = run.z + (lanes ? 60 : 44);
       run.front = damp(run.front, Math.max(run.frontTo, run.z + 0.8), run.frontTo - run.front > 3 ? 1.55 : 3, dt); run.boost = damp(run.boost, run.boostTo, 3, dt); run.flash = Math.max(0, run.flash - dt * 1.8);
-      run.moodUntil -= dt; if (run.moodUntil < 0) run.mood = "happy"; run.hop = Math.max(0, run.hop - dt * 1.15); run.shake = Math.max(0, run.shake - dt * 1.7); run.gloom = damp(run.gloom, run.gloomHold ? 1 : hush && hush.phase > 1 && !hush.dead ? 0.10 * hush.phase : 0, 1.5, dt); run.aurora = damp(run.aurora, Math.max(run.auroraTo, run.boost), 1.2, dt);
+      run.moodUntil -= dt; if (run.moodUntil < 0) run.mood = "happy"; run.hop = Math.max(0, run.hop - dt * 1.15); run.gloom = damp(run.gloom, run.gloomHold ? 1 : hush && hush.phase > 1 && !hush.dead ? 0.10 * hush.phase : 0, 1.5, dt); run.aurora = damp(run.aurora, Math.max(run.auroraTo, run.boost), 1.2, dt);
       const moving = Math.min(1, Math.abs(run.v) / 6); run.look = damp(run.look, run.finish && moving < 0.2 ? -0.75 : moving > 0.15 || run.pendingCross !== null ? 0 : 2.35, 3.4, dt); const leap = run.hop > 0 ? Math.abs(Math.sin(run.hop * Math.PI * 2)) * 0.30 * Math.min(1, run.hop * 2) : 0;
       train.draw(pose, t, dt, { roll: run.z / 0.105, speed: run.v, mood: run.finish && !run.gloomHold ? "cheer" : run.mood, turn: run.look, hop: leap, boost: run.boost });
       if (!calm) {
@@ -169,6 +171,7 @@ export function createRide(g, kit, { level = 0, seed = 1, gaps = true, lanes = f
       scene.clear(["hush", "husheye", "mouth", "bird", "balloon"]);
       if (hush) {
         hush.hit = Math.max(0, hush.hit - dt * 1.3); hush.bite = Math.max(0, hush.bite - dt * 0.75); if (hush.dead) hush.dead += dt; if (hush.eat) hush.eat = Math.min(3, hush.eat + dt);
+        if (hush.bite > 0 && hush.bite < 0.55 && !hush.bitten) { hush.bitten = true; run.stop = 0.12; run.punch = -0.12; run.shake = 1; } if (hush.bite === 0) hush.bitten = false;
         const lunge = Math.sin(clamp(hush.bite) * Math.PI) ** 1.4, rate = 0.8 + hush.phase * 0.35, goal = Math.max(run.to + HALF + 6.4, run.z + 6), home = [bendX(goal) + Math.sin(t * 0.7 * rate) * (0.6 + hush.phase * 0.3), 1.62 + Math.sin(t * 1.3 * rate) * 0.24, mix(goal, run.z + 2.4, Math.max(lunge, hush.eat ? 0.7 : 0))];
         hush.pos = hush.pos.map((v, i) => damp(v, home[i], hush.hit ? 1.5 : 4, dt)); hush.pos[2] += hush.hit * dt * 9;
         const goalSize = 0.8 + 0.6 * (hush.hp / hush.full) + lunge * 0.7 + (hush.eat || 0) * 0.5, size = hush.size.to(goalSize, 120, 10, dt) * (hush.dead ? Math.max(0, 1.3 - hush.dead * 1.6) : 1), stretch = hush.stretch.to(0, 160, 9, dt), body = [size * (1 - stretch * 0.35), size * (1 + stretch * 0.6 + Math.sin(t * 2.1) * 0.03), size * (1 - stretch * 0.35)], face = Math.atan2(cam.eye[0] - hush.pos[0], cam.eye[2] - hush.pos[2]) * 0.55 + Math.PI * (cam.eye[2] < hush.pos[2] ? (cam.eye[0] > hush.pos[0] ? 0.45 : -0.45) : 0), rot = qMul(qAxis([0, 1, 0], face), euler(0.16 - lunge * 0.2, 0, Math.sin(t * 0.9) * 0.10));
@@ -193,7 +196,7 @@ export function createRide(g, kit, { level = 0, seed = 1, gaps = true, lanes = f
       const ideal = [lanes ? bendX(me[2]) + run.x * 0.55 : me[0] + offset[0], me[1] + offset[1], me[2] + offset[2]], floor = height(ideal[0], ideal[2]) + 0.6, rate = calm ? 99 : lanes ? 14 : 4.4; ideal[1] = Math.max(ideal[1], floor);
       cam.eye = [damp(cam.eye[0], ideal[0], rate, dt), damp(cam.eye[1], ideal[1], rate, dt), damp(cam.eye[2], ideal[2], rate + fast * 10, dt)]; cam.at = cam.at.map((v, i) => damp(v, target[i], rate + 1.6 + (i === 2 ? fast * 10 : 0), dt)); cam.fov = damp(cam.fov, 0.82 + fast * 0.22 + run.boost * 0.12 + (run.flight ? 0.12 : 0), 3, dt);
     },
-    camera(portrait) { this.portrait = portrait; const k = run.shake * run.shake * 0.11, w = performance.now() * 0.001, s = (q) => (noise(w * 17, q, 0.5) + noise(w * 31, q, 7.5) * 0.5) * k; return { eye: add(cam.eye, [s(1), s(2), 0]), target: add(cam.at, [s(3), s(4), 0]), up: [clamp(-run.bank * 0.3, -0.1, 0.1) + s(5) * 0.3, 1, 0], fov: cam.fov * (portrait ? 1.12 : 1), near: 0.15, far: 140 }; },
+    camera(portrait) { this.portrait = portrait; const k = this.calm ? 0 : run.shake * run.shake * 0.11, w = performance.now() * 0.001, s = (q) => (noise(w * 17, q, 0.5) + noise(w * 31, q, 7.5) * 0.5) * k; return { eye: add(cam.eye, [s(1), s(2), 0]), target: add(cam.at, [s(3), s(4), 0]), up: [clamp(-run.bank * 0.3, -0.1, 0.1) + s(5) * 0.3, 1, 0], fov: (cam.fov - (this.calm ? 0 : run.punch)) * (portrait ? 1.12 : 1), near: 0.15, far: 140 }; },
     env(theme) { const near = gaps ? 13 : 15; return { uPlanet: 0, uBend: 0.0030, uFront: run.front, uSun: theme.sun, uFocus: [bendX(run.z), 0, run.z], uFogNear: 18, uFogFar: 54, uBlurNear: near, uBlurFar: 44, uGloom: run.gloom, shadow: { center: [bendX(run.z + 3), 0, run.z + 3.6], radius: 11 }, sky: { uTop: theme.sky[0], uLow: theme.sky[1], uStars: theme.stars, uAurora: run.aurora * (0.35 + 0.65 * theme.night), uRadius: 1, uHorizon: 0.10, uPeaks: biome.peaks, uRidge: lerp3(hex(biome.ridge), theme.sky[0], theme.night * 0.75) } }; },
     batches: () => { const items = [...chunks.entries()].sort((a, b) => a[0] - b[0]).map(([, item]) => item); return [...scene.list(), ...still.list(), ...items.map((item) => item.grass).filter((item) => item?.visible), ...items.map((item) => item.ground), ...items.map((item) => item.water).filter(Boolean)]; },
     air: () => air,

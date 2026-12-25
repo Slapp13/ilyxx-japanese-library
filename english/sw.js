@@ -1,7 +1,7 @@
 // Naikkan VERSION setiap kali isi folder english/ berubah.
-const VERSION = "english-v4.0.1";
+const VERSION = "english-v5.0.0";
 const FILES = ["./", "./app.css", "./manifest.webmanifest", "./icons/icon.svg", "./icons/icon-192.png",
-  ...["app", "art", "audio", "course", "exercises", "map", "music", "session", "store", "util", "world/gl", "world/math", "world/models", "world/planet", "world/ride", "world/stage", "world/train"].map((name) => `./js/${name}.mjs`),
+  ...["app", "art", "audio", "course", "exercises", "map", "music", "session", "store", "util", "world/gl", "world/math", "world/models", "world/planet", "world/ride", "world/sculpt", "world/shaders", "world/stage", "world/train"].map((name) => `./js/${name}.mjs`),
   ...["pre-a1", "a1", "a2", "b1", "b2", "c1", "c2", "stories"].map((name) => `./data/${name}.txt`)];
 // Cache milik versi English yang lama. Nama lain di ilyxx.dev tidak disentuh.
 const OLD = /^(english-|duolingo-reconstruction-)/;
