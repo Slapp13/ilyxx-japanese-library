@@ -8,12 +8,14 @@ import { state } from "../store.mjs";
 
 const lin = (c) => hex(c);
 const THEMES = {
-  light: { uSunCol: [1.42, 1.2, 0.88], uSkyCol: [0.6, 0.74, 0.88], uGroundCol: [0.42, 0.4, 0.34], uFogCol: lin("#dff0ec"), uPaper: lin("#fdf9ee"), uInk: lin("#7f8f98"), uEdge: lin("#f0b64c"), night: 0, stars: 0, sky: [lin("#58afd0"), lin("#dff0ec")], tint: [1, 0.95, 0.8], space: [lin("#a9dbe6"), lin("#f8f1dc")], spaceStars: 0, sun: norm([-0.55, 0.72, -0.35]) },
-  paper: { uSunCol: [1.75, 1.05, 0.58], uSkyCol: [0.66, 0.55, 0.6], uGroundCol: [0.42, 0.31, 0.27], uFogCol: lin("#fbdcae"), uPaper: lin("#fbefd6"), uInk: lin("#8d7458"), uEdge: lin("#ed7941"), night: 0.55, stars: 0.12, sky: [lin("#c98a92"), lin("#fbdcae")], tint: [1, 0.72, 0.42], space: [lin("#e6b793"), lin("#fbe9c6")], spaceStars: 0, sun: norm([-0.72, 0.42, 0.45]) },
-  dark: { uSunCol: [0.5, 0.62, 0.98], uSkyCol: [0.25, 0.33, 0.55], uGroundCol: [0.13, 0.14, 0.24], uFogCol: lin("#24405a"), uPaper: lin("#5d7387"), uInk: lin("#16212b"), uEdge: lin("#ffcf8a"), night: 1, stars: 1, sky: [lin("#0a1430"), lin("#24405a")], tint: [0.86, 0.92, 1], space: [lin("#0b1226"), lin("#1d3247")], spaceStars: 1, sun: norm([-0.5, 0.7, 0.4]) },
+  light: { uSunCol: [1.72, 1.46, 1.08], uSkyCol: [0.46, 0.60, 0.84], uGroundCol: [0.31, 0.30, 0.25], uFogCol: lin("#dcebee"), uPaper: lin("#f7f2e6"), uInk: lin("#6d7680"), uEdge: lin("#ffc861"), night: 0, stars: 0, sky: [lin("#3f93cf"), lin("#d8ecf2")], tint: [1, 0.93, 0.74], space: [lin("#6fb7dc"), lin("#e2f0ee")], spaceStars: 0, sun: norm([-0.62, 0.62, 0.36]) },
+  paper: { uSunCol: [2.35, 1.22, 0.56], uSkyCol: [0.58, 0.50, 0.70], uGroundCol: [0.36, 0.26, 0.24], uFogCol: lin("#f6cfa2"), uPaper: lin("#f8ead0"), uInk: lin("#7d654f"), uEdge: lin("#ff9a4d"), night: 0.5, stars: 0.10, sky: [lin("#7f7fb4"), lin("#fbd3a0")], tint: [1, 0.70, 0.38], space: [lin("#b98fa6"), lin("#fbdcb4")], spaceStars: 0.05, sun: norm([-0.70, 0.34, 0.52]) },
+  dark: { uSunCol: [0.62, 0.80, 1.30], uSkyCol: [0.20, 0.29, 0.54], uGroundCol: [0.09, 0.11, 0.20], uFogCol: lin("#21405c"), uPaper: lin("#4d6075"), uInk: lin("#131c28"), uEdge: lin("#ffcf8a"), night: 1, stars: 1, sky: [lin("#071230"), lin("#26496a")], tint: [0.86, 0.92, 1], space: [lin("#070d20"), lin("#17304a")], spaceStars: 1, sun: norm([-0.55, 0.62, 0.42]) },
 };
+/* Tingkat kualitas: resolusi, kehalusan tepi, efek kamera, bayangan, dan lebatnya rumput. */
+const TIERS = [{ ratio: 0.62, samples: 2, post: false, shadow: 1024, detail: 0.18 }, { ratio: 0.80, samples: 2, post: true, shadow: 1024, detail: 0.45 }, { ratio: 1, samples: 4, post: true, shadow: 2048, detail: 1 }];
 const listeners = new Set();
-let g = null, kit, planet, ride = null, scene = null, vp = null, eye = [0, 0, 0], failed = false, shift = 0, shiftTo = 0, slide = 0, slideTo = 0, last = 0, time = 0, handle = 0, ratio = 1, frames = 0, shadows = 2048, canvas;
+let g = null, kit, planet, ride = null, scene = null, vp = null, eye = [0, 0, 0], failed = false, shift = 0, shiftTo = 0, slide = 0, slideTo = 0, last = 0, time = 0, handle = 0, ratio = 1, frames = 0, tier = 2, canvas;
 const wanted = () => state.settings.graphics !== "off";
 const calm = () => !state.settings.motion || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -23,26 +25,24 @@ function start() {
   try { g = createGL(canvas); } catch (error) { console.warn("Mode 3D tidak aktif", error); g = null; }
   if (!g) { failed = true; canvas.remove(); return false; }
   canvas.addEventListener("webglcontextlost", (event) => { event.preventDefault(); failed = true; g = null; scene = null; canvas.remove(); cancelAnimationFrame(handle); document.documentElement.classList.remove("has-world"); listeners.forEach((fn) => fn("lost")); });
-  kit = createKit(g); shadows = matchMedia("(max-width: 760px)").matches ? 1024 : 2048; g.setShadow(shadows);
-  ratio = bestRatio();
+  kit = createKit(g); rank();
   addEventListener("resize", resize); document.addEventListener("visibilitychange", () => { last = 0; if (!document.hidden) loop(); });
   document.documentElement.classList.add("has-world");
   return true;
 }
-const bestRatio = () => Math.min(devicePixelRatio || 1, state.settings.graphics === "low" ? 0.7 : Math.sqrt(1.7e6 / (innerWidth * innerHeight)));
+// Tebakan awal dari ukuran layar dan perangkat; sisanya diukur saat berjalan.
+function rank() { const mode = state.settings.graphics, small = matchMedia("(max-width: 760px)").matches, weak = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 8) <= 4; let kept = null; try { kept = localStorage.getItem("ilyxx.english.tier"); } catch { /* penyimpanan ditutup */ } apply(mode === "low" ? 0 : mode === "high" ? 2 : kept !== null ? clamp(Number(kept) || 0, 0, 2) : small || weak ? 1 : 2); }
+function apply(next) { tier = next; const level = TIERS[tier]; g.quality({ samples: level.samples, post: level.post }); g.setShadow(level.shadow); ratio = Math.min(devicePixelRatio || 1, 1.75, Math.sqrt(1.9e6 / (innerWidth * innerHeight))) * level.ratio; }
 function resize() { if (!g) return; const w = Math.max(2, Math.round(innerWidth * ratio)), h = Math.max(2, Math.round(innerHeight * ratio)); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } }
-// Menurunkan resolusi hanya kalau memang membuat gambar lebih lancar.
-const trial = { samples: [], before: 0, from: 0, locked: false };
+// Menurunkan kualitas hanya kalau memang membuat gambar lebih lancar, lalu mengingatnya untuk kunjungan berikutnya.
+const trial = { samples: [], before: 0, from: 2, locked: false };
 function tune(ms) {
-  if (trial.locked || ms > 120) return; frames += 1; if (frames < 60) return;
-  trial.samples.push(ms); if (trial.samples.length < 80) return;
-  const middle = trial.samples.sort((a, b) => a - b)[40]; trial.samples = []; frames = 20;
-  if (trial.before) { // hasil percobaan sebelumnya
-    if (middle > trial.before * 0.88) { ratio = trial.from; trial.locked = true; g.setShadow(ratio < 0.8 ? 1024 : shadows); return resize(); }
-    trial.before = 0;
-  }
-  if (middle > 27 && ratio > 0.55) { trial.before = middle; trial.from = ratio; ratio = Math.max(0.55, ratio * 0.78); g.setShadow(1024); resize(); }
-  return undefined;
+  if (trial.locked || ms > 160 || state.settings.graphics !== "auto") return; frames += 1; if (frames < 50) return;
+  trial.samples.push(ms); if (trial.samples.length < 60) return;
+  const middle = trial.samples.sort((a, b) => a - b)[30]; trial.samples = []; frames = 15;
+  if (trial.before) { if (middle > trial.before * 0.86) { apply(trial.from); trial.locked = true; return; } trial.before = 0; }
+  if (middle > 25 && tier > 0) { trial.before = middle; trial.from = tier; apply(tier - 1); }
+  try { localStorage.setItem("ilyxx.english.tier", String(tier)); } catch { /* penyimpanan ditutup */ }
 }
 function draw(now) {
   handle = 0; if (!g || !scene || document.hidden || !wanted()) return;
@@ -56,7 +56,7 @@ function paint(dt) {
   const view = lookAt(cam.eye, cam.target, cam.up), projection = perspective(cam.fov, aspect, cam.near, cam.far, shift, slide); eye = cam.eye;
   const spin = view.slice(); spin[12] = spin[13] = spin[14] = 0;
   const { shadow, sky, ...rest } = env;
-  vp = g.render({ batches: scene.batches(), view, projection, invert: invert(mat4Mul(projection, spin)), shadow: { ...shadow, on: true }, env: { uGloom: 0, ...rest, uSunCol: theme.uSunCol, uSkyCol: theme.uSkyCol, uGroundCol: theme.uGroundCol, uFogCol: theme.uFogCol, uPaper: theme.uPaper, uInk: theme.uInk, uEdge: theme.uEdge, uNight: theme.night, uCam: cam.eye, uTime: time }, skyEnv: { ...sky, uSunTint: theme.tint } });
+  vp = g.render({ batches: scene.batches(), sprite: scene.air(), view, projection, invert: invert(mat4Mul(projection, spin)), shadow, env: { uGloom: 0, ...rest, uSunCol: theme.uSunCol, uSkyCol: theme.uSkyCol, uGroundCol: theme.uGroundCol, uFogCol: theme.uFogCol, uZen: scene === planet ? theme.space[0] : theme.sky[0], uPaper: theme.uPaper, uInk: theme.uInk, uEdge: theme.uEdge, uNight: theme.night, uCam: cam.eye, uTime: time }, skyEnv: { ...sky, uSunTint: theme.tint } });
 }
 function loop() { if (!handle && g && scene) handle = requestAnimationFrame(draw); }
 
@@ -64,14 +64,17 @@ export const world = {
   get ready() { return Boolean(g) && wanted(); }, get scene() { return scene; }, get planet() { return planet; },
   available() { return start(); },
   on(fn) { listeners.add(fn); return () => listeners.delete(fn); },
-  showPlanet() { if (!start()) return null; if (ride) { ride.free(); ride = null; } planet ||= createPlanet(g, kit); scene = planet; last = 0; loop(); return planet; },
-  showRide(options) { if (!start()) return null; if (ride) ride.free(); ride = createRide(g, kit, options); scene = ride; last = 0; loop(); return ride; },
+  showPlanet() { if (!start()) return null; if (ride) { ride.free(); ride = null; } planet ||= createPlanet(g, kit, { detail: TIERS[tier].detail }); scene = planet; last = 0; loop(); return planet; },
+  showRide(options) { if (!start()) return null; if (ride) ride.free(); ride = createRide(g, kit, { detail: TIERS[tier].detail, ...options }); scene = ride; last = 0; loop(); return ride; },
   hide() { if (ride) { ride.free(); ride = null; } scene = null; if (canvas) canvas.style.visibility = "hidden"; },
   unhide() { if (canvas) canvas.style.visibility = ""; },
   // Bagian layar yang tertutup panel; fokus kamera naik ke ruang yang tersisa.
   cover(bottom, right = 0) { shiftTo = clamp(bottom / Math.max(1, innerHeight), 0, 0.75); slideTo = -clamp(right / Math.max(1, innerWidth), -0.6, 0.75); },
   toScreen(point, normal) { if (!vp || normal && dot(normal, norm(sub(eye, point))) < 0.12) return null; const p = project(vp, point); return p[2] <= 0 || Math.abs(p[0]) > 1.1 || Math.abs(p[1]) > 1.1 ? null : [(p[0] * 0.5 + 0.5) * innerWidth, (0.5 - p[1] * 0.5) * innerHeight]; },
-  graphics(mode) { state.settings.graphics = mode; if (mode === "off") { this.hide(); document.documentElement.classList.remove("has-world"); } else { failed = false; if (start()) { this.unhide(); document.documentElement.classList.add("has-world"); ratio = bestRatio(); frames = 0; trial.locked = false; trial.before = 0; trial.samples = []; } } },
+  graphics(mode) { state.settings.graphics = mode; if (mode === "off") { this.hide(); document.documentElement.classList.remove("has-world"); } else { failed = false; if (start()) { this.unhide(); document.documentElement.classList.add("has-world"); rank(); frames = 0; trial.locked = false; trial.before = 0; trial.samples = []; } } },
   step(dt = 0.016) { if (g && scene) paint(dt); }, // untuk pengujian
-  stats: () => ({ ratio, width: canvas?.width, height: canvas?.height }),
+  stats: () => ({ tier, ratio, width: canvas?.width, height: canvas?.height, triangles: scene ? Math.round(scene.batches().reduce((sum, item) => sum + (item.visible ? item.triangles : 0), 0)) : 0, draws: scene?.batches().length }),
+  // Waktu satu gambar penuh termasuk kerja kartu grafis, untuk pengujian.
+  bench(count = 12) { const pixel = new Uint8Array(4), sync = () => g.gl.readPixels(0, 0, 1, 1, g.gl.RGBA, g.gl.UNSIGNED_BYTE, pixel); paint(0.016); sync(); const start_ = performance.now(); for (let i = 0; i < count; i += 1) { paint(0.016); sync(); } return +((performance.now() - start_) / count).toFixed(2); },
+  tier(next) { if (next !== undefined && g) { apply(next); trial.locked = true; } return tier; },
 };
