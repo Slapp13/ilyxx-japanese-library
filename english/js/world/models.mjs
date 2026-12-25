@@ -153,7 +153,17 @@ export const MODELS = {
   hush: make((b) => { b.ball(0, 0, 0, 1, 4, INK, 6, [1, 0.92, 0.9]); }), husheye: make((b) => { b.ball(0, 0, 0, 0.215, 3, "#fbf6ea", 3, [1, 1.22, 0.55]).ball(0, 0, 0.072, 0.115, 2, "#8a49e0", 7, [1, 1.15, 0.45]).ball(0, 0, 0.100, 0.066, 2, "#120b1c", 3, [1, 1.3, 0.55]).ball(0.050, 0.075, 0.122, 0.028, 1, "#ffffff", 7, [1, 1, 0.5]); }), mouth: make((b) => { b.lathe(0, 0, -0.04, [[0, -0.04], [0.20, -0.02], [0.30, 0.05], [0.335, 0.075], [0.30, 0.095]], 24, (k) => ["#4a0f3f", "#6d1b5a", "#1a1024", "#1a1024"][k], 0, "z").ball(0, -0.12, 0.01, 0.15, 2, "#e0567f", 3, [1.1, 0.6, 0.45]); for (let i = 0; i < 11; i += 1) { const a = (i / 11) * 6.283; b.at([Math.cos(a) * 0.30, Math.sin(a) * 0.30, 0.055], [0, 0, a + Math.PI / 2]).lathe(0, 0, 0, [[0.050, 0], [0.036, 0.06], [0, 0.125]], 7, "#fbf6ea", 3); } b.reset(); }),
 };
 for (const [name, [near, far]] of Object.entries(TREES)) { MODELS[name] = near; MODELS[`${name}_far`] = far; }
-export const FAR = new Set(Object.keys(TREES));
+/* Versi jauh untuk benda rumit: titik yang berdekatan dan sewarna dilebur, jadi bentuknya sama dengan jauh lebih sedikit segitiga. */
+const COARSE = { house: 0.085, house2: 0.085, house3: 0.085, house4: 0.085, cabin: 0.085, shop: 0.08, tower: 0.09, tower2: 0.09, tower3: 0.09, station: 0.07, sheep: 0.075, mushroom: 0.07, snowman: 0.075, bush: 0.09, rock: 0.09, clocktower: 0.10, greattree: 0.13, observatory: 0.10, lighthouse: 0.09, skytower: 0.10 };
+function melt(data, cell) {
+  const groups = new Map(), ids = [];
+  for (let i = 0; i < data.length; i += 11) { const key = [0, 1, 2].map((k) => Math.round(data[i + k] / cell)).join() + "|" + [3, 4, 5, 6].map((k) => Math.round(data[i + k] * 12)).join(); let one = groups.get(key); if (!one) groups.set(key, one = [0, 0, 0, 0]); for (let k = 0; k < 3; k += 1) one[k] += data[i + k]; one[3] += 1; ids.push(one); }
+  const out = [];
+  for (let t = 0; t < ids.length; t += 3) { const tri = [ids[t], ids[t + 1], ids[t + 2]]; if (tri[0] === tri[1] || tri[1] === tri[2] || tri[0] === tri[2]) continue; tri.forEach((one, k) => { const from = (t + k) * 11; out.push(one[0] / one[3], one[1] / one[3], one[2] / one[3], ...data.slice(from + 3, from + 8), 0, 0, 0); }); }
+  return Float32Array.from(out);
+}
+for (const [name, cell] of Object.entries(COARSE)) if (MODELS[name]) MODELS[`${name}_far`] = () => melt(MODELS[name](), cell);
+export const FAR = new Set([...Object.keys(TREES), ...Object.keys(COARSE)]);
 /* Nama "loco:merah" berarti lokomotif dengan cat merah. */
 export function build(name) { if (name === "cube:link") return MODELS.cube(); const [base, paint] = name.split(":"), livery = LIVERY[paint] || LIVERY.botol; if (base === "carriage2") return TRAIN.carriage(livery, true)(); return TRAIN[base] ? TRAIN[base](livery)() : MODELS[base](); }
 

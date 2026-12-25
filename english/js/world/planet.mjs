@@ -3,6 +3,7 @@ import { add, sub, mul, dot, cross, norm, len, mix, lerp3, smooth, clamp, damp, 
 import { sphere, BIOMES, FAR } from "./models.mjs";
 import { createTrain, createParticles, drawCloud } from "./train.mjs";
 
+const TREE = new Set(["oak", "oak2", "blossom", "autumn", "pine", "pine2", "snowpine"]);
 const R = 30, TURNS = 6, FROM = -1.2, TO = 1.31, RAIL = 0.42, STEPS = 6000;
 const dirAt = (u) => { const lat = mix(FROM, TO, u), lon = u * TURNS * Math.PI * 2, c = Math.cos(lat); return [Math.sin(lon) * c, Math.sin(lat), Math.cos(lon) * c]; };
 // Panjang rel dibagi rata menjadi 84 wilayah stasiun; stasiun i ada di s = i + 0.5.
@@ -93,22 +94,24 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
   const frameOf = (d) => { const east = norm(cross([0, 1, 0], d)); return { east, north: cross(d, east) }; };
   function stock(eye) {
     // Bangun ulang daftar benda kalau kamera berpindah cukup jauh.
-    const view = norm(eye), key = [...view.map((x) => Math.round(x * 14)), Math.round(len(eye) / 6), strongest].join();
+    const view = norm(eye), key = [...view.map((x) => Math.round(x * 18)), Math.round(len(eye) / 5), strongest].join();
     if (key === seenFrom) return; seenFrom = key;
     still.clear(still.names());
-    const edge = Math.max(0.05, R / len(eye) - 0.18), far = len(eye) > 62;
+    const edge = Math.max(0.05, R / len(eye) - 0.18), far = len(eye) > 62, spot_ = mul(cam.d, R), axis = norm(sub(spot_, eye)), cast = clamp(cam.dist * 0.72, 10, 34) + 3;
+    // Yang di luar pandangan tidak digambar, dan yang jauh dari pusat layar tidak perlu bayangan.
+    const seen = (pos) => { if (far) return true; const way = sub(pos, eye), l = len(way); return l < 5 || dot(way, axis) / l > 0.47; }, shade = (pos) => (len(sub(pos, spot_)) < cast ? "" : "@");
     for (const p of props) {
-      if (dot(p.d, view) < edge || (far && p.word === undefined && p.mark === undefined)) continue;
-      const kind = FAR.has(p.kind) && (detail < 0.6 || len(sub(p.pos, eye)) > 19) ? `${p.kind}_far` : p.kind;
-      if (p.word === undefined) { still.get(kind).add(p.pos, p.rot, p.size, null, p.s, p.phase); continue; }
+      if (dot(p.d, view) < edge || (far && p.word === undefined && p.mark === undefined) || !seen(p.pos)) continue;
+      const away = len(sub(p.pos, eye)), name = FAR.has(p.kind) && (detail < 0.6 || away > (TREE.has(p.kind) ? 19 : 23)) ? `${p.kind}_far` : p.kind, tag = far && detail < 0.6 ? "@" : shade(p.pos), kind = name + tag, options = { shadow: !tag };
+      if (p.word === undefined) { still.get(kind, options).add(p.pos, p.rot, p.size, null, p.s, p.phase); continue; }
       const w = words[p.station]?.[p.word]; // { s: kekuatan, due }
-      still.get(kind).add(p.pos, p.rot, w ? p.size * (0.72 + Math.min(5, w.s) * 0.08) : p.size * 0.72, w?.due ? [0.55, 0.43, 0.28, 0.72] : null, w ? -3 : -2, p.phase);
+      still.get(kind, options).add(p.pos, p.rot, w ? p.size * (0.72 + Math.min(5, w.s) * 0.08) : p.size * 0.72, w?.due ? [0.55, 0.43, 0.28, 0.72] : null, w ? -3 : -2, p.phase);
     }
-    for (let i = 0; i < 84; i += 1) { const near = !far && detail > 0.2 && len(sub(poseAt(i + 0.5).pos, eye)) < 25; if (near) meadow(i).visible = life[i] > 0; else if (meadows.has(i)) meadows.get(i).visible = false; }
-    if (!far) for (const p of sleepers) if (dot(p.d, view) > edge + 0.04) still.get("sleeper", { shadow: false }).add(p.pos, p.rot, 1, null, p.s);
+    for (let i = 0; i < 84; i += 1) { const near = !far && detail > 0.2 && len(sub(poseAt(i + 0.5).pos, eye)) < 25 && seen(poseAt(i + 0.5).pos); if (near) meadow(i).visible = life[i] > 0; else if (meadows.has(i)) meadows.get(i).visible = false; }
+    if (!far) for (const p of sleepers) if (dot(p.d, view) > edge + 0.04 && seen(p.pos)) still.get("sleeper", { shadow: false }).add(p.pos, p.rot, 1, null, p.s);
   }
   return {
-    kind: "planet", greet: false, stationPoint: (i, lift = 1.5) => mul(poseAt(i + 0.5).up, R + RAIL + lift), cam,
+    kind: "planet", greet: false, quality(next) { if (next !== detail) { detail = next; seenFrom = null; } }, stationPoint: (i, lift = 1.5) => mul(poseAt(i + 0.5).up, R + RAIL + lift), cam,
     levelPoint: (i) => mul(dirAt(uOf(i * 12 + 6)), R + 2),
     sync({ stations, learned, jump = false }) { life = stations.map((v) => (v <= 0 ? 0 : 0.6 + v * 0.4)); words = learned; strongest += 1; if (jump) shown = life.slice(); setLife(shown); },
     focus(station, { dist = 17, jump = false } = {}) { cam.target = dirAt(uOf(station + 0.5)); cam.want = dist; cam.spin = [0, 0]; if (jump) { cam.d = cam.target; cam.dist = dist; cam.target = null; } },

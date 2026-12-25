@@ -187,7 +187,7 @@ export function createGL(canvas) {
     const up = Math.abs(env.uSun[1]) > 0.95 ? [1, 0, 0] : [0, 1, 0], side = norm(cross(up, env.uSun)), top = cross(env.uSun, side), texel = (shadow.radius * 2) / shadowSize, snap = (axis) => Math.round(dot(shadow.center, axis) / texel) * texel - dot(shadow.center, axis);
     const center = add(add(shadow.center, side, snap(side)), top, snap(top)), eye = add(center, mul(env.uSun, 60)), shadowVP = mat4Mul(ortho(shadow.radius, 1, 130), lookAt(eye, center, up)), vp = mat4Mul(projection, view), w = canvas.width, h = canvas.height;
     prepare(w, h);
-    const values = { ...env, uVP: vp, uShadowVP: shadowVP, uShadow: 0, uAtlas: 1, uLife: 2, uDetail: 3 };
+    const values = { ...env, uVP: vp, uShadowVP: shadowVP, uFine: look.grass > 0.6 ? 1 : 0, uShadow: 0, uAtlas: 1, uLife: 2, uDetail: 3 };
     bindTexture(1, atlas); bindTexture(2, lifeTexture); bindTexture(3, detail); bindTexture(4, null); bindTexture(5, null); bindTexture(6, null); bindTexture(0, null);
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
     gl.bindFramebuffer(gl.FRAMEBUFFER, shadowTarget); gl.viewport(0, 0, shadowSize, shadowSize); gl.clear(gl.DEPTH_BUFFER_BIT); use(depth, values);

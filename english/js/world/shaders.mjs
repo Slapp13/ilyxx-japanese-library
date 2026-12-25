@@ -47,23 +47,25 @@ precision mediump float; void main(){}`;
 
 export const FRAGMENT = `${COMMON}
 in vec3 vWorld, vNor, vCol, vLocal, vUV; in vec4 vShadow; in float vLife, vW; flat in int vMat; flat in float vGlow, vSeed;
-uniform sampler2DShadow uShadow; uniform sampler2D uAtlas; uniform vec3 uSunCol, uSkyCol, uGroundCol, uFogCol, uZen, uPaper, uInk, uEdge; uniform float uNight, uFogNear, uFogFar, uBlurNear, uBlurFar;
+uniform sampler2DShadow uShadow; uniform sampler2D uAtlas; uniform vec3 uSunCol, uSkyCol, uGroundCol, uFogCol, uZen, uPaper, uInk, uEdge; uniform float uFine, uNight, uFogNear, uFogFar, uBlurNear, uBlurFar;
 out vec4 frag;
 const vec2 TAP[6] = vec2[6](vec2(-0.9,-0.35), vec2(0.35,-0.95), vec2(0.95,0.3), vec2(-0.3,0.9), vec2(0.15,0.1), vec2(-0.45,-1.4));
 float shade(vec3 n){ vec3 c = vShadow.xyz*0.5 + 0.5; vec2 q = abs(c.xy - 0.5); float rim = smoothstep(0.42, 0.495, max(q.x, q.y)); if (rim >= 1.0 || c.z > 1.0) return 1.0; c.z -= 0.0009 + 0.0022*(1.0 - max(dot(n,uSun),0.0)); vec2 t = 1.35/vec2(textureSize(uShadow,0)); float s = 0.0;
-  for (int i = 0; i < 6; i++) s += texture(uShadow, vec3(c.xy + t*TAP[i], c.z)); return mix(s/6.0, 1.0, rim); }
-vec4 tri(vec3 p, vec3 w){ return texture(uDetail, p.zy)*w.x + texture(uDetail, p.xz)*w.y + texture(uDetail, p.xy)*w.z; }
+  int taps = uFine > 0.5 ? 6 : 3; for (int i = 0; i < taps; i++) s += texture(uShadow, vec3(c.xy + t*TAP[i], c.z)); return mix(s/float(taps), 1.0, rim); }
+// Tiga arah proyeksi, tetapi arah yang pengaruhnya kecil dilewati. Turunan dihitung sekali di awal main().
+vec3 gX, gY;
+vec4 tri(vec3 p, vec3 w, float k){ vec3 x = gX*k, y = gY*k; vec4 c = vec4(0.0); if (w.x > 0.0) c += textureGrad(uDetail, p.zy, x.zy, y.zy)*w.x; if (w.y > 0.0) c += textureGrad(uDetail, p.xz, x.xz, y.xz)*w.y; if (w.z > 0.0) c += textureGrad(uDetail, p.xy, x.xy, y.xy)*w.z; return c; }
 vec3 around(vec3 r, vec3 up){ float h = dot(r, up); vec3 c = mix(uFogCol*uFogCol, uZen*uZen, smoothstep(0.0, 0.7, h)); return mix(uGroundCol*0.4, c, smoothstep(-0.15, 0.05, h)); }
 void main(){
-  vec3 ng = normalize(cross(dFdx(vWorld), dFdy(vWorld))), v = normalize(uCam - vWorld), n = normalize(vNor); if (dot(ng, v) < 0.0) ng = -ng;
+  gX = dFdx(vWorld); gY = dFdy(vWorld); vec3 ng = normalize(cross(gX, gY)), v = normalize(uCam - vWorld), n = normalize(vNor); if (dot(ng, v) < 0.0) ng = -ng;
   if (vMat != 1 && vMat != 11 && vMat != 6 && dot(n, ng) < 0.0) n = -n;
   vec3 up = uPlanet > 0.5 ? normalize(vWorld) : vec3(0.0,1.0,0.0), col = vCol*vCol; float life = clamp(vLife, 0.0, 1.0), glow = 0.0, dist = length(uCam - vWorld), nv = max(dot(n, v), 0.0), gloss = 0.0, ao = 1.0, wrap = 0.0; vec4 d = vec4(0.5);
-  vec3 w8 = vec3(0.0); if (vMat == 8 || vMat == 4) { vec3 w = pow(abs(vMat == 4 ? up : n), vec3(5.0)); w /= w.x + w.y + w.z; w8 = w; d = tri(vWorld*(vMat == 4 ? 0.16 : 0.31), w); }
+  vec3 w8 = vec3(0.0); if (vMat == 8 || vMat == 4) { vec3 w = pow(abs(vMat == 4 ? up : n), vec3(5.0)); w /= w.x + w.y + w.z; w = max(w - 0.06, 0.0); w /= w.x + w.y + w.z; w8 = w; float k = vMat == 4 ? 0.16 : 0.31; d = tri(vWorld*k, w, k); }
   if (vMat == 8) {
     vec3 q = vWorld*0.045; float macro = texture(uDetail, vec2(q.x + q.y*0.7, q.z + q.y*0.6)).r, steep = 1.0 - dot(n, up);
     vec3 grass = col*mix(0.80, 1.16, d.g)*mix(0.90, 1.08, d.r)*mix(vec3(1.10,1.02,0.86), vec3(0.80,0.95,0.98), smoothstep(0.3, 0.7, macro));
-    float h = uPlanet > 0.5 ? length(vWorld) : vWorld.y, band = texture(uDetail, vec2(h*0.42 + d.r*0.12, 0.37)).r; float crack = tri(vWorld*0.17 + d.r*0.10, w8).b; vec3 rock = col*mix(0.62, 1.24, band)*mix(0.84, 1.05, smoothstep(0.02, 0.20, crack))*mix(0.86, 1.12, d.g);
-    col = mix(rock, grass, vW*smoothstep(0.62, 0.34, steep)); n = normalize(n + (vec3(d.r, d.a, d.g) - 0.5)*mix(0.55, 0.22, vW)); if (uPlanet < 0.5) ao = mix(0.45, 1.0, smoothstep(-2.6, -0.1, vWorld.y));
+    float lawn = vW*smoothstep(0.62, 0.34, steep); vec3 rock = grass; if (lawn < 0.99) { float h = uPlanet > 0.5 ? length(vWorld) : vWorld.y, band = textureLod(uDetail, vec2(h*0.42 + d.r*0.12, 0.37), 1.0).r, crack = tri(vWorld*0.17 + d.r*0.10, w8, 0.17).b; rock = col*mix(0.62, 1.24, band)*mix(0.84, 1.05, smoothstep(0.02, 0.20, crack))*mix(0.86, 1.12, d.g); }
+    col = mix(rock, grass, lawn); n = normalize(n + (vec3(d.r, d.a, d.g) - 0.5)*mix(0.55, 0.22, vW)); if (uPlanet < 0.5) ao = mix(0.45, 1.0, smoothstep(-2.6, -0.1, vWorld.y));
   } else if (vMat == 11) { col *= mix(0.72, 1.22, vW)*mix(vec3(0.92,1.0,0.95), vec3(1.10,1.03,0.80), fract(vSeed*5.7)*vW); wrap = 0.4; }
   else if (vMat == 1) { ao = mix(0.36, 1.06, vW*vW*(1.6 - 0.6*vW)); wrap = 0.30; }
   else if (vMat == 9 || vMat == 10) { float fur = texture(uDetail, vec2(vLocal.x*2.6 + vLocal.z*2.2, vLocal.y*1.3 - vLocal.z*0.6)).g; col *= mix(0.80, 1.20, fur); n = normalize(n + (fur - 0.5)*0.35*vec3(0.3,1.0,0.3)); ao = vW; wrap = 0.18; }
@@ -76,10 +78,10 @@ void main(){
   } else if (vMat == 0 || vMat == 3 || vMat == 2) ao = mix(0.66, 1.0, smoothstep(-0.02, 0.3, vLocal.y))*vW;
   float foam = 0.0;
   if (vMat == 4) {
-    vec2 q = uPlanet > 0.5 ? vWorld.xz*0.5 + vWorld.y*0.4 : vWorld.xz*0.5; float t = uTime*0.05; vec3 a, b; if (uPlanet > 0.5) { a = tri(vWorld*0.21 + t*0.8, w8).rga; b = tri(vWorld*0.37 - t*0.6, w8).rga; } else { a = texture(uDetail, q*0.5 + vec2(t*2.0, t*0.4)).rga; b = texture(uDetail, q*0.83 - vec2(t*1.3, -t*0.7)).rga; } vec2 slope = a.xy + b.xy - 1.0;
+    vec2 q = uPlanet > 0.5 ? vWorld.xz*0.5 + vWorld.y*0.4 : vWorld.xz*0.5; float t = uTime*0.05; vec3 a, b; if (uPlanet > 0.5) { a = tri(vWorld*0.21 + t*0.8, w8, 0.21).rga; b = tri(vWorld*0.37 - t*0.6, w8, 0.37).rga; } else { a = texture(uDetail, q*0.5 + vec2(t*2.0, t*0.4)).rga; b = texture(uDetail, q*0.83 - vec2(t*1.3, -t*0.7)).rga; } vec2 slope = a.xy + b.xy - 1.0;
     vec3 side = normalize(cross(up, vec3(0.31,0.2,0.93))); n = normalize(up + (side*slope.x + cross(up, side)*slope.y)*0.34); nv = max(dot(n, v), 0.0);
     float deep = clamp(vW, 0.0, 1.0); col = mix(mix(col, vec3(0.62,0.86,0.74), 0.55), col*0.55, smoothstep(0.0, 0.75, deep));
-    float cell = uPlanet > 0.5 ? tri(vWorld*0.30 + vec3(slope, slope.x)*0.05 + t*0.3, w8).b : texture(uDetail, q*0.7 + slope*0.09 + t*0.5).b, reach = uPlanet > 0.5 ? 0.085 : 0.24; foam = smoothstep(reach, reach*0.2, deep + (cell - 0.35)*reach*1.3 + 0.03*sin(uTime*1.3 + vWorld.x*0.7 + vWorld.z*0.5)); foam = max(foam, smoothstep(0.10, 0.03, cell)*(uPlanet > 0.5 ? 0.09 : 0.18)*(1.0 - deep*0.5)); gloss = 1.0;
+    float cell = uPlanet > 0.5 ? tri(vWorld*0.30 + vec3(slope, slope.x)*0.05 + t*0.3, w8, 0.30).b : texture(uDetail, q*0.7 + slope*0.09 + t*0.5).b, reach = uPlanet > 0.5 ? 0.085 : 0.24; foam = smoothstep(reach, reach*0.2, deep + (cell - 0.35)*reach*1.3 + 0.03*sin(uTime*1.3 + vWorld.x*0.7 + vWorld.z*0.5)); foam = max(foam, smoothstep(0.10, 0.03, cell)*(uPlanet > 0.5 ? 0.09 : 0.18)*(1.0 - deep*0.5)); gloss = 1.0;
   }
   float ndl = dot(n, uSun), sun = max((ndl + wrap)/(1.0 + wrap), 0.0), sh = sun > 0.0 ? shade(n) : 0.0;
   vec3 light = mix(uGroundCol, uSkyCol, 0.5 + 0.5*dot(n, up))*ao + uSunCol*(smoothstep(0.0, 0.85, sun)*sh*mix(1.0, ao, 0.45));
