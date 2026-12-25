@@ -1,14 +1,16 @@
 // Kereta, rubah masinis, dan udara (asap, awan, kelopak). Dipakai di planet dan di perjalanan.
-import { build, MODELS, LIVERY } from "./models.mjs";
+import { build, MODELS, LIVERY, FAR } from "./models.mjs";
+import { shapeData } from "./gl.mjs";
 import { add, mul, qMul, qAxis, qRot, euler, mix, damp, clamp, smooth, rng } from "./math.mjs";
 import { state } from "../store.mjs";
 
-export function createKit(g) {
-  const shapes = {};
-  const shape = (name) => (shapes[name.replace("@", "")] ||= g.mesh(build(name.replace("@", ""))));
-  return { shape, scene() {
+/* pack: model yang sudah dirakit sebelumnya (lihat pack.mjs). Kalau tidak ada, model dirakit di perangkat. */
+export function createKit(g, { pack = null, lite = false } = {}) {
+  const shapes = {}, rough = (name) => build(lite && FAR.has(name) ? `${name}_far` : name);
+  const shape = (name) => { const id = name.replace("@", ""); return (shapes[id] ||= g.mesh(pack?.shape(id) || shapeData(rough(id)))); };
+  return { shape, pack, lite, scene(moves = false) {
     const items = new Map();
-    return { get(name, options) { if (!items.has(name)) items.set(name, g.batch(shape(name), 16, options)); return items.get(name); }, list: () => [...items.values()], clear(names) { names.forEach((name) => items.get(name)?.clear()); }, names: () => [...items.keys()] };
+    return { get(name, options) { if (!items.has(name)) items.set(name, g.batch(shape(name), 16, { moves, ...options })); return items.get(name); }, list: () => [...items.values()], clear(names) { names.forEach((name) => items.get(name)?.clear()); }, names: () => [...items.keys()] };
   } };
 }
 /* Pegas: bergerak ke tujuan, sedikit melewatinya, lalu tenang. */

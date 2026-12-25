@@ -16,10 +16,11 @@ const foxTail = (p) => chain(p, [[0, 0, 0], [0, 0.015, -0.085], [0, 0.10, -0.165
 const fuzz = (p, k = 60) => noise(p[0] * k, p[1] * k * 0.6, p[2] * k) * 0.004;
 
 const leafy = (trunk, blobs, colors, { count = 210, leaf = 0.185 } = {}) => {
-  const paint = (near) => make((b) => {
-    b.tube(trunk, trunk.map((_, i) => 0.075 - i * 0.045 / (trunk.length - 1)), near ? 7 : 4, "#76513a"); if (near) for (let i = 0; i < 4; i += 1) { const a = i * 1.7 + 0.4; b.tube([[Math.cos(a) * 0.15, -0.03, Math.sin(a) * 0.15], [Math.cos(a) * 0.075, 0.035, Math.sin(a) * 0.075], [0, 0.14, 0]], [0.012, 0.030, 0.045], 5, "#6b4833"); }
-    blobs.forEach(([x, y, z, r], i) => { b.fluff(x, y, z, r, Math.round((near ? count : 34) * (r / 0.34) ** 1.3), colors, { seed: i + 3, leaf: near ? leaf : leaf * 2.4, base: 0.30 }); });
-  }); return [paint(true), paint(false)];
+  // tipis: versi HP, inti bulatnya lebih sederhana dan daunnya lebih sedikit tetapi lebih lebar.
+  const paint = (near, thin = 0) => make((b) => {
+    b.tube(trunk, trunk.map((_, i) => 0.075 - i * 0.045 / (trunk.length - 1)), near ? 7 : thin ? 3 : 4, "#76513a"); if (near) for (let i = 0; i < 4; i += 1) { const a = i * 1.7 + 0.4; b.tube([[Math.cos(a) * 0.15, -0.03, Math.sin(a) * 0.15], [Math.cos(a) * 0.075, 0.035, Math.sin(a) * 0.075], [0, 0.14, 0]], [0.012, 0.030, 0.045], 5, "#6b4833"); }
+    blobs.forEach(([x, y, z, r], i) => { b.fluff(x, y, z, r, Math.round((near ? count : [34, 17, 7][thin]) * (r / 0.34) ** 1.3), colors, { seed: i + 3, leaf: near ? leaf : leaf * [2.4, 3.2, 4.2][thin], base: 0.30, round: thin ? 0 : 1 }); });
+  }); return [paint(true), paint(false), paint(false, 1), paint(false, 2)];
 };
 const TREES = {
   oak: leafy([[0, 0, 0], [0.02, 0.25, 0.01], [0, 0.6, 0]], [[0, 0.80, 0, 0.35], [0.24, 0.62, 0.10, 0.23], [-0.22, 0.66, 0.06, 0.24], [0.02, 0.62, -0.23, 0.22], [0.06, 1.05, 0.02, 0.22]], ["#5d8f3c", "#76a548", "#8bb554", "#4f8138"]),
@@ -153,6 +154,8 @@ export const MODELS = {
   hush: make((b) => { b.ball(0, 0, 0, 1, 4, INK, 6, [1, 0.92, 0.9]); }), husheye: make((b) => { b.ball(0, 0, 0, 0.215, 3, "#fbf6ea", 3, [1, 1.22, 0.55]).ball(0, 0, 0.072, 0.115, 2, "#8a49e0", 7, [1, 1.15, 0.45]).ball(0, 0, 0.100, 0.066, 2, "#120b1c", 3, [1, 1.3, 0.55]).ball(0.050, 0.075, 0.122, 0.028, 1, "#ffffff", 7, [1, 1, 0.5]); }), mouth: make((b) => { b.lathe(0, 0, -0.04, [[0, -0.04], [0.20, -0.02], [0.30, 0.05], [0.335, 0.075], [0.30, 0.095]], 24, (k) => ["#4a0f3f", "#6d1b5a", "#1a1024", "#1a1024"][k], 0, "z").ball(0, -0.12, 0.01, 0.15, 2, "#e0567f", 3, [1.1, 0.6, 0.45]); for (let i = 0; i < 11; i += 1) { const a = (i / 11) * 6.283; b.at([Math.cos(a) * 0.30, Math.sin(a) * 0.30, 0.055], [0, 0, a + Math.PI / 2]).lathe(0, 0, 0, [[0.050, 0], [0.036, 0.06], [0, 0.125]], 7, "#fbf6ea", 3); } b.reset(); }),
 };
 for (const [name, [near, far]] of Object.entries(TREES)) { MODELS[name] = near; MODELS[`${name}_far`] = far; }
+/* Pohon versi HP: [dekat, jauh]. */
+export const THIN = Object.fromEntries(Object.entries(TREES).map(([name, list]) => [name, [list[2] || list[1], list[3] || list[1]]]));
 /* Versi jauh untuk benda rumit: titik yang berdekatan dan sewarna dilebur, jadi bentuknya sama dengan jauh lebih sedikit segitiga. */
 const COARSE = { house: 0.085, house2: 0.085, house3: 0.085, house4: 0.085, cabin: 0.085, shop: 0.08, tower: 0.09, tower2: 0.09, tower3: 0.09, station: 0.07, sheep: 0.075, mushroom: 0.07, snowman: 0.075, bush: 0.09, rock: 0.09, clocktower: 0.10, greattree: 0.13, observatory: 0.10, lighthouse: 0.09, skytower: 0.10 };
 function melt(data, cell) {

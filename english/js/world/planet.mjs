@@ -2,6 +2,7 @@
 import { add, sub, mul, dot, cross, norm, len, mix, lerp3, smooth, clamp, damp, hex, fbm, noise, rng, qBasis, qAxis, qMul, qRot } from "./math.mjs";
 import { sphere, BIOMES, FAR } from "./models.mjs";
 import { createTrain, createParticles, drawCloud } from "./train.mjs";
+import { shapeData } from "./gl.mjs";
 
 const TREE = new Set(["oak", "oak2", "blossom", "autumn", "pine", "pine2", "snowpine"]);
 const R = 30, TURNS = 6, FROM = -1.2, TO = 1.31, RAIL = 0.42, STEPS = 6000;
@@ -30,29 +31,26 @@ function ground(d) {
 }
 const poseAt = (s) => { const u = uOf(s), d = dirAt(u), ahead = dirAt(clamp(u + 0.0004)), back = dirAt(clamp(u - 0.0004)); return { pos: mul(d, R + RAIL), rot: qBasis(d, sub(ahead, back)), up: d }; };
 
-export function createPlanet(g, kit, { detail = 1 } = {}) {
-  const scene = kit.scene(), still = kit.scene(), air = g.sprites(), particles = createParticles(scene, air, 140), train = createTrain(scene);
+/* Warna tanah dan kadar rumputnya. */
+const shades = BIOMES.map((b) => ({ ground: b.ground.map(hex), high: hex(b.high), sand: hex(b.sand), water: hex(b.water) })), blend = (one, pick) => lerp3(lerp3(pick(shades[one.a]), pick(shades[one.b]), one.f), pick(shades[one.c]), one.share);
+function paint(q, one, steep) {
+  const a = noise(q[0] * 11, q[1] * 11, q[2] * 11) * 0.5 + 0.5, b = noise(q[0] * 31, q[1] * 31, q[2] * 31) * 0.5 + 0.5; let c = lerp3(lerp3(blend(one, (s) => s.ground[0]), blend(one, (s) => s.ground[1]), smooth(0.25, 0.75, a)), blend(one, (s) => s.ground[2]), smooth(0.55, 0.9, b) * 0.6);
+  const high = Math.max(smooth(1.7, 2.5, one.h + (b - 0.5) * 0.6), smooth(0.30, 0.50, steep)), sand = smooth(0.24, 0.06, one.h + (b - 0.5) * 0.08), bed = smooth(0.62, 0.34, one.distance); c = lerp3(c, blend(one, (s) => s.high), high); c = lerp3(c, blend(one, (s) => s.sand), Math.max(sand, bed * 0.75)); return [...c, (1 - high) * (1 - sand) * (1 - bed)];
+}
+
+/* Seluruh bentuk planet. Dihitung sekali oleh tools/bake-models.mjs; perangkat hanya menghitungnya kalau berkas siap pakai gagal dimuat. */
+const FIELDS = 14; // angka per benda: jenis, stasiun, kata, penanda level, posisi 3, putaran 4, ukuran, fase, letak di rel
+export function planetData({ size = 6, cuts = 26, small = 20, slim = (mesh) => mesh } = {}) {
   /* Permukaan */
-  const { points, faces } = sphere(6), info = points.map(ground), index = new Uint32Array(faces.length * 3), normals = points.map(() => [0, 0, 0]), at = points.map((q, i) => mul(q, R + info[i].h));
+  const { points, faces } = sphere(size), info = points.map(ground), index = new Uint32Array(faces.length * 3), normals = points.map(() => [0, 0, 0]), at = points.map((q, i) => mul(q, R + info[i].h));
   faces.forEach((f, i) => { index.set(f, i * 3); let n = cross(sub(at[f[1]], at[f[0]]), sub(at[f[2]], at[f[0]])); if (dot(n, at[f[0]]) < 0) n = mul(n, -1); for (const k of f) { const o = normals[k]; o[0] += n[0]; o[1] += n[1]; o[2] += n[2]; } });
-  const shades = BIOMES.map((b) => ({ ground: b.ground.map(hex), high: hex(b.high), sand: hex(b.sand), water: hex(b.water) })), blend = (one, pick) => lerp3(lerp3(pick(shades[one.a]), pick(shades[one.b]), one.f), pick(shades[one.c]), one.share);
-  /* Warna tanah dan kadar rumputnya. */
-  function paint(q, one, steep) {
-    const a = noise(q[0] * 11, q[1] * 11, q[2] * 11) * 0.5 + 0.5, b = noise(q[0] * 31, q[1] * 31, q[2] * 31) * 0.5 + 0.5; let c = lerp3(lerp3(blend(one, (s) => s.ground[0]), blend(one, (s) => s.ground[1]), smooth(0.25, 0.75, a)), blend(one, (s) => s.ground[2]), smooth(0.55, 0.9, b) * 0.6);
-    const high = Math.max(smooth(1.7, 2.5, one.h + (b - 0.5) * 0.6), smooth(0.30, 0.50, steep)), sand = smooth(0.24, 0.06, one.h + (b - 0.5) * 0.08), bed = smooth(0.62, 0.34, one.distance); c = lerp3(c, blend(one, (s) => s.high), high); c = lerp3(c, blend(one, (s) => s.sand), Math.max(sand, bed * 0.75)); return [...c, (1 - high) * (1 - sand) * (1 - bed)];
-  }
   const data = new Float32Array(points.length * 11);
   points.forEach((q, i) => { const n = norm(normals[i]), c = paint(q, info[i], 1 - dot(n, q)); data.set([...at[i], c[0], c[1], c[2], 8 + info[i].s / 1000, c[3], ...n], i * 11); });
-  const soil = g.mesh(data, index, true), land = g.batch(soil, 1, { shadow: false, dynamic: false }).add([0, 0, 0], [0, 0, 0, 1]);
-  const wave = water(), sea = g.batch(wave, 1, { shadow: false, dynamic: false }).add([0, 0, 0], [0, 0, 0, 1]);
-  function water() { const ball = sphere(6), wet = new Float32Array(ball.points.length * 11), keep = []; ball.points.forEach((q, i) => { const p = mul(q, R - 0.02), c = blend(info[i], (s) => s.water); wet.set([...p, ...c, 4 + info[i].s / 1000, clamp((-0.02 - info[i].h) / 0.75), ...q], i * 11); }); for (const f of ball.faces) if (f.some((i) => info[i].h < 0.05)) keep.push(...f); return g.mesh(wet, Uint32Array.from(keep), true); }
-  const lifeOf = (values, s) => { const x = clamp(s, 0, 83.99), i = Math.floor(x); return mix(values[i], values[Math.min(83, i + 1)], smooth(0.35, 0.65, x - i)); };
-  function setLife(values) { g.setLife(values); const each = (i) => { const one = info[i]; return one.share > 0.001 ? mix(lifeOf(values, one.s), lifeOf(values, one.s2), one.share) : lifeOf(values, one.s); }; soil.setLife(each); wave.setLife(each); }
-  const rails = g.batch(railMesh(), 1, { shadow: false, dynamic: false }).add([0, 0, 0], [0, 0, 0, 1]);
+  function water() { const ball = sphere(size), wet = new Float32Array(ball.points.length * 11), keep = []; ball.points.forEach((q, i) => { const p = mul(q, R - 0.02), c = blend(info[i], (s) => s.water); wet.set([...p, ...c, 4 + info[i].s / 1000, clamp((-0.02 - info[i].h) / 0.75), ...q], i * 11); }); for (const f of ball.faces) if (f.some((i) => info[i].h < 0.05)) keep.push(...f); return [wet, Uint32Array.from(keep)]; }
   function railMesh() {
     const out = [], order = [], c = hex("#8d969d"), side = [[-0.026, 0.05], [-0.026, 0.108], [0.026, 0.108], [0.026, 0.05]];
-    for (let i = 0; i <= 84 * 26; i += 1) { const s = i / 26, p = poseAt(s), x = qRot(p.rot, [1, 0, 0]); for (const q of [-0.17, 0.17]) side.forEach(([dx, dy], k) => { const v = add(add(p.pos, x, q + dx), p.up, dy), n = norm(add(p.up, x, k < 2 ? -0.7 : 0.7)); out.push(...v, ...c, 8 + s / 1000, 0, ...n); }); if (i) for (const base of [0, 4]) for (let k = 0; k < 3; k += 1) { const a = (i - 1) * 8 + base + k, b = a + 8; order.push(a, a + 1, b + 1, a, b + 1, b); } }
-    return g.mesh(Float32Array.from(out), Uint32Array.from(order));
+    for (let i = 0; i <= 84 * cuts; i += 1) { const s = i / cuts, p = poseAt(s), x = qRot(p.rot, [1, 0, 0]); for (const q of [-0.17, 0.17]) side.forEach(([dx, dy], k) => { const v = add(add(p.pos, x, q + dx), p.up, dy), n = norm(add(p.up, x, k < 2 ? -0.7 : 0.7)); out.push(...v, ...c, 8 + s / 1000, 0, ...n); }); if (i) for (const base of [0, 4]) for (let k = 0; k < 3; k += 1) { const a = (i - 1) * 8 + base + k, b = a + 8; order.push(a, a + 1, b + 1, a, b + 1, b); } }
+    return [Float32Array.from(out), Uint32Array.from(order)];
   }
   /* Benda: posisi dihitung sekali, digambar hanya yang menghadap kamera */
   const props = [], homes = [];
@@ -70,22 +68,49 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
       for (let k = 0; k < 7 && homes.some((o) => len(sub(o, d)) * R < (home ? 1.55 : 0.95)); k += 1) ({ d, h } = spot(s + (k - 3) * 0.02, (near || k % 2 ? side : -side) * (1.35 + k * 0.75))); if (home) homes.push(d);
       props.push({ kind, station, word: j, d, pos: mul(d, R + h - 0.03), rot: qMul(qBasis(d, [Math.sin(j * 2.4 + 1), 0.3, Math.cos(j * 2.4 + 1)]), qAxis([0, 1, 0], home ? 0 : random() * 6)), size: (home ? 0.95 : 0.85) + random() * 0.4, phase: random(), s });
     }
-    for (let j = 0; j < 20; j += 1) {
+    for (let j = 0; j < small; j += 1) {
       const s = station + random(), { d, h } = spot(s, (random() < 0.5 ? -1 : 1) * (0.62 + random() * 5));
       props.push({ kind: biome.small[Math.floor(random() * biome.small.length)], station, d, pos: mul(d, R + h - 0.02), rot: qMul(qBasis(d, [0.3, 0.2, 1]), qAxis([0, 1, 0], random() * 6)), size: 0.7 + random() * 0.5, phase: random(), s });
     }
     const stop = poseAt(station + 0.5); props.push({ kind: "station", plain: true, station, d: stop.up, pos: add(stop.pos, stop.up, -0.02), rot: stop.rot, size: 1, phase: 0, s: station + 0.5 });
     if (station % 12 === 11) { const { d, h } = spot(station + 0.72, -2.1), face = poseAt(station + 0.72); props.push({ kind: biome.mark, station, mark: level, d, pos: mul(d, R + h - 0.05), rot: qMul(qBasis(d, qRot(face.rot, [0, 0, 1])), qAxis([0, 1, 0], Math.PI / 2)), size: 1.35, phase: 0, s: station + 0.72 }); }
   }
+
+  const kinds = [...new Set(props.map((one) => one.kind))], list = new Float32Array(props.length * FIELDS);
+  props.forEach((one, i) => list.set([kinds.indexOf(one.kind), one.station, one.word ?? -1, one.mark ?? -1, ...one.pos, ...one.rot, one.size, one.phase, one.s], i * FIELDS));
+  const life = Float32Array.from(info.flatMap((one) => [one.s, one.s2, one.share]));
+  return { soil: slim({ data, index, life }, "soil"), wave: slim(((w) => ({ data: w[0], index: w[1], life }))(water()), "wave"), rails: (([d, i]) => ({ data: d, index: i }))(railMesh()), kinds, props: list };
+}
+
+export function createPlanet(g, kit, { detail = 1 } = {}) {
+  const { lite } = kit, scene = kit.scene(true), still = kit.scene(), air = g.sprites(), particles = createParticles(scene, air, 140), train = createTrain(scene);
+  const made = kit.pack?.planet() || (() => { const raw = planetData(kit.lite ? { size: 5, cuts: 7, small: 7 } : {}), ready = (one) => ({ ...shapeData(one.data, one.index), life: one.life }); return { ...raw, soil: ready(raw.soil), wave: ready(raw.wave), rails: ready(raw.rails) }; })();
+  const flat = (shape) => g.batch(shape, 1, { shadow: false, dynamic: false }).add([0, 0, 0], [0, 0, 0, 1]);
+  const soil = g.mesh(made.soil, true), wave = g.mesh(made.wave, true), land = flat(soil), sea = flat(wave), rails = flat(g.mesh(made.rails));
+  const props = Array.from({ length: made.props.length / FIELDS }, (_, i) => { const v = made.props.subarray(i * FIELDS, (i + 1) * FIELDS), pos = [v[4], v[5], v[6]]; return { kind: made.kinds[v[0]], station: v[1], word: v[2] < 0 ? undefined : v[2], mark: v[3] < 0 ? undefined : v[3], pos, d: norm(pos), rot: [v[7], v[8], v[9], v[10]], size: v[11], phase: v[12], s: v[13] }; });
+  const lifeOf = (values, s) => { const x = clamp(s, 0, 83.99), i = Math.floor(x); return mix(values[i], values[Math.min(83, i + 1)], smooth(0.35, 0.65, x - i)); };
+  /* Wilayah stasiun yang belum tamat hidup mulai dari stasiunnya lalu melebar keluar sejauh kemajuan pemain. */
+  const heart = Array.from({ length: 84 }, (_, i) => poseAt(i + 0.5).pos), partial = (v) => v > 0.004 && v < 0.996;
+  const reach = (v) => (v < 0.6 ? (v / 0.6) * 3.6 : mix(3.6, 11, ((v - 0.6) / 0.4) ** 0.85)), grown = (v, away) => clamp(0.5 + (reach(v) - away) / 3.4);
+  function setLife(values) {
+    g.setLife(values); const whole = values.map((v) => (partial(v) ? 0 : v)), some = values.map((v, i) => i).filter((i) => partial(values[i]));
+    const each = (shape) => { const at = new Float32Array(shape.points.buffer, shape.points.byteOffset, shape.points.length), life = shape.life; return (i) => {
+      const s = life[i * 3], share = life[i * 3 + 2]; let v = share > 0.001 ? mix(lifeOf(whole, s), lifeOf(whole, life[i * 3 + 1]), share) : lifeOf(whole, s);
+      for (const k of some) { const c = heart[k], x = at[i * 6] - c[0], y = at[i * 6 + 1] - c[1], z = at[i * 6 + 2] - c[2], far = x * x + y * y + z * z; if (far < 170) v = Math.max(v, grown(values[k], Math.sqrt(far))); }
+      return v; }; };
+    soil.setLife(each(made.soil)); wave.setLife(each(made.wave));
+  }
+  // Nilai hidup satu titik di wilayah stasiun yang baru sebagian terbuka; null berarti ikut nilai stasiunnya.
+  const lifeHere = (station, pos) => (partial(life[station]) ? grown(life[station], len(sub(pos, heart[station]))) : null);
   const sleepers = Array.from({ length: Math.floor(84 * UNIT / 0.26) }, (_, i) => { const s = (i * 0.26) / UNIT, p = poseAt(s); return { s, d: p.up, pos: p.pos, rot: p.rot }; });
   /* Rumput per stasiun, dibuat saat pertama kali terlihat */
   const meadows = new Map(), DENSE = [430, 430, 170, 470, 330, 120, 70];
   function meadow(station) {
     if (meadows.has(station)) return meadows.get(station); const random = rng(station + 900), want = Math.round(DENSE[Math.floor(station / 12)] * detail), item = g.batch(kit.shape("tuft"), Math.max(8, want), { shadow: false, dynamic: false, thin: true }); item.visible = false;
-    for (let i = 0; i < want; i += 1) { const p = poseAt(station + random()), d = norm(add(p.pos, qRot(p.rot, [1, 0, 0]), (random() < 0.5 ? -1 : 1) * (0.5 + random() ** 1.4 * 5))), one = ground(d); if (one.h < 0.2 || one.h > 2.1) continue; const c = paint(d, one, 0); if (c[3] < 0.55) continue; item.add(mul(d, R + one.h - 0.05), qMul(qBasis(d, [0.3, 0.2, 1]), qAxis([0, 1, 0], random() * 6)), 0.9 + random() * 0.6, [c[0], c[1], c[2], 1], one.s, random(), 1); }
+    for (let i = 0; i < want; i += 1) { const p = poseAt(station + random()), d = norm(add(p.pos, qRot(p.rot, [1, 0, 0]), (random() < 0.5 ? -1 : 1) * (0.5 + random() ** 1.4 * 5))), one = ground(d); if (one.h < 0.2 || one.h > 2.1) continue; const c = paint(d, one, 0); if (c[3] < 0.55 || (lifeHere(station, p.pos) ?? 1) < 0.62) continue; item.add(mul(d, R + one.h - 0.05), qMul(qBasis(d, [0.3, 0.2, 1]), qAxis([0, 1, 0], random() * 6)), 0.9 + random() * 0.6, [c[0], c[1], c[2], 1], one.s, random(), 1); }
     meadows.set(station, item); return item;
   }
-  const clouds = Array.from({ length: 22 }, (_, i) => { const random = rng(i + 400); return { d: norm([random() - 0.5, random() - 0.5, random() - 0.5]), size: 1.0 + random() * 1.3, height: 5.6 + random() * 2.4, speed: 0.006 + random() * 0.012 }; });
+  const clouds = Array.from({ length: lite ? 12 : 22 }, (_, i) => { const random = rng(i + 400); return { d: norm([random() - 0.5, random() - 0.5, random() - 0.5]), size: 1.0 + random() * 1.3, height: 5.6 + random() * 2.4, speed: 0.006 + random() * 0.012 }; });
 
   let life = new Array(84).fill(0), shown = new Array(84).fill(0), words = {}, strongest = 0, seenFrom = null;
   const cam = { d: dirAt(uOf(0.5)), dist: 78, want: 78, target: null, spin: [0, 0], tilt: 0 };
@@ -97,13 +122,16 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
     const view = norm(eye), key = [...view.map((x) => Math.round(x * 18)), Math.round(len(eye) / 5), strongest].join();
     if (key === seenFrom) return; seenFrom = key;
     still.clear(still.names());
-    const edge = Math.max(0.05, R / len(eye) - 0.18), far = len(eye) > 62, spot_ = mul(cam.d, R), axis = norm(sub(spot_, eye)), cast = clamp(cam.dist * 0.72, 10, 34) + 3;
+    const edge = Math.max(0.05, R / len(eye) - 0.18), far = len(eye) > 62, spot_ = mul(cam.d, R), axis = norm(sub(spot_, eye)), cast = lite ? 9 : clamp(cam.dist * 0.72, 10, 34) + 3;
     // Yang di luar pandangan tidak digambar, dan yang jauh dari pusat layar tidak perlu bayangan.
     const seen = (pos) => { if (far) return true; const way = sub(pos, eye), l = len(way); return l < 5 || dot(way, axis) / l > 0.47; }, shade = (pos) => (len(sub(pos, spot_)) < cast ? "" : "@");
+    const low = lite && detail < 0.07; let turn = 0; // tingkat terendah: model sederhana dipakai lebih dekat, separuh hiasan di kejauhan dilewati
     for (const p of props) {
       if (dot(p.d, view) < edge || (far && p.word === undefined && p.mark === undefined) || !seen(p.pos)) continue;
-      const away = len(sub(p.pos, eye)), name = FAR.has(p.kind) && (detail < 0.6 || away > (TREE.has(p.kind) ? 19 : 23)) ? `${p.kind}_far` : p.kind, tag = far && detail < 0.6 ? "@" : shade(p.pos), kind = name + tag, options = { shadow: !tag };
-      if (p.word === undefined) { still.get(kind, options).add(p.pos, p.rot, p.size, null, p.s, p.phase); continue; }
+      if (lite && far && p.word % 3 && !words[p.station]?.[p.word]) continue; // dari jauh, sepertiga benda yang belum hidup cukup
+      const away = len(sub(p.pos, eye)); if (low && p.word === undefined && p.mark === undefined && away > 15 && (turn += 1) % 2) continue;
+      const name = FAR.has(p.kind) && (lite ? away > (low ? 9 : 17) : detail < 0.6 || away > (TREE.has(p.kind) ? 19 : 23)) ? `${p.kind}_far` : p.kind, tag = far && (lite || detail < 0.6) ? "@" : shade(p.pos), kind = name + tag, options = { shadow: !tag };
+      if (p.word === undefined) { const own = lifeHere(p.station, p.pos); still.get(kind, options).add(p.pos, p.rot, p.size, null, own === null ? p.s : -2 - own, p.phase); continue; }
       const w = words[p.station]?.[p.word]; // { s: kekuatan, due }
       still.get(kind, options).add(p.pos, p.rot, w ? p.size * (0.72 + Math.min(5, w.s) * 0.08) : p.size * 0.72, w?.due ? [0.55, 0.43, 0.28, 0.72] : null, w ? -3 : -2, p.phase);
     }
@@ -113,7 +141,7 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
   return {
     kind: "planet", greet: false, quality(next) { if (next !== detail) { detail = next; seenFrom = null; } }, stationPoint: (i, lift = 1.5) => mul(poseAt(i + 0.5).up, R + RAIL + lift), cam,
     levelPoint: (i) => mul(dirAt(uOf(i * 12 + 6)), R + 2),
-    sync({ stations, learned, jump = false }) { life = stations.map((v) => (v <= 0 ? 0 : 0.6 + v * 0.4)); words = learned; strongest += 1; if (jump) shown = life.slice(); setLife(shown); },
+    sync({ stations, learned, jump = false }) { const before = life; life = stations.map((v) => (v <= 0 ? 0 : 0.6 + v * 0.4)); life.forEach((v, i) => { if (v !== before[i] && meadows.has(i)) { meadows.get(i).free(); meadows.delete(i); } }); words = learned; strongest += 1; if (jump) shown = life.slice(); setLife(shown); },
     focus(station, { dist = 17, jump = false } = {}) { cam.target = dirAt(uOf(station + 0.5)); cam.want = dist; cam.spin = [0, 0]; if (jump) { cam.d = cam.target; cam.dist = dist; cam.target = null; } },
     sendTrain(station, jump = false) { trainTo = station + 0.5; if (jump || Math.abs(trainTo - trainS) > 3) trainS = jump ? trainTo : trainTo - Math.sign(trainTo - trainS) * 1.2; },
     drag(dx, dy, height) { const k = (cam.dist * 0.75) / height / R; cam.target = null; cam.spin = [-dx * k, dy * k]; turnBy(cam.spin); },
@@ -133,7 +161,7 @@ export function createPlanet(g, kit, { detail = 1 } = {}) {
       particles.update(dt, norm);
       scene.clear(["blades", "cloud", "balloon", "bird"]);
       for (const p of props) if (p.kind === "windmill") scene.get("blades").add(add(p.pos, qRot(p.rot, [0, 2.03, 0.76])), qMul(p.rot, qAxis([0, 0, 1], t * 0.8)), 1.35, null, p.s);
-      for (const c of clouds) { const d = qRot(qAxis([0, 1, 0], t * c.speed), c.d); const at = mul(d, R + c.height), fade = smooth(5, 15, len(sub(at, cam.eye || [0, 0, 999]))); if (dot(d, norm(cam.eye || d)) < -0.1 || fade < 0.02) continue; const { east, north } = frameOf(d); scene.get("cloud", { shadow: true, ghost: true }).add(at, qBasis(d, north), c.size); drawCloud(air, at, c.size, Math.round(c.speed * 1e5) % 12, [east, d, north], 0.9 * fade); }
+      for (const c of clouds) { const d = qRot(qAxis([0, 1, 0], t * c.speed), c.d); const at = mul(d, R + c.height), fade = smooth(5, 15, len(sub(at, cam.eye || [0, 0, 999]))); if (dot(d, norm(cam.eye || d)) < -0.1 || fade < 0.02) continue; const { east, north } = frameOf(d); if (!lite) scene.get("cloud", { shadow: true, ghost: true }).add(at, qBasis(d, north), c.size); drawCloud(air, at, c.size, Math.round(c.speed * 1e5) % 12, [east, d, north], 0.9 * fade); }
       for (let i = 0; i < 9; i += 1) { const u = uOf(trainS + 0.6), d = norm(add(dirAt(u), [Math.sin(t * 0.13 + i * 0.5) * 0.12, Math.cos(t * 0.11 + i * 0.9) * 0.1, Math.cos(t * 0.13 + i * 0.5) * 0.12])), next = norm(add(dirAt(u), [Math.sin(t * 0.13 + i * 0.5 + 0.02) * 0.12, Math.cos(t * 0.11 + i * 0.9 + 0.02) * 0.1, Math.cos(t * 0.13 + i * 0.5 + 0.02) * 0.12])); scene.get("bird").add(mul(d, R + 3.4 + (i % 3) * 0.4), qBasis(d, sub(next, d)), [0.9, 0.9 + Math.sin(t * 9 + i) * 2.2, 0.9], null, -1); }
       const b = norm(add(dirAt(uOf(trainS + 0.9)), frameOf(cam.d).north, 0.06)); scene.get("balloon").add(mul(b, R + 3 + Math.sin(t * 0.5) * 0.25), qBasis(b, [0, 1, 0]), 0.8);
     },

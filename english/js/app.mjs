@@ -50,7 +50,9 @@ const warning = () => (store.storageWorks ? "" : `<p class="warn" role="alert">B
 // Halaman menu: panel di sisi kanan, planet tetap hidup di sisi kiri.
 function frame(tab, main) {
   document.body.className = "on-page"; closeMap?.(); closeMap = null;
-  const planet = S().onboarded && world.available() ? world.showPlanet() : null;
+  // Di HP halaman menu menutupi planet, jadi planetnya diistirahatkan.
+  const covered = innerWidth < 1000; world.rest(covered);
+  const planet = S().onboarded && !covered && world.available() ? world.showPlanet() : null;
   if (planet) { planet.greet = tab === "shop"; const at = LEVELS.findIndex((level) => level.id === S().level) * 12, open = frame.station ?? at; planet.sync({ ...snapshot(), jump: true }); planet.sendTrain(open, true); planet.focus(open, { dist: tab === "shop" ? 6.5 : 17 }); if (planet.cam.dist > 40) planet.cam.dist = 40; music.play("map", Math.floor(open / 12)); }
   app.innerHTML = `<div class="screen">${hud()}${dock(tab)}<div class="page">${warning()}<main id="main" tabindex="-1">${main}</main></div></div>`;
   const page = $(".page"); if (planet) world.cover(0, innerWidth >= 1000 ? page.offsetWidth + 24 : 0);
@@ -100,10 +102,17 @@ async function home() {
   closeMap?.(); closeMap = null; document.body.className = "on-map";
   app.innerHTML = `<div class="screen" id="map">${hud(`<button type="button" class="tool" id="globe" aria-label="Lihat seluruh planet">${token("globe", 30)}</button><button type="button" class="tool" data-view="list" aria-label="Tampilkan sebagai daftar">${token("list", 24)}</button>`)}${warning()}${levelLine(S().level, "jump")}<div id="pins"></div><div id="word-bubble" class="word-bubble" hidden></div><aside class="side-card">${side()}</aside><main id="main" tabindex="-1"><section class="ticket" id="ticket" aria-live="polite"><p class="loading">Menyiapkan peron</p></section></main>${dock("home")}</div>`;
   const stop = await showMap({ lessonOpen, unitOpen, nextLesson, start: (path) => depart(path), askExam, stillHere: () => currentRoute() === "home" && Boolean($("#map")) });
-  if (currentRoute() === "home" && $("#map")) closeMap = stop; else stop();
+  if (currentRoute() === "home" && $("#map")) { closeMap = stop; askMotion(); } else stop();
   return undefined;
 }
-function depart(path) { frame.station = stationOf(path.split("/")[0]); sfx("whistle"); setTimeout(() => go(`lesson/${path}`), S().settings.motion ? 650 : 0); }
+/* HP dalam mode hemat baterai sering mematikan semua animasi. Pemain ditanya sekali, bukan dibiarkan mengira gamenya rusak. */
+function askMotion() {
+  const set = S().settings; if (!store.systemStill() || !set.motion || set.forceMotion || set.askedMotion) return;
+  set.askedMotion = true; store.save();
+  const dialog = sheet(`${fox("think", { size: 120 })}<h2>Animasinya lagi mati</h2><p>HP-mu sedang mematikan animasi, biasanya karena mode hemat baterai atau skala animasi di Opsi pengembang. Mau keretanya tetap jalan di game ini?</p><div class="row"><button type="button" class="btn" id="move">Nyalakan animasi</button><button type="button" class="btn ghost" id="still">Biarkan mati</button></div>`);
+  $("#move", dialog).onclick = () => { set.forceMotion = true; store.save(); applyMotion(); dialog.close(); }; $("#still", dialog).onclick = () => dialog.close();
+}
+function depart(path) { frame.station = stationOf(path.split("/")[0]); sfx("whistle"); setTimeout(() => go(`lesson/${path}`), store.motionOn() ? 650 : 0); }
 async function listHome() {
   const level = levelOf(S().level) || LEVELS[0];
   frame("home", `<p class="loading">Menyiapkan jalur</p>`);
@@ -138,7 +147,7 @@ function askExam(id) {
 
 /* ---------- Sesi ---------- */
 // Pintu geser stasiun saat pindah dari planet ke perjalanan.
-function curtain() { if (!S().settings.motion || !world.ready) return; const veil = document.createElement("div"); veil.className = "curtain"; veil.setAttribute("aria-hidden", "true"); document.body.append(veil); setTimeout(() => veil.remove(), 900); }
+function curtain() { if (!store.motionOn() || !world.ready) return; const veil = document.createElement("div"); veil.className = "curtain"; veil.setAttribute("aria-hidden", "true"); document.body.append(veil); setTimeout(() => veil.remove(), 900); }
 function rideOf(level, options = {}) {
   if (!world.available()) return null;
   curtain(); closeMap?.(); closeMap = null;
@@ -149,7 +158,7 @@ function session(options) {
   document.body.className = "in-session";
   const level = options.level || S().level, ride = rideOf(level, { boss: options.boss ? options.items.length : 0 });
   if (ride) { world.cover(innerHeight * 0.45); music.play(options.boss ? "boss" : "ride", order(level)); }
-  stopSession = play(app, { retry: true, ride, stage: { boost: (on) => world.scene?.boost?.(on), phase: (n) => world.scene?.phase?.(n) }, cover: (pixels) => world.cover(pixels), onCombo: (combo) => music.heat(combo), onExit: () => go(options.back || "home"), onMuted: () => toast("Soal suara dimatikan. Nyalakan lagi di Pengaturan."), ...options, onFinish: (result) => { stopSession = null; options.onFinish(result); }, onFail: (result) => { stopSession = null; (options.onFail || (() => {}))(result); } });
+  stopSession = play(app, { retry: true, ride, scenery: levelOf(level)?.scene, stage: { boost: (on) => world.scene?.boost?.(on), phase: (n) => world.scene?.phase?.(n) }, cover: (pixels, box) => { world.cover(pixels); world.shut([box]); }, onCombo: (combo) => music.heat(combo), onExit: () => go(options.back || "home"), onMuted: () => toast("Soal suara dimatikan. Nyalakan lagi di Pengaturan."), ...options, onFinish: (result) => { stopSession = null; options.onFinish(result); }, onFail: (result) => { stopSession = null; (options.onFail || (() => {}))(result); } });
 }
 const settleView = () => { const box = $(".result .card-box"); if (world.scene?.kind === "ride" && box) world.cover(box.offsetHeight); };
 const lone = (mood, size = 130) => (world.ready ? "" : fox(mood, { size })); // rubah 3D sudah ada di layar, jadi gambar ini hanya untuk tampilan daftar
@@ -159,7 +168,7 @@ function complete({ xp, result, accuracy = result?.accuracy, seconds = result?.s
   sfx("finish"); if (won) for (let i = 1; i <= won; i += 1) setTimeout(() => sfx("star", i), 350 + i * 260);
   document.body.className = "in-session";
   const cell = (value, label) => `<div><b>${value}</b><span>${label}</span></div>`, from = Math.max(0, (me => me.got - xp - bonus)(store.rank())), gain = (name, words) => `<p class="gain">${token(name, 26)} ${words}</p>`, me = store.rank();
-  app.innerHTML = `<main class="result" id="main" tabindex="-1">${S().settings.motion ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 22 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 7) * 0.12}s;--c:var(--c${i % 4})"></i>`).join("")}</div>` : ""}<div class="rays" aria-hidden="true"></div><div class="card-box">${lone("cheer")}<h1>${title}</h1>${won ? stars(won) : ""}<p>${text}</p>${aims.length ? `<ul class="aims">${aims.map(([words, ok]) => `<li class="${ok ? "on" : ""}">${words}<span class="sr">${ok ? ", tercapai" : ", belum"}</span></li>`).join("")}</ul>` : ""}<div class="score">${cell(`+${xp + bonus}`, bonus ? `XP, ${bonus} dari peluit` : "XP")}${accuracy === undefined ? "" : cell(`${accuracy}%`, "Akurasi")}${combo > 2 ? cell(combo, "Beruntun") : ""}${seconds === undefined ? "" : cell(`${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`, "Waktu")}</div><div class="rank"><span class="lv">${me.level}</span><div><b>${gained.rankUp ? `Naik ke pangkat ${me.level}! ${me.title}` : me.title}</b><span class="xp"><i style="--from:${from / me.need};transform:scaleX(${me.got / me.need})"></i><em>${nf.format(me.got)}/${nf.format(me.need)} XP</em></span></div></div><div class="gains">${gained.rankUp ? gain("medal", `Pangkat ${me.level}, +${store.RANK_GEMS} permata`) : ""}${gained.streakUp ? gain("flame", `Streak ${S().streak.count} hari`) : ""}${gained.goalMet ? gain("gem", "Target harian tercapai, +10 permata") : ""}${result?.rescued ? gain("hush", `${result.rescued} kata direbut dari Hening`) : ""}${gifts.map((gift) => gain("gem", `${gift.need} bintang di level ini, +${gift.gems} permata`)).join("")}${badges.map((badge) => gain("star", `Lencana ${badge.name}, +25 permata`)).join("")}${extra}</div><div class="row">${buttons}<button type="button" class="btn" id="continue">Lanjut</button></div></div></main>`; settleView();
+  app.innerHTML = `<main class="result" id="main" tabindex="-1">${store.motionOn() ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 22 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 7) * 0.12}s;--c:var(--c${i % 4})"></i>`).join("")}</div>` : ""}<div class="rays" aria-hidden="true"></div><div class="card-box">${lone("cheer")}<h1>${title}</h1>${won ? stars(won) : ""}<p>${text}</p>${aims.length ? `<ul class="aims">${aims.map(([words, ok]) => `<li class="${ok ? "on" : ""}">${words}<span class="sr">${ok ? ", tercapai" : ", belum"}</span></li>`).join("")}</ul>` : ""}<div class="score">${cell(`+${xp + bonus}`, bonus ? `XP, ${bonus} dari peluit` : "XP")}${accuracy === undefined ? "" : cell(`${accuracy}%`, "Akurasi")}${combo > 2 ? cell(combo, "Beruntun") : ""}${seconds === undefined ? "" : cell(`${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`, "Waktu")}</div><div class="rank"><span class="lv">${me.level}</span><div><b>${gained.rankUp ? `Naik ke pangkat ${me.level}! ${me.title}` : me.title}</b><span class="xp"><i style="--from:${from / me.need};transform:scaleX(${me.got / me.need})"></i><em>${nf.format(me.got)}/${nf.format(me.need)} XP</em></span></div></div><div class="gains">${gained.rankUp ? gain("medal", `Pangkat ${me.level}, +${store.RANK_GEMS} permata`) : ""}${gained.streakUp ? gain("flame", `Streak ${S().streak.count} hari`) : ""}${gained.goalMet ? gain("gem", "Target harian tercapai, +10 permata") : ""}${result?.rescued ? gain("hush", `${result.rescued} kata direbut dari Hening`) : ""}${gifts.map((gift) => gain("gem", `${gift.need} bintang di level ini, +${gift.gems} permata`)).join("")}${badges.map((badge) => gain("star", `Lencana ${badge.name}, +25 permata`)).join("")}${extra}</div><div class="row">${buttons}<button type="button" class="btn" id="continue">Lanjut</button></div></div></main>`; settleView();
   const next = $("#continue"); next.onclick = () => go(back); next.focus({ preventScroll: true });
 }
 function failed({ title, text, again, back = "home" }) {
@@ -232,7 +241,7 @@ function placed(index) {
 }
 function welcome() {
   document.body.className = "in-session";
-  const planet = world.available() ? world.showPlanet() : null, wide = innerWidth >= 1000;
+  world.rest(false); const planet = world.available() ? world.showPlanet() : null, wide = innerWidth >= 1000;
   if (planet) { planet.sync({ stations: new Array(84).fill(0), learned: {}, jump: true }); planet.sendTrain(0, true); planet.focus(8, { dist: 76, jump: true }); world.cover(wide ? 0 : innerHeight * 0.5, wide ? innerWidth * -0.46 : 0); music.play("map", 4); }
   const who = name(), scenes = [
     [`${who ? `Halo, ${esc(who)}.` : "Halo, Masinis."} Planet ini dulu penuh kata.`, "Setiap pohon, rumah, dan kota tumbuh dari kata yang masih diingat orang."],
@@ -381,7 +390,7 @@ async function story(id) {
       bubble.onclick = () => { const text = $("em", bubble); text.hidden = !text.hidden; bubble.setAttribute("aria-expanded", !text.hidden); say(now.en); };
       if (S().settings.listen) say(now.en);
     }
-    lines.lastElementChild.scrollIntoView({ block: "center", behavior: S().settings.motion ? "smooth" : "auto" });
+    lines.lastElementChild.scrollIntoView({ block: "center", behavior: store.motionOn() ? "smooth" : "auto" });
     return undefined;
   };
   button.onclick = step; step(); window.scrollTo(0, 0);
@@ -435,13 +444,13 @@ async function profile() {
 }
 function settings() {
   const { settings: set } = S(), theme = document.documentElement.dataset.theme;
-  const toggle = (key, label, text) => `<label class="setting"><span><b>${label}</b><small>${text}</small></span><input type="checkbox" role="switch" data-set="${key}" ${set[key] ? "checked" : ""}></label>`;
+  const toggle = (key, label, text) => `<label class="setting"><span><b>${label}</b><small>${text}</small></span><input type="checkbox" role="switch" data-set="${key}" ${(key === "motion" ? store.motionOn() : set[key]) ? "checked" : ""}></label>`;
   const select = (key, label, list) => `<label class="setting"><span><b>${label}</b></span><select data-set="${key}">${list.map(([value, text]) => `<option value="${value}" ${String(set[key]) === String(value) ? "selected" : ""}>${text}</option>`).join("")}</select></label>`;
   frame("profile", `<a class="crumb" href="#profile">${icon("back", 18)} Profil</a><h1>Pengaturan</h1><section class="card"><h2>Belajar</h2>${select("goal", "Target harian", [[15, "Santai, 15 XP"], [30, "Rutin, 30 XP"], [50, "Serius, 50 XP"], [100, "Ngebut, 100 XP"]])}<div class="setting"><span><b>Tes penempatan</b><small>Langsung naik di level yang pas</small></span><a class="btn small ghost" href="#placement">Mulai tes</a></div></section>
   <section class="card"><h2>Suara</h2><label class="setting"><span><b>Volume</b></span><input type="range" min="0" max="1" step="0.05" data-set="volume" value="${set.volume}"></label>${toggle("music", "Musik", "Makin panas saat kamu benar beruntun")}${toggle("sound", "Efek suara", "Kereta, ombak, burung, dan bunyi jawaban")}${navigator.vibrate && matchMedia("(pointer:coarse)").matches ? toggle("buzz", "Getaran", "HP bergetar pelan saat kamu menjawab") : ""}${toggle("listen", "Soal menyimak", "Matikan kalau lagi nggak bisa dengar")}${toggle("speak", "Soal berbicara", "Perlu mikrofon. Suaramu diproses layanan bawaan browser")}${select("accent", "Aksen", [["en-US", "Amerika"], ["en-GB", "Inggris"], ["en-AU", "Australia"]])}${select("speed", "Kecepatan bicara", [[0.8, "Pelan"], [0.95, "Normal"], [1.1, "Cepat"]])}<p class="hint">Peluit, uap, dan deru keretanya rekaman lokomotif sungguhan. <a href="./audio/CREDITS.md" target="_blank" rel="noopener">Lihat sumber suara</a></p></section>
-  <section class="card"><h2>Tampilan</h2><label class="setting"><span><b>Tema</b><small>Berlaku di seluruh ilyxx.dev</small></span><select id="theme">${[["light", "Terang"], ["paper", "Kertas"], ["dark", "Gelap"]].map(([value, text]) => `<option value="${value}" ${value === theme ? "selected" : ""}>${text}</option>`).join("")}</select></label>${toggle("motion", "Animasi", "Gerak kamera, kereta, dan papan")}${select("graphics", "Dunia 3D", [["auto", "Otomatis"], ["high", "Paling bagus"], ["low", "Hemat baterai"], ["off", "Mati"]])}</section>
+  <section class="card"><h2>Tampilan</h2><label class="setting"><span><b>Tema</b><small>Berlaku di seluruh ilyxx.dev</small></span><select id="theme">${[["light", "Terang"], ["paper", "Kertas"], ["dark", "Gelap"]].map(([value, text]) => `<option value="${value}" ${value === theme ? "selected" : ""}>${text}</option>`).join("")}</select></label>${toggle("motion", "Animasi", "Gerak kamera, kereta, dan papan")}${select("graphics", "Dunia 3D", [["auto", "Otomatis"], ["high", "Paling bagus, lebih berat"], ["low", "Paling ringan"], ["off", "Mati"]])}</section>
   <section class="card"><h2>Data</h2><p class="hint">Progresmu cuma ada di browser ini. Simpan cadangan sebelum ganti perangkat.</p><div class="row start"><button type="button" class="btn small ghost" id="export">Unduh cadangan</button><button type="button" class="btn small ghost" id="import">Pulihkan cadangan</button><input type="file" id="file" accept="application/json,.json" hidden><button type="button" class="btn small danger" id="wipe">Hapus progres</button></div></section>`);
-  $$("[data-set]").forEach((field) => { field.onchange = () => { const key = field.dataset.set; set[key] = field.type === "checkbox" ? field.checked : typeof set[key] === "number" ? Number(field.value) : field.value; store.save(); applyMotion(); if (key === "music") music.refresh(); if (key === "volume") { loudness(); sfx("right"); } if (key === "sound") { ambience.refresh(); sfx("right"); } if (key === "graphics") { world.graphics(field.value); settings(); } if (key === "accent" || key === "speed") say("Hello! Nice to meet you."); }; });
+  $$("[data-set]").forEach((field) => { field.onchange = () => { const key = field.dataset.set; set[key] = field.type === "checkbox" ? field.checked : typeof set[key] === "number" ? Number(field.value) : field.value; if (key === "motion") set.forceMotion = field.checked; store.save(); applyMotion(); if (key === "music") music.refresh(); if (key === "volume") { loudness(); sfx("right"); } if (key === "sound") { ambience.refresh(); sfx("right"); } if (key === "graphics") { world.graphics(field.value); settings(); } if (key === "accent" || key === "speed") say("Hello! Nice to meet you."); }; });
   $("#theme").onchange = (event) => { document.documentElement.dataset.theme = event.target.value; try { localStorage.setItem("jlpt_n3_theme", event.target.value); } catch { /* Tema tetap berlaku untuk sesi ini. */ } themeColor(); };
   $("#export").onclick = () => download(new Blob([store.exportData()], { type: "application/json" }), `english-sidequest-${today()}.json`);
   $("#import").onclick = () => $("#file").click();
@@ -481,7 +490,7 @@ async function route() {
     $("#reload").onclick = route;
   }
 }
-const applyMotion = () => document.documentElement.classList.toggle("still", !S().settings.motion);
+const applyMotion = () => document.documentElement.classList.toggle("still", !store.motionOn());
 const themeColor = () => { $('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue("--p2").trim(); };
 
 document.addEventListener("click", (event) => {
@@ -513,4 +522,11 @@ document.addEventListener("click", (event) => {
 window.addEventListener("hashchange", route);
 window.addEventListener("ilyxx:profile", () => { if (currentRoute() === "profile") route(); });
 world.on((what) => { if (what === "lost") route(); });
-applyMotion(); themeColor(); route();
+/* Layar pembuka baru pergi setelah layar pertama benar-benar tergambar: keretanya melaju keluar, dunianya sudah menunggu di belakang. */
+async function depart2D() {
+  const boot = $("#boot"); if (!boot) return;
+  if (world.ready && world.scene) await new Promise((done) => { let left = 3; const off = world.on((what) => { if (what === "frame" && (left -= 1) === 0) { off(); done(); } }); setTimeout(() => { off(); done(); }, 900); });
+  if (!store.motionOn()) { boot.remove(); return; }
+  boot.classList.add("go"); setTimeout(() => boot.remove(), 700);
+}
+applyMotion(); themeColor(); try { await world.prepare(); await route(); } finally { depart2D(); }

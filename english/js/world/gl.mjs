@@ -1,6 +1,7 @@
 // Mesin WebGL2 kecil untuk English Sidequest. Semua benda digambar oleh satu shader dengan instancing.
 import { mat4Mul, ortho, lookAt, add, mul, sub, cross, norm, dot } from "./math.mjs";
 import * as S from "./shaders.mjs";
+import * as L from "./shaders-lite.mjs";
 
 const V = 11; // angka per titik dari pembuat model: posisi 3, warna 3, bahan, w, arah permukaan 3 (nol = dihitung)
 /* Arah permukaan yang halus: sisi yang hampir searah dibaurkan, sudut tajam tetap tajam. */
@@ -33,26 +34,24 @@ function weld(bytes) {
     const o = i * 6; let h = 2166136261; for (let k = 0; k < 6; k += 1) h = Math.imul(h ^ words[o + k], 16777619) ^ (h >>> 13); let at = (h >>> 0) & (size - 1);
     for (;;) { const id = table[at]; if (id < 0) { table[at] = used; out.set(words.subarray(o, o + 6), used * 6); index[i] = used; used += 1; break; } const q = id * 6; if (out[q] === words[o] && out[q + 1] === words[o + 1] && out[q + 2] === words[o + 2] && out[q + 3] === words[o + 3] && out[q + 4] === words[o + 4] && out[q + 5] === words[o + 5]) { index[i] = id; break; } at = (at + 1) & (size - 1); }
   }
-  return { points: out.subarray(0, used * 6), index };
+  return { points: out.slice(0, used * 6), index };
 }
+/* Bentuk siap unggah: 24 byte per titik dan daftar segitiga. Dipakai di perangkat dan oleh tools/bake-models.mjs. */
+export function shapeData(data, index) { if (index) return { points: new Uint32Array(pack(data)), index }; return weld(pack(smoothNormals(data))); }
 
-export function createGL(canvas) {
-  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, depth: false, powerPreference: "high-performance", stencil: false });
+/* lite: jalur HP. Gambar langsung ke layar (tepi dihaluskan oleh perangkat sendiri), tanpa kanvas antara dan efek kamera. */
+export function createGL(canvas, { lite = false } = {}) {
+  const gl = canvas.getContext("webgl2", { antialias: lite, alpha: false, depth: lite, powerPreference: "high-performance", stencil: false });
   if (!gl) return null;
-  const compile = (vs, fs) => {
-    const program = gl.createProgram();
-    for (const [type, source] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
-      const shader = gl.createShader(type); gl.shaderSource(shader, source); gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(shader));
-      gl.attachShader(program, shader);
-    }
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(program));
+  // Semua shader dikirim dulu, baru hasilnya diperiksa, supaya perangkat bisa menyusunnya bersamaan.
+  const send = (vs, fs) => { const program = gl.createProgram(), parts = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([type, source]) => { const shader = gl.createShader(type); gl.shaderSource(shader, lite ? source.replace("#version 300 es", "#version 300 es\n#define LITE") : source); gl.compileShader(shader); gl.attachShader(program, shader); return shader; }); gl.linkProgram(program); return { program, parts }; };
+  const settle = ({ program, parts }) => {
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(parts.map((shader) => gl.getShaderInfoLog(shader)).join("\n") || gl.getProgramInfoLog(program));
     const u = {}; for (let i = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS) - 1; i >= 0; i -= 1) { const info = gl.getActiveUniform(program, i); u[info.name] = [gl.getUniformLocation(program, info.name), info.type]; }
     return { program, u };
   };
-  const main = compile(S.VERTEX, S.FRAGMENT), depth = compile(S.VERTEX.replace("#version 300 es", "#version 300 es\n#define DEPTH"), S.DEPTH_FRAGMENT), sky = compile(S.SCREEN, S.SKY), sprite = compile(S.SPRITE_VERTEX, S.SPRITE_FRAGMENT);
-  const blur = compile(S.SCREEN, S.BLUR), bright = compile(S.SCREEN, S.BRIGHT), smear = compile(S.SCREEN, S.SMEAR), final = compile(S.SCREEN, S.FINAL);
+  const [main, depth, sky, sprite, maker, ...extra] = [lite ? [L.LITE_VERTEX, L.LITE_PLAIN] : [S.VERTEX, S.FRAGMENT], [S.VERTEX.replace("#version 300 es", "#version 300 es\n#define DEPTH"), S.DEPTH_FRAGMENT], [S.SCREEN, S.SKY], [S.SPRITE_VERTEX, S.SPRITE_FRAGMENT], [S.SCREEN, S.DETAIL], ...(lite ? [[L.LITE_VERTEX, L.LITE_RICH], [L.LITE_VERTEX, L.LITE_GOO], [L.LITE_VERTEX, L.LITE_FIELD], [L.MASK_VERTEX, S.DEPTH_FRAGMENT], [S.SCREEN, L.LITE_SPACE]] : [[S.SCREEN, S.BLUR], [S.SCREEN, S.BRIGHT], [S.SCREEN, S.SMEAR], [S.SCREEN, S.FINAL]])].map((pair) => send(...pair)).map(settle);
+  const [blur, bright, smear, final] = extra, family = lite ? [main, ...extra.slice(0, 3)] : [main], mask = lite ? extra[3] : null, space = lite ? extra[4] : null; // urutan gambar di HP: benda dulu, tanah paling akhir, supaya piksel yang tertutup tidak dihitung
   function use(shader, values) {
     gl.useProgram(shader.program);
     for (const [name, value] of Object.entries(values)) {
@@ -60,6 +59,7 @@ export function createGL(canvas) {
       if (slot[1] === gl.FLOAT) gl.uniform1f(slot[0], value);
       else if (slot[1] === gl.FLOAT_VEC2) gl.uniform2fv(slot[0], value);
       else if (slot[1] === gl.FLOAT_VEC3) gl.uniform3fv(slot[0], value);
+      else if (slot[1] === gl.FLOAT_VEC4) gl.uniform4fv(slot[0], value);
       else if (slot[1] === gl.FLOAT_MAT4) gl.uniformMatrix4fv(slot[0], false, value);
       else gl.uniform1i(slot[0], value);
     }
@@ -69,18 +69,20 @@ export function createGL(canvas) {
   const bindTexture = (unit, texture) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, texture); };
   const options = (filter, wrap) => { for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, filter], [gl.TEXTURE_MAG_FILTER, filter === gl.NEAREST ? filter : gl.LINEAR], [gl.TEXTURE_WRAP_S, wrap], [gl.TEXTURE_WRAP_T, wrap]]) gl.texParameteri(gl.TEXTURE_2D, key, value); };
 
-  const look = { samples: 4, post: true, grass: 1 };
+  const look = { samples: 4, post: true, grass: 1, cast: true }; // cast: benda diam ikut menjatuhkan bayangan
   const N = 18; // float per benda: posisi 3, putaran 4, skala 3, warna 4, data 4
-  function mesh(data, index, keep) { // data: lihat V di atas; index: daftar titik segitiga (opsional)
-    const buffer = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, buffer); let points = pack(index ? data : smoothNormals(data)); const raw = keep ? new Int8Array(points) : null; if (!index) ({ points, index } = weld(points)); gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
-    const item = { buffer, count: index.length, index: null };
+  function mesh(shape, keep) { // shape: hasil shapeData
+    const { points, index } = shape, buffer = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, buffer); const raw = keep ? new Int8Array(points.slice().buffer) : null; gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
+    // Kelompok bahan: 0 biasa, 1 papan huruf dan bulu, 2 Hening, 3 tanah dan air.
+    let group = 0; if (lite) { const mats = new Float32Array(points.buffer, points.byteOffset, points.length), first = Math.floor(mats[5] + 0.5); if (first === 8 || first === 4) group = 3; else for (let i = 5; i < mats.length; i += 6) { const mat = Math.floor(mats[i] + 0.5); if (mat === 6) { group = 2; break; } if (mat === 5 || mat === 9 || mat === 10) group = 1; } }
+    const item = { group, buffer, count: index.length, index: null, type: index instanceof Uint16Array ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT };
     // Nilai hidup per titik (0 sampai 1) bisa diperbarui untuk medan planet.
     if (keep) item.setLife = (value) => { for (let i = 0; i < raw.length / 24; i += 1) raw[i * 24 + 15] = Math.round(value(i) * 127); gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.bufferSubData(gl.ARRAY_BUFFER, 0, raw); };
     { item.index = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, item.index); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, index, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null); }
     return item;
   }
   // ghost: benda yang hanya menjatuhkan bayangan (misalnya awan).
-  function batch(shape, capacity = 64, { shadow = true, dynamic = true, ghost = false, thin = false } = {}) {
+  function batch(shape, capacity = 64, { shadow = true, dynamic = true, ghost = false, thin = false, moves = false } = {}) {
     const made = look.grass;
     const vao = gl.createVertexArray(), buffer = gl.createBuffer(); let data = new Float32Array(capacity * N), count = 0, dirty = true, room = capacity;
     const bind = () => {
@@ -94,7 +96,7 @@ export function createGL(canvas) {
     };
     bind();
     const self = {
-      shadow, ghost, visible: true, get count() { return count; }, get triangles() { return (shape.count / 3) * (thin ? Math.floor(count * Math.min(1, look.grass / made)) : count); },
+      shadow, ghost, moves, group: shape.group, visible: true, get count() { return count; }, get triangles() { return (shape.count / 3) * (thin ? Math.floor(count * Math.min(1, look.grass / made)) : count); },
       clear() { count = 0; dirty = true; return self; },
       add(pos, rot, scale = 1, tint = null, life = -1, phase = 0, pop = 0, glow = 0) {
         if (count >= room) { room *= 2; const bigger = new Float32Array(room * N); bigger.set(data); data = bigger; bind(); }
@@ -110,7 +112,7 @@ export function createGL(canvas) {
         const show = thin ? Math.floor(count * Math.min(1, look.grass / made)) : count; if (!show || !self.visible) return;
         gl.bindVertexArray(vao);
         if (dirty) { gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, count * N); dirty = false; }
-        if (shape.index) gl.drawElementsInstanced(gl.TRIANGLES, shape.count, gl.UNSIGNED_INT, 0, show); else gl.drawArraysInstanced(gl.TRIANGLES, 0, shape.count, show);
+        if (shape.index) gl.drawElementsInstanced(gl.TRIANGLES, shape.count, shape.type, 0, show); else gl.drawArraysInstanced(gl.TRIANGLES, 0, shape.count, show);
       },
       free() { gl.deleteBuffer(buffer); gl.deleteVertexArray(vao); },
     };
@@ -158,8 +160,8 @@ export function createGL(canvas) {
 
   /* Tekstur detail digambar sekali oleh kartu grafis, jadi tidak ada berkas gambar yang diunduh. */
   const detail = gl.createTexture(), brush = gl.createFramebuffer();
-  { const maker = compile(S.SCREEN, S.DETAIL), size = 512; bindTexture(3, detail); gl.texStorage2D(gl.TEXTURE_2D, 10, gl.RGBA8, size, size); options(gl.LINEAR_MIPMAP_LINEAR, gl.REPEAT);
-    const sharp = gl.getExtension("EXT_texture_filter_anisotropic"); if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(4, gl.getParameter(sharp.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  { const size = lite ? 256 : 512; bindTexture(3, detail); gl.texStorage2D(gl.TEXTURE_2D, lite ? 9 : 10, gl.RGBA8, size, size); options(gl.LINEAR_MIPMAP_LINEAR, gl.REPEAT);
+    const sharp = !lite && gl.getExtension("EXT_texture_filter_anisotropic"); if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(4, gl.getParameter(sharp.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
     gl.bindFramebuffer(gl.FRAMEBUFFER, brush); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, detail, 0); gl.viewport(0, 0, size, size); gl.disable(gl.DEPTH_TEST); use(maker, {}); screen(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.generateMipmap(gl.TEXTURE_2D); gl.deleteProgram(maker.program); }
 
   let shadowSize = 0; const shadowMap = gl.createTexture(), shadowTarget = gl.createFramebuffer();
@@ -172,7 +174,7 @@ export function createGL(canvas) {
   setShadow(1024);
 
   /* Kanvas antara: gambar halus (MSAA) lalu versi kabur dan pendar yang lebih kecil. */
-  const target = () => ({ texture: gl.createTexture(), frame: gl.createFramebuffer(), w: 0, h: 0 }), scene = target(), soft = target(), glowA = target(), glowB = target();
+  const target = () => lite ? null : ({ texture: gl.createTexture(), frame: gl.createFramebuffer(), w: 0, h: 0 }), scene = target(), soft = target(), glowA = target(), glowB = target();
   const rough = { frame: gl.createFramebuffer(), color: gl.createRenderbuffer(), depth: gl.createRenderbuffer(), key: "" };
   function fit(item, w, h) { if (item.w === w && item.h === h) return; item.w = w; item.h = h; bindTexture(4, item.texture); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); options(gl.LINEAR, gl.CLAMP_TO_EDGE); gl.bindFramebuffer(gl.FRAMEBUFFER, item.frame); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, item.texture, 0); }
   function prepare(w, h) {
@@ -182,20 +184,22 @@ export function createGL(canvas) {
   }
   const pass = (shader, from, to, values) => { gl.bindFramebuffer(gl.FRAMEBUFFER, to.frame); gl.viewport(0, 0, to.w, to.h); bindTexture(4, from.texture); use(shader, { uScene: 4, ...values }); screen(); };
 
-  function render({ batches, sprite: air, view, projection, invert, env, skyEnv, shadow }) {
+  function render({ masks = [], batches, sprite: air, view, projection, invert, env, skyEnv, shadow }) {
     // Pusat bayangan mengikuti kisi piksel supaya tepinya tidak bergetar saat kamera bergerak.
     const up = Math.abs(env.uSun[1]) > 0.95 ? [1, 0, 0] : [0, 1, 0], side = norm(cross(up, env.uSun)), top = cross(env.uSun, side), texel = (shadow.radius * 2) / shadowSize, snap = (axis) => Math.round(dot(shadow.center, axis) / texel) * texel - dot(shadow.center, axis);
     const center = add(add(shadow.center, side, snap(side)), top, snap(top)), eye = add(center, mul(env.uSun, 60)), shadowVP = mat4Mul(ortho(shadow.radius, 1, 130), lookAt(eye, center, up)), vp = mat4Mul(projection, view), w = canvas.width, h = canvas.height;
-    prepare(w, h);
+    if (!lite) prepare(w, h);
     const values = { ...env, uVP: vp, uShadowVP: shadowVP, uFine: look.grass > 0.6 ? 1 : 0, uShadow: 0, uAtlas: 1, uLife: 2, uDetail: 3 };
     bindTexture(1, atlas); bindTexture(2, lifeTexture); bindTexture(3, detail); bindTexture(4, null); bindTexture(5, null); bindTexture(6, null); bindTexture(0, null);
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
     gl.bindFramebuffer(gl.FRAMEBUFFER, shadowTarget); gl.viewport(0, 0, shadowSize, shadowSize); gl.clear(gl.DEPTH_BUFFER_BIT); use(depth, values);
-    for (const item of batches) if (item.shadow) item.draw();
-    gl.bindFramebuffer(gl.FRAMEBUFFER, rough.frame); gl.viewport(0, 0, w, h); gl.clear(gl.DEPTH_BUFFER_BIT); bindTexture(0, shadowMap); use(main, values);
-    for (const item of batches) if (!item.ghost) item.draw();
-    gl.depthFunc(gl.LEQUAL); use(sky, { ...skyEnv, uInv: invert, uCam: env.uCam, uSun: env.uSun, uTime: env.uTime, uPlanet: env.uPlanet, uDetail: 3 }); screen(); gl.depthFunc(gl.LESS);
+    for (const item of batches) if (item.shadow && (look.cast || item.moves)) item.draw();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lite ? null : rough.frame); gl.viewport(0, 0, w, h); if (lite) gl.clearColor(...env.uFogCol, 1); gl.clear(gl.DEPTH_BUFFER_BIT | (lite ? gl.COLOR_BUFFER_BIT : 0)); bindTexture(0, shadowMap);
+    if (lite) { values.uPix = 2 / (projection[5] * h); if (masks.length) { gl.colorMask(false, false, false, false); gl.bindVertexArray(empty); for (const box of masks) { use(mask, { uBox: box }); gl.drawArrays(gl.TRIANGLES, 0, 6); } gl.colorMask(true, true, true, true); } family.forEach((shader, group) => { let ready = false; for (const item of batches) if (item.group === group && !item.ghost && item.visible && item.count) { if (!ready) { use(shader, values); ready = true; } item.draw(); } }); }
+    else { use(main, values); for (const item of batches) if (!item.ghost) item.draw(); }
+    gl.depthFunc(gl.LEQUAL); use(lite && env.uPlanet > 0.5 ? space : sky, { ...skyEnv, uGloom: env.uGloom, uInv: invert, uCam: env.uCam, uSun: env.uSun, uTime: env.uTime, uPlanet: env.uPlanet, uDetail: 3 }); screen(); gl.depthFunc(gl.LESS);
     if (air) { gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.depthMask(false); use(sprite, { ...values, uRight: [view[0], view[4], view[8]], uUp: [view[1], view[5], view[9]] }); air.draw(env.uCam); gl.depthMask(true); gl.disable(gl.BLEND); }
+    if (lite) { gl.bindVertexArray(null); return vp; }
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, rough.frame); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, scene.frame); gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST); gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [gl.COLOR_ATTACHMENT0, gl.DEPTH_ATTACHMENT]);
     gl.disable(gl.DEPTH_TEST);
     if (look.post) { pass(blur, scene, soft, { uStep: [1.5 / w * (h / 760), 1.5 / h * (h / 760)] }); pass(bright, scene, glowA, { uStep: [1 / w, 1 / h] }); for (let i = 0; i < 2; i += 1) { pass(smear, glowA, glowB, { uStep: [(1 + i * 1.6) / glowA.w, 0] }); pass(smear, glowB, glowA, { uStep: [0, (1 + i * 1.6) / glowA.h] }); } }
@@ -203,5 +207,5 @@ export function createGL(canvas) {
     use(final, { uScene: 4, uSoft: 5, uBloom: 6, uPost: look.post ? 1 : 0, uGloom: env.uGloom, uNight: env.uNight, uAspect: w / h }); screen(); gl.bindVertexArray(null);
     return vp;
   }
-  return { gl, canvas, mesh, batch, sprites, freeMesh, label, setLife, setShadow, render, quality(next) { Object.assign(look, next); rough.key = ""; } };
+  return { gl, lite, canvas, mesh, batch, sprites, freeMesh, label, setLife, setShadow, render, quality(next) { Object.assign(look, next); rough.key = ""; }, look };
 }
