@@ -131,7 +131,7 @@ export const ambience = {
 // Berkas diambil saat peramban senggang, lalu dibaca begitu pemain menyentuh layar.
 if (state.settings.sound) (window.requestIdleCallback || ((run) => setTimeout(run, 1200)))(() => { for (const name of CORE) if (!ready.has(name)) fetched(name).catch(() => {}); });
 function wake() { for (const name of ["pointerdown", "keydown"]) removeEventListener(name, wake, true); audio(); if (state.settings.sound) warm(CORE).then(() => warm(["clang", "drum", "crack", "growl", "desk", "gliss", "belltree", "cymbal", ...instruments(["harp", "glock"])])); ambience.refresh(); }
-for (const name of ["pointerdown", "keydown"]) addEventListener(name, wake, true);
+for (const name of ["pointerdown", "keydown"]) globalThis.addEventListener?.(name, wake, true);
 
 let quiet = 0;
 function duck(on) { clearTimeout(quiet); if (!context) return; buses.back.gain.setTargetAtTime(on ? 0.16 : 1, context.currentTime, on ? 0.06 : 0.35); if (on) quiet = setTimeout(() => duck(false), 8000); }

@@ -98,7 +98,9 @@ void main(){
   col *= 0.80; col = (col*(2.51*col + 0.03))/(col*(2.43*col + 0.59) + 0.14); vec3 show = sqrt(clamp(col, 0.0, 1.0));
   /* Bagian yang belum tertulis: kertas gambar dengan arsiran pensil. Warna merembes masuk seperti cat air. */
   if (life < 0.999) {
-    float spread = life + (vMat == 8 || vMat == 4 ? (d.r - 0.5)*0.9 + (d.g - 0.5)*0.16 : 0.0)*smoothstep(0.0, 0.2, life)*smoothstep(1.0, 0.8, life);
+    // Dari jauh, bercak memakai pola yang lebih besar supaya ubinnya tidak terlihat berulang.
+    float blot = d.r; if (uPlanet > 0.5) blot = mix(blot, texture(uDetail, vec2(dot(vWorld, vec3(0.043,0.017,0.012)), dot(vWorld, vec3(-0.014,0.022,0.040))) + 0.31).r, smoothstep(22.0, 48.0, dist));
+    float spread = life + (vMat == 8 || vMat == 4 ? (blot - 0.5)*0.9 + (d.g - 0.5)*0.16 : 0.0)*smoothstep(0.0, 0.2, life)*smoothstep(1.0, 0.8, life);
     float lit = (dot(normalize(vNor), uSun)*0.5 + 0.5)*mix(0.74, 1.0, sh), hatch = abs(fract((vWorld.x + vWorld.y*1.3 + vWorld.z*0.8)*2.6 + (d.r - 0.5)*0.5) - 0.5)*2.0, ink = 0.26*(1.0 - smoothstep(0.28, 0.56, lit))*smoothstep(0.35, 0.75, hatch);
     if (vMat == 8) { float y = (uPlanet > 0.5 ? length(vWorld) : vWorld.y)*1.7 + (d.r - 0.5)*0.10, w = fwidth(y); ink = max(ink, 0.30*mix(0.5, 1.0, d.a)*(1.0 - smoothstep(0.5*w, 1.8*w, abs(fract(y - 0.5) - 0.5)))*smoothstep(0.45, 0.12, w)); }
     vec3 paper = uPaper*mix(0.80, 1.0, smoothstep(0.1, 0.9, lit))*mix(0.955, 1.02, d.a); if (vMat == 4) paper = mix(paper, uInk, 0.14 + 0.16*smoothstep(0.55, 0.75, d.g));

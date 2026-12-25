@@ -1,6 +1,6 @@
 // Pemutar soal: satu layar per soal, umpan balik, dan pengulangan soal yang salah.
 import { $, $$, esc, grade, shuffle, glide } from "./util.mjs";
-import { fox, icon, gauge } from "./art.mjs";
+import { fox, icon, gauge, token } from "./art.mjs";
 import { sfx, say, hush, canSpeak, listenTo, stopListening, pronunciation, hasRecorder } from "./audio.mjs";
 import { state, save, schedule, skill, track } from "./store.mjs";
 import { tokens } from "./exercises.mjs";
@@ -51,7 +51,7 @@ export function play(root, options) {
   const boss = options.boss ? { full: Math.round(scored * 1.5), hp: Math.round(scored * 1.5), phase: 1 } : null, usesSteam = options.steam !== false && scored > 0;
   let current, value = null, checked = false, closed = false, steam = 0, boost = 0, stolen = null;
 
-  root.innerHTML = `<div class="session"><header class="session-top"><button type="button" class="icon-btn" id="quit" aria-label="Keluar dari sesi">${icon("close")}</button><div class="bar track" role="progressbar" aria-label="Kemajuan pelajaran" aria-valuemin="0" aria-valuemax="100"><i></i><span class="runner" aria-hidden="true">${icon("train", 20)}</span></div><span class="combo" id="combo" hidden></span>${options.hearts ? `<span class="hearts" id="hearts"></span>` : ""}${usesSteam ? `<button type="button" class="steam" id="steam" disabled>${gauge()}<span>Peluit</span></button>` : ""}</header>${boss ? `<div class="boss-bar" data-phase="1"><b>Hening</b><span aria-hidden="true"><i></i></span><small id="phase">Fase 1 dari 3</small></div>` : ""}<div class="panel"><main class="session-main" id="stage" tabindex="-1"></main><footer class="session-foot" id="foot"><div class="foot-inner"><div id="feedback" role="status"></div><div class="foot-actions"><button type="button" class="btn ghost" id="skip"></button><button type="button" class="btn" id="go">Periksa</button></div></div></footer></div><dialog class="sheet" id="quit-dialog"><form method="dialog">${fox("sad", { size: 96 })}<h2>Turun di sini?</h2><p>Pelajaran ini belum selesai, jadi belum tercatat. Kata yang sudah kamu jawab tetap tersimpan.</p><button class="btn wide" value="stay">Lanjut jalan</button><button class="btn ghost wide" value="leave">Turun</button></form></dialog></div>`;
+  root.innerHTML = `<div class="session"><header class="session-top"><button type="button" class="icon-btn" id="quit" aria-label="Keluar dari sesi">${icon("close")}</button><div class="bar track" role="progressbar" aria-label="Kemajuan pelajaran" aria-valuemin="0" aria-valuemax="100"><i></i><span class="runner" aria-hidden="true">${token("train", 34)}</span></div><span class="combo" id="combo" hidden></span>${options.hearts ? `<span class="hearts" id="hearts"></span>` : ""}${usesSteam ? `<button type="button" class="steam" id="steam" disabled>${gauge()}<span>Peluit</span></button>` : ""}</header>${boss ? `<div class="boss-bar" data-phase="1"><span class="boss-face" aria-hidden="true">${token("hush", 50)}</span><b>Hening</b><span class="hp" aria-hidden="true"><u></u><i></i></span><small id="phase">Fase 1 dari 3</small></div>` : ""}<div class="panel"><main class="session-main" id="stage" tabindex="-1"></main><footer class="session-foot" id="foot"><div class="foot-inner"><div id="feedback" role="status"></div><div class="foot-actions"><button type="button" class="btn ghost" id="skip"></button><button type="button" class="btn" id="go">Periksa</button></div></div></footer></div><dialog class="sheet" id="quit-dialog"><form method="dialog">${fox("sad", { size: 96 })}<h2>Turun di sini?</h2><p>Pelajaran ini belum selesai, jadi belum tercatat. Kata yang sudah kamu jawab tetap tersimpan.</p><button class="btn wide" value="stay">Lanjut jalan</button><button class="btn ghost wide" value="leave">Turun</button></form></dialog></div>`;
   const stage = $("#stage", root), go = $("#go", root), skip = $("#skip", root), foot = $("#foot", root), feedback = $("#feedback", root), dialog = $("#quit-dialog", root);
 
   const ride = options.ride, panel = $(".panel", root), watch = ride && new ResizeObserver(() => options.cover(panel.offsetHeight)); watch?.observe(panel);
@@ -62,7 +62,7 @@ export function play(root, options) {
     const percent = Math.round((run.index / queue.length) * 100);
     $(".track i", root).style.transform = `scaleX(${percent / 100})`; $(".runner", root).style.transform = `translateX(${percent}%)`;
     $(".bar", root).setAttribute("aria-valuenow", percent);
-    if (options.hearts) $("#hearts", root).innerHTML = `${icon("heart", 22)} <b>${run.hearts}</b>`, $("#hearts", root).setAttribute("aria-label", `Sisa nyawa ${run.hearts}`);
+    if (options.hearts) $("#hearts", root).innerHTML = Array.from({ length: options.hearts }, (_, i) => `<span class="${i < run.hearts ? "" : "gone"}">${token("heart", 26)}</span>`).join(""), $("#hearts", root).setAttribute("aria-label", `Sisa nyawa ${run.hearts}`);
   };
 
   /* Tekanan uap: naik dari jawaban benar, lalu ditukar dengan tarikan peluit. */
@@ -73,7 +73,7 @@ export function play(root, options) {
   };
   function pull() { if (steam < FULL || boost || closed) return; steam = 0; boost = BOOST; run.whistles += 1; state.count.whistles += 1; track("steam"); save(); sfx("whistle"); options.stage?.boost(true); pop("Uap penuh!", "big"); drawSteam(); }
   const drawBoss = (hurt = "") => {
-    const box = $(".boss-bar", root), share = boss.hp / boss.full; $("i", box).style.transform = `scaleX(${share})`; if (!hurt) return; box.classList.remove("hurt", "crit"); void box.offsetWidth; box.classList.add(hurt);
+    const box = $(".boss-bar", root), share = boss.hp / boss.full; $("i", box).style.transform = $("u", box).style.transform = `scaleX(${share})`; if (!hurt) return; box.classList.remove("hurt", "crit"); void box.offsetWidth; box.classList.add(hurt);
   };
   function strike(last) {
     const crit = run.combo >= CRIT; boss.hp = last ? 0 : Math.max(1, boss.hp - (crit ? 2 : 1)); drawBoss(crit ? "crit" : "hurt"); if (crit) sfx("crit");

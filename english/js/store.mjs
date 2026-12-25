@@ -68,7 +68,15 @@ export function checkStreak() {
   if (streak.last < addDays(today(), -1)) streak.count = 0;
   save();
 }
+// Pangkat masinis: tiap pangkat butuh 50 XP lebih banyak daripada pangkat sebelumnya.
+const RANKS = [[50, "Legenda Rel"], [35, "Masinis Kepala"], [20, "Masinis"], [10, "Masinis Muda"], [5, "Juru Api"], [1, "Kernet"]];
+export const RANK_GEMS = 20;
+export function rank(xp = state.xp) {
+  const level = Math.floor((1 + Math.sqrt(1 + xp * 4 / 25)) / 2), from = 25 * level * (level - 1);
+  return { level, title: RANKS.find(([at]) => level >= at)[1], got: xp - from, need: 50 * level };
+}
 export function addXP(amount) {
+  const was = rank().level;
   const day = today();
   const before = state.days[day] || 0;
   state.xp += amount;
@@ -82,6 +90,7 @@ export function addXP(amount) {
     result.streakUp = true;
   }
   if (result.goalMet) state.gems += 10;
+  const up = rank().level - was; if (up > 0) { result.rankUp = rank(); state.gems += up * RANK_GEMS; }
   track("xp", amount);
   save();
   return result;

@@ -99,3 +99,25 @@ export function scene(name) {
   const [top, bottom, body] = SCENES[name];
   return `<svg class="scene" viewBox="0 0 600 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sky-${name}" x2="0" y2="1"><stop stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs><rect width="600" height="200" fill="url(#sky-${name})"/>${body}</svg>`;
 }
+
+/* Ikon berwarna untuk HUD dan hadiah: garis tepi gelap, isi terang, kilau di kiri atas. */
+const TOKEN = {
+  flame: `<path d="M17 2.500q1 5.500 5.500 9.500T27 20.500A10.700 10.700 0 0 1 5 20.500q0-5 3.500-8.500 1 3 3 3.500Q12 8 17 2.500z" fill="#ff7a1f"/><path d="M16.500 14q.5 3 2.800 5t1.200 5.400a5 5 0 0 1-9.500-1.400q0-2.600 1.800-4.200.8 1.400 1.700 1.400.2-3.700 2-6.200z" fill="#ffd93b" stroke="none"/>`,
+  gem: `<path d="M9 5h14l6.500 8.500L16 28.500 2.500 13.500z" fill="#2fb7ff"/><path d="M9 5l3 8.500L16 5l4 8.500L23 5M2.500 13.500h27M12 13.500l4 15 4-15" stroke-width="1.500" stroke="#0a63b8" fill="none"/><path d="M9.500 6.500h4l-2.500 5.500H5.500z" fill="#d6f3ff" stroke="none"/>`,
+  bolt: `<path d="M19 2.500L6 18h7.500L11.500 29.500 26 13h-8z" fill="#ffd21f"/><path d="M17 6.500L9.500 16h4" stroke="#fff7c4" stroke-width="2" fill="none"/>`,
+  heart: `<path d="M16 28S3 20.500 3 11.800A6.900 6.900 0 0 1 16 8.500a6.900 6.900 0 0 1 13 3.300C29 20.500 16 28 16 28z" fill="#ff3d55"/><path d="M7.500 12.500q0-3.500 3-4" stroke="#ffc2ca" stroke-width="2.600" fill="none"/>`,
+  star: `<path d="M16 2.800l4 8.600 9.400 1.100-7 6.400 1.900 9.300L16 23.500l-8.300 4.700 1.900-9.300-7-6.400 9.400-1.100z" fill="#ffc81c"/><path d="M10.500 13.500l2.500-.4 2-4.200" stroke="#fff3b0" stroke-width="2.200" fill="none"/>`,
+  globe: `<circle cx="16" cy="16" r="13" fill="#2f9bff"/><path d="M6 8.500q5-1 6 2.500t-2 5 1 5-3 4.500A13 13 0 0 1 6 8.500zM19 3.500q-1 4 2 5t2 4 5 2.500A13 13 0 0 0 19 3.500zM18 19q4-1 6 1.500t-3 6-4-2 1-5.500z" fill="#4bd05b" stroke-width="1.600"/>`,
+  train: `<path d="M7 29l3-4h12l3 4" fill="#8a94bd"/><path d="M7 11a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6v11a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z" fill="#f0453a"/><path d="M10 11.500a2.500 2.500 0 0 1 2.500-2.500h7a2.500 2.500 0 0 1 2.500 2.500V15H10z" fill="#bfe9ff"/><circle cx="16" cy="20" r="2.700" fill="#ffd21f"/>`,
+  target: `<circle cx="15" cy="17" r="12" fill="#fff"/><circle cx="15" cy="17" r="8.300" fill="#ff3d55" stroke-width="0"/><circle cx="15" cy="17" r="4.600" fill="#fff" stroke-width="0"/><circle cx="15" cy="17" r="2" fill="#ff3d55" stroke-width="0"/><path d="M15 17L24 8" stroke-width="2.600"/><path d="M23 9V4.500L26 2l1 3 3 1-2.500 3z" fill="#ffd21f"/>`,
+  wrench: `<path d="M27.500 8.500l-4.700 4.200-3.500-.6-.6-3.500L23 4a7.500 7.500 0 0 0-10 9.500L3.800 22.700a3.900 3.900 0 0 0 5.500 5.500L18.500 19a7.500 7.500 0 0 0 9-10.500z" fill="#b9c6ea"/><path d="M7 24.500l8-8" stroke="#fff" stroke-width="2.200"/>`,
+  music: `<path d="M11 24V7l16-3.500V20" fill="none" stroke-width="7"/><path d="M11 24V7l16-3.500V20" fill="none" stroke="#fff" stroke-width="2.800"/><circle cx="8" cy="24" r="4" fill="#fff"/><circle cx="24" cy="20.500" r="4" fill="#fff"/>`,
+  list: `<path d="M5 8h22M5 16h22M5 24h22" stroke-width="7"/><path d="M5 8h22M5 16h22M5 24h22" stroke="#fff" stroke-width="3"/>`,
+  back: `<path d="M20 6L10 16l10 10" fill="none" stroke-width="8.500"/><path d="M20 6L10 16l10 10" fill="none" stroke="#fff" stroke-width="4.200"/>`,
+  hush: `<path d="M3 19Q2 5 16 4t13 15q0 4 1 9-4-1-6-3-3 4-6 1.500Q14.500 30 12 26q-3 3-9 2 1.500-4 0-9z" fill="#2a1f4d"/><path d="M8 14l6 2.500M24 14l-6 2.500" stroke="#fff" stroke-width="2"/><ellipse cx="11.300" cy="18" rx="2.500" ry="3" fill="#ffe45c" stroke="none"/><ellipse cx="20.700" cy="18" rx="2.500" ry="3" fill="#ffe45c" stroke="none"/><path d="M12 23.500q4-2 8 0" stroke="#fff" stroke-width="1.800" fill="none"/>`,
+  shield: `<path d="M16 2.500l11.500 4v8.500q0 9.500-11.500 14.500Q4.500 24.500 4.500 15V6.500z" fill="#2f9bff"/><path d="M16 6l8 2.800v6.200q0 6.500-8 10.700z" fill="#7cc6ff" stroke="none"/>`,
+  medal: `<path d="M9 2h14l-4 10h-6z" fill="#f0453a"/><circle cx="16" cy="20" r="9.500" fill="#ffc81c"/><path d="M16 14l1.800 3.800 4 .5-3 2.800.8 4L16 23l-3.600 2.100.8-4-3-2.800 4-.5z" fill="#fff3b0" stroke="none"/>`,
+};
+export const token = (name, size = 28) => `<svg class="token" viewBox="0 0 32 32" width="${size}" height="${size}" fill="none" stroke="#0b1436" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TOKEN[name]}</svg>`;
+// Kepala rubah saja, untuk lencana pemain.
+export const foxFace = (size = 44) => fox("happy", { size }).replace('viewBox="0 0 200 210"', 'viewBox="22 0 156 150"').replace(/height="\d+"/, `height="${size}"`).replace('class="fox ', 'class="fox-face ');
