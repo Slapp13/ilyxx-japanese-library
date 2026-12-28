@@ -1,0 +1,19 @@
+// Arti nama peran di percakapan
+店員 = Pelayan toko
+図書館の 人 = Petugas perpustakaan
+女の 人 = Seorang wanita
+男の 人 = Seorang pria
+駅の 人 = Petugas stasiun
+ディマス = Dimas
+リン = Lin
+森 = Mori
+青木 = Pak Aoki
+水野 = Bu Mizuno
+郵便局の 人 = Petugas kantor pos
+運転手 = Sopir taksi
+医者 = Dokter
+銀行員 = Pegawai bank
+三人 = Bertiga
+不動産屋 = Agen sewa rumah
+係員 = Petugas
+お客様 = Tamu

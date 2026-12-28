@@ -1,0 +1,324 @@
+// Bab 11 sampai 15.
+== 11 | Menghitung dan lama waktu | Berapa buah, berapa orang, berapa lama
+goal: Menghitung benda, orang, dan hewan
+goal: Menyebut lama waktu dan seberapa sering
+goal: Meminta barang dengan jumlah yang tepat
+kanji: 一, satu, ひと.つ, イチ ; 二, dua, ふた.つ, ニ ; 三, tiga, みっ.つ, サン ; 四, empat, よっ.つ/よん, シ ; 五, lima, いつ.つ, ゴ ; 間, antara/selang waktu, あいだ, カン ; 六, enam, むっ.つ, ロク ; 七, tujuh, なな.つ, シチ ; 八, delapan, やっ.つ, ハチ ; 九, sembilan, ここの.つ, キュウ/ク ; 十, sepuluh, とお, ジュウ ; 天, langit, あま, テン ; 気, udara/perasaan, , キ
+pola: ひとつ、ふたつ…… | menghitung benda umum
+jelas: Untuk 1 sampai 10 ada hitungan umum yang bisa dipakai untuk hampir semua benda. Setelah 10, pakai angka biasa.
+ex: いすを [6つ|むっつ] 買いました。 = Saya membeli enam kursi.
+ex: かぎは いくつ ありますか。……[2つ|ふたつ] あります。 = Kuncinya ada berapa? ...Dua.
+pola: Angka + kata bilangan | [枚|まい], [台|だい], [人|にん], [回|かい], dan lainnya
+jelas: Benda dihitung menurut bentuknya, mirip "lembar", "ekor", dan "buah" dalam bahasa Indonesia. Bacaannya kadang berubah.
+tabel: Untuk | Kata | 1 | 2 | 3 ; Orang | [人|にん] | ひとり | ふたり | さんにん ; Benda tipis | 枚 | いちまい | にまい | さんまい ; Mesin, kendaraan | 台 | いちだい | にだい | さんだい ; Kekerapan | 回 | いっかい | にかい | さんかい
+ex: シャツを [2枚|にまい] もらいました。 = Saya mendapat dua kemeja.
+ex: クラスに ベトナム人が [4人|よにん] います。 = Di kelas ada empat orang Vietnam.
+awas: [1人|ひとり] dan [2人|ふたり] bacaannya khusus. Mulai tiga orang tinggal tambahkan にん, tetapi empat orang dibaca **よにん**.
+pola: N[を/が] jumlah V | letak kata jumlah
+jelas: Kata jumlah diletakkan setelah を atau が dan tepat sebelum kata kerja. Tidak perlu partikel tambahan.
+ex: みかんを [3つ|みっつ] 食べました。 = Saya makan tiga jeruk.
+ex: 受付に 留学生が [2人|ふたり] います。 = Di resepsionis ada dua mahasiswa asing.
+awas: "Tiga jeruk" menjadi みかんを 3つ. Urutannya terbalik dari bahasa Indonesia.
+pola: ～時間・～[日|にち]・～週間・～か[月|げつ]・～年 | lama waktu
+jelas: Lama waktu tidak memakai に. Untuk menanyakan, pakai どのくらい. ぐらい berarti "sekitar".
+ex: 毎日 [2時間|にじかん] 日本語を 勉強します。 = Setiap hari saya belajar bahasa Jepang dua jam.
+ex: この レポートは どのくらい かかりましたか。……[3時間|さんじかん]ぐらい かかりました。 = Laporan ini makan waktu berapa lama? ...Sekitar tiga jam.
+awas: [2時|にじ] berarti "jam dua". [2時間|にじかん] berarti "dua jam".
+pola: (kurun waktu)に ～回 V | V ~ kali dalam ~
+jelas: に di sini berarti "dalam" atau "per".
+ex: [1か月|いっかげつ]に [2回|にかい] 姉に 手紙を 書きます。 = Saya menulis surat untuk kakak perempuan saya dua kali sebulan.
+pola: ～だけ | hanya ~
+jelas: だけ diletakkan setelah kata yang dibatasi, dan kalimatnya tetap positif.
+ex: ベトナム人の 学生は [1人|ひとり]だけです。 = Pelajar Vietnam hanya satu orang.
+ex: 休みは 日曜日だけです。 = Liburnya hanya hari Minggu.
+g: 封筒を [2枚|にまい]___ ください。 | だけ / から / に | Hanya dua lembar. | Minta dua lembar amplop saja.
+g: 妹が ___ います。 | [1人|ひとり] / [1つ|ひとつ] / [1枚|いちまい] | Orang dihitung dengan [人|にん]. | Saya punya satu adik perempuan.
+g: 国まで 飛行機で [7時間|ななじかん]___ かかります。 | ぐらい / に / を | Perkiraan lama. | Ke negara saya naik pesawat sekitar tujuh jam.
+g: [1日|いちにち]___ [2回|にかい] 犬と 公園へ 行きます。 | に / を / が | Kekerapan dalam kurun waktu. | Dua kali sehari saya pergi ke taman bersama anjing saya.
+g: 休みは ___ ありますか。……[1週間|いっしゅうかん]です。 | どのくらい / いくつ / [何回|なんかい] | Yang ditanya lamanya. | Liburnya berapa lama? ...Seminggu.
+g: うちに ラジオが [2|に]___ あります。 | 台 / 枚 / 回 | Mesin dihitung dengan 台. | Di rumah ada dua radio.
+s: すみません、/ この 大きい 箱を / [3つ|みっつ] / ください。 = Permisi, minta tiga kotak besar ini.
+s: うちから 駅まで / 歩いて / [10分|じゅっぷん] / かかります。 = Dari rumah ke stasiun 10 menit jalan kaki.
+s: 私は / [1週間|いっしゅうかん]に / [3回|さんかい] / アルバイトを します。 = Saya kerja paruh waktu tiga kali seminggu.
+s: 私の / クラスに / 学生が / [12人|じゅうににん] / います。 = Di kelas saya ada dua belas pelajar.
+t: 映画の チケットを [3|さん]___ もらいました。 | 枚 / 台 / [人|にん] / 回 | Tiket tipis seperti kertas.
+t: 学生は 全部で ___ですか。……[15人|じゅうごにん]です。 | [何人|なんにん] / いくつ / [何枚|なんまい] / いくら | Orang ditanyakan dengan [何人|なんにん].
+t: きのう [3時間|さんじかん]___ 勉強しました。 | ぐらい / に / を / まで | ぐらい berarti "sekitar". Lama waktu tidak memakai に.
+t: [1年|いちねん]___ [1回|いっかい] 病院へ 行きます。 | に / と / が / だけ | Per satu tahun.
+adegan: Besok kelas mereka makan siang bersama. Lin dan Dimas bertugas belanja.
+d: リン: あした、[何人|なんにん] 来ますか。 = Besok berapa orang yang datang?
+d: ディマス: 全部で [12人|じゅうににん]です。 = Semuanya dua belas orang.
+d: リン: じゃ、サンドイッチは いくつ 買いますか。 = Kalau begitu, roti lapisnya beli berapa?
+d: ディマス: [1人|ひとり]に [2つ|ふたつ]ですから、[24|にじゅうよん]です。みかんも 買いましょう。 = Satu orang dua, jadi 24. Ayo beli jeruk juga.
+d: リン: スーパーまで どのくらい かかりますか。 = Ke supermarket berapa lama?
+d: ディマス: 自転車で [10分|じゅっぷん]ぐらいです。 = Naik sepeda sekitar 10 menit.
+d: リン: あ、自転車は [1台|いちだい]だけですね。 = Sepedanya cuma satu, ya.
+d: ディマス: じゃ、歩いて 行きましょう。[30分|さんじゅっぷん]です。 = Kalau begitu, jalan kaki saja. 30 menit.
+q: Berapa roti lapis yang akan dibeli? | 24 / 12 / 30 | 12 orang, masing-masing dua.
+q: Mengapa mereka berjalan kaki? | Sepedanya hanya satu / Supermarketnya dekat / Sepedanya rusak | 自転車は 1台だけです.
+baca: Kabar keluarga di Bandung
+b: 私は バンドンの ディマスです。両親と 姉と 弟が います。[5人|ごにん]家族です。 = Saya Dimas dari Bandung. Saya punya orang tua, kakak perempuan, dan adik laki-laki. Kami sekeluarga lima orang.
+b: 姉は 銀行員です。今 外国に います。[1年|いちねん]に [2回|にかい] バンドンへ 帰ります。 = Kakak saya pegawai bank. Sekarang dia di luar negeri. Setahun dua kali dia pulang ke Bandung.
+b: 弟は [16歳|じゅうろくさい]です。サッカーが 好きですから、[1週間|いっしゅうかん]に [4回|よんかい] します。 = Adik saya 16 tahun. Karena suka sepak bola, dia bermain empat kali seminggu.
+b: 日曜日の 晩、いつも 両親に 電話を かけます。電話は [1時間|いちじかん]ぐらいです。 = Setiap Minggu malam saya menelepon orang tua. Lamanya kira-kira satu jam.
+bq: お姉さんは [1年|いちねん]に [何回|なんかい] バンドンへ 帰りますか。 | [2回|にかい] / [1回|いっかい] / [4回|よんかい] | 1年に 2回.
+bq: ディマスさんは いつ 両親に 電話を かけますか。 | 日曜日の 晩 / 日曜日の 朝 / 毎晩 | 日曜日の 晩、いつも 両親に 電話を かけます.
+
+== 12 | Dulu dan perbandingan | Bagaimana kemarin, mana yang lebih
+goal: Menceritakan kesan masa lalu
+goal: Membandingkan dua hal dan menyebut yang paling
+goal: Bercerita tentang musim dan makanan
+kanji: 雨, hujan, あめ, ウ ; 春, musim semi, はる, シュン ; 夏, musim panas, なつ, カ ; 秋, musim gugur, あき, シュウ ; 冬, musim dingin, ふゆ, トウ ; 海, laut, うみ, カイ ; 早, awal/cepat, はや.い, ソウ ; 多, banyak, おお.い, タ
+pola: N・A(な)でした／じゃ ありませんでした | dulu ~, dulu tidak ~
+jelas: Bentuk lampau dari です adalah でした. Berlaku untuk kata benda dan kata sifat な.
+ex: 去年の 誕生日は 日曜日でした。 = Ulang tahun saya tahun lalu jatuh pada hari Minggu.
+ex: ホテルは 有名じゃ ありませんでしたが、きれいでした。 = Hotelnya tidak terkenal, tapi bagus.
+pola: A(い)かったです・くなかったです | lampau kata sifat い
+jelas: Ganti い menjadi かった. Untuk negatifnya, ganti い menjadi くなかった. です tetap です.
+tabel: | Sekarang | Lampau ; Positif | 暑いです | 暑かったです ; Negatif | 暑くないです | 暑くなかったです ; いい (positif) | いいです | よかったです ; いい (negatif) | よくないです | よくなかったです
+ex: けさの コーヒーは とても 熱かったです。 = Kopi tadi pagi panas sekali.
+ex: この 本は あまり 高くなかったです。 = Buku ini tidak terlalu mahal waktu saya beli.
+awas: 楽しいでした itu salah. Kata sifat い berubah sendiri menjadi 楽しかった.
+pola: N1は N2より A | N1 lebih A daripada N2
+jelas: より menempel pada pembandingnya. Kata sifatnya tidak berubah, tidak perlu kata "lebih".
+ex: ジャカルタは バンドンより 暑いです。 = Jakarta lebih panas daripada Bandung.
+ex: 新幹線は バスより ずっと 速いです。 = Shinkansen jauh lebih cepat daripada bus.
+pola: N1と N2と どちらが A | Mana yang lebih A, N1 atau N2?
+jelas: Jawabannya memakai のほうが. Kalau sama saja, katakan どちらも (dua-duanya). どちら di sini berarti "yang mana dari dua" dan bisa dipakai untuk orang juga.
+ex: りんごと みかんと どちらが 好きですか。……みかんの ほうが 好きです。 = Lebih suka apel atau jeruk? ...Lebih suka jeruk.
+ex: 肉と 魚と どちらが いいですか。……どちらも いいです。 = Mau daging atau ikan? ...Dua-duanya boleh.
+pola: N1[の中]で いちばん A | paling A di antara N1
+jelas: で membatasi lingkup perbandingan. Kata tanyanya menyesuaikan: 何, どこ, だれ, いつ.
+ex: お土産の 中で 何が いちばん 安かったですか。……この 鉛筆が いちばん 安かったです。 = Dari semua oleh-oleh, apa yang paling murah? ...Pensil ini yang paling murah.
+ex: クラスで だれが いちばん 早く 起きますか。……リンさんです。 = Di kelas siapa yang bangun paling pagi? ...Lin.
+awas: Pertanyaan perbandingan memakai が, bukan は: どちらが, 何が, だれが.
+pola: Aの | yang A
+jelas: の menggantikan benda yang sudah jelas. 大きいの berarti "yang besar", きれいなの berarti "yang indah".
+ex: ディマスさんの 傘は どちらですか。……その 青いのです。 = Payung Dimas yang mana? ...Yang biru itu.
+g: 先週の 海は とても ___。 | 冷たかったです / 冷たいです / 冷たいでした | Minggu lalu, jadi lampau. | Minggu lalu air lautnya dingin sekali.
+g: きのう、店の 人は とても ___。 | 親切でした / 親切かったです / 親切です | 親切 kata sifat な. | Kemarin orang tokonya ramah sekali.
+g: この ケータイは 私の 手帳___ 軽いです。 | より / から / が | Pembanding ditandai より. | Ponsel ini lebih ringan daripada buku agenda saya.
+g: コーヒーと 紅茶と ___ 好きですか。 | どちらが / 何が / だれが | Memilih dari dua. | Lebih suka kopi atau teh?
+g: この 町___ どこが いちばん 静かですか。 | で / より / へ | Lingkup perbandingan. | Di kota ini, tempat mana yang paling tenang?
+g: バスの ___が 安いです。 | ほう / より / いちばん | Jawaban perbandingan dua hal. | Bus lebih murah.
+s: あの / レストランの / カレーは / 辛くなかったです。 = Kari di restoran itu tidak pedas.
+s: 土曜日は / 日曜日より / 人が / 多いです。 = Hari Sabtu lebih banyak orang daripada hari Minggu.
+s: クラスの / 中で / だれの / うちが / いちばん / 遠いですか。 = Di kelas, rumah siapa yang paling jauh?
+s: 先週の / 漢字の / 宿題は / あまり / 多くなかったです。 = PR kanji minggu lalu tidak terlalu banyak.
+t: 去年、ここの 桜は とても ___。 | きれいでした / きれいかったです / きれかったです / きれいです | きれい kata sifat な walaupun berakhiran い.
+t: A「土曜日と 日曜日と どちらが いいですか。」B「___ いいです。」 | どちらも / どちらが / 何も / だれも | Dua-duanya.
+t: 弟は 私___ 忙しいです。 | より / ほうが / で / まで | Pembanding.
+t: おとといは あまり 暑く___。 | なかったです / ないです / なかったでした / ないでした | Lampau negatif kata sifat い.
+adegan: Lin memasak dua macam kari. Dimas dan Mori mencicipinya.
+d: リン: カレーを どうぞ。右のと 左のと どちらが 好きですか。 = Silakan karinya. Lebih suka yang kanan atau yang kiri?
+d: ディマス: 右の カレーの ほうが 好きです。左のより ずっと 辛いですから。 = Saya lebih suka kari yang kanan. Soalnya jauh lebih pedas daripada yang kiri.
+d: 森: 私は 辛いのが あまり 好きじゃ ありません。左の ほうが おいしいです。 = Saya kurang suka yang pedas. Menurut saya yang kiri lebih enak.
+d: リン: 左のは りんごの カレーです。甘いですよ。 = Yang kiri kari apel. Manis, lho.
+d: 森: 先週のも 甘かったですね。 = Yang minggu lalu juga manis, ya.
+d: リン: ええ。先週のは りんごが 少し 多かったです。 = Iya. Yang minggu lalu apelnya agak kebanyakan.
+d: ディマス: リンさんの 料理の 中で 何が いちばん 簡単ですか。 = Dari semua masakan Lin, apa yang paling gampang?
+d: リン: カレーです。そして、いちばん 安いです。 = Kari. Dan paling murah.
+q: Mengapa Mori memilih kari yang kiri? | Dia kurang suka yang pedas / Dia tidak suka apel / Kari itu paling murah | 辛いのが あまり 好きじゃ ありません.
+q: Bagaimana kari Lin minggu lalu? | Manis, apelnya agak banyak / Pedas sekali / Tidak memakai apel | 先週のは りんごが 少し 多かったです.
+baca: Musim di Jepang
+b: 日本に 季節が [4つ|よっつ] あります。春、夏、秋、冬です。 = Di Jepang ada empat musim: semi, panas, gugur, dan dingin.
+b: 夏は ジャカルタより 暑かったです。私は 夏が あまり 好きじゃ ありません。 = Musim panas kemarin lebih panas daripada di Jakarta. Saya tidak terlalu suka musim panas.
+b: 長野の 冬は 東京より ずっと 寒いです。雪も 多いです。 = Musim dingin di Nagano jauh lebih dingin daripada di Tokyo. Saljunya juga banyak.
+b: いちばん 好きな 季節は 秋です。涼しいですから、毎日 自転車で 公園へ 行きます。 = Musim yang paling saya sukai musim gugur. Karena sejuk, setiap hari saya naik sepeda ke taman.
+bq: いつが いちばん 好きですか。 | 秋 / 冬 / 夏 | いちばん 好きな 季節は 秋です.
+bq: 夏は どうでしたか。 | ジャカルタより 暑かったです / ジャカルタより 涼しかったです / 雨が 多かったです | ジャカルタより 暑かったです.
+
+== 13 | Ingin apa? | Keinginan dan tujuan pergi
+goal: Mengatakan barang yang diinginkan
+goal: Mengatakan hal yang ingin dilakukan
+goal: Menyebut tujuan pergi ke suatu tempat
+kanji: 川, sungai, かわ, セン ; 広, luas, ひろ.い, コウ ; 物, benda, もの, ブツ/モツ ; 店, toko, みせ, テン ; 牛, sapi, うし, ギュウ ; 正, benar, ただ.しい, ショウ/セイ ; 夕, sore, ゆう, セキ
+pola: Nが 欲しいです | ingin punya N
+jelas: 欲しい adalah kata sifat い, jadi bendanya memakai が dan perubahannya seperti 高い.
+ex: 静かな 部屋が 欲しいです。 = Saya ingin kamar yang tenang.
+ex: 傘が 欲しいですか。……いいえ、[3つ|みっつ] ありますから、欲しくないです。 = Mau payung? ...Tidak, saya punya tiga, jadi tidak perlu.
+ex: 去年は 犬が 欲しかったです。今は 猫が 欲しいです。 = Tahun lalu saya ingin anjing. Sekarang saya ingin kucing.
+awas: 欲しい hanya untuk benda. Untuk "ingin melakukan", pakai ～たい.
+pola: V(ます)たいです | ingin V
+jelas: Buang ます, tambahkan たい. Hasilnya berubah seperti kata sifat い: 食べたくないです, 食べたかったです. Partikel を boleh diganti が.
+ex: お正月に バンドンへ 帰りたいです。 = Saya ingin pulang ke Bandung saat tahun baru.
+ex: 冷たい 水が 飲みたいです。 = Saya ingin minum air dingin.
+ex: けさは 起きたくなかったです。寒かったですから。 = Tadi pagi saya malas bangun, soalnya dingin.
+awas: ～たい dan 欲しい dipakai untuk keinginan sendiri atau saat bertanya. Kepada atasan atau tamu, jangan tanya コーヒーを 飲みたいですか. Pakai コーヒーは いかがですか.
+pola: N(tempat)へ V(ます)・Nに 行きます | pergi ke ~ untuk ~
+jelas: に menandai tujuan. Buang ます dari kata kerjanya, atau pakai kata benda kegiatan seperti 買い物 dan 旅行.
+ex: 大阪へ 友達の 歌を 聞きに 行きます。 = Saya pergi ke Osaka untuk mendengarkan teman saya menyanyi.
+ex: 父は ブラジルへ コーヒーの 勉強に 行きました。 = Ayah pergi ke Brasil untuk belajar soal kopi.
+ex: 今晩 みんなで 食事に 行きませんか。 = Nanti malam mau makan bareng di luar?
+pola: どこか・何か | suatu tempat, sesuatu
+jelas: Kata tanya + か artinya jadi tidak tentu: どこか "suatu tempat", 何か "sesuatu", だれか "seseorang". Partikel が, を, dan へ sesudahnya biasanya dihilangkan.
+ex: 箱の 中に 何か ありますか。……はい、あります。 = Di dalam kotak ada sesuatu? ...Ya, ada.
+ex: どこか 涼しい 所へ 行きたいです。 = Saya ingin pergi ke suatu tempat yang sejuk.
+awas: どこか 行きますか dijawab dengan ya atau tidak. どこへ 行きますか dijawab dengan nama tempat.
+pola: ご～ | awalan sopan
+jelas: ご sama fungsinya dengan お, tetapi umumnya dipakai pada kata yang berasal dari bahasa Tionghoa: ご家族, ご注文.
+ex: ご注文は？ = Mau pesan apa?
+ex: ご家族は お元気ですか。 = Bagaimana kabar keluarga?
+g: 暖かい 靴___ 欲しいです。 | が / を / に | 欲しい memakai が. | Saya ingin sepatu yang hangat.
+g: いい 歌ですね。私も この 歌を ___たいです。 | 習い / 習います / 習いました | ます-nya dibuang. | Lagunya bagus. Saya juga ingin belajar lagu ini.
+g: 父の 店へ アルバイト___ 行きます。 | に / を / が | Tujuan pergi. | Saya pergi ke toko ayah untuk kerja paruh waktu.
+g: デパートでは 何も 買い___です。 | たくない / たいじゃない / たいない | Negatif dari ～たい. | Di department store saya tidak ingin beli apa-apa.
+g: 大学へ 青木先生に 会い___ 行きました。 | に / を / へ | Buang ます lalu に. | Saya pergi ke universitas untuk menemui Pak Aoki.
+g: 友達の 誕生日に ___ あげますか。……ええ、花を あげます。 | 何か / 何を / 何も | Dijawab ええ, jadi 何か. | Mau memberi sesuatu untuk ulang tahun teman? ...Ya, bunga.
+s: タイへ / ダンスの / 勉強に / 行きました。 = Dia pergi ke Thailand untuk belajar tari.
+s: 誕生日に / 友達と / 大きい 魚を / 食べたいです。 = Waktu ulang tahun saya ingin makan ikan besar bersama teman.
+s: 今 / 何も / 欲しくないです。 = Sekarang saya tidak ingin apa-apa.
+s: 土曜日 / 私の うちへ / サッカーを / 見に / 来ませんか。 = Hari Sabtu mau datang ke rumah saya untuk menonton sepak bola?
+t: 横浜へ 友達の 絵を 見___ 行きます。 | に / で / を / へ | Tujuan pergi.
+t: 疲れましたから、早く ___です。 | 帰りたい / 帰ります / 帰りに / 帰りましょう | Keinginan sendiri.
+t: 私は 弟___ 欲しかったです。 | が / を / で / へ | 欲しい memakai が.
+t: A「あした ___ 食べに 行きますか。」B「はい、駅の 近くの 店へ 行きます。」 | どこか / どこへ / どこも / いつ | Dijawab はい, jadi bukan どこへ.
+adegan: Minggu depan Dimas ulang tahun.
+d: 森: ディマスさん、来週 誕生日ですね。何か 欲しい 物が ありますか。 = Dimas, minggu depan ulang tahun, ya. Ada barang yang kamu inginkan?
+d: ディマス: 物は 何も 欲しくないですが、海が 見たいです。 = Kalau barang, tidak ada. Tapi saya ingin lihat laut.
+d: 森: 海ですか。[11月|じゅういちがつ]の 海は 寒いですよ。 = Laut? Laut bulan November dingin, lho.
+d: ディマス: ええ、泳ぎたくないです。海で 写真を たくさん 撮りたいです。 = Iya, saya tidak mau berenang. Saya ingin banyak memotret di laut.
+d: 森: じゃ、みんなで 鎌倉へ 行きませんか。海が とても 広いですよ。 = Kalau begitu, mau ke Kamakura bersama-sama? Lautnya luas sekali.
+d: ディマス: いいですね。それから 何か おいしい 物も 食べたいです。 = Boleh. Lalu saya juga ingin makan sesuatu yang enak.
+d: 森: 鎌倉は 魚が おいしいです。そう しましょう。 = Di Kamakura ikannya enak. Ayo, begitu saja.
+q: Untuk apa Dimas ingin ke laut? | Memotret / Berenang / Memancing | 海で 写真を たくさん 撮りたいです.
+q: Apa yang akan mereka makan di Kamakura? | Ikan / Daging sapi / Mi | 鎌倉は 魚が おいしいです.
+baca: Keinginan Lin
+b: 私は リンです。料理が 好きですから、日本料理を たくさん 習いたいです。 = Saya Lin. Karena suka memasak, saya ingin belajar banyak masakan Jepang.
+b: 寮の 冷蔵庫は 小さいです。大きいのが 欲しいですが、高いです。 = Kulkas di asrama kecil. Saya ingin yang besar, tapi mahal.
+b: 土曜日の 朝、いつも 駅の 近くの スーパーへ 魚を 買いに 行きます。あそこの 魚は 新しいですから。 = Setiap Sabtu pagi saya pergi ke supermarket dekat stasiun untuk membeli ikan. Soalnya ikan di sana segar.
+b: 来年の お正月は ベトナムへ 帰ります。両親と いっしょに 日本の カレーを 食べたいです。 = Tahun baru nanti saya pulang ke Vietnam. Saya ingin makan kari Jepang bersama orang tua.
+bq: スーパーへ 何を しに 行きますか。 | 魚を 買いに 行きます / 肉を 買いに 行きます / 昼ごはんを 食べに 行きます | スーパーへ 魚を 買いに 行きます.
+bq: どうして 大きい 冷蔵庫が 欲しいですか。 | 寮の 冷蔵庫は 小さいですから / 寮の 冷蔵庫は 古いですから / 寮に 冷蔵庫が ありませんから | 寮の 冷蔵庫は 小さいです.
+
+== 14 | Tolong dan sedang | Bentuk て, minta tolong, dan kegiatan yang berlangsung
+goal: Mengubah kata kerja ke bentuk て
+goal: Meminta tolong dan menawarkan bantuan
+goal: Mengatakan sedang melakukan sesuatu
+kanji: 名, nama, な, メイ ; 住, tinggal, す.む, ジュウ ; 所, tempat, ところ, ショ ; 話, berbicara, はな.す, ワ ; 立, berdiri, た.つ, リツ ; 東, timur, ひがし, トウ ; 西, barat, にし, セイ/サイ ; 南, selatan, みなみ, ナン ; 北, utara, きた, ホク ; 待, menunggu, ま.つ, タイ ; 持, memegang, も.つ, ジ
+pola: Golongan kata kerja | tiga kelompok
+jelas: Sebelum mengubah bentuk, kenali dulu golongannya. Lihat bunyi sebelum ます.
+jelas: Golongan 1: bunyi sebelum ます berakhiran **i**, seperti 書きます dan 飲みます. Golongan 2: kebanyakan berakhiran **e**, seperti 食べます, ditambah beberapa yang berakhiran i. Golongan 3: hanya します dan 来ます, termasuk gabungan seperti 勉強します.
+jelas: Kata golongan 2 yang berakhiran i perlu dihafal: 見ます, 起きます, 借ります, 浴びます, [降|お]ります, います, 着ます, できます.
+ex: 話します、待ちます、急ぎます = golongan 1
+ex: 教えます、開けます、見ます = golongan 2
+ex: コピーします、来ます = golongan 3
+pola: Bentuk て | bentuk penyambung
+jelas: Golongan 2 tinggal mengganti ます dengan て. Golongan 3: して dan 来て. Golongan 1 berubah menurut bunyi sebelum ます.
+tabel: Sebelum ます | Menjadi | Contoh ; い・ち・り | って | 買って、待って、取って ; み・び・に | んで | 飲んで、呼んで、死んで ; き | いて | 書いて ; ぎ | いで | 急いで ; し | して | 話して ; Pengecualian | | 行きます → 行って
+ex: 食べます → 食べて = makan
+ex: 読みます → 読んで = membaca
+awas: 行きます menjadi 行って, bukan 行いて. Ini satu-satunya pengecualian.
+pola: Vて ください | tolong V
+jelas: Untuk meminta, menyuruh dengan sopan, atau mempersilakan. Kalau meminta bantuan, awali dengan すみませんが supaya lebih halus.
+ex: この 紙を はさみで 切って ください。 = Tolong potong kertas ini dengan gunting.
+ex: すみませんが、テレビを 消して ください。 = Maaf, tolong matikan TV-nya.
+ex: どうぞ、好きな 飲み物を 取って ください。 = Silakan ambil minuman yang disukai.
+pola: Vて います | sedang V
+jelas: Menunjukkan kegiatan yang sedang berlangsung.
+ex: 猫は 今 ベッドの 上で 寝て います。 = Kucingnya sedang tidur di atas tempat tidur.
+ex: リンさんは 寝て いますか。……いいえ、寝て いません。手紙を 書いて います。 = Lin sedang tidur? ...Tidak. Dia sedang menulis surat.
+pola: Vましょうか | Mau saya V-kan?
+jelas: Menawarkan bantuan. Jawab dengan お願いします kalau mau, atau いいえ、けっこうです kalau tidak perlu.
+ex: この 手紙を 読みましょうか。……ええ、お願いします。字が 小さいですから。 = Mau saya bacakan surat ini? ...Ya, tolong. Tulisannya kecil.
+pola: Nが V | menggambarkan yang terlihat
+jelas: Kejadian yang langsung kita lihat atau rasakan, seperti cuaca, memakai が, bukan は.
+ex: 窓の 外を 見て ください。雪が 降って いますよ。 = Lihat ke luar jendela. Salju turun, lho.
+pola: すみませんが、～ | Maaf, tolong ~
+jelas: が di sini bukan "tetapi". Fungsinya pembuka supaya permintaan terdengar halus.
+ex: すみませんが、もう 少し 待って ください。 = Maaf, tolong tunggu sebentar lagi.
+g: あとで パソコンを ___ ください。 | 消して / 消しって / [消|け]いて | し menjadi して. | Nanti tolong matikan komputernya.
+g: この 歌を ___ ください。とても いい 歌です。 | 聞いて / 聞きて / 聞って | き menjadi いて. | Coba dengarkan lagu ini. Bagus sekali.
+g: 父は 庭で コーヒーを ___ います。 | 飲んで / 飲みて / 飲って | み menjadi んで. | Ayah sedang minum kopi di halaman.
+g: この 漢字は 難しいですね。ひらがなで 書き___。……ええ、お願いします。 | ましょうか / ました / ません | Menawarkan bantuan. | Kanji ini sulit, ya. Mau saya tulis dengan hiragana? ...Ya, tolong.
+g: 子どもが 川で ___ います。 | 泳いで / 泳いて / 泳って | ぎ menjadi いで. | Anak-anak sedang berenang di sungai.
+g: あ、猫___ 魚を 食べて いますよ。 | が / を / に | Kejadian yang langsung terlihat. | Eh, kucingnya makan ikan, lho.
+s: すみませんが、/ この 地図を / [2枚|にまい] / コピーして / ください。 = Maaf, tolong fotokopi peta ini dua lembar.
+s: 青木先生は / 今 教室で / 日本語を / 教えて います。 = Pak Aoki sekarang sedang mengajar bahasa Jepang di kelas.
+s: リンさんの / 新しい / 住所を / 教えましょうか。 = Mau saya beri tahu alamat baru Lin?
+s: もう 少し / 小さい / 箱を / 見せて / ください。 = Tolong perlihatkan kotak yang sedikit lebih kecil.
+t: あそこに ___ ください。 | 立って / 立ちて / 立いて / 立んで | ち menjadi って.
+t: A「森さんは 何を して いますか。」B「庭で 猫の 写真を ___。」 | 撮って います / 撮って ください / 撮りましょうか / 撮りに います | Sedang berlangsung.
+t: A「この カメラの 使い方を 教えましょうか。」B「___。」 | ありがとう ございます。お願いします / はい、教えましょう / いいえ、教えません / はい、教えて います | Menerima tawaran.
+t: 毎朝 [6時|ろくじ]に ___ ください。 | 起きて / 起きって / 起いて / 起きいて | 起きます golongan 2.
+adegan: Lin memasak di dapur asrama. Dimas lewat.
+d: リン: ディマスさん、今 暇ですか。晩ごはんの 料理を 手伝って ください。 = Dimas, lagi senggang? Tolong bantu saya masak makan malam.
+d: ディマス: いいですよ。何を しましょうか。 = Boleh. Apa yang perlu saya kerjakan?
+d: リン: その 野菜を 切って ください。それから、塩も お願いします。 = Tolong potong sayur itu. Lalu garamnya juga, ya.
+d: ディマス: はい、どうぞ。塩です。 = Ini garamnya.
+d: リン: あれ？これは 砂糖ですよ。 = Lho? Ini gula.
+d: ディマス: すみません。すぐ 塩を 取ります。……あ、ドアの 前に だれか いますよ。 = Maaf. Saya ambilkan garamnya sekarang. ...Eh, ada orang di depan pintu.
+d: リン: 森さんです。すぐ 開けて ください。 = Itu Mori. Tolong segera bukakan pintunya.
+d: 森: こんばんは。あ、今 料理を して いますね。私も 手伝いましょうか。 = Selamat malam. Oh, sedang memasak, ya. Mau saya bantu juga?
+q: Apa yang diberikan Dimas kepada Lin, padahal Lin minta garam? | Gula / Sayur / Air | これは 砂糖ですよ.
+q: Siapa yang datang? | Mori / Bu Mizuno / Pak Aoki | 森さんです.
+baca: Pesan di pintu kulkas
+b: 冷蔵庫に カレーが あります。どうぞ、みんなで 食べて ください。 = Di kulkas ada kari. Silakan dimakan bersama-sama.
+b: チョコレートは 森さんのです。すみませんが、カレーだけ 食べて ください。 = Cokelatnya punya Mori. Maaf, makan karinya saja, ya.
+b: 私は 今 図書館で レポートを 書いて います。今晩は [9時|くじ]ごろ 帰ります。 = Sekarang saya sedang menulis laporan di perpustakaan. Malam ini saya pulang kira-kira jam sembilan.
+b: 外は 雨です。[2階|にかい]の 部屋の 窓を 閉めて ください。リン = Di luar hujan. Tolong tutup jendela kamar di lantai dua. Lin
+bq: リンさんは 今 何を して いますか。 | レポートを 書いて います / カレーを 食べて います / 窓を 閉めて います | 図書館で レポートを 書いて います.
+bq: チョコレートは だれのですか。 | 森さんのです / リンさんのです / ディマスさんのです | チョコレートは 森さんのです.
+
+== 15 | Boleh dan tidak boleh | Izin, larangan, dan keadaan
+goal: Meminta izin
+goal: Memahami larangan di tempat umum
+goal: Bercerita tentang keluarga dan pekerjaan
+kanji: 知, tahu, し.る, チ ; 作, membuat, つく.る, サク ; 売, menjual, う.る, バイ ; 使, memakai, つか.う, シ ; 仕, melayani, , シ ; 事, hal, こと, ジ ; 員, anggota, , イン ; 工, kerajinan/teknik, , コウ
+pola: Vても いいです[か] | boleh V, bolehkah V?
+jelas: Bentuk て + も いいです. Dengan か menjadi permintaan izin.
+ex: この 水を 飲んでも いいですか。 = Boleh saya minum air ini?
+ex: 疲れましたね。少し 休んでも いいですよ。 = Capek, ya. Boleh istirahat sebentar.
+jelas: Untuk menolak dengan halus, jawab すみません、ちょっと……
+pola: Vては いけません | tidak boleh V
+jelas: Larangan yang tegas, misalnya aturan di sekolah atau rumah sakit. は dibaca **wa**.
+ex: この 川で 泳いでは いけません。 = Tidak boleh berenang di sungai ini.
+ex: 試験で 電子辞書を 使っても いいですか。……いいえ、使っては いけません。 = Boleh memakai kamus elektronik saat ujian? ...Tidak, tidak boleh.
+awas: Jangan memakai ～ては いけません kepada atasan atau orang yang lebih tua. Untuk itu ada cara yang lebih halus di bab 17: ～ないで ください.
+pola: Vて います | keadaan yang berlanjut
+jelas: Selain "sedang", bentuk ini dipakai untuk keadaan yang terus berlaku: sudah menikah, tinggal, tahu, memiliki.
+ex: 森さんの 両親は 長野に 住んで います。 = Orang tua Mori tinggal di Nagano.
+ex: 私の 友達は もう 結婚して います。 = Teman saya sudah menikah.
+ex: 森さんは 古い カメラを 持って います。 = Mori punya kamera tua.
+ex: 青木先生の 誕生日を 知って いますか。……いいえ、知りません。 = Tahu ulang tahun Pak Aoki? ...Tidak tahu.
+awas: "Tidak tahu" adalah 知りません, bukan 知って いません. Dan 私は 結婚します berarti "saya akan menikah".
+pola: Vて います | kebiasaan dan pekerjaan
+jelas: Dipakai juga untuk pekerjaan atau hal yang dilakukan berulang dalam waktu lama.
+ex: 兄は 空港で 働いて います。 = Kakak laki-laki saya bekerja di bandara.
+ex: この コンビニは 切手も 売って います。 = Minimarket ini juga menjual prangko.
+pola: N(tempat)に V | に untuk titik tujuan atau tempat menempel
+jelas: Kata seperti 入ります, 座ります, 書きます, dan 置きます memakai に untuk tempat berakhirnya gerakan.
+ex: 傘は ドアの 外に 置いて ください。 = Payungnya tolong taruh di luar pintu.
+ex: もう 教室に 入っても いいですか。 = Sudah boleh masuk ke kelas?
+g: この 手紙を ___も いいですか。 | 読んで / 読み / 読む | Bentuk て + も いいですか. | Boleh saya baca surat ini?
+g: 病院の 中で 写真を 撮っては ___。 | いけません / いいです / ください | Larangan. | Tidak boleh memotret di dalam rumah sakit.
+g: 姉は 学校の 隣に ___ います。 | 住んで / 住みて / 住って | み menjadi んで. | Kakak perempuan saya tinggal di sebelah sekolah.
+g: あの 男の 人の 名前を 知って いますか。……いいえ、___。 | 知りません / 知って いません / 知りました | "Tidak tahu" bentuknya khusus. | Tahu nama pria itu? ...Tidak tahu.
+g: いす___ 座って ください。 | に / を / で | Titik akhir gerakan. | Silakan duduk di kursi.
+g: 妹は デパート___ 働いて います。 | で / に / を | Tempat kegiatan. | Adik saya bekerja di department store.
+s: あした / 犬と / 来ても / いいですか。 = Besok boleh saya datang bersama anjing saya?
+s: 子どもは / お酒を / 飲んでは / いけません。 = Anak-anak tidak boleh minum alkohol.
+s: この / 会社は / 軽い / かばんを / 作って います。 = Perusahaan ini membuat tas yang ringan.
+s: あの / スーパーは / インドネシアの / コーヒーを / 売って います。 = Supermarket itu menjual kopi Indonesia.
+t: 教室で お酒を ___ いけません。 | 飲んでは / 飲みては / 飲っては / 飲みは | Larangan memakai bentuk て + は.
+t: 母は 日本の 歌を たくさん ___。 | 知って います / 知ります / 知って ください / 知りましょう | Keadaan "tahu".
+t: A「ディマスさんの 手帳を 見ても いいですか。」B「___。」 | すみません、ちょっと…… / はい、いけません / いいえ、見ません / はい、見て いません | Menolak dengan halus.
+t: 母は 今 仕事を ___ いません。うちに います。 | して / し / しって / しに | Keadaan yang berlanjut: tidak bekerja.
+adegan: Mori datang ke kedai kopi tempat Dimas bekerja.
+d: 森: ディマスさん、ここで 絵を かいても いいですか。 = Dimas, boleh saya menggambar di sini?
+d: ディマス: ええ、いいですよ。窓の 近くの いすに 座って ください。 = Boleh. Silakan duduk di kursi dekat jendela.
+d: 森: ありがとう ございます。……あの 男の 人も かいても いいですか。 = Terima kasih. ...Boleh saya gambar bapak itu juga?
+d: ディマス: すみません、それは ちょっと……。私も あの 人を 知りませんから。 = Maaf, kalau itu... Soalnya saya juga tidak kenal orangnya.
+d: 森: わかりました。ディマスさんは 毎日 ここで 働いて いますか。 = Baiklah. Dimas kerja di sini setiap hari?
+d: ディマス: いいえ、[1週間|いっしゅうかん]に [3回|さんかい]だけです。父も バンドンで コーヒーの 店を して います。 = Tidak, cuma tiga kali seminggu. Ayah saya juga punya kedai kopi di Bandung.
+d: 森: お父さんも？どんな 店ですか。 = Ayahmu juga? Kedainya seperti apa?
+d: ディマス: 小さい 店ですが、有名です。近くの 人は みんな 父を 知って います。 = Kecil, tapi terkenal. Orang-orang di sekitar situ semua kenal ayah saya.
+q: Apa pekerjaan ayah Dimas? | Punya kedai kopi / Pegawai bank / Guru | コーヒーの 店を して います.
+q: Siapa yang tidak boleh digambar Mori? | Pria yang tidak dikenal Dimas / Dimas / Ayah Dimas | すみません、それは ちょっと…….
+baca: Aturan di rumah Bu Mizuno
+b: 部屋で 料理を しても いいです。たばこは 庭で 吸って ください。 = Boleh memasak di kamar. Kalau merokok, silakan di halaman.
+b: 夜 [10時|じゅうじ]から 朝 [6時|ろくじ]まで、カラオケを しては いけません。 = Dari jam 10 malam sampai jam 6 pagi tidak boleh karaoke.
+b: 庭に 自転車を 置いても いいです。狭いですから、車は 置いては いけません。 = Sepeda boleh ditaruh di halaman. Karena sempit, mobil tidak boleh.
+b: 猫の コタロウに 魚を あげても いいです。チョコレートは あげては いけません。 = Kotaro, kucing di sini, boleh diberi ikan. Cokelat tidak boleh.
+bq: 庭に 何を 置いても いいですか。 | 自転車 / 車 / 冷蔵庫 | 庭に 自転車を 置いても いいです.
+bq: コタロウに 何を あげては いけませんか。 | チョコレート / 魚 / 野菜 | チョコレートは あげては いけません.

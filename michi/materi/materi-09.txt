@@ -1,0 +1,286 @@
+// Bab 41 sampai 45.
+== 41 | Memberi dengan hormat | いただきます, くださいます, やります
+goal: Memilih kata memberi dan menerima menurut hubungan
+goal: Menceritakan bantuan dari orang yang dihormati
+goal: Meminta tolong dengan sangat sopan
+kanji: 私, saya, わたし/わたくし, シ ; 主, tuan/utama, おも/ぬし, シュ ; 絵, gambar, , エ/カイ ; 祖, leluhur, , ソ ; 温, hangat, あたた.かい, オン ; 靴, sepatu, くつ, カ
+pola: いただきます・くださいます・やります | tiga kata menurut hubungan
+jelas: Artinya sama dengan もらいます, くれます, dan あげます. Yang berbeda hanya hubungan dengan orangnya.
+tabel: Hubungan | Menerima | Memberi saya | Memberi orang ; Setara | もらいます | くれます | あげます ; Lebih tinggi | いただきます | くださいます | (さしあげます) ; Hewan, tanaman, adik | もらいます | くれます | やります
+ex: 青木先生に 古い 辞書を いただきました。 = Saya menerima kamus lama dari Pak Aoki.
+ex: 水野さんが 手袋を くださいました。 = Bu Mizuno memberi saya sarung tangan.
+ex: 毎朝 庭の トマトに 水を やります。 = Setiap pagi saya menyiram tomat di kebun.
+awas: Sekarang banyak orang memakai あげます juga untuk hewan dan tanaman karena やります terdengar kasar. Untuk ujian, kenali keduanya.
+pola: Vて いただきます | dibantu V oleh (yang dihormati)
+jelas: Pelakunya memakai に. Maknanya sama dengan ～て もらいます.
+ex: 水野さんに 町の 古い 写真を 見せて いただきました。 = Bu Mizuno memperlihatkan foto-foto lama kota ini kepada saya.
+pola: Vて くださいます | (yang dihormati) V untuk saya
+jelas: Pelakunya memakai が atau は.
+ex: 青木先生が 心配して、電話を かけて くださいました。 = Pak Aoki khawatir lalu menelepon saya.
+awas: Cek partikelnya: 先生に ～て いただきました, tetapi 先生が ～て くださいました.
+pola: Vて やります | V untuk adik, anak, atau hewan
+ex: 妹に 自転車の 乗り方を 教えて やりました。 = Saya mengajari adik naik sepeda.
+jelas: Hanya untuk orang yang lebih muda dalam keluarga, hewan, atau tanaman.
+pola: Vて くださいませんか | bisakah Anda ~?
+jelas: Lebih sopan dari ～て ください, sedikit di bawah ～て いただけませんか.
+ex: 荷物が 多いので、ドアを 開けて くださいませんか。 = Barang saya banyak. Bisakah pintunya dibukakan?
+pola: Nに V | sebagai ~
+jelas: に menandai tujuan pemberian: お祝いに (sebagai hadiah selamat), お土産に (sebagai oleh-oleh).
+ex: 合格の お祝いに、リンさんが ケーキを 作って くれました。 = Sebagai hadiah kelulusan, Lin membuatkan saya kue.
+g: 私は 水野さん___ 庭の 花を いただきました。 | に / が / を | Pemberi pada いただきます memakai に. | Saya diberi bunga dari kebun oleh Bu Mizuno.
+g: 水野さんの お姉さんが 私に みかんを ___。 | くださいました / いただきました / やりました | Orang yang dihormati memberi saya. | Kakak Bu Mizuno memberi saya jeruk.
+g: 弟に 私の 古い 自転車を ___。 | やりました / くださいました / いただきました | Memberi kepada adik sendiri. | Saya memberikan sepeda lama saya kepada adik.
+g: 私は 水野さんに 引っ越しを 手伝って ___。 | いただきました / くださいました / やりました | Penolongnya memakai に, jadi saya yang menerima bantuan. | Saya dibantu pindahan oleh Bu Mizuno.
+g: 引っ越しの お祝い___、絵を もらいました。 | に / を / が | に di sini berarti "sebagai". | Sebagai hadiah pindah rumah saya mendapat lukisan.
+g: すみませんが、もう 一度 説明して ___。 | くださいませんか / いただきますか / やりませんか | Permintaan sopan. | Maaf, bisakah menjelaskan sekali lagi?
+s: 水野さんが / 近くの / 病院を / 教えて / くださいました。 = Bu Mizuno memberi tahu saya rumah sakit yang dekat.
+s: 母に / 教えて / もらった / 料理を / 作りました。 = Saya membuat masakan yang diajarkan ibu.
+s: 弟の / おもちゃを / 直して / やりました。 = Saya memperbaiki mainan adik.
+s: 先生に / 貸して / いただいた / 本を / 返しました。 = Saya mengembalikan buku yang dipinjamkan guru.
+t: 青木先生___ 私の 作文を ほめて くださいました。 | が / に / を / で | Pelaku くださいます memakai が.
+t: 私は 青木先生に スピーチの 練習を 見て ___。 | いただきました / くださいました / やりました / あげました | 青木先生 memakai に, jadi saya yang menerima bantuan.
+t: 水野さんが 旅行に 行って いる 間、私が コタロウに 水を ___。 | やります / いただきます / くださいます / もらいます | Memberi kepada hewan.
+t: 先生、すみませんが、部屋が 暑いので、窓を 開けて ___。 | くださいませんか / いただきませんか / やりませんか / いただきましたか | Meminta tolong dengan sopan. Kalau memakai いただく, bentuknya いただけませんか.
+adegan: Dimas lulus ujian masuk Universitas Aoba. Di kedai, dia menulis kartu terima kasih satu per satu.
+d: 森: ディマスさん、何を 書いて いるんですか。 = Dimas, sedang menulis apa?
+d: ディマス: 「ありがとう」の カードです。合格するまで、いろいろな 人に 助けて いただきましたから。 = Kartu terima kasih. Sampai bisa lulus, saya ditolong banyak orang.
+d: 森: 青木先生には 何を して いただいたんですか。 = Pak Aoki membantu apa?
+d: ディマス: 作文を 何回も 直して いただきました。水野さんは、試験の 朝、お弁当を 作って くださいました。 = Karangan saya beliau koreksi berkali-kali. Bu Mizuno membuatkan bekal di pagi hari ujian.
+d: 森: 優しいですね。リンさんは？ = Baik sekali. Kalau Lin?
+d: ディマス: よく コーヒーを いれて くれました。 = Dia sering membuatkan saya kopi.
+d: 森: この「コタロウ」は？猫にも 書くんですか。 = Yang "Kotaro" ini? Kucing juga dapat kartu?
+d: ディマス: ええ。夜 遅くまで いっしょに 起きて いて くれたんです。だから、魚を 買って やります。 = Iya. Dia menemani saya begadang. Jadi mau saya belikan ikan.
+d: 森: あのう……私の カードは ありませんね。 = Anu... kartu untuk saya tidak ada, ya.
+d: ディマス: あっ。……今 書こうと 思って いました。 = Ah. ...Ini baru mau saya tulis.
+q: Apa yang dilakukan Pak Aoki untuk Dimas? | Mengoreksi karangannya / Membuatkan bekal / Membuatkan kopi | 作文を 何回も 直して いただきました.
+q: Mengapa Dimas mau membelikan ikan untuk Kotaro? | Kotaro menemaninya begadang / Kotaro sedang sakit / Kotaro berulang tahun | 夜 遅くまで いっしょに 起きて いて くれたんです.
+baca: Surat terima kasih
+b: 青木先生、料理の 学校に 合格しました。ほんとうに ありがとう ございました。 = Pak Aoki, saya diterima di sekolah memasak. Terima kasih banyak.
+b: クラスに 入った ころ、私は ひらがなしか 読めませんでした。先生は いつも ゆっくり 話して くださいました。 = Waktu baru masuk kelas, saya hanya bisa membaca hiragana. Bapak selalu berbicara pelan-pelan untuk saya.
+b: 病気の とき、電話で 授業の 説明を して いただいた ことを、忘れません。 = Saya tidak akan lupa Bapak menjelaskan pelajaran lewat telepon waktu saya sakit.
+b: 先生に いただいた 辞書は、これからも 毎日 使います。リン = Kamus dari Bapak akan terus saya pakai setiap hari. Lin
+bq: 先生は リンさんに 何を あげましたか。 | 辞書 / 手紙 / 電話 | 先生に いただいた 辞書.
+bq: リンさんが 忘れない ことは 何ですか。 | 電話で 授業を 説明して もらった こと / 病気に なった こと / ひらがなを 読んだ こと | 電話で 授業の 説明を して いただいた こと.
+
+== 42 | Untuk tujuan apa | ために dan のに
+goal: Menyebut tujuan suatu usaha
+goal: Menyebut kegunaan alat
+goal: Menyebut pencipta karya
+kanji: 少, sedikit, すく.ない/すこ.し, ショウ ; 勉, berusaha, , ベン ; 政, pemerintahan, , セイ ; 法, hukum, , ホウ ; 平, datar, たい.ら, ヘイ
+pola: Vる／Nの ために、～ | demi ~, untuk ~
+jelas: Menyebut tujuan yang dicapai dengan kemauan sendiri. Kata benda memakai の ために. Bisa juga berarti "demi kebaikan": 子どもの ために.
+ex: 新しい カメラを 買う ために、アルバイトを して います。 = Saya kerja paruh waktu untuk membeli kamera baru.
+ex: 試験の ために、好きな ゲームを やめました。 = Demi ujian, saya berhenti main game yang saya suka.
+awas: ために untuk tindakan yang dikendalikan sendiri: 買う ために. ように untuk keadaan: 買えるように, 忘れないように.
+pola: Vるのに／Nに ～ | berguna untuk ~, perlu ~ untuk ~
+jelas: Menyebut kegunaan atau keperluan. Bagian belakangnya terbatas: 使います, いいです, 便利です, 役に 立ちます, 必要です, 時間が かかります.
+ex: この 袋は 魚を 運ぶのに 便利です。 = Kantong ini praktis untuk membawa ikan.
+ex: この 小さい はさみは 花を 切るのに 使います。 = Gunting kecil ini dipakai untuk memotong bunga.
+ex: この 絵を かくのに [2か月|にかげつ] かかりました。 = Menggambar lukisan ini memakan waktu dua bulan.
+pola: (jumlah) は・(jumlah) も | paling tidak ~, sampai ~
+jelas: は setelah angka berarti "setidaknya segitu". も berarti "sebanyak itu!".
+ex: 駅まで [30分|さんじゅっぷん]は かかります。 = Ke stasiun setidaknya 30 menit.
+ex: 駅まで [30分|さんじゅっぷん]も かかりました。 = Ke stasiun sampai 30 menit!
+pola: ～に よって | oleh ~ (pencipta)
+jelas: Dipakai dalam kalimat pasif untuk menyebut penulis, penemu, atau pembuat sesuatu.
+ex: この 古い 橋は 町の 人に よって 造られました。 = Jembatan tua ini dibangun oleh warga kota.
+g: いい 写真を 撮る ___、朝 早く 起きました。 | ために / ように / までに | Tujuan yang dikendalikan sendiri. | Demi mendapat foto yang bagus, saya bangun pagi-pagi.
+g: 水野さんの 誕生日___ ために、ケーキを 予約しました。 | の / に / を | Kata benda + の ために. | Saya memesan kue untuk ulang tahun Bu Mizuno.
+g: この 窓は 星を 見る___ いいです。 | のに / ように / までに | Kegunaan benda. | Jendela ini bagus untuk melihat bintang.
+g: この 赤い ペンは まちがいを 直す___ 使います。 | のに / ように / とおりに | Kegunaan alat. | Pena merah ini dipakai untuk membetulkan kesalahan.
+g: きのうは [10時間|じゅうじかん]___ 寝て しまいました。 | も / しか / に | Terasa banyak. しか harus diikuti bentuk negatif. | Kemarin saya tidur sampai 10 jam.
+g: この 星は 高校の 先生に ___ 発見されました。 | よって / ついて / とって | Penemunya disebut dengan に よって. | Bintang ini ditemukan oleh seorang guru SMA.
+s: いい / 絵を / かく / ために、/ 海へ / 行きます。 = Saya pergi ke laut untuk membuat lukisan yang bagus.
+s: この / 部屋は / 絵を / かくのに / ちょうど / いいです。 = Kamar ini pas untuk menggambar.
+s: 引っ越しの / 準備に / [1週間|いっしゅうかん]も / かかりました。 = Persiapan pindahan memakan waktu sampai seminggu.
+s: この / 図書館は / 子どもたちの / ために / 建てられました。 = Perpustakaan ini dibangun untuk anak-anak.
+t: 本棚を 作る ___、木と 道具を 買いました。 | ために / ように / ことに / とおりに | Tujuan yang dikendalikan sendiri.
+t: この 車は 大きい 荷物を 運ぶ___ 使います。 | のに / ように / までに / のを | Kegunaan alat.
+t: 先生の 声が よく 聞こえる___、前の 席に 座ります。 | ように / ために / ことに / までに | 聞こえる tidak bisa dikendalikan sendiri, jadi memakai ように.
+t: 部屋を 片づけるのに [5時間|ごじかん]___ かかりました。とても 疲れました。 | も / しか / で / に | Terasa lama. しか harus diikuti bentuk negatif.
+adegan: Sebentar lagi ada festival di kota. Lin ingin berjualan di sana, dan Bu Mizuno meminjamkan sesuatu.
+d: リン: 水野さん、町の お祭りで ベトナムの スープを 売りたいんです。 = Bu Mizuno, saya ingin menjual sup Vietnam di festival kota.
+d: 水野: いいですね。でも、大変ですよ。 = Bagus. Tapi repot, lho.
+d: リン: ええ。でも、いろいろな 人に 食べて もらう ために、頑張ります。 = Iya. Tapi saya akan berusaha supaya banyak orang bisa mencicipinya.
+d: 水野: じゃ、この なべを 使って ください。[50人分|ごじゅうにんぶん]の スープを 作るのに ちょうど いいですよ。 = Kalau begitu, pakai panci ini. Pas untuk memasak sup 50 porsi.
+d: リン: 重いですね。[10キロ|じゅっキロ]は ありますね。 = Berat, ya. Ini paling tidak sepuluh kilo.
+d: 水野: [3年|さんねん]まえの お祭りで 使ったんです。洗うのに [1時間|いちじかん]も かかりました。 = Dipakai di festival tiga tahun lalu. Mencucinya saja sampai satu jam.
+d: リン: スープは 全部 売れましたか。 = Supnya terjual semua?
+d: 水野: いいえ。雨で だれも 来なくて、家族で [3日|みっか]も スープを 食べました。 = Tidak. Karena hujan tidak ada yang datang, jadi kami sekeluarga makan sup sampai tiga hari.
+q: Panci itu cocok untuk apa? | Memasak sup 50 porsi / Mencuci sayur / Menggoreng ikan | [50人分|ごじゅうにんぶん]の スープを 作るのに ちょうど いいですよ.
+q: Mengapa keluarga Bu Mizuno makan sup sampai tiga hari? | Hujan dan tidak ada pembeli / Supnya sangat enak / Festivalnya tiga hari | 雨で だれも 来なくて.
+baca: Kain serbaguna
+b: 日本で ふろしきと いう 大きい 布を 知りました。昔から 使われて いる 物です。 = Di Jepang saya mengenal kain besar bernama furoshiki. Orang sudah memakainya sejak dulu.
+b: 四角い 箱も、丸い 果物も、瓶も 包めます。包み方を 覚えるのに 時間は かかりません。 = Kotak persegi, buah yang bulat, sampai botol pun bisa dibungkus. Cara membungkusnya bisa dipelajari dalam waktu singkat.
+b: 自然の ために、店の 袋を もらわないで、ふろしきを 使う 人も います。 = Demi alam, ada juga orang yang tidak mengambil kantong dari toko dan memakai furoshiki.
+b: 私は バンドンの 母の ために、花の 絵の ふろしきを 買いました。母は それを テーブルに 掛けて います。 = Saya membeli furoshiki bergambar bunga untuk ibu di Bandung. Ibu memakainya sebagai taplak meja.
+bq: どうして 店の 袋を もらわない 人が いますか。 | 自然の ため / 袋が 高いから / 袋が 小さいから | 自然の ために、店の 袋を もらわないで.
+bq: お母さんは ふろしきを 何に 使って いますか。 | テーブルに 掛けて います / 瓶を 包んで います / 買い物に 使って います | それを テーブルに 掛けて います.
+
+== 43 | Kelihatannya | そう untuk tampak, dan て きます
+goal: Mengatakan kesan dari yang terlihat
+goal: Mengatakan sesuatu hampir terjadi
+goal: Mengatakan "sebentar, saya ... dulu"
+kanji: 貸, meminjamkan, か.す, タイ ; 低, rendah, ひく.い, テイ ; 落, jatuh, お.ちる, ラク ; 増, bertambah, ふ.える, ゾウ ; 変, berubah/aneh, か.わる, ヘン ; 園, taman, , エン
+pola: Vそうです | sepertinya akan ~, hampir ~
+jelas: Buang ます, tambahkan そうです. Tandanya terlihat sekarang, dan kejadiannya kira-kira segera terjadi.
+ex: この 棚は 倒れそうです。 = Rak ini hampir roboh.
+ex: 木の 上の 猫が 落ちそうです。 = Kucing di atas pohon itu hampir jatuh.
+awas: Jangan memakai そうです untuk yang sudah pasti terlihat: bukan この 花は 赤そうです. Kalau merahnya terlihat, katakan 赤いです.
+pola: A(い)→～そうです・A(な)そうです | kelihatannya ~
+jelas: Menebak sifat dari penampilan. Buang い atau な. Pengecualian: いい menjadi よさそう, ない menjadi なさそう. Di depan kata kerja menjadi そうに: 楽しそうに 話します.
+tabel: Asal | Bentuk ; おいしい | おいしそう ; 元気[な] | 元気そう ; いい | よさそう ; ない | なさそう
+ex: この スープは 辛そうです。 = Sup ini kelihatannya pedas.
+ex: 青木先生は きょう 忙しそうです。 = Pak Aoki kelihatannya sibuk hari ini.
+awas: うれしい, 悲しい, dan 欲しい tentang orang lain tidak boleh langsung. Katakan うれしそうです.
+pola: Vて きます | pergi sebentar untuk V lalu kembali
+jelas: Pergi, melakukan sesuatu, lalu kembali ke tempat semula.
+ex: 飲み物を 取って きます。 = Saya ambil minuman dulu.
+ex: ちょっと 電話を かけて きます。 = Saya menelepon sebentar.
+pola: Vて くれませんか | tolong ~ ya? (kepada teman)
+jelas: Permintaan yang sopan sekaligus akrab. Lebih halus daripada ～て ください untuk teman.
+ex: 写真を 撮るので、もう 少し 右へ 行って くれませんか。 = Mau saya foto, bisa geser sedikit ke kanan?
+g: この 古い いすは もう ___そうです。 | 壊れ / 壊れて / 壊れよう | Buang ます. | Kursi tua ini sudah hampir rusak.
+g: その 本は 字が 小さくて、___そうですね。 | 難し / 難しく / 難しくて | Buang い. | Buku itu hurufnya kecil dan kelihatannya sulit, ya.
+g: その 靴、___そうですね。どこで 買いましたか。 | よさ / よ / い | いい menjadi よさそう. | Sepatu itu kelihatannya bagus. Beli di mana?
+g: 森さんは 絵が 売れて、___です。 | うれしそう / うれしそうな / うれしくそう | Menebak perasaan orang lain. | Mori kelihatan senang lukisannya laku.
+g: あ、父から 電話です。ちょっと 外で 話して ___。 | きます / あります / いました | Pergi sebentar lalu kembali. | Oh, telepon dari Ayah. Saya bicara di luar sebentar.
+g: 電車の ドアが ___そうです。急ぎましょう。 | 閉まり / 閉まって / 閉まら | Buang ます. | Pintu keretanya hampir menutup. Ayo cepat.
+s: この / 荷物は / 重そうですが、/ 軽いです。 = Barang ini kelihatan berat, tapi ringan.
+s: カメラの / 電池が / もうすぐ / なくなりそうです。 = Baterai kameranya sebentar lagi habis.
+s: 外の / 様子を / 見て / きます。 = Saya lihat keadaan di luar sebentar.
+s: リンさんは / 楽しそうに / 歌って / います。 = Lin bernyanyi dengan wajah senang.
+t: 火が ___そうです。もっと 木を 入れて ください。 | 消え / 消えます / 消えて / 消えよう | Buang ます.
+t: この 辞書は ___そうですね。私も 買いたいです。 | 便利 / 便利な / 便利で / 便利に | Kata sifat な tanpa な.
+t: この 本を 図書館に 返して ___。すぐ 戻ります。 | きます / あります / みました / いました | Pergi sebentar lalu kembali.
+t: あの 映画は あまり おもしろく___そうです。 | なさ / な / なく / なくて | ない menjadi なさそう.
+adegan: Hari pertama pameran lukisan Mori di kedai kopi.
+d: ディマス: 森さん、心配そうですね。 = Mori, kamu kelihatan khawatir.
+d: 森: ええ。きょうは 朝ごはんも 食べられませんでした。……外、寒そうですね。だれも 来ないかも しれません。 = Iya. Hari ini sarapan pun tidak sanggup. ...Di luar kelihatannya dingin. Mungkin tidak ada yang datang.
+d: ディマス: 大丈夫ですよ。温かい コーヒーを いれて きます。 = Tidak apa-apa. Saya buatkan kopi hangat dulu.
+d: リン: おはよう ございます。わあ、すてきな 絵。この 猫、今にも 動きそうですね。 = Selamat pagi. Wah, lukisannya bagus. Kucing ini seperti mau bergerak.
+d: 森: リンさん、その 大きい 箱は？ = Lin, kotak besar itu apa?
+d: リン: お菓子です。お客さんが 増えたら、足りなく なりそうなので、[50個|ごじゅっこ] 作って きました。 = Kue. Kalau tamunya bertambah sepertinya bakal kurang, jadi saya buat 50.
+d: ディマス: あ、外に もう 人が 並んで いますよ。 = Oh, di luar sudah ada yang antre.
+d: 森: えっ、もう？ちょっと 見て きます。 = Hah, sudah ada? Saya lihat dulu.
+q: Apa yang dikhawatirkan Mori? | Tidak ada yang datang / Lukisannya belum selesai / Kopinya habis | だれも 来ないかも しれません.
+q: Mengapa Lin membuat banyak kue? | Supaya tidak kurang kalau tamunya banyak / Karena Mori lapar / Untuk dijual di sekolah | 足りなく なりそうなので.
+baca: Catatan setelah pameran
+b: 森さんの 展覧会は とても よかった。初めは だれも 来ないと 思って いたけど、昼には 店が いっぱいに なった。 = Pameran Mori bagus sekali. Awalnya kami kira tidak akan ada yang datang, tapi siangnya kedai penuh.
+b: 小さい 女の 子が 猫の 絵を ずっと 楽しそうに 見て いた。お母さんは その 絵を 買って 帰った。 = Seorang anak perempuan kecil lama memandangi lukisan kucing dengan wajah senang. Ibunya membeli lukisan itu.
+b: 森さんは うれしそうだったが、少し 寂しそうにも 見えた。大好きな 絵だったからだ。 = Mori kelihatan senang, tapi juga agak sedih. Karena itu lukisan kesayangannya.
+b: 帰る とき、森さんが「また かくから、大丈夫」と 言った。声は 明るかった。 = Waktu pulang Mori berkata, "Aku akan menggambar lagi, jadi tidak apa-apa." Suaranya ceria.
+bq: 森さんは どうして 寂しそうでしたか。 | 大好きな 絵が 売れたから / だれも 来なかったから / 絵が 下手だったから | 大好きな 絵だったからだ.
+bq: 昼、店は どう なりましたか。 | 人が たくさん 来ました / だれも 来ませんでした / 休みに なりました | 昼には 店が いっぱいに なった.
+
+== 44 | Terlalu, mudah, dan mengubah | すぎます, やすい, にします
+goal: Mengatakan "terlalu"
+goal: Mengatakan mudah atau sulit dilakukan
+goal: Mengatakan ingin diubah menjadi bagaimana
+kanji: 暗, gelap, くら.い, アン ; 和, Jepang/harmoni, , ワ ; 薄, tipis, うす.い, ハク ; 厚, tebal, あつ.い, コウ ; 髪, rambut, かみ, ハツ
+pola: V(ます)すぎます・Aすぎます | terlalu ~
+jelas: Buang ます, い, atau な, lalu tambahkan すぎます. Artinya berlebihan dan biasanya tidak baik. Berubah seperti kata kerja golongan 2.
+tabel: Asal | Bentuk ; 飲みます | 飲みすぎます ; 大きい | 大きすぎます ; 複雑[な] | 複雑すぎます ; いい | よすぎます
+ex: きのう 歩きすぎて、足が 痛いです。 = Kemarin saya terlalu banyak berjalan, kaki saya sakit.
+ex: この セーターは 私には 大きすぎます。 = Sweter ini terlalu besar untuk saya.
+awas: とても hanya berarti "sangat". すぎます berarti melewati batas.
+pola: V(ます)やすいです | mudah ~, gampang ~
+jelas: Dua arti: mudah dilakukan, atau cenderung terjadi. Berubah seperti kata sifat い.
+ex: 青木先生の 説明は わかりやすいです。 = Penjelasan Pak Aoki mudah dipahami.
+ex: 寒い 日は かぜを ひきやすいです。 = Kalau udara dingin, orang gampang kena flu.
+pola: V(ます)にくいです | sulit ~, susah ~
+ex: 字が 小さすぎて、読みにくいです。 = Hurufnya terlalu kecil, jadi sulit dibaca.
+ex: この 棚は 地震の ときも 倒れにくいです。 = Rak ini tidak gampang roboh, bahkan waktu gempa.
+jelas: Lawan dari やすい. Untuk kejadian, artinya tidak gampang terjadi.
+pola: A(い)→～く・A(な)→～に・Nに します | membuat menjadi ~
+jelas: Orang sengaja mengubah sesuatu. Bandingkan dengan ～く なります yang berubah sendiri.
+ex: カレーを もう 少し 甘く して ください。 = Tolong karinya dibuat sedikit lebih manis.
+ex: この 部屋を 子どもの 部屋に します。 = Kamar ini akan dijadikan kamar anak.
+pola: Nに します | memilih N, pesan N
+jelas: Menyatakan pilihan atau keputusan, misalnya di restoran.
+ex: 私は この スープと パンに します。 = Saya pesan sup ini dan roti.
+ex: 猫の 名前は「そら」に します。 = Nama kucingnya saya pilih Sora.
+awas: 私は お茶です juga dipakai di restoran, tetapi お茶に します lebih jelas menunjukkan pilihan.
+g: 写真を 撮り___、カメラの 電池が なくなりました。 | すぎて / やすくて / にくくて | Berlebihan. | Karena terlalu banyak memotret, baterai kameranya habis.
+g: この 店の メニューは 写真が あって、選び___です。 | やすい / にくい / すぎる | Mudah dilakukan. | Menu restoran ini ada fotonya, jadi mudah memilih.
+g: 寒いので、スープを もっと ___ して ください。 | 熱く / 熱いに / 熱くて | Kata sifat い menjadi く. | Udaranya dingin, tolong supnya dibuat lebih panas.
+g: 説明を もっと 簡単___ して ください。 | に / く / で | Kata sifat な memakai に. | Tolong penjelasannya dibuat lebih sederhana.
+g: この はしは 長すぎて、使い___です。 | にくい / やすい / すぎる | Sulit dilakukan. | Sumpit ini terlalu panjang, jadi susah dipakai.
+g: デザートは ケーキ___ します。 | に / を / が | Menentukan pilihan. | Pencuci mulutnya saya pilih kue.
+s: この / 道は / 車が / 多すぎます。 = Jalan ini terlalu banyak mobilnya.
+s: 白い / 服は / 汚れやすいです。 = Baju putih mudah kotor.
+s: もう / 少し / 薄い / 味に / して / ください。 = Tolong rasanya dibuat sedikit lebih ringan.
+s: お弁当の / おかずの / 量を / 半分に / しました。 = Lauk bekalnya saya kurangi jadi setengah.
+t: 買い物で お金を 使い___、もう [1,000円|せんえん]しか ありません。 | すぎて / やすくて / にくくて / たくて | Berlebihan.
+t: この いすは 低すぎて、座り___です。 | にくい / やすい / すぎる / そう | Sulit dilakukan.
+t: 濃い コーヒーが 好きなので、もっと 濃く ___ ください。 | して / なって / すぎて / やすくて | Mengubah dengan sengaja.
+t: 荷物が 重___ますから、[2つ|ふたつ]に 分けましょう。 | すぎ / くすぎ / いすぎ / さすぎ | Buang い.
+adegan: Lin mencoba resep baru di dapur kedai kopi. Dimas mencicipi.
+d: リン: 新しい サンドイッチを 作って みました。どうですか。 = Saya coba membuat roti lapis baru. Bagaimana?
+d: ディマス: おいしいです。でも、パンが 厚すぎて、少し 食べにくいですね。 = Enak. Tapi rotinya terlalu tebal, agak susah dimakan.
+d: リン: じゃ、パンを 薄く します。味は？ = Kalau begitu, rotinya saya tipiskan. Rasanya?
+d: ディマス: 私には ちょうど いいですが、[日本人|にほんじん]には 辛すぎるかも しれません。 = Untuk saya pas, tapi untuk orang Jepang mungkin terlalu pedas.
+d: リン: そうですね。辛い ソースは 別に しましょう。 = Benar juga. Saus pedasnya kita pisah saja.
+d: ディマス: それが いいですね。名前は どう しますか。 = Bagus. Namanya mau apa?
+d: リン: 「リンの 朝ごはん」に します。覚えやすいでしょう？ = "Sarapan Lin". Gampang diingat, kan?
+d: ディマス: でも、昼から しか 売りませんよ。 = Tapi jualnya baru mulai siang, lho.
+q: Apa masalah rotinya? | Terlalu tebal / Terlalu tipis / Terlalu keras | パンが 厚すぎて.
+q: Bagaimana dengan saus pedasnya? | Dipisah / Ditambah / Dibuang | 辛い ソースは 別に しましょう.
+baca: Hotel untuk pelancong sendirian
+b: 小さい 町の ホテルに 泊まった。シングルの 部屋は 狭すぎると 聞いて いたが、[1人|ひとり]には ちょうど よかった。 = Saya menginap di hotel di kota kecil. Katanya kamar single terlalu sempit, tapi pas untuk satu orang.
+b: ベッドは 少し 硬くて、初めは 寝にくかった。それで、布団を [2枚|にまい]に して もらった。 = Tempat tidurnya agak keras, awalnya susah tidur. Lalu saya minta alas tidurnya dijadikan dua lapis.
+b: 朝ごはんは 和食に した。ごはんの 量が 多すぎたので、半分に して もらった。 = Sarapannya saya pilih masakan Jepang. Nasinya terlalu banyak, jadi saya minta setengah.
+b: 部屋の 温度は 自分で 調節できた。部屋が 使いやすくて、また 泊まりたい ホテルだ。 = Suhu kamar bisa diatur sendiri. Kamarnya enak dipakai, saya ingin menginap di sini lagi.
+bq: ごはんは どう して もらいましたか。 | 半分に して もらいました / 多く して もらいました / 洋食に して もらいました | 量が 多すぎたので、半分に.
+bq: どうして 初めは 寝にくかったですか。 | ベッドが 硬かったから / 部屋が 狭かったから / 寒かったから | ベッドは 少し 硬くて.
+
+== 45 | Kalau terjadi, dan padahal | ばあいは dan のに
+goal: Memahami petunjuk untuk keadaan tertentu
+goal: Menyatakan kecewa atau heran dengan のに
+goal: Bertanya apa yang harus dilakukan kalau ada masalah
+kanji: 曜, hari (minggu), , ヨウ ; 進, maju, すす.む, シン ; 信, percaya, , シン ; 連, membawa serta/terhubung, つ.れる, レン ; 絡, terjalin, , ラク ; 点, titik/nilai, , テン ; 係, tugas/hubungan, かかり, ケイ
+pola: ～[場合|ばあい]は、～ | dalam hal ~, kalau sampai ~
+jelas: Menyebut keadaan yang mungkin terjadi dan tindakannya. Banyak dipakai di petunjuk dan peraturan. [場合|ばあい] diperlakukan seperti kata benda.
+tabel: Jenis | Contoh ; Kata kerja | 遅れる [場合|ばあい]は ; Lampau | 忘れた [場合|ばあい]は ; Kata sifat い | 天気が 悪い [場合|ばあい]は ; Kata sifat な | 大変な [場合|ばあい]は ; Kata benda | 雨の [場合|ばあい]は
+ex: 参加できない [場合|ばあい]は、前の 日までに 知らせて ください。 = Kalau tidak bisa ikut, beri tahu paling lambat sehari sebelumnya.
+ex: 雨の [場合|ばあい]は、体育館で [行|おこな]います。 = Kalau hujan, diadakan di gedung olahraga.
+awas: Untuk pengandaian sehari-hari, pakai たら. [場合|ばあい]は terdengar resmi, dan tidak dipakai untuk hal yang pasti terjadi.
+pola: ～のに、～ | padahal ~
+jelas: Kenyataannya berlawanan dengan yang diharapkan, dan pembicara merasa kecewa, heran, atau kesal. Kata sifat な dan kata benda memakai なのに.
+ex: 毎日 水を やったのに、花が 咲きませんでした。 = Padahal disiram setiap hari, bunganya tidak mekar.
+ex: この 店は おいしいのに、いつも すいて います。 = Padahal enak, restoran ini selalu sepi.
+ex: あしたは 試験なのに、弟は ゲームを して います。 = Padahal besok ujian, adik saya main game.
+awas: Bedakan dari が dan ても. 狭いですが、きれいです tidak mengandung rasa kecewa. ても untuk hal yang belum terjadi, のに untuk kenyataan.
+g: 台風の ___は、学校は 休みです。 | [場合|ばあい] / とおり / ため | Keadaan yang mungkin terjadi. | Kalau ada topan, sekolah libur.
+g: [3回|さんかい]も 呼んだ___、コタロウは 来ませんでした。 | のに / ので / から | Kenyataan yang mengecewakan. | Padahal sudah dipanggil sampai tiga kali, Kotaro tidak datang.
+g: きょうは 休み___のに、学校に 人が たくさん います。 | な / だ / の | Kata benda + なのに. | Padahal hari ini libur, di sekolah banyak orang.
+g: 電話番号が ___ [場合|ばあい]は、受付に 聞いて ください。 | わからない / わかりません / わからなくて | Bentuk biasa di depan [場合|ばあい]. | Kalau tidak tahu nomor teleponnya, tanyakan ke resepsionis.
+g: 新しい 辞書を 買った___、まだ 一度も 使って いません。 | のに / ても / [場合|ばあい]は | Kenyataan yang berlawanan dengan harapan. | Padahal sudah beli kamus baru, belum pernah saya pakai.
+g: 歩くのが 大変___ [場合|ばあい]は、タクシーを 呼びます。 | な / の / だ | Kata sifat な. | Kalau berjalan terasa berat, saya panggilkan taksi.
+s: 学校を / 休む / [場合|ばあい]は、/ 先生に / メールを / 送って / ください。 = Kalau tidak masuk sekolah, kirim pesan ke guru.
+s: 目覚ましを / セットしたのに、/ 鳴りませんでした。 = Padahal weker sudah disetel, tapi tidak berbunyi.
+s: 道が / わからない / [場合|ばあい]は、/ この / 地図を / 見て / ください。 = Kalau tidak tahu jalannya, lihat peta ini.
+s: 夜の / [11時|じゅういちじ]なのに、/ 外が / うるさいです。 = Padahal sudah jam sebelas malam, di luar berisik.
+t: この 漢字は [10回|じゅっかい]も 書いた___、もう 忘れて しまいました。 | のに / ので / [場合|ばあい]は / から | Kecewa atas kenyataan.
+t: バスが 来ない ___、駅まで 歩いて ください。 | [場合|ばあい]は / のに / ても / とおりに | Petunjuk untuk keadaan tertentu.
+t: 兄は お金が ある___、何も 買って くれません。 | のに / から / ので / [場合|ばあい]は | Kesal.
+t: 中止___ [場合|ばあい]は、朝 [7時|しちじ]までに メールを 送ります。 | の / な / だ / に | Kata benda memakai の.
+adegan: Bu Mizuno pergi ke Kyoto tiga hari dan menitipkan Kotaro kepada Dimas. Besok paginya, Lin datang.
+d: 水野: ディマスさん、コタロウを お願いします。困った [場合|ばあい]は、この 紙を 見て ください。 = Dimas, titip Kotaro, ya. Kalau ada kesulitan, lihat kertas ini.
+d: ディマス: 「ごはんを 食べない [場合|ばあい]は、魚を 少し 混ぜて ください。」「夜 寝ない [場合|ばあい]は、歌を 歌って ください。」……また 歌ですか。 = "Kalau tidak mau makan, campurkan sedikit ikan." "Kalau malam tidak mau tidur, nyanyikan lagu." ...Nyanyi lagi?
+d: 水野: ええ。古い 歌が 好きなんです。 = Iya. Dia suka lagu lama.
+d: ディマス: もし いなく なった [場合|ばあい]は、どう すれば いいですか。 = Kalau dia sampai hilang, saya harus bagaimana?
+d: 水野: 大丈夫。おなかが すいたら、すぐ 帰って きますよ。 = Tenang. Kalau lapar, dia langsung pulang.
+d: リン: おはよう ございます。ディマス君、声が 変ですよ。 = Selamat pagi. Dimas, suaramu aneh.
+d: ディマス: [3時間|さんじかん]も 歌ったのに、コタロウが 寝なかったんです。 = Saya sudah bernyanyi sampai tiga jam, tapi Kotaro tidak tidur-tidur.
+d: リン: でも、今は よく 寝て いますね。 = Tapi sekarang tidurnya nyenyak, ya.
+d: ディマス: ええ、もう 朝なのに……。 = Iya, padahal sudah pagi...
+q: Apa yang harus dilakukan kalau Kotaro tidak mau makan? | Mencampurkan sedikit ikan / Menyanyikan lagu / Menelepon Bu Mizuno | ごはんを 食べない [場合|ばあい]は、魚を 少し 混ぜて ください.
+q: Mengapa suara Dimas aneh? | Bernyanyi selama tiga jam / Kena flu / Memanggil-manggil Kotaro | [3時間|さんじかん]も 歌ったのに.
+baca: Topi yang tertinggal di bus
+b: バスに 帽子を 忘れて しまった。祖母に もらった 大切な 帽子なのに、なかなか 気が つかなかった。 = Topi saya tertinggal di bus. Topi itu berharga, pemberian nenek, tapi lama sekali saya baru sadar.
+b: バスの 会社の お知らせに「忘れ物を した [場合|ばあい]は、この 番号に 電話して ください」と 書いて あった。 = Di pengumuman perusahaan bus tertulis, "Kalau ada barang yang tertinggal, telepon nomor ini."
+b: もう だめだと 思ったが、電話して みた。[1か月|いっかげつ]まえの 忘れ物なのに、係員は すぐ 見つけて くれた。 = Saya kira sudah tidak ada harapan, tapi saya coba menelepon. Walaupun topinya sudah sebulan tertinggal, petugas langsung menemukannya.
+b: 取りに 行くと、汚れて いた 帽子が きれいに なって いた。係員が 洗って くれたと 聞いて、とても うれしかった。 = Waktu saya ambil, topi yang tadinya kotor sudah bersih. Saya senang sekali mendengar petugas yang mencucikannya.
+bq: 忘れ物を した [場合|ばあい]は、どう しますか。 | 電話を かけます / 手紙を 書きます / 警察に 行きます | この 番号に 電話して ください.
+bq: 取りに 行った とき、帽子は どう なって いましたか。 | きれいに なって いました / 汚れて いました / 小さく なって いました | 帽子が きれいに なって いた.

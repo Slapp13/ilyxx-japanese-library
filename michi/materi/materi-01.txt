@@ -1,0 +1,344 @@
+// Bab 1 sampai 5. Penjelasan, contoh, percakapan, dan soal ditulis sendiri untuk Michi.
+// Angka dan kata yang bacaannya bisa salah ditandai [tulisan|bacaan]. Sisanya diisi otomatis dari daftar kosakata.
+== 1 | Perkenalan | Menyebut nama, asal, dan pekerjaan
+goal: Memperkenalkan diri dan orang lain
+goal: Bertanya dan menjawab "Apakah kamu ...?"
+goal: Menyebut asal, umur, dan tempat seseorang belajar atau bekerja
+kanji: 人, orang, ひと, ジン/ニン ; 学, belajar, まな.ぶ, ガク ; 生, hidup/lahir, い.きる/う.まれる, セイ ; 先, lebih dulu, さき, セン ; 日, hari/matahari, ひ, ニチ/ジツ ; 本, buku/asal, もと, ホン
+pola: N1は N2です | N1 adalah N2
+jelas: は menandai topik, yaitu hal yang sedang dibicarakan. Partikel ini ditulis は tetapi dibaca **wa**.
+jelas: です menutup kalimat dan membuatnya sopan. Bentuknya sama untuk saya, kamu, maupun dia.
+ex: 私は ディマスです。 = Saya Dimas.
+ex: リンさんは 学生です。 = Lin adalah pelajar.
+ex: 青木さんは 先生です。 = Pak Aoki adalah guru.
+awas: Jangan menerjemahkan "adalah" menjadi は. "Adalah" lebih dekat ke です, dan letaknya di akhir.
+pola: N1は N2じゃ ありません | N1 bukan N2
+jelas: Ini bentuk negatif dari です. Di tulisan resmi dipakai では ありません, artinya sama. Huruf は pada では juga dibaca **wa**.
+ex: 私は [日本人|にほんじん]じゃ ありません。 = Saya bukan orang Jepang.
+ex: ディマスさんは [21歳|にじゅういっさい]じゃ ありません。[22歳|にじゅうにさい]です。 = Umur Dimas bukan 21 tahun, tetapi 22 tahun.
+pola: N1は N2ですか | Apakah N1 N2?
+jelas: Tambahkan か di akhir kalimat untuk bertanya. Urutan kata tidak berubah, dan kalimatnya cukup ditutup dengan titik (。).
+jelas: Jawab dengan はい (ya) atau いいえ (tidak). Untuk menanyakan orang, pakai だれ. Versi sopannya どなた.
+ex: あの人は 研究者ですか。……はい、研究者です。 = Orang itu peneliti? ...Ya, peneliti.
+ex: 失礼ですが、先生ですか。……いいえ、学生です。 = Maaf, Anda guru? ...Bukan, saya pelajar.
+ex: 先生は どなたですか。……青木先生です。 = Gurunya siapa? ...Pak Aoki.
+pola: N1も N2です | N1 juga N2
+jelas: も berarti "juga" dan menggantikan は. Pakai kalau keterangannya sama dengan yang baru disebut.
+ex: 青木さんは [日本人|にほんじん]です。水野さんも [日本人|にほんじん]です。 = Pak Aoki orang Jepang. Bu Mizuno juga orang Jepang.
+ex: あの人も 学生ですか。……いいえ、先生です。 = Orang itu juga pelajar? ...Bukan, dia guru.
+awas: は dan も tidak dipakai berdampingan. Tulis 私も, bukan 私はも.
+pola: N1の N2 | N2 milik atau bagian dari N1
+jelas: の menghubungkan dua kata benda. Urutannya terbalik dari bahasa Indonesia: yang memiliki disebut dulu.
+ex: 森さんは あおば大学の 学生です。 = Mori mahasiswa Universitas Aoba.
+ex: 青木さんは 日本語学校の 先生です。 = Pak Aoki guru sekolah bahasa Jepang.
+awas: "Mahasiswa Universitas Aoba" menjadi あおば大学の 学生. Mulai dari yang besar (universitas), lalu yang kecil (mahasiswa).
+pola: ～さん | Pak, Bu, Mas, Mbak ~
+jelas: Pasang さん setelah nama orang lain, laki-laki atau perempuan. Untuk guru, pakai 先生 sebagai gantinya. Untuk anak kecil, pakai ちゃん.
+ex: はじめまして。ディマスです。 = Salam kenal. Saya Dimas.
+ex: こちらは 森さんです。 = Ini Mori.
+awas: Jangan memakai さん untuk nama sendiri. 私は ディマスさんです terdengar aneh.
+g: リンさん___ ベトナム人です。 | は / の / か | は menandai topik kalimat. | Lin orang Vietnam.
+g: 私は ベトナムから 来ました。あの人___ ベトナムから 来ました。 | も / の / か | Asalnya sama, jadi pakai も. | Saya dari Vietnam. Orang itu juga dari Vietnam.
+g: 森さんは あおば大学___ 学生です。 | の / は / も | の menghubungkan dua kata benda. | Mori mahasiswa Universitas Aoba.
+g: 失礼ですが、水野さんです___。 | か / も / は | か di akhir membuat kalimat tanya. | Maaf, apakah Anda Bu Mizuno?
+g: 私は [日本人|にほんじん]___。ベトナム人です。 | じゃ ありません / です / ですか | Kalimat kedua menyebut asal yang benar, jadi kalimat pertama negatif. | Saya bukan orang Jepang. Saya orang Vietnam.
+g: 失礼ですが、___ですか。……森です。 | どなた / おいくつ / どうぞ | Jawabannya nama, jadi yang ditanya siapa orangnya. | Maaf, Anda siapa? ...Saya Mori.
+s: 私は / 日本語学校の / 学生です。 = Saya pelajar sekolah bahasa Jepang.
+s: 森さんは / あおば大学の / 学生ですか。 = Apakah Mori mahasiswa Universitas Aoba?
+s: 私/も / [日本人|にほんじん]/じゃ ありません。 = Saya juga bukan orang Jepang.
+s: あの人は / 日本語学校の / 先生です。 = Orang itu guru sekolah bahasa Jepang.
+t: 私は ディマスです。バンドン___ 来ました。 | から / の / か / です | から menunjukkan asal.
+t: A「失礼ですが、お名前は？」B「___。」 | 水野です / 水野さんです / 水野ですか / 水野じゃ ありません | Nama sendiri disebut tanpa さん.
+t: A「森さんは インドネシア人ですか。」B「いいえ、___。」 | [日本人|にほんじん]です / インドネシア人です / インドネシア人ですか / [日本人|にほんじん]ですか | Mori bukan orang Indonesia, jadi disebut asal yang benar.
+t: A「失礼ですが、___ですか。」B「[22歳|にじゅうにさい]です。」 | おいくつ / どなた / だれ / お名前 | Jawabannya umur. おいくつ adalah cara sopan menanyakannya.
+adegan: Hari pertama Dimas di Sekolah Bahasa Jepang Aoba. Ia mencari gurunya, tetapi bertanya kepada orang yang salah.
+d: ディマス: 失礼ですが、日本語学校の 先生ですか。 = Maaf, Anda guru di sekolah ini?
+d: リン: いいえ、学生です。リンです。ベトナムから 来ました。 = Bukan, saya pelajar. Nama saya Lin, dari Vietnam.
+d: ディマス: 私も 学生です。ディマスです。 = Saya juga pelajar. Saya Dimas.
+d: リン: ディマスさんも ベトナム人ですか。 = Dimas juga orang Vietnam?
+d: ディマス: いいえ、インドネシア人です。[22歳|にじゅうにさい]です。 = Bukan, saya orang Indonesia. Umur saya 22 tahun.
+d: 青木: はじめまして。青木です。日本語学校の 教師です。 = Salam kenal. Saya Aoki, guru di sekolah ini.
+d: ディマス: 青木先生、どうぞ よろしく お願いします。 = Pak Aoki, mohon bimbingannya.
+q: Lin mengira Dimas berasal dari mana? | Vietnam / Indonesia / Jepang | Lin bertanya ディマスさんも ベトナム人ですか.
+q: Siapa yang mengajar di sekolah itu? | Pak Aoki / Lin / Dimas | 青木です。日本語学校の 教師です.
+baca: Catatan Dimas tentang teman baru
+b: 私は ディマスです。[22歳|にじゅうにさい]です。 = Saya Dimas. Umur saya 22 tahun.
+b: リンさんは 日本語学校の 学生です。[20歳|はたち]です。 = Lin pelajar sekolah bahasa Jepang. Umurnya 20 tahun.
+b: 森さんも [20歳|はたち]です。 = Mori juga 20 tahun.
+b: 森さんは 日本語学校の 学生じゃ ありません。あおば大学の 学生です。 = Mori bukan pelajar sekolah bahasa Jepang. Dia mahasiswa Universitas Aoba.
+bq: 森さんは 日本語学校の 学生ですか。 | いいえ、あおば大学の 学生です / はい、日本語学校の 学生です / いいえ、日本語学校の 先生です | 日本語学校の 学生じゃ ありません. Lalu disebut あおば大学の 学生です.
+bq: リンさんは 何歳ですか。 | [20歳|はたち]です / [21歳|にじゅういっさい]です / [22歳|にじゅうにさい]です | Kalimat kedua: リンさんは … [20歳|はたち]です.
+
+== 2 | Benda di sekitarku | Ini apa, dan punya siapa
+goal: Menunjuk benda yang dekat dan jauh
+goal: Menanyakan nama dan pemilik benda
+goal: Memberikan sesuatu dan berterima kasih dengan sopan
+kanji: 何, apa, なに/なん, カ ; 車, mobil, くるま, シャ ; 語, bahasa, かた.る, ゴ ; 時, waktu/jam, とき, ジ ; 書, menulis, か.く, ショ ; 手, tangan, て, シュ
+pola: これ・それ・あれ | ini, itu, itu (jauh)
+jelas: これ untuk benda yang dekat dengan pembicara. それ untuk yang dekat dengan lawan bicara. あれ untuk yang jauh dari keduanya.
+jelas: Ketiganya berdiri sendiri sebagai kata benda, jadi langsung diikuti は.
+tabel: Dekat saya | Dekat Anda | Jauh dari kita ; これ | それ | あれ
+ex: これは チョコレートです。 = Ini cokelat.
+ex: それは 森さんの コンピューターです。 = Itu komputer Mori.
+ex: あれは 何ですか。……病院です。 = Yang di sana itu apa? ...Rumah sakit.
+awas: Bahasa Indonesia hanya punya "ini" dan "itu". Untuk "itu", cek dulu: dekat lawan bicara (それ) atau jauh dari kalian berdua (あれ).
+pola: この N・その N・あの N | N ini, N itu
+jelas: Kalau nama bendanya ikut disebut, pakai この, その, あの. Katanya diletakkan di depan benda.
+ex: この 車は 日本の 車です。 = Mobil ini mobil Jepang.
+ex: その 新聞は 英語の 新聞ですか。 = Koran itu koran bahasa Inggris?
+ex: あの 学生は インドネシア人です。 = Pelajar itu orang Indonesia.
+awas: これ 本 salah. Pilih salah satu: これは 本です (ini buku) atau この 本は … (buku ini ...).
+pola: そうです・違います | ya benar, bukan
+jelas: Kalau pertanyaannya memakai kata benda + ですか, cukup jawab はい、そうです. Kalau salah, jawab いいえ、違います.
+ex: それは コーヒーですか。……はい、そうです。 = Itu kopi? ...Ya, betul.
+ex: 失礼ですが、水野さんですか。……いいえ、違います。 = Maaf, Anda Bu Mizuno? ...Bukan.
+pola: N1ですか、N2ですか | N1 atau N2?
+jelas: Untuk memberi pilihan, sebut dua kalimat tanya berurutan. Jawab langsung dengan pilihannya, tanpa はい atau いいえ.
+ex: これは コーヒーですか、チョコレートですか。……チョコレートです。 = Ini kopi atau cokelat? ...Cokelat.
+pola: N1の N2 | buku tentang ~, kunci milik ~
+jelas: Selain "milik", の juga menjelaskan isi atau jenis benda. Untuk menanyakan jenisnya, pakai 何の: 何の 本 berarti "buku tentang apa".
+ex: これは 日本語の 辞書です。 = Ini kamus bahasa Jepang.
+ex: それは 大学の かぎです。 = Itu kunci kampus.
+pola: Nの | punya N
+jelas: Kalau bendanya sudah jelas, kata bendanya boleh dihilangkan. 私のです berarti "punya saya".
+ex: あの 車は だれのですか。……青木先生のです。 = Mobil itu punya siapa? ...Punya Pak Aoki.
+ex: これは 私の ノートじゃ ありません。森さんのです。 = Ini bukan buku tulis saya. Ini punya Mori.
+pola: そうですか | oh, begitu
+jelas: Dipakai saat menerima informasi baru. Nada akhirnya turun, bukan naik seperti bertanya.
+ex: あの 方は 大学の 先生です。……そうですか。 = Beliau dosen. ...Oh, begitu.
+g: ___は 何ですか。……これは カードです。 | それ / あれ / この | Dijawab これ, berarti bendanya dekat orang yang ditanya. | Itu apa? ...Ini kartu.
+g: ___ 新聞は 日本語の 新聞です。 | この / これ / だれ | Ada kata benda sesudahnya, jadi この. | Koran ini koran bahasa Jepang.
+g: この コーヒーは だれ___ですか。 | の / は / も | だれの berarti "punya siapa". | Kopi ini punya siapa?
+g: これは ノートですか、手帳です___。 | か / の / も | Memberi dua pilihan, jadi dua-duanya ditutup か. | Ini buku tulis atau buku agenda?
+g: それは 車___ 本ですか。 | の / は / も | の menjelaskan isi buku. | Itu buku tentang mobil?
+g: これは 水野さんの ラジオですか。……はい、___。 | そうです / 違います / そうですか | Jawaban setuju. そうですか dipakai saat menerima informasi baru. | Ini radio Bu Mizuno? ...Ya, betul.
+s: この / 鉛筆は / 私の/じゃ ありません。 = Pensil ini bukan punya saya.
+s: それは / 日本語学校の / 新聞ですか。 = Apakah itu koran sekolah bahasa Jepang?
+s: それは / 何の / カードですか。 = Itu kartu apa?
+s: あの / コンピューターは / 森さんの/です。 = Komputer itu punya Mori.
+t: A「___は 何ですか。」B「あれは 大学です。」 | あれ / これ / この / あの | B menjawab dengan あれ.
+t: この 手帳は 水野さん___です。 | の / は / も / か | 水野さんの = punya Bu Mizuno.
+t: A「それは インドネシア語の 辞書ですか。」B「いいえ、___。」 | 違います / そうです / インドネシア語の 辞書です / 何ですか | いいえ diikuti sangkalan.
+t: ___ いすは 青木先生のです。 | あの / あれ / それ / だれ | Di depan kata benda dipakai この, その, あの.
+adegan: Istirahat siang di kelas. Di meja Lin ada kotak kecil, di meja Pak Aoki ada kaleng besar.
+d: ディマス: リンさん、それは コーヒーですか。 = Lin, itu kopi?
+d: リン: いいえ、違います。これは チョコレートです。 = Bukan. Ini cokelat.
+d: ディマス: あれも チョコレートですか。 = Yang di sana juga cokelat?
+d: リン: いいえ、あれは 青木先生の コーヒーです。 = Bukan, itu kopi Pak Aoki.
+d: 青木: インドネシアの コーヒーです。ディマスさん、どうぞ。 = Ini kopi Indonesia. Silakan, Dimas.
+d: ディマス: えっ、インドネシアの コーヒーですか。どうも ありがとう ございます。 = Hah, kopi Indonesia? Terima kasih banyak, Pak.
+d: 青木: リンさんも どうぞ。 = Lin juga, silakan.
+q: Apa isi kotak di meja Lin? | Cokelat / Kopi / Kamus | これは チョコレートです, kata Lin.
+q: Kopi itu punya siapa? | Pak Aoki / Lin / Dimas | 青木先生の コーヒーです.
+baca: Dimas menjelaskan foto mejanya
+b: これは 私の 机です。 = Ini meja saya.
+b: この 辞書は インドネシア語の 辞書です。私のです。 = Kamus ini kamus bahasa Indonesia. Punya saya.
+b: この 雑誌は リンさんのです。車の 雑誌です。 = Majalah ini punya Lin. Majalah mobil.
+b: この カードも リンさんのです。 = Kartu ini juga punya Lin.
+b: この 時計は ベトナムの お土産です。 = Jam ini oleh-oleh dari Vietnam.
+bq: 車の 雑誌は だれのですか。 | リンさんのです / ディマスさんのです / 青木先生のです | この 雑誌は リンさんのです. Lalu dijelaskan 車の 雑誌です.
+bq: インドネシア語の 辞書は だれのですか。 | ディマスさんのです / リンさんのです / 森さんのです | Dimas menulis 私のです.
+
+== 3 | Tempat dan harga | Di mana letaknya, berapa harganya
+goal: Menanyakan letak toilet, lift, atau toko
+goal: Menanyakan harga dan membeli barang
+goal: Menyebut negara asal suatu barang
+kanji: 国, negara, くに, コク ; 会, bertemu, あ.う, カイ ; 社, perusahaan, やしろ, シャ ; 百, seratus, もも, ヒャク ; 千, seribu, ち, セン ; 万, sepuluh ribu, よろず, マン ; 円, yen/bulat, まる.い, エン
+pola: ここ・そこ・あそこは N(tempat)です | Di sini, di situ, di sana adalah ~
+jelas: Aturannya sama dengan これ, それ, あれ, tetapi untuk tempat. こちら, そちら, あちら adalah versi sopan.
+tabel: | Dekat saya | Dekat Anda | Jauh | Pertanyaan ; Benda | これ | それ | あれ | どれ ; Tempat | ここ | そこ | あそこ | どこ ; Sopan | こちら | そちら | あちら | どちら
+ex: ここは 日本語学校の ロビーです。 = Di sini lobi sekolah bahasa Jepang.
+ex: あちらは 受付です。 = Di sebelah sana meja resepsionis.
+pola: Nは N(tempat)です | N ada di ~
+jelas: Untuk memberi tahu letak sesuatu, sebut bendanya dulu lalu tempatnya. Tidak perlu kata "ada".
+ex: 私の 傘は 教室です。 = Payung saya ada di kelas.
+ex: 青木先生は 食堂です。 = Pak Aoki ada di kantin.
+ex: ネクタイ売り場は [4階|よんかい]です。 = Bagian dasi di lantai empat.
+pola: Nは どこですか・どちらですか | N di mana?
+jelas: どこ untuk bertanya biasa, どちら lebih sopan. Untuk negara, sekolah, dan kantor, どこ atau どちら juga berarti "apa namanya".
+ex: コンピューターは どこですか。……事務所です。 = Komputernya di mana? ...Di kantor.
+ex: お国は どちらですか。……インドネシアです。 = Asalnya dari negara mana? ...Indonesia.
+ex: 日本語学校は どちらですか。……あおば日本語学校です。 = Sekolah bahasa Jepangnya di mana? ...Sekolah Bahasa Jepang Aoba.
+awas: Untuk menanyakan nama negara atau sekolah orang, jangan pakai [何|なん]. Pakai どちら.
+pola: N1の N2 | barang buatan atau dari N1
+jelas: N1 berupa negara atau merek pembuatnya. Untuk menanyakannya, pakai どこの. Kalau bendanya sudah jelas, N2 boleh dihilangkan.
+ex: これは スイスの チョコレートです。 = Ini cokelat Swiss.
+ex: その ラジオは どこのですか。……韓国のです。 = Radio itu buatan mana? ...Buatan Korea.
+pola: いくらですか | Berapa harganya?
+jelas: Angka besar dihitung per sepuluh ribu (万), bukan per seribu. Jadi 10.000 disebut [一万|いちまん].
+jelas: Untuk membeli, sebut bendanya lalu tambahkan を ください. Partikel を dibaca **o**.
+tabel: Angka | Bacaan ; 100 | ひゃく ; 300 | さんびゃく ; 600 | ろっぴゃく ; 800 | はっぴゃく ; 1.000 | せん ; 3.000 | さんぜん ; 8.000 | はっせん ; 10.000 | いちまん
+ex: チョコレートは いくらですか。……[300円|さんびゃくえん]です。 = Cokelatnya berapa? ...300 yen.
+ex: すみません、コーヒーを ください。 = Permisi, saya minta kopi.
+pola: お～ | awalan sopan
+jelas: お di depan kata benda membuatnya lebih halus: お国, お名前, お手洗い. Jangan ditempelkan ke semua kata. Hafalkan saja kata yang memang sudah biasa memakainya.
+ex: お手洗いは [2階|にかい]です。 = Toiletnya di lantai dua.
+g: すみません、教室は ___ですか。……そこです。 | どこ / だれ / いくら | Jawabannya tempat. | Permisi, kelasnya di mana? ...Di situ.
+g: この カメラは ___のですか。……ドイツのです。 | どこ / だれ / いくら | Yang ditanya negara pembuatnya. | Kamera ini buatan mana? ...Buatan Jerman.
+g: この ボールペンは ___ですか。……[200円|にひゃくえん]です。 | いくら / 何階 / どこ | Jawabannya harga. | Bolpoin ini berapa? ...200 yen.
+g: 会議室は ___ですか。……[5階|ごかい]です。 | 何階 / いくら / 何歳 | Jawabannya lantai. | Ruang rapat di lantai berapa? ...Lantai lima.
+g: すみません。その 靴___ 見せて ください。 | を / の / か | を menandai benda yang diminta. | Permisi. Tolong perlihatkan sepatu itu.
+g: ここは 教室ですか。……いいえ、教室は ___です。 | あそこ / あの / どこ | Yang disebut tempat, dan setelahnya langsung です. | Di sini ruang kelas? ...Bukan, ruang kelasnya di sana.
+s: 日本語学校の / 受付は / [1階|いっかい]です。 = Resepsionis sekolah bahasa Jepang di lantai satu.
+s: この / チョコレートは / いくら/ですか。 = Cokelat ini berapa?
+s: それは / どこの / お土産ですか。 = Itu oleh-oleh dari mana?
+s: すみません、/ その カメラを / 見せて / ください。 = Permisi, tolong perlihatkan kamera itu.
+t: A「お国は ___ですか。」B「ベトナムです。」 | どちら / どなた / [何|なん] / いくら | Negara ditanyakan dengan どちら.
+t: 青木先生は ___です。ロビーじゃ ありません。 | あそこ / あれ / あの / どこ | Letak orang disebut dengan kata tempat.
+t: A「これは いくらですか。」B「___です。」 | [500円|ごひゃくえん] / [5階|ごかい] / [5歳|ごさい] / [5時|ごじ] | Harga memakai 円.
+t: A「リンさんは どこですか。」B「___です。」 | 教室 / 学生 / ベトナム人 / [20歳|はたち] | Yang ditanya tempat.
+adegan: Dimas mencari kantin di gedung sekolah, tetapi salah masuk ruangan.
+d: ディマス: すみません、食堂は ここですか。 = Permisi, kantinnya di sini?
+d: 女の 人: いいえ、ここは 事務所です。食堂は 地下です。 = Bukan, ini kantor. Kantinnya di lantai bawah tanah.
+d: ディマス: そうですか。どうも。……あ、リンさん、食堂の コーヒーは いくらですか。 = Oh, begitu. Makasih. ...Eh, Lin, kopi di kantin berapa?
+d: リン: [400円|よんひゃくえん]です。自動販売機の コーヒーは [130円|ひゃくさんじゅうえん]です。 = 400 yen. Kopi di mesin penjual otomatis 130 yen.
+d: ディマス: えっ、[130円|ひゃくさんじゅうえん]ですか。その 自動販売機は 何階ですか。 = Hah, 130 yen? Mesinnya di lantai berapa?
+d: リン: [3階|さんがい]です。ここです。 = Lantai tiga. Ini, di sini.
+q: Di mana kantinnya? | Di lantai bawah tanah / Di dekat kantor / Di lobi | 食堂は 地下です.
+q: Kenapa Dimas menanyakan mesin penjual otomatis? | Kopinya lebih murah / Kantinnya tutup / Lin mau membeli kopi | Kopi kantin [400円|よんひゃくえん], kopi mesin [130円|ひゃくさんじゅうえん].
+baca: Papan petunjuk gedung sekolah
+b: 地下[1階|いっかい]は 食堂です。 = Lantai bawah tanah satu adalah kantin.
+b: [1階|いっかい]は 受付です。ロビーも [1階|いっかい]です。 = Lantai satu adalah resepsionis. Lobi juga di lantai satu.
+b: [2階|にかい]は 教室です。 = Lantai dua adalah ruang kelas.
+b: [3階|さんがい]は 事務所です。会議室も [3階|さんがい]です。 = Lantai tiga adalah kantor. Ruang rapat juga di lantai tiga.
+b: 自動販売機は [1階|いっかい]じゃ ありません。[3階|さんがい]です。 = Mesin penjual otomatis bukan di lantai satu, tapi di lantai tiga.
+bq: 会議室は 何階ですか。 | [3階|さんがい]です / [2階|にかい]です / 地下[1階|いっかい]です | 会議室も [3階|さんがい]です.
+bq: [1階|いっかい]は 何ですか。 | 受付です / 食堂です / 教室です | [1階|いっかい]は 受付です.
+
+== 4 | Jam dan kegiatan harian | Bangun jam berapa, kerja sampai kapan
+goal: Menyebut jam dan hari
+goal: Menceritakan kegiatan hari ini dan kemarin
+goal: Menanyakan kapan sesuatu mulai dan selesai
+kanji: 今, sekarang, いま, コン ; 分, menit/bagian, わ.かる, フン/ブン ; 半, setengah, なか.ば, ハン ; 毎, setiap, ごと, マイ ; 休, istirahat, やす.む, キュウ ; 月, bulan, つき, ゲツ/ガツ ; 朝, pagi, あさ, チョウ ; 午, tengah hari, , ゴ ; 後, setelah/belakang, あと/うし.ろ, ゴ ; 火, api, ひ, カ ; 水, air, みず, スイ ; 土, tanah, つち, ド
+pola: 今 ～時 ～分です | Sekarang pukul ~ lewat ~ menit
+jelas: Jam memakai 時, menit memakai 分. Bacaan 分 berubah antara ふん dan ぷん. Setengah cukup ditambah 半.
+tabel: Jam | Bacaan | Menit | Bacaan ; [4時|よじ] | yoji | [1分|いっぷん] | ippun ; [7時|しちじ] | shichiji | [3分|さんぷん] | sanpun ; [9時|くじ] | kuji | [5分|ごふん] | gofun ; [12時|じゅうにじ] | jūniji | [10分|じゅっぷん] | juppun
+ex: すみません、今 何時ですか。……[12時|じゅうにじ] [3分|さんぷん]です。 = Permisi, sekarang jam berapa? ...Jam 12 lewat 3 menit.
+ex: バンドンは 今 午前 [9時半|くじはん]です。 = Di Bandung sekarang pukul setengah sepuluh pagi.
+awas: [9時半|くじはん] berarti 9 lewat 30, yaitu "setengah sepuluh" dalam bahasa Indonesia. Angka jamnya 9, bukan 10.
+pola: Vます・Vません・Vました・Vませんでした | Kata kerja sopan, sekarang dan lampau
+jelas: Kata kerja ada di akhir kalimat dan tidak berubah menurut pelakunya. ます dipakai untuk kebiasaan dan juga hal yang akan datang.
+tabel: | Sekarang, nanti | Lampau ; Ya | 働きます | 働きました ; Tidak | 働きません | 働きませんでした
+ex: ディマスさんは 土曜日も 働きます。 = Dimas bekerja hari Sabtu juga.
+ex: 青木先生は きのう 休みましたか。……いいえ、休みませんでした。 = Pak Aoki kemarin libur? ...Tidak.
+ex: あしたは 試験です。今晩 寝ません。 = Besok ujian. Malam ini saya tidak tidur.
+awas: Bahasa Jepang tidak punya kata terpisah untuk "sudah" dan "akan" di sini. Waktunya terlihat dari akhiran ました dan ます.
+pola: N(waktu)に V | Melakukan V pada pukul/tanggal ~
+jelas: に menandai titik waktu yang memakai angka, seperti jam dan tanggal. Untuk nama hari, に boleh ada boleh tidak.
+ex: 昼休みは [1時|いちじ]に 終わります。 = Istirahat siang selesai jam 1.
+ex: 水曜日[に] 休みます。 = Hari Rabu saya libur.
+awas: きょう, あした, きのう, 毎朝, dan 今 tidak memakai に. きのうに 働きました itu salah.
+pola: N1から N2まで | dari N1 sampai N2
+jelas: Bisa dipakai untuk waktu dan tempat. から dan まで juga boleh berdiri sendiri.
+ex: 食堂は [11時|じゅういちじ]から [2時|にじ]までです。 = Kantin buka dari jam 11 sampai jam 2.
+ex: 試験は 火曜日から 木曜日までです。 = Ujiannya dari Selasa sampai Kamis.
+ex: あしたは 何時からですか。……[9時半|くじはん]からです。 = Besok mulai jam berapa? ...Dari setengah sepuluh.
+pola: N1と N2 | N1 dan N2
+jelas: と menghubungkan kata benda saja, bukan kalimat.
+ex: 水野さんと 森さんは [日本人|にほんじん]です。 = Bu Mizuno dan Mori orang Jepang.
+awas: と tidak bisa dipakai untuk "dan" antara dua kalimat atau dua kata kerja. Untuk itu pakai そして (bab 8) atau bentuk て (bab 16).
+pola: ～ね | ya, kan
+jelas: ね di akhir kalimat mengajak lawan bicara setuju atau menunjukkan perhatian.
+ex: あしたも 試験です。……大変ですね。 = Besok juga ada ujian. ...Berat, ya.
+g: 試験は 午後 [3時|さんじ]___ 終わります。 | に / から / と | に menandai jam kejadian. | Ujian selesai jam 3 sore.
+g: 昼休みは [12時|じゅうにじ]から [1時|いちじ]___です。 | まで / に / と | から = mulai, まで = sampai. | Istirahat siang dari jam 12 sampai jam 1.
+g: 私は きのう ___。きょうも 休みます。 | 休みました / 休みます / 休みません | きのう berarti kejadian lampau. | Kemarin saya libur. Hari ini juga libur.
+g: リンさん___ 森さんは 学生です。 | と / に / から | と menghubungkan dua kata benda. | Lin dan Mori pelajar.
+g: 土曜日と 日曜日は 休みましたか。……いいえ、___。 | 休みませんでした / 休みません / 休みました | Pertanyaannya lampau dan jawabannya tidak. | Sabtu dan Minggu kemarin libur? ...Tidak.
+g: 日曜日も 働きます。……大変です___。 | ね / に / と | ね menunjukkan perhatian. | Hari Minggu juga saya bekerja. ...Berat, ya.
+s: 青木先生は / けさ / [5時半|ごじはん]に / 起きました。 = Pak Aoki tadi pagi bangun jam setengah enam.
+s: 美術館は / 午前 [9時半|くじはん]から / 午後 [5時|ごじ]/までです。 = Museum seni buka dari jam setengah sepuluh pagi sampai jam 5 sore.
+s: あしたの / 会議は / 何時に / 終わりますか。 = Rapat besok selesai jam berapa?
+s: 土曜日も / 午前 [10時|じゅうじ]から / 働きます。 = Hari Sabtu juga saya bekerja mulai jam 10 pagi.
+t: きのうの 晩 [12時半|じゅうにじはん]___ 寝ました。 | に / と / を / の | に untuk titik waktu.
+t: A「会議は 終わりましたか。」B「はい、___。」 | 終わりました / 終わります / 終わりません / 終わりませんでした | Pertanyaannya lampau dan jawabannya ya.
+t: 今晩 何時___ 働きますか。……[11時|じゅういちじ]までです。 | まで / に / と / を | Dijawab まで, jadi ditanya 何時まで.
+t: ___ [5時半|ごじはん]に 起きます。 | あした / きのう / おととい / けさ | ます untuk hal yang akan datang, jadi あした.
+adegan: Hari Kamis. Dimas masuk kelas dengan santai karena melihat jam tangannya.
+d: 青木: ディマスさん、今 何時ですか。 = Dimas, sekarang jam berapa?
+d: ディマス: [7時半|しちじはん]です。 = Setengah delapan.
+d: リン: えっ、[7時半|しちじはん]ですか。今 [9時半|くじはん]です。 = Hah, setengah delapan? Sekarang setengah sepuluh.
+d: ディマス: あ、すみません。この 時計は バンドンの 時計です。バンドンは 今 [7時半|しちじはん]です。 = Aduh, maaf. Jam saya masih jam Bandung. Di Bandung sekarang setengah delapan.
+d: 青木: 試験は [9時|くじ]から [10時半|じゅうじはん]までです。 = Ujiannya dari jam 9 sampai jam setengah sebelas.
+d: ディマス: えっ、きょうは 試験ですか。 = Hah, hari ini ujian?
+d: リン: 火曜日と 水曜日は 勉強しましたか。 = Selasa dan Rabu belajar tidak?
+d: ディマス: いいえ。きのうも [11時|じゅういちじ]まで 働きました。 = Tidak. Kemarin juga saya kerja sampai jam 11 malam.
+d: リン: 大変ですね。 = Waduh, repot, ya.
+q: Jam berapa sekarang di Jepang? | Setengah sepuluh / Setengah delapan / Jam sembilan | 今 [9時半|くじはん]です, kata Lin.
+q: Apa yang dilakukan Dimas kemarin malam? | Bekerja sampai jam 11 / Belajar untuk ujian / Tidur lebih awal | きのうも [11時|じゅういちじ]まで 働きました.
+baca: Jadwal Dimas
+b: 日本語学校は 月曜日から 金曜日までです。毎日 午後 [1時|いちじ]に 終わります。 = Sekolah bahasa Jepang dari Senin sampai Jumat. Setiap hari selesai jam 1 siang.
+b: 私は 火曜日と 水曜日と 土曜日の 晩、[11時|じゅういちじ]まで 働きます。 = Selasa, Rabu, dan Sabtu malam saya bekerja sampai jam 11.
+b: 日曜日は 働きません。[10時|じゅうじ]まで 寝ます。 = Hari Minggu saya tidak bekerja. Saya tidur sampai jam 10.
+b: きのうの 晩 [1時|いちじ]に 寝ました。けさ [6時半|ろくじはん]に 起きました。 = Semalam saya tidur jam 1. Tadi pagi bangun jam setengah tujuh.
+bq: ディマスさんは 何曜日に 働きますか。 | 火曜日と 水曜日と 土曜日 / 月曜日と 金曜日 / 日曜日 | 火曜日と 水曜日と 土曜日の 晩、[11時|じゅういちじ]まで 働きます.
+bq: ディマスさんは けさ 何時に 起きましたか。 | [6時半|ろくじはん]に 起きました / [1時|いちじ]に 起きました / [10時|じゅうじ]に 起きました | けさ [6時半|ろくじはん]に 起きました.
+
+== 5 | Pergi dan pulang | Ke mana, naik apa, dengan siapa
+goal: Menceritakan tujuan perjalanan
+goal: Menyebut kendaraan dan teman seperjalanan
+goal: Menyebut tanggal, jam, dan peron kereta
+kanji: 行, pergi, い.く/おこな.う, コウ ; 来, datang, く.る, ライ ; 年, tahun, とし, ネン ; 校, sekolah, , コウ ; 電, listrik, , デン ; 週, minggu, , シュウ
+pola: N(tempat)へ 行きます・来ます・帰ります | Pergi ke, datang ke, pulang ke ~
+jelas: へ menunjukkan arah tujuan. Sebagai partikel, へ dibaca **e**.
+jelas: 帰ります dipakai untuk pulang ke tempat asal, misalnya ke rumah atau ke negara sendiri.
+ex: 来月 バンコクへ 行きます。 = Bulan depan saya pergi ke Bangkok.
+ex: リンさんは 去年 ベトナムから 日本へ 来ました。 = Lin datang ke Jepang dari Vietnam tahun lalu.
+ex: 土曜日は [11時半|じゅういちじはん]に うちへ 帰ります。 = Hari Sabtu saya pulang ke rumah jam setengah dua belas malam.
+awas: 来ます dilihat dari posisi pembicara sekarang. Kalau kamu sedang di Jepang, katakan 日本へ 来ました, bukan 行きました.
+pola: どこ[へ]も 行きません | Tidak pergi ke mana-mana
+jelas: Kata tanya + も + bentuk negatif berarti "tidak ... sama sekali". Berlaku juga untuk 何も (tidak ... apa pun) dan だれも (tidak seorang pun).
+ex: 今週は 毎日 試験です。どこも 行きません。 = Minggu ini setiap hari ada ujian. Saya tidak pergi ke mana-mana.
+ex: 会議室へ だれも 来ませんでした。 = Tidak ada yang datang ke ruang rapat.
+pola: N(kendaraan)で 行きます | Pergi naik N
+jelas: で menandai cara atau alat yang dipakai. Untuk jalan kaki, pakai 歩いて tanpa で.
+ex: 船で 北海道へ 行きました。 = Saya pergi ke Hokkaido naik kapal.
+ex: 駅から 歩いて 帰りました。 = Dari stasiun saya pulang jalan kaki.
+awas: 歩いてで tidak ada. Cukup 歩いて.
+pola: N(orang)と V | V bersama N
+jelas: と di sini berarti "dengan" atau "bersama". Kalau sendirian, pakai 一人で.
+ex: 金曜日、森さんと デパートへ 行きます。 = Hari Jumat saya pergi ke department store bersama Mori.
+ex: リンさんは 一人で スーパーへ 行きました。 = Lin pergi ke supermarket sendirian.
+pola: いつ | kapan
+jelas: いつ menanyakan waktu tanpa に. Untuk tanggal atau jam yang memakai angka, に tetap dipakai: 何日に, 何月に.
+ex: いつ バンドンへ 帰りますか。……[7月|しちがつ] [20日|はつか]に 帰ります。 = Kapan pulang ke Bandung? ...Tanggal 20 Juli.
+ex: 試験は いつですか。……[10月|じゅうがつ] [8日|ようか]です。 = Ujiannya kapan? ...Tanggal 8 Oktober.
+pola: ～よ | lho, ya
+jelas: よ memberi tahu sesuatu yang belum diketahui lawan bicara. Ucapkan ringan supaya tidak terdengar mendikte.
+ex: あした 学校は 休みですよ。……えっ、そうですか。 = Besok sekolah libur, lho. ...Hah, begitu?
+pola: そうですね | iya, ya
+jelas: Dipakai untuk menyetujui hal yang sama-sama sudah diketahui. Beda dengan そうですか, yang menandai informasi baru.
+ex: 今週は 試験ですね。……そうですね。大変ですね。 = Minggu ini ujian, ya. ...Iya, ya. Berat juga.
+g: あさって 横浜___ 行きます。 | へ / で / を | へ menunjukkan tujuan. | Lusa saya pergi ke Yokohama.
+g: 毎朝 地下鉄___ 大学へ 行きます。 | で / と / を | で untuk kendaraan. | Setiap pagi saya ke kampus naik kereta bawah tanah.
+g: 水野さん___ スーパーへ 行きました。 | と / で / を | と = bersama. | Saya pergi ke supermarket bersama Bu Mizuno.
+g: 先週 だれ___ 学校へ 来ませんでした。 | も / は / の | だれも + negatif = tidak ada seorang pun. | Minggu lalu tidak ada yang datang ke sekolah.
+g: ___ 青木先生の うちへ 行きますか。……土曜日に 行きます。 | いつ / どこ / だれ | Jawabannya waktu. | Kapan pergi ke rumah Pak Aoki? ...Hari Sabtu.
+g: 駅まで ___ 行きます。 | 歩いて / 歩いてで / 電車へ | Jalan kaki = 歩いて, tanpa で. | Saya pergi ke stasiun jalan kaki.
+s: 水野さんは / 友達と / 飛行機で / 沖縄へ / 行きました。 = Bu Mizuno pergi ke Okinawa naik pesawat bersama temannya.
+s: 来月の / [10日|とおか]に / 国へ / 帰ります。 = Tanggal 10 bulan depan saya pulang ke negara saya.
+s: 日曜日は / 家族と / どこへ / 行きましたか。 = Hari Minggu pergi ke mana bersama keluarga?
+s: この / バスは / 美術館へ / 行きませんよ。 = Bus ini tidak ke museum seni, lho.
+t: 水野さんは タクシー___ 病院へ 行きました。 | で / と / に / を | Kendaraan memakai で.
+t: 誕生日は [5月|ごがつ]___です。 | [10日|とおか] / [10歳|じゅっさい] / [10階|じゅっかい] / [10時|じゅうじ] | Setelah bulan, sebut tanggal.
+t: A「だれと 行きますか。」B「___ 行きます。」 | 一人で / 一人と / 電車で / 駅へ | Sendirian = 一人で.
+t: 土曜日は どこ___ 行きませんでした。 | も / へ / で / を | どこも + negatif = tidak ke mana-mana.
+adegan: Jumat malam. Mori membawa tas besar, dan Dimas penasaran.
+d: ディマス: 森さん、今晩 どこへ 行きますか。 = Mori, malam ini mau ke mana?
+d: 森: 長野の うちへ 帰ります。 = Saya pulang ke rumah di Nagano.
+d: ディマス: そうですか。新幹線で 帰りますか。 = Oh, begitu. Pulangnya naik Shinkansen?
+d: 森: いいえ、[11時半|じゅういちじはん]の バスで 帰ります。 = Tidak, naik bus jam setengah dua belas.
+d: ディマス: えっ、一人で 帰りますか。 = Hah, pulang sendirian?
+d: リン: いいえ、私も 行きますよ。 = Tidak, saya juga ikut, lho.
+d: ディマス: えっ、リンさんも？何曜日に 帰りますか。 = Hah, Lin juga? Kembalinya hari apa?
+d: 森: 日曜日の 晩 東京へ 帰ります。お土産は チョコレートですよ。 = Minggu malam kami kembali ke Tokyo. Oleh-olehnya cokelat, lho.
+q: Naik apa Mori ke Nagano? | Bus / Shinkansen / Mobil | [11時半|じゅういちじはん]の バスで 帰ります.
+q: Siapa yang pergi bersama Mori? | Lin / Dimas / Tidak ada | 私も 行きますよ, kata Lin.
+baca: Rencana Lin hari Minggu
+b: 来週の 日曜日、ディマスさんと 横浜へ 行きます。 = Hari Minggu depan saya pergi ke Yokohama bersama Dimas.
+b: [8時|はちじ]の 電車で 行きます。[2番線|にばんせん]の 急行です。 = Kami naik kereta jam 8, yaitu kereta ekspres di peron 2.
+b: 駅から 美術館まで 歩いて 行きます。 = Dari stasiun ke museum seni kami jalan kaki.
+b: 森さんは 行きません。月曜日は 大学の 試験です。 = Mori tidak ikut. Hari Senin ada ujian di kampusnya.
+b: 午後 [5時|ごじ]に 東京へ 帰ります。 = Jam 5 sore kami kembali ke Tokyo.
+bq: リンさんは だれと 横浜へ 行きますか。 | ディマスさんと 行きます / 森さんと 行きます / 一人で 行きます | ディマスさんと 横浜へ 行きます.
+bq: 駅から 美術館まで 何で 行きますか。 | 歩いて 行きます / バスで 行きます / 電車で 行きます | 駅から 美術館まで 歩いて 行きます.

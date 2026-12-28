@@ -7,7 +7,7 @@
 ilyxx.dev adalah perpustakaan digital bahasa Jepang berbahasa Indonesia yang dilengkapi dengan Ily Sensei, asisten AI serbaguna. Dibuat untuk memudahkan belajar mandiri, mengembangkan ide, dan memahami hal-hal baru dalam satu tempat.
 
 [![Website](https://img.shields.io/badge/Website-ilyxx.dev-22C55E?style=flat-square)](https://ilyxx.dev/)
-[![JLPT](https://img.shields.io/badge/Library-JLPT%20N3-15803D?style=flat-square)](https://ilyxx.dev/#library)
+[![JLPT](https://img.shields.io/badge/Library-JLPT%20N5--N3-15803D?style=flat-square)](https://ilyxx.dev/#library)
 [![Ily Sensei](https://img.shields.io/badge/AI-Ily%20Sensei-22C55E?style=flat-square)](https://ilyxx.dev/ily-sensei/)
 
 ## Ily Sensei AI
@@ -47,9 +47,17 @@ Game belajar bahasa Inggris. Jawaban pemain menjadi jembatan kereta 3D, dan seti
 
 | Materi | Isi | Akses |
 | --- | --- | --- |
+| Michi N5 dan N4 | Huruf kana, 2.090 kosakata, 270 pola tata bahasa, 337 kanji, percakapan, bacaan, latihan, dan tes dalam 50 bab. | [Buka materi](https://ilyxx.dev/michi/) |
 | Nihongo no Mori N3 | 2.164 kosakata, 110 pola tata bahasa, latihan membaca, menyimak, dan 2 simulasi JLPT. | [Buka materi](https://ilyxx.dev/nihongo-no-mori/) |
 | N3 Tango 2000 | 1.393 kosakata utama, 501 kata terkait, 12 bab, dan 60 bagian tematik. | [Buka materi](https://ilyxx.dev/n3-tango/) |
 | Yomify | Web app membaca bahasa Jepang: cerita dengan furigana, YouTube subtitle sync & shadowing, flashcard SRS, kanji stroke, kamus, dan import/export lokal (100% gratis). | [Buka Yomify](https://ilyxx.dev/yomify/) |
+
+### Menyunting Michi
+
+- Materi ada di `michi/materi/*.txt`. Setelah mengubahnya, jalankan `node michi/tools/build.mjs`, yang memeriksa materi lalu menulis `michi/data/`.
+- `michi/materi/tanda.txt` menandai bagian tata bahasa yang digarisbawahi di tiap contoh kalimat. Contoh baru harus ikut ditandai.
+- `node michi/tools/coba-soal.mjs` membuat semua soal dan memeriksa jawabannya.
+- Progres disimpan di `localStorage` dengan kunci `ilyxx.michi.v1`. Suara memakai layanan bawaan browser.
 
 ### Fitur Belajar
 
@@ -81,7 +89,7 @@ Riwayat chat dan lampiran lokal disimpan di browser. Saat menggunakan AI, pesan,
 
 Dikembangkan oleh **Ily** ([Slapp13](https://github.com/Slapp13)).
 
-Materi pembelajaran merujuk pada Nihongo no Mori JLPT N3 dan Hajimete no Nihongo Nouryoku Shiken N3 Tango 2000. Hak cipta materi asli tetap milik masing-masing pemegang hak. Proyek ini merupakan proyek independen, bukan situs resmi penerbit atau penyelenggara JLPT.
+Materi pembelajaran merujuk pada Nihongo no Mori JLPT N3 dan Hajimete no Nihongo Nouryoku Shiken N3 Tango 2000. Urutan bab dan cakupan kosakata Michi merujuk pada Minna no Nihongo Shokyu I dan II; penjelasan, contoh kalimat, percakapan, bacaan, dan soalnya ditulis sendiri. Hak cipta materi asli tetap milik masing-masing pemegang hak. Proyek ini merupakan proyek independen, bukan situs resmi penerbit atau penyelenggara JLPT.
 
 Untuk saran, laporan bug, atau masukan, silakan buka [GitHub Issues](https://github.com/Slapp13/ilyxx-japanese-library/issues).
 
