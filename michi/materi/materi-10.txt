@@ -1,0 +1,289 @@
+// Bab 46 sampai 50.
+== 46 | Baru saja, sedang, sebentar lagi | ところ, ばかり, dan はず
+goal: Mengatakan suatu kegiatan akan, sedang, atau baru selesai dilakukan
+goal: Mengatakan sesuatu baru terjadi menurut perasaan
+goal: Menyimpulkan dengan yakin
+kanji: 焼, membakar, や.く, ショウ ; 町, kota kecil, まち, チョウ ; 向, menghadap, む.く, コウ ; 原, asal/padang, はら, ゲン ; 因, sebab, , イン ; 留, tinggal, と.める, リュウ/ル ; 守, menjaga, まも.る, シュ/ス
+pola: Vる／Vて いる／Vた ところです | baru mau V, sedang V, baru selesai V
+jelas: ところ menunjuk titik waktu dalam suatu kegiatan. Bentuk kata kerjanya menentukan apakah kegiatan itu belum mulai, sedang berjalan, atau baru selesai.
+tabel: Bentuk | Waktu | Contoh ; Vる ところ | tepat sebelum mulai | これから 焼く ところです。 ; Vて いる ところ | sedang berjalan | 今 焼いて いる ところです。 ; Vた ところ | tepat setelah selesai | たった今 焼いた ところです。
+ex: ちょうど 今から 猫に ごはんを やる ところです。 = Saya baru mau memberi makan kucing.
+ex: 今 荷物を 開けて いる ところです。 = Saya sedang membuka paketnya.
+ex: たった今 雨が やんだ ところです。 = Hujannya baru saja berhenti.
+pola: Vた ばかりです | baru V, belum lama V
+jelas: Menurut perasaan pembicara, belum lama berlalu. Waktunya bisa beberapa menit, bisa juga beberapa bulan.
+ex: 泳ぎ方を 習った ばかりで、まだ 海では 泳げません。 = Saya baru belajar berenang, jadi belum bisa berenang di laut.
+ex: 買った ばかりの コップを 割って しまいました。 = Saya memecahkan gelas yang baru dibeli.
+awas: Vた ところ hanya untuk yang benar-benar baru selesai. Untuk "baru pindah bulan lalu", pakai ばかり.
+pola: ～はずです | seharusnya ~, mestinya ~
+jelas: Kesimpulan yang yakin karena ada alasannya. Kata sifat な memakai な, kata benda memakai の.
+ex: バスは [10分|じゅっぷん]まえに 出ましたから、もう 駅に 着いて いる はずです。 = Busnya berangkat sepuluh menit lalu, jadi seharusnya sudah sampai di stasiun.
+ex: 森さんは 長野で 生まれましたから、寒さに 強い はずです。 = Mori lahir di Nagano, jadi seharusnya tahan dingin.
+awas: はず bukan kewajiban. Untuk "seharusnya melakukan" sebagai kewajiban, pakai ～なければ なりません.
+g: ちょうど これから 犬の 散歩に ___ ところです。いっしょに 行きませんか。 | 行く / 行って いる / 行った | Belum berangkat. | Saya baru mau mengajak anjing jalan-jalan. Mau ikut?
+g: 今 本棚を ___ ところです。まだ 半分しか できて いませんから、もう 少し 待って ください。 | 作って いる / 作る / 作った | Baru jadi separuh, jadi masih berjalan. | Raknya sedang saya buat. Baru jadi separuh, jadi tunggu sebentar lagi.
+g: たった今 水野さんに かぎを ___ ところです。 | 返した / 返す / 返して いる | Baru selesai. | Saya baru saja mengembalikan kunci kepada Bu Mizuno.
+g: 引っ越した ___の 部屋には、まだ カーテンが ありません。 | ばかり / ところ / まえ | Belum lama. Sebelum kata benda memakai の. | Di kamar yang baru saya tempati belum ada tirai.
+g: きょうは 日曜日ですから、銀行は 休みの ___です。 | はず / ばかり / ところ | Yakin karena ada alasan. | Hari ini Minggu, jadi bank seharusnya tutup.
+g: この 道具は 簡単___ はずです。説明書が [1枚|いちまい]しか ありませんから。 | な / の / だ | Kata sifat な. | Alat ini seharusnya mudah, karena petunjuknya hanya selembar.
+s: 今 / 切符の / 買い方を / 調べて いる / ところです。 = Saya sedang mencari tahu cara membeli tiketnya.
+s: 起きた / ばかりの / 猫の / 顔は / おもしろいです。 = Muka kucing yang baru bangun itu lucu.
+s: リンさんは / この 道を / 知って いる / はずです。 = Lin seharusnya tahu jalan ini.
+s: ちょうど / これから / 窓を / 閉める / ところです。 = Saya baru mau menutup jendela.
+t: A「宿題は 終わりましたか。」B「ええ、たった今 ___ ところです。」 | 終わった / 終わる / 終わって いる / 終わらない | Baru selesai.
+t: 先週 髪を 切った ___なのに、もう 長く なりました。 | ばかり / ところ / 予定 / とおり | 先週 sudah lewat beberapa hari, jadi memakai ばかり.
+t: かぎは いつも この 箱に 入れて いますから、中に ある ___です。 | はず / ばかり / ところ / つもり | Yakin karena ada alasan.
+t: 今から みんなで 写真を ___ ところです。いっしょに どうですか。 | 撮る / 撮った / 撮って いた / 撮らなかった | Belum mulai.
+adegan: Mori menunggu Dimas di stasiun. Hari ini mereka mau membeli jas Dimas untuk upacara masuk universitas.
+d: 森: もしもし、ディマスさん。もう [10時|じゅうじ]ですよ。どこに いるんですか。 = Halo, Dimas. Sudah jam sepuluh, lho. Kamu di mana?
+d: ディマス: すみません。ちょうど 今 うちを 出る ところです。 = Maaf. Saya baru mau keluar rumah.
+d: 森: えっ、さっきも「今 出る ところです」と 言って いましたよ。 = Lho, tadi juga bilangnya "baru mau keluar".
+d: ディマス: 靴が 見つからないんです。先週 買った ばかりの 靴なんですが……。 = Sepatu saya tidak ketemu. Padahal baru beli minggu lalu...
+d: 森: きのう 玄関に 箱が ありましたよ。そこに ある はずです。 = Kemarin ada kotaknya di pintu depan. Mestinya ada di situ.
+d: ディマス: 箱ですか。……あ、コタロウが 箱の 中で 寝て います！靴の 上です！ = Kotak? ...Ah, Kotaro tidur di dalam kotaknya! Di atas sepatu saya!
+d: 森: じゃ、ほかの 靴を はいて ください。電車は [10時半|じゅうじはん]ですよ。 = Kalau begitu, pakai sepatu lain. Keretanya jam setengah sebelas, lho.
+d: ディマス: はい。……森さん、たった今 うちを 出た ところです。今度は ほんとうです。 = Baik. ...Mori, saya baru saja keluar rumah. Kali ini sungguhan.
+d: 森: じゃ、今 走って いる ところですね。頑張って ください。 = Berarti sekarang sedang lari, ya. Semangat.
+q: Mengapa Dimas belum berangkat? | Sepatunya tidak ketemu / Keretanya terlambat / Dia baru bangun | 靴が 見つからないんです.
+q: Di mana sepatu Dimas? | Di dalam kotak, di bawah Kotaro / Di stasiun / Di rumah Mori | コタロウが 箱の 中で 寝て います！靴の 上です！
+baca: Hampir dua tahun di kota ini
+b: この 町に 来て、もうすぐ [2年|にねん]に なります。 = Sebentar lagi genap dua tahun saya tinggal di kota ini.
+b: 初めは、駅から うちまでの 道も わかりませんでした。雨の 日に 転んで、買った ばかりの 卵を 全部 割って しまった ことも あります。 = Awalnya, jalan dari stasiun ke rumah saja saya tidak tahu. Pernah juga saya jatuh saat hujan dan semua telur yang baru dibeli pecah.
+b: 今は、近所の 人が 名前を 覚えて くれて います。さっき 八百屋の おじさんが「きょうの トマトは 甘い はずだよ」と 教えて くれました。 = Sekarang tetangga sudah hafal nama saya. Tadi bapak penjual sayur memberi tahu, "Tomat hari ini mestinya manis."
+b: これから その トマトで、スープを 作る ところです。 = Saya baru mau membuat sup dengan tomat itu.
+bq: 雨の 日に 何が ありましたか。 | 転んで、卵を 割りました / 道が わかりませんでした / トマトを 買いました | 転んで、買った ばかりの 卵を 全部 割って しまった.
+bq: これから 何を しますか。 | スープを 作ります / トマトを 買います / 駅へ 行きます | これから スープを 作る ところです.
+
+== 47 | Katanya, dan sepertinya | そうです untuk kabar, ようです untuk dugaan
+goal: Menyampaikan kabar dari sumber lain
+goal: Menduga dari yang dilihat, didengar, atau dicium
+goal: Menceritakan bunyi, bau, dan rasa
+kanji: 科, bidang ilmu, , カ ; 由, sebab, よし, ユウ ; 性, sifat/jenis kelamin, , セイ
+pola: Bentuk biasa + そうです | katanya ~, kabarnya ~
+jelas: Menyampaikan informasi dari orang, berita, atau surat tanpa menambahkan pendapat sendiri. Sumbernya disebut dengan ～に よると.
+ex: 管理人さんの 話に よると、この アパートは [50年|ごじゅうねん]まえに 建てられた そうです。 = Menurut pengelola gedung, apartemen ini dibangun 50 tahun lalu.
+ex: 水野さんは 昔、イタリア料理の レストランを 持って いた そうです。 = Katanya dulu Bu Mizuno punya restoran Italia.
+awas: Bedakan: 降りそうです (kelihatannya akan hujan, saya melihatnya), 降るそうです (katanya akan hujan, saya mendengarnya).
+awas: Kata benda dan kata sifat な memakai だ: 病気だそうです, 元気だそうです.
+pola: ～ようです | sepertinya ~
+jelas: Dugaan berdasarkan yang ditangkap indra sendiri. Sering didahului どうも. Kata sifat な memakai な, kata benda memakai の.
+tabel: Jenis | Contoh ; Kata kerja | 雨が やんだ ようです ; Kata sifat い | 忙しい ようです ; Kata sifat な | 好きな ようです ; Kata benda | 留守の ようです
+ex: リンさんの 靴が ありませんね。どうも 留守の ようです。 = Sepatu Lin tidak ada. Sepertinya dia sedang keluar.
+ex: せきが 出ます。かぜを ひいた ようです。 = Saya batuk. Sepertinya masuk angin.
+pola: 声／音／におい／味が します | terdengar, tercium, terasa
+jelas: します di sini berarti sesuatu tertangkap indra. Yang terdengar, tercium, atau terasa memakai が.
+ex: だれも いないのに、[2階|にかい]から 音が します。 = Padahal tidak ada orang, dari lantai dua terdengar bunyi.
+ex: この お茶は 花の 味が します。 = Teh ini rasanya seperti bunga.
+g: ニュースに ___、大統領が 来月 日本へ 来る そうです。 | よると / よって / とって | Menyebut sumber. | Menurut berita, bulan depan presiden datang ke Jepang.
+g: あの 白い 建物は 病院___ そうです。 | だ / な / の | Kabar dengan kata benda memakai だ. | Katanya gedung putih itu rumah sakit.
+g: 店長の 話に よると、駅前に 新しい 本屋が ___ そうです。 | できた / できました / できたの | Kabar memakai bentuk biasa, bukan ます. | Menurut manajer, di depan stasiun ada toko buku baru.
+g: 道が ぬれて いますね。ゆうべ 雨が ___ ようです。 | 降った / 降り / 降って | Dugaan memakai bentuk biasa. | Jalannya basah. Sepertinya tadi malam hujan.
+g: 外で 猫の 声___ します。コタロウでしょうか。 | が / を / に | Suara memakai が. | Di luar terdengar suara kucing. Kotaro, ya?
+g: コタロウは この 魚が 嫌い___ ようです。全然 食べません。 | な / の / だ | Kata sifat な. | Sepertinya Kotaro tidak suka ikan ini. Sama sekali tidak dimakan.
+s: 図書館の / お知らせに / よると、/ 来週は / 休みだ / そうです。 = Menurut pengumuman perpustakaan, minggu depan tutup.
+s: どうも / 道を / まちがえた / ようです。 = Sepertinya saya salah jalan.
+s: この / 花は / りんごの / においが / します。 = Bunga ini baunya seperti apel.
+s: この / 実験は / とても / 難しい / そうです。 = Katanya percobaan ini sangat sulit.
+t: 友達の 話に よると、あの 映画は ___ そうです。 | おもしろい / おもしろいだ / おもしろくて / おもしろいの | Kabar. Kata sifat い tidak memakai だ.
+t: コタロウの 皿が きれいです。ごはんを 全部 ___ ようです。 | 食べた / 食べ / 食べて / 食べよう | Dugaan memakai bentuk biasa.
+t: 窓を 開けると、海の におい___ します。 | が / を / に / で | Bau memakai が.
+t: あの 人は いつも 図書館で 勉強して います。学生___ ようです。 | の / な / だ / で | Dugaan dengan kata benda memakai の.
+adegan: Lin datang ke rumah Bu Mizuno, tempat Dimas tinggal, membawa kabar tentang Kotaro.
+d: リン: ディマス君、知って いますか。来月、コタロウが 雑誌に 出る そうですよ。 = Dimas, sudah tahu? Katanya bulan depan Kotaro masuk majalah.
+d: ディマス: えっ、あの コタロウが？どうして？ = Hah, si Kotaro itu? Kok bisa?
+d: リン: 森さんの 絵が 有名に なって、本物の 猫に 会いたいと いう 人が 増えて いる そうです。 = Lukisan Mori jadi terkenal, dan katanya makin banyak orang yang ingin bertemu kucing aslinya.
+d: ディマス: ああ、それで うちの 前に 人が 集まって いたんですね。写真を 撮って いる ようでした。 = Oh, pantas tadi orang berkumpul di depan rumah. Sepertinya mereka sedang memotret.
+d: リン: コタロウは どう して いましたか。 = Kotaro sendiri bagaimana?
+d: ディマス: 屋根の 上で 寝て いました。どうも 人が 多いのは 嫌いな ようです。 = Tidur di atap. Sepertinya dia tidak suka banyak orang.
+d: リン: あ、水野さんの 台所から 魚を 焼く においが しますね。 = Oh, dari dapur Bu Mizuno tercium bau ikan bakar.
+d: ディマス: ほら、コタロウが [降|お]りて 来ました。 = Tuh, Kotaro turun.
+q: Mengapa orang ingin bertemu Kotaro? | Lukisan Mori jadi terkenal / Kotaro hilang / Kotaro bisa bernyanyi | 森さんの 絵が 有名に なって.
+q: Mengapa Kotaro turun? | Tercium bau ikan / Ada banyak orang / Dipanggil Bu Mizuno | 魚を 焼く においが します.
+baca: Bunyi piano di toko kosong
+b: 駅前に 古い 店が あります。[5年|ごねん]まえに 閉まって、今は だれも いない はずです。でも、近所の 人の 話に よると、夜、中から ピアノの 音が する そうです。 = Di depan stasiun ada toko tua. Toko itu tutup lima tahun lalu, jadi mestinya sekarang tidak ada siapa-siapa. Tapi kata tetangga, malam-malam terdengar bunyi piano dari dalam.
+b: きのうの 夜、リンさんと 見に 行きました。ほんとうに 音が しました。でも、曲じゃ ありませんでした。だれかが ピアノの 上を 歩いて いる ようでした。 = Tadi malam saya dan Lin pergi melihatnya. Bunyinya memang ada, tapi bukan lagu. Sepertinya ada yang berjalan di atas piano.
+b: 窓から 中を 見ると、コタロウが いました。裏の 窓が 少し 開いて いて、そこから 入った ようです。 = Waktu kami melihat ke dalam lewat jendela, ada Kotaro. Sepertinya dia masuk dari jendela belakang yang terbuka sedikit.
+b: ここは 昔、水野さんの レストランだった そうです。コタロウは 今も 自分の うちだと 思って いる ようです。リンさんは ずっと 台所を 見て いました。 = Katanya dulu tempat ini restoran Bu Mizuno. Sepertinya Kotaro masih menganggapnya rumah sendiri. Lin terus memandangi dapurnya.
+bq: 夜、店の 中から 何が 聞こえますか。 | ピアノの 音 / 人の 声 / 猫の 声 | 夜、中から ピアノの 音が する そうです.
+bq: コタロウは どこから 入りましたか。 | 裏の 窓 / 玄関 / 台所の ドア | 裏の 窓が 少し 開いて いて、そこから 入った ようです.
+bq: ここは 昔 だれの 店でしたか。 | 水野さんの 店 / リンさんの 店 / 近所の 人の 店 | 昔、水野さんの レストランだった そうです.
+
+== 48 | Menyuruh dan mengizinkan | Kalimat kausatif
+goal: Mengatakan menyuruh atau membiarkan orang melakukan sesuatu
+goal: Meminta izin dengan sangat sopan
+goal: Bercerita tentang didikan dan pekerjaan
+kanji: 習, belajar, なら.う, シュウ ; 営, mengelola, いとな.む, エイ ; 次, berikutnya, つぎ, ジ ; 忙, sibuk, いそが.しい, ボウ ; 若, muda, わか.い, ジャク
+pola: Bentuk kausatif | menyuruh V, membiarkan V
+jelas: Golongan 1: bunyi i sebelum ます menjadi a + せます, dan い menjadi わ. Golongan 2: ganti ます dengan させます. Golongan 3: させます, [来|こ]させます.
+tabel: Golongan | ます | Kausatif ; 1 | 行きます | 行かせます ; 1 | 手伝います | 手伝わせます ; 2 | 食べます | 食べさせます ; 3 | します | させます ; 3 | [来|き]ます | [来|こ]させます
+ex: 読みます → 読ませます = membaca → menyuruh membaca
+ex: 調べます → 調べさせます = memeriksa → menyuruh memeriksa
+pola: N(orang)を／に V(kausatif) | menyuruh atau membiarkan N ~
+jelas: Kalau kata kerjanya tidak punya objek, orangnya memakai を. Kalau sudah ada objek dengan を, orangnya memakai に.
+ex: 店長は リンさんを 早く 帰らせました。 = Manajer menyuruh Lin pulang cepat.
+ex: 母は 弟に 皿を 洗わせます。 = Ibu menyuruh adik mencuci piring.
+awas: Satu kata kerja tidak memakai を dua kali: 弟を 皿を 洗わせます salah.
+pola: Kapan dipakai | dari atas ke bawah
+jelas: Bentuk ini dipakai kalau yang menyuruh lebih tinggi: orang tua kepada anak, atasan kepada bawahan. Konteks menentukan apakah artinya menyuruh atau mengizinkan.
+ex: 娘が 自分で 作ると 言うので、弁当を 作らせて います。 = Karena anak perempuan saya bilang mau membuat sendiri, saya membiarkannya membuat bekal.
+awas: Meminta bantuan guru atau atasan tidak memakai kausatif. Pakai ～て いただきます, dan ～て もらいます untuk teman.
+pola: V(kausatif)て いただけませんか | bolehkah saya V?
+jelas: Meminta izin untuk melakukan sesuatu sendiri. Yang melakukan adalah saya, bukan lawan bicara.
+ex: すみませんが、窓を 少し 開けさせて いただけませんか。 = Permisi, bolehkah saya membuka jendelanya sedikit?
+ex: この 写真を 使わせて いただけませんか。 = Bolehkah saya memakai foto ini?
+awas: 使って いただけませんか berarti lawan bicara yang memakai. 使わせて いただけませんか berarti saya yang memakai.
+g: 先生は 学生に 大きい 声で 本を ___。 | 読ませました / 読みさせました / 読めました | Golongan 1: み menjadi ませ. | Guru menyuruh murid membaca buku dengan suara keras.
+g: 父は 妹___ 一人で 旅行させました。 | を / で / へ | Tidak ada objek lain. | Ayah membiarkan adik bepergian sendirian.
+g: 先生は 子どもたち___ 花の 絵を かかせました。 | に / を / が | Sudah ada 絵を. | Guru menyuruh anak-anak menggambar bunga.
+g: 子どもに 好きな 物を 自由に ___ います。 | 選ばせて / 選びさせて / 選ばれて | び menjadi ばせ. | Saya membiarkan anak memilih sendiri yang disukainya.
+g: 料理の 名前は、私に ___ いただけませんか。いい 名前が あるんです。 | 決めさせて / 決めて / 決められて | 私に, jadi saya yang menentukan. | Nama masakannya, bolehkah saya yang menentukan? Saya punya nama yang bagus.
+g: 医者は 父に たばこを ___。 | やめさせました / やめらせました / やめられました | Golongan 2: ます menjadi させます. | Dokter menyuruh ayah berhenti merokok.
+s: 父は / 兄に / 庭の / 木を / 切らせました。 = Ayah menyuruh kakak memotong pohon di halaman.
+s: 犬を / 広い / 公園で / 自由に / 走らせます。 = Saya membiarkan anjing berlari bebas di taman yang luas.
+s: この / 花の / 絵を / かかせて / いただけませんか。 = Bolehkah saya melukis bunga ini?
+s: 店長は / 私に / 新しい / メニューを / 考えさせました。 = Manajer menyuruh saya memikirkan menu baru.
+t: 母は 私に 料理を ___。 | 手伝わせました / 手伝あせました / 手伝いさせました / 手伝えさせました | い menjadi わせ.
+t: 母が 病気なので、来週 国へ ___ いただけませんか。 | 帰らせて / 帰って / 帰られて / 帰りさせて | Saya yang pulang.
+t: 先生は 病気の 学生___ 帰らせました。 | を / で / が / の | Tidak ada objek lain.
+t: 今 弟を ここへ ___から、少し 待って ください。 | こさせます / きさせます / くさせます / きらせます | [来|き]ます menjadi [来|こ]させます.
+adegan: Hari pertama Lin memimpin dapur kedai. Dimas ikut membantu.
+d: リン: 店長が 今週の 料理を 私に 決めさせて くれました。 = Manajer mengizinkan saya menentukan masakan minggu ini.
+d: ディマス: すごいですね。私にも 何か 手伝わせて ください。 = Hebat. Biarkan saya membantu juga.
+d: リン: じゃ、たまねぎを 切って ください。[50個|ごじゅっこ]です。 = Kalau begitu, tolong potong bawang bombai. Lima puluh.
+d: ディマス: えっ、[50個|ごじゅっこ]も？ = Hah, sampai lima puluh?
+d: リン: 私の 母は、祭りの まえの 日、私に [100個|ひゃっこ] 切らせましたよ。……ディマス君、泣いて いるんですか。 = Ibu saya menyuruh saya memotong 100 sehari sebelum festival, lho. ...Dimas, kamu menangis?
+d: ディマス: いいえ、たまねぎで 涙が 出るんです。リンさん、ちょっと 外の 空気を 吸わせて いただけませんか。 = Tidak, bawangnya bikin air mata keluar. Lin, bolehkah saya menghirup udara luar sebentar?
+d: リン: まだ [3個|さんこ]しか 切って いませんよ。 = Baru tiga yang dipotong, lho.
+q: Siapa yang menentukan masakan minggu ini? | Lin / Manajer / Dimas | 私に 決めさせて くれました.
+q: Mengapa mata Dimas berair? | Karena bawang bombai / Karena dimarahi Lin / Karena tangannya terluka | たまねぎで 涙が 出るんです.
+baca: Dua cara mendidik
+b: 子どもの とき、母は 私に 毎日 ピアノを 練習させました。遊びたかったので、いつも 泣いて いました。 = Waktu kecil ibu menyuruh saya berlatih piano setiap hari. Saya ingin bermain, jadi selalu menangis.
+b: 父は 反対に、私の したい ことを 自由に させて くれました。絵を かいて いると、[何時間|なんじかん]でも かかせて くれました。 = Ayah sebaliknya, membiarkan saya melakukan yang saya mau. Kalau saya menggambar, berjam-jam pun dibiarkan.
+b: 今、私は 絵の 仕事を したいと 思って います。でも、疲れた ときは ピアノを 弾きます。 = Sekarang saya ingin bekerja sebagai pelukis. Tapi kalau lelah, saya bermain piano.
+b: 二人に「ありがとう」と 言いたいです。もし 子どもが できたら、いろいろな ことを やらせて みたいです。森 = Saya ingin mengucapkan terima kasih kepada mereka berdua. Kalau punya anak nanti, saya ingin membiarkannya mencoba macam-macam hal. Mori
+bq: お母さんは 森さんに 何を させましたか。 | ピアノの 練習 / 絵の 練習 / 仕事 | 毎日 ピアノを 練習させました.
+bq: お父さんは どう しましたか。 | 自由に させて くれました / 絵を やめさせました / ピアノを 習わせました | したい ことを 自由に させて くれました.
+
+== 49 | Bahasa hormat | Kata hormat untuk perbuatan orang lain
+goal: Mengenali bahasa hormat di toko, stasiun, dan telepon
+goal: Meninggikan perbuatan tamu atau atasan
+goal: Mempersilakan dengan お～ください
+kanji: 様, Bapak/Ibu (hormat), さま, ヨウ ; 組, kelompok, くみ, ソ ; 勤, bekerja, つと.める, キン ; 利, manfaat, き.く, リ ; 奥, bagian dalam, おく, オウ ; 達, mencapai, , タツ ; 式, upacara/gaya, , シキ
+pola: 敬語 | bahasa hormat
+jelas: Ada tiga jenis. 尊敬語 meninggikan perbuatan orang lain, 謙譲語 merendahkan perbuatan sendiri (bab 50), dan 丁寧語 adalah bentuk です dan ます yang sudah kamu pakai.
+jelas: Bahasa hormat dipakai kepada tamu, pelanggan, atasan, orang yang lebih tua, dan orang yang belum kenal, juga dalam situasi resmi.
+ex: 青木先生は ピアノを お弾きに なります。 = Pak Aoki bermain piano. (hormat)
+awas: Jangan dipakai untuk diri sendiri atau keluarga sendiri di depan orang luar.
+pola: V(ら)れます | hormat, bentuknya sama dengan pasif
+jelas: Cara paling mudah: ubah ke bentuk pasif. Pelakunya memakai は atau が, bukan に, jadi terlihat bedanya dari pasif.
+ex: 青木先生は 毎朝 公園を 走られます。 = Pak Aoki berlari di taman setiap pagi.
+pola: お V(ます)に なります | hormat, lebih tinggi
+jelas: Buang ます, apit dengan お dan に なります. Tidak berlaku untuk golongan 3 dan kata yang hanya satu suku kata sebelum ます, seperti [見|み]ます dan [寝|ね]ます.
+ex: 社長は この ペンを お使いに なります。 = Direktur memakai pena ini.
+pola: Kata hormat khusus | kata pengganti
+jelas: Beberapa kata kerja punya kata pengganti sendiri. Hafalkan karena sering terdengar.
+tabel: Biasa | Hormat ; 行きます, [来|き]ます, います | いらっしゃいます ; 食べます, 飲みます | [召|め]し[上|あ]がります ; 言います | おっしゃいます ; します | なさいます ; 見ます | ご覧に なります ; 知って います | ご存じです ; くれます | くださいます
+ex: 先生は 毎朝 パンを [召|め]し[上|あ]がります。 = Pak Guru makan roti setiap pagi.
+ex: 水野さんは「ゆっくり 休んで」と おっしゃいました。 = Bu Mizuno berkata, "Istirahat yang cukup, ya."
+pola: お／ご～ ください | silakan ~
+jelas: Mempersilakan dengan hormat. Golongan 3 berupa kata benda + します memakai ご: ご利用 ください.
+ex: 傘は こちらに お入れ ください。 = Silakan masukkan payung di sini.
+ex: どうぞ ご自由に ご覧 ください。 = Silakan melihat dengan bebas.
+awas: お～ください dipakai untuk mempersilakan atau memberi petunjuk resmi. Untuk minta tolong demi kepentingan sendiri, pakai ～て くださいませんか.
+pola: お／ご + kata | kata benda dan sifat yang dihaluskan
+jelas: Kata asli Jepang biasanya memakai お (お名前, お忙しい), kata dari bahasa Tionghoa memakai ご (ご家族, ご住所). Ada pengecualian, misalnya お電話.
+ex: 先生の ご家族は お元気ですか。 = Apakah keluarga Bapak sehat?
+pola: ～まして、～ | ~ dan ~ (sangat sopan)
+jelas: Bentuk ます dan です juga bisa dirangkai dengan て: 行きまして, でして. Dipakai di pidato, siaran, dan telepon resmi.
+ex: 道が 込んで いまして、少し 遅れます。 = Jalannya macet, jadi saya akan sedikit terlambat.
+pola: ～ますので、～ | karena ~ (sangat sopan)
+jelas: ので boleh didahului bentuk ます kalau situasinya resmi.
+ex: この 電車は すぐ 出ますので、お急ぎ ください。 = Kereta ini segera berangkat, jadi mohon bergegas.
+g: 先生、来週の 展覧会へ ___か。 | いらっしゃいます / なさいます / ご覧に なります | Hormat dari [行|い]きます dan [来|き]ます. | Pak, apakah Bapak datang ke pameran minggu depan?
+g: お客様、紅茶を ___か。 | [召|め]し[上|あ]がります / いただきます / おっしゃいます | Hormat dari 飲みます. | Bapak/Ibu mau minum teh?
+g: 青木先生は さっき 駅に お着き___ なりました。 | に / を / が | お～に なります. | Pak Aoki tadi sudah sampai di stasiun.
+g: どうぞ ゆっくり お___ ください。 | 休み / 休んで / 休む | Buang ます. | Silakan beristirahat dengan santai.
+g: 先生は 週末に テニスを ___か。 | なさいます / いらっしゃいます / おっしゃいます | Hormat dari します. | Apakah Bapak bermain tenis di akhir pekan?
+g: 荷物は ここに ___ なりますか。 | お置きに / お置いて / 置きに | お～に なります. | Barangnya mau Bapak/Ibu taruh di sini?
+s: 青木先生は / 毎晩 / 日記を / お書きに / なります。 = Pak Aoki menulis buku harian setiap malam.
+s: この 絵を / ご覧に / なりましたか。 = Sudah melihat lukisan ini?
+s: お客様は / 何名様で / いらっしゃいますか。 = Untuk berapa orang?
+s: エレベーターは / あちらですので、/ ご利用 / ください。 = Liftnya di sebelah sana, silakan digunakan.
+t: 部長は 毎朝 [6時|ろくじ]に ___。 | 起きられます / 起かれます / 起きされます / 起きらせます | Golongan 2: ます menjadi られます.
+t: A「加藤さんを ご存じですか。」B「いいえ、___。」 | 知りません / ご存じ ありません / お知りません / 存じじゃ ありません | Diri sendiri tidak memakai bentuk hormat.
+t: 先生は「あしたは 休みです」と ___。 | おっしゃいました / いらっしゃいました / なさいました / [召|め]し[上|あ]がりました | Hormat dari 言います.
+t: 寒いですから、中に ___ ください。 | お入り / お入って / 入り / ご入り | お～ください.
+adegan: Seorang tamu sudah lama memandangi lukisan di dinding kedai. Dimas gugup memakai bahasa hormat.
+d: ディマス: いらっしゃいませ。どうぞ こちらの 席に お掛け ください。 = Selamat datang. Silakan duduk di kursi ini.
+d: お客様: ありがとう。この 猫の 絵は どなたが おかきに なりましたか。 = Terima kasih. Siapa yang melukis kucing ini?
+d: ディマス: 森ハナと いう 学生です。……お客様は 美術館の 方で いらっしゃいますか。 = Mahasiswa bernama Mori Hana. ...Apakah Bapak dari museum?
+d: お客様: ええ。よく わかりましたね。 = Ya. Kok tahu?
+d: ディマス: お持ちの 袋に、美術館の 名前が ありますので……。コーヒーを [召|め]し[上|あ]がりますか。 = Karena di kantong yang Bapak bawa ada nama museumnya... Mau minum kopi?
+d: お客様: お願いします。それから、森さんに 会わせて いただけませんか。美術館にも 絵を 飾りたいんです。 = Ya, tolong. Lalu, bolehkah saya bertemu Mori? Saya ingin memajang lukisannya di museum juga.
+d: ディマス: はい！……リンさん、お客様が コーヒーを [召|め]し[上|あ]がります！森さんに お会いに なります！ = Baik! ...Lin, beliau berkenan minum kopi! Beliau berkenan menemui Mori!
+d: リン: ディマス君、私には 普通に 話して ください。 = Dimas, ke saya ngomongnya biasa saja.
+q: Dari mana tamu itu? | Dari museum / Dari sekolah / Dari majalah | 美術館の 方で いらっしゃいますか。……ええ.
+q: Bagaimana Dimas tahu? | Ada nama museum di kantongnya / Mori memberi tahu / Mereka pernah bertemu | お持ちの 袋に、美術館の 名前が ありますので.
+q: Mengapa tamu itu ingin bertemu Mori? | Ingin memajang lukisannya di museum / Ingin belajar melukis / Ingin membeli kopi | 美術館にも 絵を 飾りたいんです.
+baca: Pengumuman di penginapan
+b: いらっしゃいませ。この 旅館を ご利用 くださいまして、ありがとう ございます。 = Selamat datang. Terima kasih telah menginap di sini.
+b: お食事は [6時|ろくじ]から [1階|いっかい]の 食堂で [召|め]し[上|あ]がって ください。お部屋で [召|め]し[上|あ]がる [場合|ばあい]は、[5時|ごじ]までに お知らせ ください。 = Silakan makan di ruang makan lantai satu mulai jam enam. Kalau ingin makan di kamar, beri tahu kami sebelum jam lima.
+b: おふろは 夜 [11時|じゅういちじ]まで お入りに なれます。タオルは ご自由に お使い ください。 = Pemandian bisa dipakai sampai jam sebelas malam. Handuknya silakan dipakai.
+b: あした バス停まで 車が 出ますので、出発の 時間を 受付に おっしゃって ください。 = Besok ada mobil ke halte bus, jadi beri tahu resepsionis jam keberangkatan Anda.
+bq: 部屋で 食事を したい 人は、どう しますか。 | [5時|ごじ]までに 知らせます / [6時|ろくじ]に 食堂へ 行きます / 受付で 待ちます | [5時|ごじ]までに お知らせ ください.
+bq: 受付に 何を 言いますか。 | 出発の 時間 / 食事の 時間 / 部屋の 番号 | 出発の 時間を 受付に おっしゃって ください.
+
+== 50 | Merendahkan diri | Kata merendah untuk perbuatan sendiri
+goal: Menawarkan bantuan dengan sangat sopan
+goal: Memperkenalkan diri di situasi resmi
+goal: Menutup pidato dengan terima kasih
+kanji: 参, datang (merendah), まい.る, サン ; 申, berkata (merendah), もう.す, シン ; 伺, bertanya (merendah), うかが.う, シ ; 初, awal, はじ.め, ショ ; 夢, mimpi, ゆめ, ム
+pola: 謙譲語 I: お／ご～します | saya ~ untuk Anda
+jelas: Merendahkan perbuatan sendiri yang ditujukan kepada orang yang dihormati, biasanya lawan bicara. Buang ます, apit dengan お dan します. Kata benda + します memakai ご: ご案内します.
+ex: 暑いですね。窓を お開けします。 = Panas, ya. Saya bukakan jendelanya.
+ex: 料理の 作り方を ご説明します。 = Saya jelaskan cara memasaknya.
+awas: Hanya untuk perbuatan yang ada kaitannya dengan orang yang dihormati. "Saya tidur jam 10" tidak bisa menjadi お寝します, cukup 寝ます.
+pola: Kata merendah khusus | kata pengganti
+jelas: Pasangannya dengan kata hormat di bab 49. Tukar posisi keduanya kalau pelakunya berganti.
+tabel: Biasa | Hormat (orang lain) | Merendah (saya) ; 行きます, [来|き]ます | いらっしゃいます | 参ります ; います | いらっしゃいます | おります ; 食べます, 飲みます | [召|め]し[上|あ]がります | いただきます ; 言います | おっしゃいます | 申します ; します | なさいます | いたします ; 見ます | ご覧に なります | 拝見します ; 知って います | ご存じです | 存じて おります ; 聞きます | お聞きに なります | 伺います ; 訪ねます | いらっしゃいます | 伺います ; 会います | お会いに なります | お目に かかります
+ex: この 話は 青木先生に 伺いました。 = Cerita ini saya dengar dari Pak Aoki.
+ex: 先生の 本を 拝見しました。 = Saya sudah membaca buku Bapak.
+pola: 謙譲語 II | sopan kepada pendengar
+jelas: 参ります, おります, 申します, いたします dipakai untuk menyampaikan perbuatan sendiri dengan sopan kepada pendengar, walaupun perbuatannya tidak ditujukan kepadanya. Cocok untuk perkenalan resmi.
+ex: 森と 申します。長野から 参りました。 = Nama saya Mori. Saya datang dari Nagano.
+ex: 週末は 喫茶店で 働いて おります。 = Akhir pekan saya bekerja di kedai kopi.
+awas: Tentang diri sendiri jangan memakai bentuk hormat. 私は あした いらっしゃいます salah.
+g: 熱い お茶を ___。少し お待ち ください。 | お持ちします / お持ちに なります / 持たれます | Perbuatan saya untuk lawan bicara. | Saya bawakan teh panas. Mohon tunggu sebentar.
+g: はじめまして。リンと ___。 | 申します / おっしゃいます / いたします | Merendah dari 言います. | Perkenalkan, nama saya Lin.
+g: 母は 今 出かけて ___。 | おります / いらっしゃいます / なさいます | Keluarga sendiri memakai bentuk merendah. | Ibu saya sekarang sedang keluar.
+g: 先生の お手紙を ___。 | 拝見しました / ご覧に なりました / おっしゃいました | Merendah dari 見ます. | Saya sudah membaca surat Bapak.
+g: この ことは、あとで 先生に ___。 | ご相談します / ご相談に なります / お相談します | Kata benda + します memakai ご. | Hal ini nanti saya konsultasikan dengan Bapak.
+g: 先生、あした 何時に お宅へ ___ よろしいですか。 | 伺えば / [召|め]し[上|あ]がれば / いらっしゃれば | Merendah dari 訪ねます. | Pak, besok sebaiknya saya berkunjung ke rumah Bapak jam berapa?
+s: 写真が / できましたら、/ メールで / お送りします。 = Kalau fotonya sudah jadi, saya kirim lewat email.
+s: きのう / 初めて / 社長に / お目に / かかりました。 = Kemarin untuk pertama kalinya saya bertemu Direktur.
+s: 来週 / 母も / ベトナムから / 参ります。 = Minggu depan ibu saya juga datang dari Vietnam.
+s: コーヒーを / いれますので、/ 少し / お待ち / ください。 = Saya buatkan kopi, jadi mohon tunggu sebentar.
+t: 社長、タクシーは 私が ___。 | お呼びします / お呼びに なります / 呼ばれます / ご呼びします | Perbuatan saya.
+t: 私は 毎朝 川の 近くを 走って ___。 | おります / いらっしゃいます / なさいます / いたします | Merendah dari います.
+t: ちょっと ___たいんですが、美術館は どちらですか。 | 伺い / おっしゃり / 申し / いただき | Merendah dari 聞きます.
+t: 私は 先週 先生に ___。 | お目に かかりました / お会いに なりました / いらっしゃいました / ご覧に なりました | Merendah dari 会います.
+adegan: Hari kelulusan sekolah bahasa. Dimas berpidato mewakili kelasnya.
+d: ディマス: 皆様、ディマスと 申します。クラスの みんなの 代わりに、お礼を 申し上げます。 = Hadirin sekalian, nama saya Dimas. Mewakili teman-teman sekelas, saya mengucapkan terima kasih.
+d: ディマス: [2年|にねん]まえに 日本へ 参りました。その とき 言えた 日本語は「すみません」だけでした。 = Saya datang ke Jepang dua tahun lalu. Waktu itu bahasa Jepang yang bisa saya ucapkan hanya "sumimasen".
+d: ディマス: 道が わからない とき、「すみません」。ごはんが 欲しい とき、「すみません」。猫に 足を 踏まれても、「すみません」。 = Waktu tersesat, "sumimasen". Waktu ingin makan, "sumimasen". Kaki diinjak kucing pun, "sumimasen".
+d: 水野: コタロウですね。 = Itu Kotaro.
+d: ディマス: 青木先生は、その 小さい ことばから 始めて、いろいろな ことを 教えて くださいました。 = Pak Aoki memulai dari kata kecil itu dan mengajarkan banyak hal kepada kami.
+d: ディマス: 今、私は もう [1つ|ひとつ]の ことばを 心から 言う ことが できます。「ありがとう ございました。」 = Sekarang saya bisa mengucapkan satu kata lagi dari hati. "Terima kasih banyak."
+d: ディマス: [4月|しがつ]から 大学で 勉強いたします。わからない ことが あったら、また「すみません」と 言って 伺います。 = Mulai April saya kuliah. Kalau ada yang tidak saya mengerti, saya akan datang lagi sambil berkata "sumimasen".
+d: 青木: いつでも 来て ください。……きょうは 私が いちばん 緊張しました。 = Datanglah kapan saja. ...Hari ini yang paling gugup malah saya.
+d: リン: 先生、泣いて いらっしゃいますよ。 = Pak, Bapak menangis, lho.
+q: Kata apa yang bisa diucapkan Dimas saat baru datang? | Sumimasen / Arigatou gozaimasu / Hajimemashite | 言えた 日本語は「すみません」だけでした.
+q: Siapa yang paling gugup? | Pak Aoki / Dimas / Lin | 私が いちばん 緊張しました.
+baca: Pengumuman dari Lin
+b: 皆様、リンと 申します。ベトナムから 参りました。いつか 自分の 店を 持ちたいと 思って いました。その 夢が、[6月|ろくがつ][1日|ついたち]に かないます。 = Halo semuanya, nama saya Lin, dari Vietnam. Sejak dulu saya ingin punya restoran sendiri. Tanggal 1 Juni mimpi itu terkabul.
+b: 場所は 駅前の 古い 店です。昔 レストランを して いらっしゃった 水野さんが、貸して くださいました。平日は 料理の 学校で 勉強して おりますので、店は 土曜日と 日曜日だけです。 = Tempatnya toko tua di depan stasiun. Bu Mizuno, yang dulu membuka restoran di sana, meminjamkannya kepada saya. Hari kerja saya belajar di sekolah masak, jadi restorannya hanya buka Sabtu dan Minggu.
+b: コーヒーは、[4月|しがつ]に 大学に 入った ディマスさんが いれます。壁には 森さんの 絵を 掛けます。美術館にも 飾られて いる 絵です。古い ピアノも あります。猫が 弾くかも しれません。 = Kopinya diseduh Dimas, yang masuk universitas bulan April. Di dinding saya pasang lukisan Mori, yang juga dipajang di museum. Ada juga piano tua. Mungkin nanti kucing yang memainkannya.
+b: [1番目|いちばんめ]の お客様は 青木先生です。おいしい 料理を 用意して、皆様を お待ちして おります。リン = Tamu pertamanya Pak Aoki. Saya siapkan masakan enak dan menunggu kedatangan Anda semua. Lin
+bq: 店は いつ 開いて いますか。 | 土曜日と 日曜日 / 平日 / 毎日 | 店は 土曜日と 日曜日だけです.
+bq: だれが 店を 貸しましたか。 | 水野さん / 青木先生 / 森さん | 水野さんが、貸して くださいました.
+bq: ディマスさんは 店で 何を しますか。 | コーヒーを いれます / ピアノを 弾きます / 絵を かきます | コーヒーは、ディマスさんが いれます.

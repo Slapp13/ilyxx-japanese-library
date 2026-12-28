@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Michi, belajar bahasa Jepang N5 dan N4</title>
+<meta name="description" content="Belajar bahasa Jepang dari huruf kana sampai JLPT N4: kosakata, tata bahasa, percakapan, latihan, dan tes. Penjelasannya bahasa Indonesia.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" sizes="512x512" href="../assets/images/logo-icon.png">
+<link rel="apple-touch-icon" href="../assets/images/logo-icon.png">
+<link rel="canonical" href="https://ilyxx.dev/michi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ilyxx.dev">
+<meta property="og:url" content="https://ilyxx.dev/michi/">
+<meta property="og:title" content="Michi, belajar bahasa Jepang N5 dan N4">
+<meta property="og:description" content="50 bab kosakata, tata bahasa, percakapan, latihan, dan tes. Penjelasannya bahasa Indonesia.">
+<meta property="og:image" content="https://ilyxx.dev/assets/images/og-banner.png">
+<meta property="og:locale" content="id_ID">
+<script>try{var t=localStorage.getItem("jlpt_n3_theme");if(t==="light"||t==="paper"||t==="dark")document.documentElement.dataset.theme=t;else if(t==="sepia")document.documentElement.dataset.theme="paper"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+<link rel="modulepreload" href="js/app.mjs">
+<link rel="preload" href="data/daftar.json" as="fetch" crossorigin>
+</head>
+<body>
+<a class="lewati" href="#isi" onclick="event.preventDefault();document.querySelector('#isi h1')?.focus()">Langsung ke isi</a>
+<header class="atas">
+  <button class="ikon" id="buka-samping" type="button" aria-label="Daftar bab" aria-controls="samping" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="merek" href="#/"><span lang="ja" aria-hidden="true">道</span><b>Michi<small>Bahasa Jepang N5 dan N4</small></b></a>
+  <a class="ke-cari" href="#/cari"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5 5"/></svg><span>Cari kata atau pola</span><kbd>/</kbd></a>
+  <div class="saklar">
+    <button type="button" data-alih-furi aria-pressed="true"><span lang="ja" aria-hidden="true">あ</span>Furigana</button>
+    <button type="button" data-alih-arti aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.700"/></svg>Arti</button>
+  </div>
+  <button class="ikon" type="button" data-alih-tema aria-label="Ganti tampilan"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  <a class="ikon ke-atur" href="#/atur" aria-label="Pengaturan"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></a>
+</header>
+<nav id="samping" aria-label="Daftar bab"></nav>
+<div id="tirai"></div>
+<nav class="menu" aria-label="Menu utama">
+  <a href="#/" data-di="awal bab ujian"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 5 6.500 4.700 4 5.200v13c2.500-.5 5.500-.2 8 1.300 2.500-1.500 5.500-1.800 8-1.300v-13c-2.500-.5-5.500-.2-8 1.300zM12 6.500v13"/></svg>Bab</a>
+  <a href="#/kana" data-di="kana"><span lang="ja" aria-hidden="true">あ</span>Kana</a>
+  <a href="#/kartu" data-di="kartu ulang"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="13" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v9"/></svg>Kartu</a>
+  <a href="#/kuis" data-di="kuis"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500 5.500 8 8 5.500M4 13l1.500 1.500L8 12M4 19.500 5.500 21 8 18.500M12 7h8M12 13.500h8M12 20h8"/></svg>Kuis</a>
+  <a href="#/cari" data-di="cari tabel"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5 5"/></svg>Cari</a>
+</nav>
+<main id="isi" tabindex="-1"><div class="muat" role="status"><span class="muat-huruf" lang="ja" aria-hidden="true">道</span><span class="sr">Memuat</span></div><noscript><p>Halaman ini memerlukan JavaScript.</p></noscript></main>
+<script type="module" src="js/app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,1261 @@
+// Kosakata N4, bab 26 sampai 50. Format: kata = arti | catatan @kelas
+// @1 @2 @3 = golongan kata kerja, @i @na = kata sifat. Baris # = nama kelompok.
+== 26
+# Kegiatan
+[見|み]ます = melihat, memeriksa @2 | Untuk dokter yang memeriksa pasien, kanjinya [診|み]ます.
+[探|さが]します = mencari @1
+[遅|おく]れます = terlambat @2 | [時間|じかん]に [遅|おく]れます.
+[間|ま]に [合|あ]います = sempat, keburu @1 | [時間|じかん]に [間|ま]に [合|あ]います.
+やります = melakukan (santai) @1
+[拾|ひろ]います = memungut @1
+[連絡|れんらく]します = menghubungi @3
+[片|かた]づきます = beres, rapi @1 | Bendanya memakai が: [荷物|にもつ]が [片|かた]づきます.
+[出|だ]します = membuang (sampah) @1
+[違|ちが]います = berbeda, salah @1
+# Perasaan
+[気分|きぶん]が いい = merasa enak badan
+[気分|きぶん]が [悪|わる]い = merasa tidak enak badan
+[怖|こわ]い = menakutkan, takut @i
+# Acara dan tempat
+[運動会|うんどうかい] = lomba olahraga
+[盆踊|ぼんおど]り = tari Bon
+フリーマーケット = pasar barang bekas
+[場所|ばしょ] = tempat
+ボランティア = sukarelawan
+[国会議事堂|こっかいぎじどう] = gedung parlemen
+[平日|へいじつ] = hari kerja
+# Sampah dan barang
+[財布|さいふ] = dompet
+ごみ = sampah
+[燃|も]える ごみ = sampah yang bisa dibakar
+[置|お]き[場|ば] = tempat menaruh ~
+[横|よこ] = samping
+[瓶|びん] = botol kaca
+[缶|かん] = kaleng
+ガス = gas
+～[会社|がいしゃ] = perusahaan ~
+～[弁|べん] = dialek ~
+# Luar angkasa
+[宇宙|うちゅう] = luar angkasa
+[宇宙船|うちゅうせん] = pesawat luar angkasa
+[宇宙|うちゅう]ステーション = stasiun luar angkasa
+[宇宙飛行士|うちゅうひこうし] = astronaut
+～[様|さま] = Yth. ~ | Sangat sopan, dipakai di surat.
+# Kata keterangan
+[今度|こんど] = lain kali, kali ini
+ずいぶん = cukup, lumayan (di luar dugaan)
+[直接|ちょくせつ] = langsung
+いつでも = kapan saja
+どこでも = di mana saja
+だれでも = siapa saja
+[何|なん]でも = apa saja
+こんな ～ = ~ seperti ini
+そんな ～ = ~ seperti itu
+あんな ～ = ~ seperti itu (jauh, atau sama-sama tahu)
+== 27
+# Kegiatan
+[飼|か]います = memelihara (hewan) @1
+[走|はし]ります = berlari, melaju @1
+[見|み]えます = terlihat @2 | [山|やま]が [見|み]えます.
+[聞|き]こえます = terdengar @2 | [音|おと]が [聞|き]こえます.
+できます = selesai dibuat, jadi @2
+[開|ひら]きます = membuka (kelas, acara) @1
+[建|た]てます = membangun @2
+[飛|と]びます = terbang @1
+[付|つ]けます = memasang @2
+# Kata sifat
+[心配|しんぱい][な] = mengkhawatirkan @na
+すばらしい = luar biasa bagus @i
+[大好|だいす]き[な] = sangat suka @na
+[不思議|ふしぎ][な] = ajaib, aneh @na
+# Benda
+ペット = hewan peliharaan
+[鳥|とり] = burung
+[声|こえ] = suara (makhluk hidup)
+[波|なみ] = ombak
+[花火|はなび] = kembang api
+[道具|どうぐ] = alat
+クリーニング = penatu
+[家具|かぐ] = perabot
+[本棚|ほんだな] = rak buku
+ポケット = saku
+[形|かたち] = bentuk
+[空|そら] = langit
+# Tempat
+[家|いえ] = rumah
+マンション = apartemen
+キッチン = dapur (kata serapan)
+～[教室|きょうしつ] = kursus ~, kelas ~
+パーティールーム = ruang pesta
+# Orang
+[方|かた] = orang (sopan untuk [人|ひと])
+[子|こ]どもたち = anak-anak
+[主人公|しゅじんこう] = tokoh utama
+[自分|じぶん] = diri sendiri
+# Kata keterangan
+～[後|ご] = ~ kemudian, setelah ~
+～しか = hanya ~ | Diikuti bentuk negatif: [少|すこ]ししか わかりません.
+ほかの = yang lain
+はっきり = dengan jelas
+いつか = suatu saat nanti
+[例|たと]えば = misalnya
+[自由|じゆう]に = dengan bebas
+[昔|むかし] = dulu, zaman dulu
+[将来|しょうらい] = masa depan
+== 28
+# Kegiatan
+[売|う]れます = laku terjual @2 | Bendanya memakai が: パンが [売|う]れます.
+[踊|おど]ります = menari @1
+かみます = mengunyah, menggigit @1
+[選|えら]びます = memilih @1
+[通|かよ]います = pergi pulang secara rutin @1 | [大学|だいがく]に [通|かよ]います.
+メモします = mencatat @3
+[参加|さんか]します = ikut serta @3
+[誘|さそ]います = mengajak @1
+# Kata sifat
+まじめ[な] = serius, rajin @na
+[熱心|ねっしん][な] = tekun, bersemangat @na
+[偉|えら]い = hebat, patut dipuji @i
+ちょうど いい = pas
+# Benda dan hal
+[景色|けしき] = pemandangan
+[美容院|びよういん] = salon
+[台所|だいどころ] = dapur
+[経験|けいけん] = pengalaman
+[力|ちから] = tenaga, kekuatan
+[人気|にんき] = popularitas | [人気|にんき]が あります: populer.
+[形|かたち] = bentuk
+[色|いろ] = warna
+[味|あじ] = rasa
+ガム = permen karet
+[品物|しなもの] = barang dagangan
+[値段|ねだん] = harga
+[給料|きゅうりょう] = gaji
+ボーナス = bonus
+# Hiburan
+ゲーム = gim
+[番組|ばんぐみ] = acara TV
+ドラマ = drama
+[歌手|かしゅ] = penyanyi
+[小説|しょうせつ] = novel
+[小説家|しょうせつか] = novelis
+～[家|か] = ahli ~, orang yang berprofesi ~
+～[機|き] = mesin ~
+# Keluarga dan diri
+[息子|むすこ] = anak laki-laki (saya)
+[息子|むすこ]さん = anak laki-laki (orang lain)
+[娘|むすめ] = anak perempuan (saya)
+[娘|むすめ]さん = anak perempuan (orang lain)
+[自分|じぶん] = diri sendiri
+[将来|しょうらい] = masa depan
+# Pengumuman
+お[知|し]らせ = pengumuman
+[日|ひ]にち = tanggal
+[土|ど] = Sabtu (singkatan)
+[体育館|たいいくかん] = gedung olahraga
+[無料|むりょう] = gratis
+イベント = acara
+[会話|かいわ] = percakapan
+# Kata keterangan
+しばらく = sebentar, untuk sementara
+たいてい = biasanya
+それに = lagi pula
+それで = karena itu, lalu
+[実|じつ]は = sebenarnya
+うーん = hmm
+ちょっと お[願|ねが]いが あるんですが。 = Saya mau minta tolong sedikit.
+== 29
+# Terjadi dengan sendirinya
+[開|あ]きます = terbuka @1 | ドアが [開|あ]きます.
+[閉|し]まります = tertutup @1 | ドアが [閉|し]まります.
+つきます = menyala @1 | [電気|でんき]が つきます.
+[消|き]えます = padam @2 | [電気|でんき]が [消|き]えます.
+[壊|こわ]れます = rusak @2
+[割|わ]れます = pecah @2
+[折|お]れます = patah @2
+[破|やぶ]れます = robek @2
+[汚|よご]れます = menjadi kotor @2
+[付|つ]きます = terpasang, menempel @1
+[外|はず]れます = terlepas @2
+[止|と]まります = berhenti @1
+[掛|か]かります = terkunci @1 | かぎが [掛|か]かります.
+[倒|たお]れます = roboh, jatuh @2
+[燃|も]えます = terbakar @2
+# Kegiatan
+まちがえます = salah, keliru @2
+[落|お]とします = menjatuhkan, kehilangan @1
+ふきます = mengelap @1
+[取|と]り[替|か]えます = mengganti @2
+[片|かた]づけます = membereskan @2
+[指|さ]します = menunjuk @1
+# Benda
+お[皿|さら] = piring
+お[茶|ちゃ]わん = mangkuk nasi
+コップ = gelas
+ガラス = kaca
+[袋|ふくろ] = kantong
+[書類|しょるい] = dokumen
+[枝|えだ] = ranting
+ポケット = saku
+[壁|かべ] = dinding
+[針|はり] = jarum
+[忘|わす]れ[物|もの] = barang tertinggal
+[網棚|あみだな] = rak bagasi di kereta
+[今|いま]の [電車|でんしゃ] = kereta yang tadi
+# Orang dan tempat
+[駅員|えきいん] = petugas stasiun
+[交番|こうばん] = pos polisi
+[駅前|えきまえ] = depan stasiun
+[西|にし] = barat
+～の [方|ほう] = arah ~
+～[側|がわ] = sisi ~
+～[辺|へん] = sekitar ~
+レポーター = reporter
+# Lain-lain
+スピーチ = pidato
+[返事|へんじ] = balasan
+[地震|じしん] = gempa bumi
+このくらい = segini
+[確|たし]か = kalau tidak salah
+お[先|さき]に どうぞ。 = Silakan duluan.
+[覚|おぼ]えて いません。 = Saya tidak ingat.
+ああ、よかった。 = Ah, syukurlah.
+== 30
+# Menata dan menyiapkan
+はります = menempelkan @1
+[掛|か]けます = menggantungkan @2
+[飾|かざ]ります = menghias, memajang @1
+[並|なら]べます = menjajarkan @2
+[植|う]えます = menanam @2
+[戻|もど]します = mengembalikan ke tempatnya @1
+まとめます = merangkum, mengumpulkan jadi satu @2
+しまいます = menyimpan @1
+[決|き]めます = menentukan @2
+[予習|よしゅう]します = belajar sebelum kelas @3
+[復習|ふくしゅう]します = mengulang pelajaran @3
+そのままに します = membiarkan begitu saja @3
+[生活|せいかつ]します = hidup, menjalani keseharian @3
+# Kelas dan jadwal
+[授業|じゅぎょう] = pelajaran
+[講義|こうぎ] = kuliah
+ミーティング = rapat (kata serapan)
+[予定|よてい] = rencana, jadwal
+お[知|し]らせ = pengumuman
+ガイドブック = buku panduan
+カレンダー = kalender
+ポスター = poster
+[予定表|よていひょう] = tabel jadwal
+# Di rumah
+ごみ[箱|ばこ] = tempat sampah
+[人形|にんぎょう] = boneka
+[花瓶|かびん] = vas bunga
+[鏡|かがみ] = cermin
+[引|ひ]き[出|だ]し = laci
+[玄関|げんかん] = pintu depan, tempat melepas sepatu
+[廊下|ろうか] = koridor
+[壁|かべ] = dinding
+[池|いけ] = kolam
+[元|もと]の [所|ところ] = tempat semula
+# Posisi
+[周|まわ]り = sekeliling
+[真|ま]ん[中|なか] = tepat di tengah
+[隅|すみ] = pojok
+まだ = masih
+# Keadaan darurat
+リュック = ransel
+[非常袋|ひじょうぶくろ] = tas darurat
+[非常時|ひじょうじ] = keadaan darurat
+[懐中電灯|かいちゅうでんとう] = senter
+～とか、～とか = ~, atau ~, dan semacamnya
+# Cerita
+[丸|まる]い = bulat @i
+ある ～ = suatu ~
+[夢|ゆめ]を [見|み]ます = bermimpi @2
+うれしい = senang @i
+[嫌|いや][な] = tidak menyenangkan @na
+すると = lalu tiba-tiba
+[目|め]が [覚|さ]めます = terbangun @2
+== 31
+# Kegiatan
+[続|つづ]けます = melanjutkan @2
+[見|み]つけます = menemukan @2
+[取|と]ります = mengambil (cuti) @1
+[受|う]けます = mengikuti (ujian) @2
+[申|もう]し[込|こ]みます = mendaftar @1
+[休憩|きゅうけい]します = istirahat sejenak @3
+[残|のこ]ります = tersisa, tetap tinggal @1
+[卒業|そつぎょう]します = lulus @3
+[閉|と]じます = menutup (mata, buku) @2
+# Kuliah dan kerja
+[作文|さくぶん] = karangan
+[発表|はっぴょう] = presentasi
+[入学試験|にゅうがくしけん] = ujian masuk
+[大学院|だいがくいん] = pascasarjana
+[本社|ほんしゃ] = kantor pusat
+[支店|してん] = kantor cabang
+[連休|れんきゅう] = libur beberapa hari berturut-turut
+# Acara
+[展覧会|てんらんかい] = pameran
+[結婚式|けっこんしき] = upacara pernikahan
+お[葬式|そうしき] = upacara pemakaman
+[式|しき] = upacara
+# Tempat
+[教会|きょうかい] = gereja
+[動物園|どうぶつえん] = kebun binatang
+[温泉|おんせん] = pemandian air panas
+[映画館|えいがかん] = bioskop
+[村|むら] = desa
+[都会|とかい] = kota besar
+[空|そら] = langit
+バリ = Bali
+# Lain-lain
+[帰|かえ]り = perjalanan pulang
+お[子|こ]さん = anak (orang lain)
+[子|こ]どもたち = anak-anak
+～[号|ごう] = nomor ~ (kereta, topan)
+～の ほう = pihak ~, sisi ~
+ずっと = terus-menerus
+[月|つき]に = dalam sebulan
+[自由|じゆう]に = dengan bebas
+[嫌|いや][な] = tidak menyenangkan @na
+== 32
+# Kegiatan
+[運動|うんどう]します = berolahraga @3
+[成功|せいこう]します = berhasil @3
+[失敗|しっぱい]します = gagal @3
+[合格|ごうかく]します = lulus (ujian) @3 | [試験|しけん]に [合格|ごうかく]します.
+[冷|ひ]やします = mendinginkan @1
+[出|で]ます = ikut (pertandingan), hadir (pesta) @2
+[無理|むり]を します = memaksakan diri @3
+[困|こま]ります = kesulitan, bingung @1
+# Cuaca dan keadaan
+やみます = berhenti (hujan) @1
+[晴|は]れます = cerah @2
+[曇|くも]ります = mendung @1
+[続|つづ]きます = berlanjut @1
+[込|こ]みます = macet, penuh @1
+すきます = lengang, kosong @1
+[当|あ]たります = mengenai, menang (undian) @1
+# Kesehatan
+ひきます = terkena (flu) @1 | かぜを ひきます.
+やけど = luka bakar
+けが = luka
+せき = batuk
+インフルエンザ = influenza
+[胃|い] = lambung
+ストレス = stres
+[元気|げんき] = semangat, kesehatan
+[健康|けんこう] = kesehatan
+[働|はたら]きすぎ = terlalu banyak kerja
+[先生|せんせい] = dokter | Panggilan untuk dokter juga [先生|せんせい].
+# Kata sifat
+[十分|じゅうぶん][な] = cukup @na
+おかしい = aneh, lucu @i
+うるさい = berisik @i
+# Alam
+[空|そら] = langit
+[太陽|たいよう] = matahari
+[星|ほし] = bintang
+[風|かぜ] = angin
+[石|いし] = batu
+[東|ひがし] = timur
+[西|にし] = barat
+[南|みなみ] = selatan
+[北|きた] = utara
+# Benda dan hal
+[国際|こくさい]～ = ~ internasional
+[水道|すいどう] = air keran, saluran air
+エンジン = mesin
+チーム = tim
+ヨーロッパ = Eropa
+[宝|たから]くじ = lotre
+[恋愛|れんあい] = percintaan
+[恋人|こいびと] = pacar
+[星占|ほしうらな]い = ramalan bintang
+ラッキーアイテム = benda pembawa keberuntungan
+# Waktu dan tingkat
+[今夜|こんや] = malam ini
+[夕方|ゆうがた] = sore
+まえ = sebelumnya, dulu
+[遅|おそ]く = larut
+こんなに = sampai segini
+そんなに = sampai segitu
+あんなに = sampai segitu (yang sama-sama tahu)
+それは いけませんね。 = Wah, kasihan. | Untuk orang yang sedang sakit.
+== 33
+# Kegiatan
+[逃|に]げます = kabur, melarikan diri @2
+[騒|さわ]ぎます = ribut @1
+あきらめます = menyerah @2
+[投|な]げます = melempar @2
+[守|まも]ります = menjaga, menaati @1
+[始|はじ]まります = dimulai @1 | [式|しき]が [始|はじ]まります.
+[出席|しゅっせき]します = hadir @3 | [会議|かいぎ]に [出席|しゅっせき]します.
+[伝|つた]えます = menyampaikan @2
+[注意|ちゅうい]します = berhati-hati, memperingatkan @3
+[外|はず]します = meninggalkan (tempat duduk) @1 | [席|せき]を [外|はず]します.
+[戻|もど]ります = kembali @1
+あります = ada (telepon masuk) @1
+リサイクルします = mendaur ulang @3
+[起|お]きます = terjadi (gempa) @2
+[助|たす]け[合|あ]います = saling membantu @1
+# Kata sifat
+だめ[な] = tidak boleh, percuma @na
+[同|おな]じ = sama
+[悲|かな]しい = sedih @i
+# Rambu dan aturan
+マーク = tanda, simbol
+[締|し]め[切|き]り = batas waktu pengumpulan
+[規則|きそく] = peraturan
+[危険|きけん] = bahaya
+[使用禁止|しようきんし] = dilarang memakai
+[立入禁止|たちいりきんし] = dilarang masuk
+[徐行|じょこう] = jalan pelan-pelan (kendaraan)
+[入口|いりぐち] = pintu masuk
+[出口|でぐち] = pintu keluar
+[非常口|ひじょうぐち] = pintu darurat
+[無料|むりょう] = gratis
+[割引|わりびき] = diskon
+[飲|の]み[放題|ほうだい] = minum sepuasnya
+[使用中|しようちゅう] = sedang dipakai
+[募集中|ぼしゅうちゅう] = sedang mencari (pegawai, anggota)
+～[中|ちゅう] = sedang ~
+[駐車違反|ちゅうしゃいはん] = parkir sembarangan
+[罰金|ばっきん] = denda
+# Benda dan orang
+[警察|けいさつ] = polisi
+[席|せき] = tempat duduk
+ボール = bola
+[地震|じしん] = gempa bumi
+あいさつ = salam, sapaan
+[相手|あいて] = lawan bicara, pihak lain
+[気持|きも]ち = perasaan
+# Kata keterangan
+どういう ～ = ~ yang bagaimana
+いくら ～ても = sebanyak apa pun ~
+もう = (tidak) lagi | Dengan bentuk negatif: もう [食|た]べません.
+あと ～ = tinggal ~ lagi
+～ほど = sekitar ~
+もともと = pada dasarnya
+もっと = lebih ~ lagi
+== 34
+# Kegiatan
+[磨|みが]きます = menggosok @1
+[組|く]み[立|た]てます = merakit @2
+[折|お]ります = melipat, mematahkan @1
+[気|き]が つきます = menyadari @1 | [忘|わす]れ[物|もの]に [気|き]が つきます.
+つけます = mencelupkan, membubuhkan (kecap) @2
+[見|み]つかります = ditemukan @1 | かぎが [見|み]つかります.
+[質問|しつもん]します = bertanya @3
+さします = memakai (payung) @1
+[載|の]せます = meletakkan di atas @2
+# Tempat dan gambar
+スポーツクラブ = klub olahraga
+お[城|しろ] = istana, kastel
+[説明書|せつめいしょ] = buku petunjuk
+[図|ず] = gambar, diagram
+[線|せん] = garis
+[矢印|やじるし] = tanda panah
+お[客|きゃく]さん = tamu, pelanggan
+# Warna
+[黒|くろ] = hitam (benda)
+[白|しろ] = putih (benda)
+[赤|あか] = merah (benda)
+[青|あお] = biru (benda)
+[紺|こん] = biru tua
+[黄色|きいろ] = kuning
+[茶色|ちゃいろ] = cokelat
+# Memasak
+しょうゆ = kecap asin
+ソース = saus
+[材料|ざいりょう] = bahan
+～[分|ぶん] = untuk ~ porsi
+～グラム = ~ gram
+～[個|こ] = ~ buah (benda kecil)
+たまねぎ = bawang bombai
+[4分|よんぶん]の [1|いち] = seperempat
+[調味料|ちょうみりょう] = bumbu
+[適当|てきとう]な [大|おお]きさに = dengan ukuran secukupnya
+なべ = panci
+[火|ひ] = api
+[火|ひ]に かけます = memasak di atas api @2
+[煮|に]ます = merebus @2
+[煮|に]えます = matang (direbus) @2
+[親子|おやこ]どんぶり = nasi dengan ayam dan telur
+どんぶり = mangkuk besar
+たちます = berlalu (waktu) @1
+[苦|にが]い = pahit @i
+# Upacara teh
+[茶道|さどう] = upacara minum teh
+お[茶|ちゃ]を たてます = menyeduh matcha @2
+[先|さき]に = lebih dulu
+# Kata lain
+～か ～ = ~ atau ~
+ゆうべ = tadi malam
+さっき = barusan, tadi
+これで いいですか。 = Sudah benar begini?
+いかがですか。 = Bagaimana?
+== 35
+# Kegiatan
+[咲|さ]きます = mekar @1 | [花|はな]が [咲|さ]きます.
+[変|か]わります = berubah @1 | [色|いろ]が [変|か]わります.
+[困|こま]ります = kesulitan, bingung @1
+[付|つ]けます = memberi tanda @2 | [丸|まる]を [付|つ]けます: melingkari.
+[治|なお]ります = sembuh @1 | Untuk barang yang membaik, kanjinya [直|なお]ります.
+クリックします = mengeklik @3
+[入力|にゅうりょく]します = mengetik, memasukkan data @3
+[交|まじ]わります = bergaul @1
+[仲|なか]よく します = berteman akrab @3
+# Kata sifat
+[正|ただ]しい = benar @i
+[詳|くわ]しい = rinci, paham betul @i
+[必要|ひつよう][な] = perlu @na
+# Tempat
+[向|む]こう = sebelah sana, seberang
+[島|しま] = pulau
+[港|みなと] = pelabuhan
+[近所|きんじょ] = lingkungan sekitar rumah
+[屋上|おくじょう] = atap gedung
+[海外|かいがい] = luar negeri
+スキー[場|じょう] = tempat ski
+アフリカ = Afrika
+# Benda
+[設備|せつび] = fasilitas, perlengkapan
+レバー = tuas
+キー = tombol (keyboard)
+カーテン = tirai
+ひも = tali
+[炊飯器|すいはんき] = penanak nasi
+[葉|は] = daun
+[丸|まる] = lingkaran
+ふりがな = furigana, cara baca di atas kanji
+[朱|しゅ] = merah terang
+# Hal
+[山登|やまのぼ]り = mendaki gunung
+[歴史|れきし] = sejarah
+[機会|きかい] = kesempatan
+[許可|きょか] = izin
+[関係|かんけい] = hubungan
+ことわざ = peribahasa
+[昔|むかし] = zaman dulu
+もっと = lebih ~ lagi
+[旅行社|りょこうしゃ] = biro perjalanan
+[夜行|やこう]バス = bus malam
+# Ungkapan
+それなら = kalau begitu, kalau memang begitu
+さあ = hmm, entahlah | Saat tidak tahu jawabannya.
+これで [終|お]わりましょう。 = Kita akhiri sampai di sini.
+== 36
+# Kegiatan
+あいます = tertimpa, mengalami (kecelakaan) @1 | [事故|じこ]に あいます.
+[貯金|ちょきん]します = menabung @3
+[過|す]ぎます = lewat @2 | [7時|しちじ]を [過|す]ぎます.
+[慣|な]れます = terbiasa @2 | [仕事|しごと]に [慣|な]れます.
+[腐|くさ]ります = busuk @1
+[違|ちが]います = berbeda, salah @1
+チャレンジします = mencoba tantangan @3
+[運|はこ]びます = mengangkut @1
+[利用|りよう]します = memanfaatkan @3
+# Olahraga dan musik
+[剣道|けんどう] = kendo
+[柔道|じゅうどう] = judo
+[水泳|すいえい] = renang
+[曲|きょく] = lagu, karya musik
+# Kendaraan dan zaman
+ラッシュ = jam sibuk
+[宇宙|うちゅう] = luar angkasa
+[乗|の]り[物|もの] = kendaraan
+[汽車|きしゃ] = kereta uap
+[汽船|きせん] = kapal uap
+～[世紀|せいき] = abad ke-~
+[遠|とお]く = tempat jauh
+[大勢|おおぜい]の ～ = banyak ~ (orang)
+# Kata sifat
+[特別|とくべつ][な] = khusus @na
+[珍|めずら]しい = langka, jarang @i
+# Waktu
+[毎週|まいしゅう] = setiap minggu
+[毎月|まいつき] = setiap bulan
+[毎年|まいとし] = setiap tahun | Bisa juga dibaca まいねん.
+このごろ = belakangan ini
+# Kata keterangan
+やっと = akhirnya
+かなり = cukup, lumayan
+[必|かなら]ず = pasti, selalu
+[絶対|ぜったい]に = mutlak, jangan sampai
+[上手|じょうず]に = dengan pandai
+できるだけ = sebisa mungkin
+ほとんど = hampir semua, hampir tidak
+[自由|じゆう]に = dengan bebas
+# Lain-lain
+お[客様|きゃくさま] = pelanggan, tamu (sangat sopan)
+[気持|きも]ち = perasaan
+して いらっしゃいます = sedang melakukan (sangat sopan)
+[使|つか]って いらっしゃるんですね。 = Anda memakai ~, ya. (sangat sopan)
+== 37
+# Kegiatan
+ほめます = memuji @2
+しかります = memarahi @1
+[誘|さそ]います = mengajak @1
+[招待|しょうたい]します = mengundang @3
+[頼|たの]みます = meminta tolong @1
+[注意|ちゅうい]します = menegur @3
+とります = mencuri @1
+[踏|ふ]みます = menginjak @1
+[壊|こわ]します = merusakkan @1
+[汚|よご]します = mengotori @1
+[行|おこな]います = menyelenggarakan @1
+[輸出|ゆしゅつ]します = mengekspor @3
+[輸入|ゆにゅう]します = mengimpor @3
+[翻訳|ほんやく]します = menerjemahkan @3
+[発明|はつめい]します = menciptakan, menemukan (alat baru) @3
+[発見|はっけん]します = menemukan (hal yang sudah ada) @3
+[焼|や]けます = terbakar @2
+[眠|ねむ]ります = tidur @1
+[彫|ほ]ります = mengukir @1
+# Bahan
+[米|こめ] = beras
+[麦|むぎ] = gandum
+[石油|せきゆ] = minyak bumi
+[原料|げんりょう] = bahan baku
+[金|きん] = emas
+インスタントラーメン = mi instan
+# Orang
+[泥棒|どろぼう] = pencuri
+[警官|けいかん] = polisi
+[仲間|なかま] = kawan, sesama
+だれか = seseorang
+[皆様|みなさま] = hadirin sekalian
+# Dunia dan sejarah
+[世界中|せかいじゅう] = seluruh dunia
+～[中|じゅう] = seluruh ~, sepanjang ~
+～[世紀|せいき] = abad ke-~
+[世界遺産|せかいいさん] = Warisan Dunia
+～の [一|ひと]つ = salah satu ~
+[彫刻|ちょうこく] = ukiran, patung
+[言|い]い[伝|つた]え = cerita turun-temurun
+[江戸時代|えどじだい] = zaman Edo (1603-1868)
+[大仏|だいぶつ] = patung Buddha besar
+オリンピック = Olimpiade
+ワールドカップ = Piala Dunia
+ロシア = Rusia
+ポルトガル = Portugal
+サウジアラビア = Arab Saudi
+# Kata sifat
+[美|うつく]しい = indah @i
+[豪華|ごうか][な] = mewah @na
+# Lain-lain
+デート = kencan
+[何語|なにご] = bahasa apa
+[金色|きんいろ] = warna emas
+[本物|ほんもの] = asli
+～キロ = ~ kilo (kilogram atau kilometer)
+ねずみ = tikus
+[一匹|いっぴき]も いません。 = Tidak ada seekor pun.
+その[後|ご] = setelah itu
+その あと = sesudah itu
+しかし = tetapi (bahasa tulis)
+[一生懸命|いっしょうけんめい] = sekuat tenaga
+よかったですね。 = Syukurlah, ya.
+== 38
+# Kegiatan
+[参加|さんか]します = ikut serta @3
+[育|そだ]てます = membesarkan, merawat @2
+[運|はこ]びます = mengangkut @1
+[入院|にゅういん]します = opname @3
+[退院|たいいん]します = keluar dari rumah sakit @3
+[入|い]れます = menyalakan (listrik utama) @2 | [電源|でんげん]を [入|い]れます.
+[切|き]ります = memutus (listrik utama) @1 | [電源|でんげん]を [切|き]ります.
+[掛|か]けます = mengunci @2 | かぎを [掛|か]けます.
+つきます = berbohong @1 | うそを つきます.
+[整理|せいり]します = merapikan, menyusun @3
+[押|お]します = mengecap (stempel) @1
+[似|に]て います = mirip @2
+[世話|せわ]を します = mengurus, merawat @3
+たちます = berlalu (waktu) @1
+けんかします = bertengkar @3
+# Kata sifat
+[気持|きも]ちが いい = nyaman, segar
+[気持|きも]ちが [悪|わる]い = tidak nyaman, mual
+[大|おお]きな ～ = ~ besar
+[小|ちい]さな ～ = ~ kecil
+おとなしい = pendiam, kalem @i
+[優|やさ]しい = baik hati, lembut @i
+[気|き]が [強|つよ]い = keras hati
+[不思議|ふしぎ][な] = aneh, ajaib @na
+[大好|だいす]き[な] = sangat suka @na
+# Orang dan sekolah
+[赤|あか]ちゃん = bayi
+[小学校|しょうがっこう] = SD
+[中学校|ちゅうがっこう] = SMP
+[5年生|ごねんせい] = kelas lima
+[双子|ふたご] = anak kembar
+[姉妹|しまい] = kakak beradik perempuan
+[性格|せいかく] = sifat
+[年齢|ねんれい] = usia
+# Tempat
+[駅前|えきまえ] = depan stasiun
+[海岸|かいがん] = pantai
+[工場|こうじょう] = pabrik
+[村|むら] = desa
+[研究室|けんきゅうしつ] = ruang penelitian, ruang dosen
+# Benda dan hal
+かな = huruf kana
+[指輪|ゆびわ] = cincin
+[電源|でんげん] = sakelar utama, daya listrik
+[習慣|しゅうかん] = kebiasaan
+[健康|けんこう] = kesehatan
+[方法|ほうほう] = cara, metode
+しかた = cara melakukan
+[回覧|かいらん] = edaran
+はんこ = stempel nama
+～[冊|さつ] = ~ buah (buku)
+～[点|てん] = ~ poin
+～[製|せい] = buatan ~
+～と いう ～ = ~ yang bernama ~
+# Lain-lain
+おととし = dua tahun lalu
+きちんと = dengan rapi, dengan benar
+あ、いけない。 = Aduh, gawat.
+お[先|さき]に [失礼|しつれい]します。 = Saya duluan, ya. | Saat pulang lebih dulu dari kantor.
+== 39
+# Kegiatan
+[答|こた]えます = menjawab @2 | [質問|しつもん]に [答|こた]えます.
+[倒|たお]れます = roboh @2
+[通|とお]ります = lewat @1 | [道|みち]を [通|とお]ります.
+[死|し]にます = meninggal @1
+びっくりします = kaget @3
+がっかりします = kecewa @3
+[安心|あんしん]します = lega @3
+けんかします = bertengkar @3
+[離婚|りこん]します = bercerai @3
+[太|ふと]ります = menjadi gemuk @1
+やせます = menjadi kurus @2
+ぶつかります = menabrak @1
+[西洋化|せいようか]します = menjadi kebarat-baratan @3
+[合|あ]います = cocok @1
+[伺|うかが]います = berkunjung (merendah) @1
+# Kata sifat
+[複雑|ふくざつ][な] = rumit @na
+[邪魔|じゃま][な] = mengganggu, menghalangi @na
+[伝統的|でんとうてき][な] = tradisional @na
+[硬|かた]い = keras @i
+[軟|やわ]らかい = lunak @i
+[汚|きたな]い = kotor @i
+うれしい = senang @i
+[悲|かな]しい = sedih @i
+[恥|は]ずかしい = malu @i
+# Bencana dan kejadian
+[地震|じしん] = gempa bumi
+[津波|つなみ] = tsunami
+[台風|たいふう] = topan
+[雷|かみなり] = petir
+[火事|かじ] = kebakaran
+[事故|じこ] = kecelakaan
+# Orang
+[首相|しゅしょう] = perdana menteri
+[大人|おとな] = orang dewasa
+[大勢|おおぜい] = banyak orang
+～[屋|や] = penjual ~
+# Benda dan acara
+ハイキング = hiking
+お[見合|みあ]い = perjodohan
+[操作|そうさ] = pengoperasian
+[会場|かいじょう] = tempat acara
+～[代|だい] = biaya ~
+フロント = resepsionis hotel
+～[号室|ごうしつ] = kamar nomor ~
+タオル = handuk
+せっけん = sabun
+トラック = truk
+[洋服|ようふく] = pakaian Barat
+[成人式|せいじんしき] = upacara kedewasaan
+# Lain-lain
+[途中|とちゅう]で = di tengah jalan
+しかし = tetapi (bahasa tulis)
+また = selain itu, juga
+[今|いま]では = kini
+お[疲|つか]れさまでした。 = Terima kasih atas kerja kerasnya. | Kepada rekan kerja saat selesai bekerja.
+== 40
+# Kegiatan
+[数|かぞ]えます = menghitung (jumlah) @2
+[測|はか]ります = mengukur @1 | Untuk menimbang, kanjinya [量|はか]ります.
+[確|たし]かめます = memastikan @2
+[合|あ]います = pas (ukuran) @1
+[出発|しゅっぱつ]します = berangkat @3
+[到着|とうちゃく]します = tiba @3
+[酔|よ]います = mabuk @1
+うまく いきます = berjalan lancar @1
+[出|で]ます = keluar, muncul (di ujian) @2
+[相談|そうだん]します = berkonsultasi @3
+[積|つ]みます = memuat, menumpuk @1
+[離|はな]れます = terpisah, menjauh @2
+[動|うご]かします = menggerakkan @1
+[手|て]に [入|い]れます = mendapatkan @2
+いらっしゃいます = datang (sangat sopan) @1
+# Acara
+[天気予報|てんきよほう] = prakiraan cuaca
+[忘年会|ぼうねんかい] = pesta akhir tahun
+[新年会|しんねんかい] = pesta tahun baru
+[二次会|にじかい] = pesta lanjutan
+[発表会|はっぴょうかい] = acara presentasi
+[大会|たいかい] = turnamen, kejuaraan
+マラソン = maraton
+コンテスト = lomba
+[七夕祭|たなばたまつ]り = festival Tanabata
+# Benda dan hal
+[表|おもて] = sisi depan
+[裏|うら] = sisi belakang
+まちがい = kesalahan
+[傷|きず] = luka, goresan
+ズボン = celana panjang
+テスト = tes
+[成績|せいせき] = nilai
+[様子|ようす] = keadaan, gelagat
+[必要|ひつよう][な] = perlu @na
+お[年寄|としよ]り = lansia
+# Ukuran
+[長|なが]さ = panjangnya
+[重|おも]さ = beratnya
+[高|たか]さ = tingginya
+[大|おお]きさ = besarnya
+～[便|びん] = penerbangan nomor ~
+～[個|こ] = ~ buah (benda kecil)
+～[本|ほん] = ~ batang (benda panjang) | Bisa dibaca ぽん atau ぼん.
+～[杯|はい] = ~ gelas, ~ cangkir | Bisa dibaca ぱい atau ばい.
+～センチ = ~ sentimeter
+～ミリ = ~ milimeter
+～グラム = ~ gram
+～[以上|いじょう] = ~ atau lebih
+～[以下|いか] = ~ atau kurang
+# Berita
+[事件|じけん] = peristiwa, kasus
+オートバイ = sepeda motor
+[爆弾|ばくだん] = bom
+[運転手|うんてんしゅ] = sopir
+[犯人|はんにん] = pelaku
+[男|おとこ] = laki-laki
+[急|きゅう]に = tiba-tiba
+[一生懸命|いっしょうけんめい] = sekuat tenaga
+[今|いま]でも = sampai sekarang pun
+# Ungkapan
+どうでしょうか。 = Bagaimana menurut Anda?
+ところで = ngomong-ngomong
+== 41
+# Memberi dan menerima
+いただきます = menerima (merendah) @1 | Dari orang yang dihormati.
+くださいます = memberi saya (menghormati) @1
+やります = memberi (ke hewan, tanaman, adik) @1
+[上|あ]げます = menaikkan @2
+[下|さ]げます = menurunkan @2
+[親切|しんせつ]に します = berbuat baik @3
+いじめます = mengganggu, menyiksa @2
+[助|たす]けます = menolong @2
+[暮|く]らします = menjalani hidup @1
+# Kata sifat
+かわいい = imut @i
+[珍|めずら]しい = langka @i
+[優|やさ]しい = baik hati @i
+[真|ま]っ[白|しろ][な] = putih bersih @na
+# Pemberian
+お[祝|いわ]い = hadiah/perayaan untuk kabar gembira
+お[年玉|としだま] = uang tahun baru untuk anak-anak
+お[見舞|みま]い = menjenguk orang sakit
+おもちゃ = mainan
+[絵本|えほん] = buku bergambar
+[絵|え]はがき = kartu pos bergambar
+ハンカチ = saputangan
+[靴下|くつした] = kaus kaki
+[手袋|てぶくろ] = sarung tangan
+ドライバー = obeng
+# Keluarga
+[祖父|そふ] = kakek (saya)
+[祖母|そぼ] = nenek (saya)
+[孫|まご] = cucu (saya)
+お[孫|まご]さん = cucu (orang lain)
+おじ = paman (saya)
+おじさん = paman (orang lain), om
+おば = bibi (saya)
+おばさん = bibi (orang lain), tante
+[二人|ふたり] = berdua, pasangan
+[管理人|かんりにん] = pengelola gedung
+# Belajar
+[興味|きょうみ] = minat | コンピューターに [興味|きょうみ]が あります.
+[情報|じょうほう] = informasi
+[文法|ぶんぽう] = tata bahasa
+[発音|はつおん] = pelafalan
+[幼稚園|ようちえん] = TK
+# Suhu
+[暖房|だんぼう] = pemanas ruangan
+[冷房|れいぼう] = pendingin ruangan
+[温度|おんど] = suhu
+# Dongeng
+[昔話|むかしばなし] = dongeng
+[猿|さる] = monyet
+えさ = makanan hewan
+かめ = kura-kura
+お[姫様|ひめさま] = putri
+[陸|りく] = daratan
+[煙|けむり] = asap
+[中身|なかみ] = isi
+すると = lalu tiba-tiba
+ある ～ = suatu ~
+# Lain-lain
+この [間|あいだ] = beberapa waktu lalu
+ひとこと = sepatah kata
+～ずつ = masing-masing ~, ~ demi ~
+お[宅|たく] = rumah (orang lain, sopan)
+どうぞ お[幸|しあわ]せに。 = Semoga berbahagia. | Untuk pengantin baru.
+== 42
+# Kegiatan
+[包|つつ]みます = membungkus @1
+[沸|わ]かします = mendidihkan @1
+[混|ま]ぜます = mencampur @2
+[計算|けいさん]します = menghitung (hitungan) @3
+[並|なら]びます = mengantre, berbaris @1
+[出|で]ます = keluar, cair (bonus) @2
+[広|ひろ]めます = menyebarluaskan @2
+[割|わ]ります = memecahkan @1
+[注|そそ]ぎます = menuangkan @1
+[丈夫|じょうぶ][な] = kuat, awet @na
+# Orang
+[弁護士|べんごし] = pengacara
+[音楽家|おんがくか] = musisi
+[子|こ]どもたち = anak-anak
+# Masyarakat
+[自然|しぜん] = alam
+[教育|きょういく] = pendidikan
+[文化|ぶんか] = budaya
+[社会|しゃかい] = masyarakat
+[政治|せいじ] = politik
+[法律|ほうりつ] = hukum
+[戦争|せんそう] = perang
+[平和|へいわ] = perdamaian
+[国連|こくれん] = PBB
+# Tujuan dan tulisan
+[目的|もくてき] = tujuan
+[論文|ろんぶん] = makalah ilmiah, skripsi
+[楽|たの]しみ = hal yang dinantikan
+[市場調査|しじょうちょうさ] = riset pasar
+# Alat
+ミキサー = blender
+やかん = ketel
+ふた = tutup
+[栓抜|せんぬ]き = pembuka botol
+[缶切|かんき]り = pembuka kaleng
+[缶詰|かんづめ] = makanan kaleng
+のし[袋|ぶくろ] = amplop uang hadiah
+ふろしき = kain pembungkus
+そろばん = sempoa
+[体温計|たいおんけい] = termometer badan
+[材料|ざいりょう] = bahan
+アパート = apartemen kecil
+カップめん = mi cup
+どんぶり = mangkuk besar
+めん = mi
+# Lain-lain
+ある ～ = suatu ~
+[一生懸命|いっしょうけんめい] = sekuat tenaga
+なぜ = mengapa
+どのくらい = seberapa banyak
+[半分|はんぶん] = setengah
+ローン = pinjaman, cicilan
+[世界初|せかいはつ] = pertama di dunia
+～に よって = oleh ~
+== 43
+# Naik dan turun
+[増|ふ]えます = bertambah @2
+[減|へ]ります = berkurang @1
+[上|あ]がります = naik (harga) @1
+[下|さ]がります = turun (harga) @1
+[切|き]れます = putus @2
+とれます = lepas (kancing) @2
+[落|お]ちます = jatuh @2
+なくなります = habis, hilang @1
+[謝|あやま]ります = meminta maaf @1
+[知|し]り[合|あ]います = berkenalan @1
+# Kata sifat
+[変|へん][な] = aneh @na
+[幸|しあわ]せ[な] = bahagia @na
+[楽|らく][な] = ringan, nyaman @na
+うまい = enak, mahir @i
+まずい = tidak enak @i
+つまらない = membosankan @i
+[優|やさ]しい = baik hati @i
+# Benda
+ガソリン = bensin
+[火|ひ] = api
+パンフレット = brosur
+ばら = mawar
+ドライブ = jalan-jalan naik mobil
+[理由|りゆう] = alasan
+# Lain-lain
+[今|いま]にも = sebentar lagi, hampir | [今|いま]にも [雨|あめ]が [降|ふ]りそうです.
+わあ = wah
+== 44
+# Kegiatan
+[泣|な]きます = menangis @1
+[笑|わら]います = tertawa @1
+[眠|ねむ]ります = tidur @1
+[乾|かわ]きます = menjadi kering @1
+ぬれます = menjadi basah @2
+[滑|すべ]ります = terpeleset, licin @1
+[起|お]きます = terjadi (kecelakaan) @2
+[調節|ちょうせつ]します = mengatur (suhu, volume) @3
+[嫌|いや]がります = menunjukkan rasa tidak suka @1
+[別|わか]れます = berpisah @2
+# Kata sifat
+[安全|あんぜん][な] = aman @na
+[危険|きけん][な] = berbahaya @na
+[濃|こ]い = pekat, kental, tua (warna) @i
+[薄|うす]い = tipis, encer, muda (warna) @i
+[厚|あつ]い = tebal @i
+[太|ふと]い = gemuk, besar (benda panjang) @i
+[細|ほそ]い = ramping, tipis (benda panjang) @i
+[安心|あんしん][な] = menenangkan @na
+[縁起|えんぎ]が [悪|わる]い = membawa sial
+# Makanan
+[和食|わしょく] = makanan Jepang
+[洋食|ようしょく] = makanan Barat
+おかず = lauk
+[量|りょう] = jumlah, porsi
+～[倍|ばい] = ~ kali lipat
+# Hotel dan salon
+シングル = kamar untuk satu orang
+ツイン = kamar dengan dua ranjang
+カット = potong rambut
+シャンプー = keramas
+ショート = rambut pendek
+# Benda dan hal
+[空気|くうき] = udara
+[涙|なみだ] = air mata
+[洗濯物|せんたくもの] = cucian
+DVD = DVD | Dibaca ディーブイディー.
+[順序|じゅんじょ] = urutan
+[表現|ひょうげん] = ungkapan
+# Kata keterangan
+また = selain itu, juga
+うまく = dengan baik, dengan lancar
+[例|たと]えば = misalnya
+これら = ini semua
+# Ungkapan
+どう なさいますか。 = Mau dibagaimanakan? (sangat sopan)
+どういうふうに なさいますか。 = Mau model seperti apa? (sangat sopan)
+～みたいに して ください。 = Tolong buat seperti ~.
+これで よろしいでしょうか。 = Begini sudah cocok? (sangat sopan)
+== 45
+# Kegiatan
+[信|しん]じます = percaya @2
+キャンセルします = membatalkan @3
+[知|し]らせます = memberi tahu @2
+[優勝|ゆうしょう]します = menjadi juara @3
+[目|め]が [覚|さ]めます = terbangun @2
+[鳴|な]ります = berbunyi @1
+セットします = menyetel @3
+# Benda
+[保証書|ほしょうしょ] = kartu garansi
+[領収書|りょうしゅうしょ] = kuitansi
+[目覚|めざ]まし[時計|どけい] = jam weker
+[点|てん] = poin, nilai
+[梅|うめ] = buah plum, bunga plum
+[110番|ひゃくとおばん] = nomor telepon polisi
+[119番|ひゃくじゅうきゅうばん] = nomor pemadam kebakaran dan ambulans
+# Acara
+キャンプ = berkemah
+[中止|ちゅうし] = pembatalan (acara)
+[係員|かかりいん] = petugas
+コース = rute, lintasan
+スタート = mulai, start
+～[位|い] = juara ke-~, peringkat ~
+# Hal
+[悩|なや]み = masalah yang mengganggu pikiran
+[大学生|だいがくせい] = mahasiswa
+[回答|かいとう] = jawaban
+# Kata keterangan
+[急|きゅう]に = tiba-tiba
+[無理|むり]に = dengan memaksa
+それでも = meskipun begitu
+# Ungkapan
+[楽|たの]しみに して います = menantikan dengan senang
+[以上|いじょう]です。 = Sekian.
+== 46
+# Kegiatan
+[渡|わた]します = menyerahkan @1
+[帰|かえ]って [来|き]ます = pulang (ke sini) @3
+[出|で]ます = berangkat (bus) @2
+[届|とど]きます = sampai (barang) @1 | [荷物|にもつ]が [届|とど]きます.
+[入学|にゅうがく]します = masuk (sekolah) @3
+[卒業|そつぎょう]します = lulus (sekolah) @3 | [大学|だいがく]を [卒業|そつぎょう]します.
+[焼|や]きます = memanggang @1
+[焼|や]けます = matang (dipanggang) @2
+[向|む]かいます = menuju @1
+[転|ころ]びます = terjatuh @1
+[鳴|な]ります = berbunyi @1
+ついて います = sedang beruntung @2
+# Kata benda
+[留守|るす] = tidak ada di rumah
+[宅配便|たくはいびん] = kurir paket
+[原因|げんいん] = penyebab
+[半年|はんとし] = setengah tahun
+～の [所|ところ] = tempat ~
+こちら = sini (sopan)
+[床|ゆか] = lantai
+ベル = bel
+[出来事|できごと] = kejadian
+# Servis rumah
+ガスサービスセンター = pusat layanan gas
+ガスレンジ = kompor gas
+[具合|ぐあい] = kondisi
+# Kata keterangan
+ちょうど = tepat, pas
+たった[今|いま] = baru saja
+[慌|あわ]てて = tergesa-gesa
+[順番|じゅんばん]に = berurutan, bergiliran
+# Ungkapan
+[今|いま] いいですか。 = Boleh minta waktu sebentar?
+[申|もう]し[訳|わけ] ありません。 = Mohon maaf.
+どちら[様|さま]でしょうか。 = Maaf, ini dengan siapa?
+お[待|ま]たせしました。 = Maaf sudah menunggu.
+== 47
+# Kegiatan
+[吹|ふ]きます = bertiup @1
+[燃|も]えます = terbakar @2
+[亡|な]くなります = meninggal (halus) @1
+[集|あつ]まります = berkumpul @1
+[別|わか]れます = berpisah @2
+します = terdengar, terasa, tercium @3 | [音|おと]が します, [味|あじ]が します, においが します.
+[婚約|こんやく]します = bertunangan @3
+[知|し]り[合|あ]います = berkenalan @1
+[世話|せわ]を します = mengurus @3
+# Kata sifat
+[厳|きび]しい = keras, ketat @i
+ひどい = parah, keterlaluan @i
+[怖|こわ]い = menakutkan, takut @i
+# Ilmu
+[実験|じっけん] = percobaan
+データ = data
+[人口|じんこう] = jumlah penduduk
+[科学|かがく] = sains
+[医学|いがく] = ilmu kedokteran
+[文学|ぶんがく] = sastra
+# Berita
+パトカー = mobil polisi
+[救急車|きゅうきゅうしゃ] = ambulans
+[賛成|さんせい] = setuju
+[反対|はんたい] = tidak setuju
+[大統領|だいとうりょう] = presiden
+～に よると = menurut ~ (sumber berita)
+# Orang dan hal
+[恋人|こいびと] = pacar
+[相手|あいて] = pasangan, pihak lain
+[女性|じょせい] = wanita
+[男性|だんせい] = pria
+[長生|ながい]き = panjang umur
+[化粧|けしょう] = riasan wajah
+におい = bau
+[理由|りゆう] = alasan
+[関係|かんけい] = hubungan
+どうも = sepertinya | Dipakai bersama ～ようです.
+== 48
+# Kegiatan
+[降|お]ろします = menurunkan @1
+[届|とど]けます = mengantarkan (barang) @2
+[世話|せわ]を します = mengurus @3
+[録音|ろくおん]します = merekam suara @3
+[楽|たの]しみます = menikmati @1
+[嫌|いや][な] = tidak menyenangkan @na
+# Sekolah dan kerja
+[塾|じゅく] = bimbingan belajar
+[生徒|せいと] = murid
+[小学生|しょうがくせい] = murid SD
+ファイル = map
+[営業|えいぎょう] = bagian penjualan
+[習字|しゅうじ] = kaligrafi
+[親|おや] = orang tua
+～パーセント = ~ persen
+# Kata keterangan
+[自由|じゆう]に = dengan bebas
+～[間|かん] = selama ~
+それまでに = sebelum saat itu
+その [次|つぎ] = berikutnya
+[普通|ふつう]の = biasa
+# Ungkapan
+いい ことですね。 = Bagus itu.
+お[忙|いそが]しいですか。 = Apakah Anda sedang sibuk? (sopan)
+かまいません。 = Tidak masalah.
+== 49
+# Bentuk hormat
+いらっしゃいます = ada, pergi, datang (hormat) @1
+[召|め]し[上|あ]がります = makan, minum (hormat) @1
+おっしゃいます = berkata (hormat) @1
+なさいます = melakukan (hormat) @1
+ご[覧|らん]に なります = melihat (hormat) @1
+ご[存|ぞん]じです = mengetahui (hormat)
+# Kegiatan
+[利用|りよう]します = memanfaatkan @3
+[勤|つと]めます = bekerja di ~ @2 | [会社|かいしゃ]に [勤|つと]めます.
+[掛|か]けます = duduk @2 | いすに [掛|か]けます.
+[過|す]ごします = melewatkan waktu @1
+[出|だ]します = mengalami (demam) @1 | [熱|ねつ]を [出|だ]します.
+[目指|めざ]します = mengincar (cita-cita) @1
+[進|すす]みます = maju, melanjutkan (sekolah) @1
+[開発|かいはつ]します = mengembangkan @3
+[受賞|じゅしょう]します = menerima penghargaan @3
+# Tempat dan orang
+[旅館|りょかん] = penginapan bergaya Jepang
+バス[停|てい] = halte bus
+[奥様|おくさま] = istri (orang lain, sangat sopan)
+～[様|さま] = Bapak/Ibu ~ (sangat sopan)
+～[年|ねん]～[組|くみ] = kelas ~, rombongan ~
+どなたでも = siapa saja (sopan)
+# Riwayat dan ilmu
+あいさつ = salam, sapaan
+[経歴|けいれき] = riwayat hidup
+[医学部|いがくぶ] = fakultas kedokteran
+iPS[細胞|さいぼう] = sel iPS
+マウス = mencit, tikus percobaan
+ヒト = manusia (istilah ilmiah)
+[講演会|こうえんかい] = ceramah umum
+ノーベル[賞|しょう] = Hadiah Nobel
+# Lain-lain
+たまに = sesekali
+～と いいます = bernama ~
+よろしく お[伝|つた]え ください。 = Titip salam, ya.
+[失礼|しつれい]いたします。 = Permisi. (sangat sopan)
+== 50
+# Bentuk merendah
+[参|まい]ります = pergi, datang (merendah) @1
+おります = ada (merendah) @1
+いただきます = makan, minum, menerima (merendah) @1
+[申|もう]します = bernama, berkata (merendah) @1
+いたします = melakukan (merendah) @1
+[拝見|はいけん]します = melihat (merendah) @3
+[存|ぞん]じます = mengetahui (merendah) @2
+[伺|うかが]います = bertanya, mendengar, berkunjung (merendah) @1
+お[目|め]に かかります = bertemu (merendah) @1
+[私|わたくし] = saya (sangat sopan)
+# Kegiatan
+いれます = menyeduh (kopi, teh) @2
+[用意|ようい]します = menyiapkan @3
+[緊張|きんちょう]します = gugup @3
+かないます = terkabul @1 | [夢|ゆめ]が かないます.
+[応援|おうえん]します = mendukung @3
+[感謝|かんしゃ]します = berterima kasih @3
+[迷惑|めいわく]を かけます = merepotkan orang @2
+[生|い]かします = memanfaatkan (pengalaman) @1
+# Kata benda
+ガイド = pemandu
+メールアドレス = alamat email
+スケジュール = jadwal
+[賞金|しょうきん] = hadiah uang
+お[礼|れい] = ucapan atau tanda terima kasih
+きりん = jerapah
+ころ = saat, masa ~ | [子|こ]どもの ころ: masa kecil.
+# Waktu
+さ[来週|らいしゅう] = dua minggu lagi
+さ[来月|らいげつ] = dua bulan lagi
+さ[来年|らいねん] = dua tahun lagi
+[初|はじ]めに = pertama-tama
+# Ungkapan
+[心|こころ]から = dari hati
+お[元気|げんき]で いらっしゃいますか。 = Apakah Anda sehat? (sangat sopan)

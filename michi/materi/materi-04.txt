@@ -1,0 +1,326 @@
+// Bab 16 sampai 20.
+== 16 | Lalu, setelah itu | Menyambung kegiatan dan sifat
+goal: Menceritakan beberapa kegiatan berurutan
+goal: Menggambarkan orang dan tempat dalam satu kalimat
+goal: Menjelaskan rute dan cara memakai mesin
+kanji: 出, keluar, で.る/だ.す, シュツ ; 入, masuk, はい.る/い.れる, ニュウ ; 長, panjang, なが.い, チョウ ; 目, mata, め, モク ; 口, mulut, くち, コウ ; 足, kaki, あし, ソク ; 体, badan, からだ, タイ ; 乗, naik kendaraan, の.る, ジョウ
+pola: V1て、V2て、V3 | V1, lalu V2, lalu V3
+jelas: Bentuk て menyambung kegiatan sesuai urutan. Waktunya ditentukan kata kerja terakhir.
+ex: 花を 買って、バスに 乗って、病院へ 行きました。 = Saya membeli bunga, naik bus, lalu pergi ke rumah sakit.
+ex: きのう 公園を 散歩して、喫茶店で 本を 読んで、うちへ 帰りました。 = Kemarin saya jalan-jalan di taman, membaca buku di kafe, lalu pulang.
+awas: Hanya kata kerja terakhir yang memakai ました. Yang di depan tetap bentuk て.
+pola: A(い)→～くて・A(な)、N→～で | sifat ini dan itu
+jelas: Untuk menyambung kata sifat い, ganti い menjadi くて. Untuk kata sifat な dan kata benda, pakai で.
+tabel: Jenis | Bentuk sambung ; 大きい | 大きくて ; いい | よくて ; 静か[な] | 静かで ; 学生 | 学生で
+ex: この りんごは 甘くて、おいしいです。 = Apel ini manis dan enak.
+ex: この 公園は 静かで、広いです。 = Taman ini tenang dan luas.
+ex: リンさんは 留学生で、料理が 上手です。 = Lin mahasiswa asing dan pandai memasak.
+awas: Pakai pola ini kalau kedua sifatnya sejalan (baik + baik). Kalau berlawanan, pakai が: この 部屋は 広いですが、暗いです.
+pola: V1てから、V2 | setelah V1, baru V2
+jelas: Menegaskan bahwa V1 selesai dulu.
+ex: 本を 読んでから、映画を 見ました。 = Saya membaca bukunya dulu, baru menonton filmnya.
+ex: 電気を 消してから、教室を 出て ください。 = Matikan lampu dulu, baru keluar dari kelas.
+pola: N1は N2が A | N1, bagian N2-nya A
+jelas: N1 adalah topik besarnya, N2 bagian yang digambarkan. Cocok untuk tubuh dan ciri suatu tempat.
+ex: ぞうは 鼻が 長いです。 = Gajah hidungnya panjang.
+ex: 水野さんの 猫は 目が 青いです。 = Kucing Bu Mizuno matanya biru.
+awas: "Hidung gajah panjang" juga bisa ぞうの 鼻は 長いです, tetapi itu membicarakan hidungnya, bukan gajahnya.
+pola: Nを V | keluar dari N, turun dari N
+jelas: を juga menandai tempat yang ditinggalkan: 大学を 出ます, 電車を [降|お]ります.
+ex: 毎朝 [8時|はちじ]に 寮を 出ます。 = Setiap pagi saya keluar dari asrama jam 8.
+ex: 次の 駅で 電車を [降|お]ります。 = Saya turun dari kereta di stasiun berikutnya.
+pola: どうやって | bagaimana caranya
+jelas: Menanyakan rute atau langkah.
+ex: 空港まで どうやって 行きますか。……電車は 高いですから、バスに 乗って ください。 = Bagaimana cara ke bandara? ...Kereta mahal, jadi naik bus saja.
+ex: この ドアは どうやって 開けますか。……右の 赤い ボタンを 押します。 = Pintu ini bagaimana membukanya? ...Tekan tombol merah di sebelah kanan.
+pola: どれ・どの N | yang mana (dari tiga atau lebih)
+jelas: どれ berdiri sendiri, どの diikuti kata benda. Untuk dua pilihan pakai どちら.
+ex: 森さんの 絵は どれですか。……この 犬の 絵です。 = Gambar Mori yang mana? ...Gambar anjing ini.
+ex: 青木先生は どの 部屋に いますか。……階段の 隣の 部屋です。 = Pak Aoki ada di ruang yang mana? ...Ruang di sebelah tangga.
+g: 手紙を ___、ポストに 入れました。 | 書いて / 書きて / 書きました | Menyambung urutan kegiatan, jadi bentuk て. | Saya menulis surat, lalu memasukkannya ke kotak pos.
+g: この みかんは ___、甘いです。 | 小さくて / 小さいで / 小さくで | Kata sifat い menjadi くて. | Jeruk ini kecil dan manis.
+g: この 町は 喫茶店が ___、にぎやかです。 | 多くて / 多いで / 多いくて | 多い menjadi 多くて. | Kota ini banyak kafenya dan ramai.
+g: 毎朝 新聞を ___、うちを 出ます。 | 読んでから / 読みてから / 読みから | 読みます menjadi 読んで, lalu ditambah から. | Setiap pagi saya membaca koran dulu, baru berangkat.
+g: 森さんは 目___ 大きいです。 | が / を / に | Bagian tubuh memakai が. | Mata Mori besar.
+g: どこで バス___ [降|お]りますか。 | を / に / で | Tempat yang ditinggalkan memakai を. | Turun dari bus di mana?
+s: デパートへ / 行って、/ 靴を / 買いました。 = Saya pergi ke toserba, lalu membeli sepatu.
+s: この / 寮は / 新しくて、/ きれいです。 = Asrama ini baru dan bersih.
+s: 切符を / 買ってから、/ お寺に / 入ります。 = Setelah membeli tiket, kita masuk ke kuil.
+s: 新幹線の / 切符は / どうやって / 買いますか。 = Bagaimana cara membeli tiket Shinkansen?
+t: きのう 町へ ___、買い物しました。 | 行って / 行きて / 行いて / 行った | 行きます menjadi 行って.
+t: 新しい 先生は ___、おもしろいです。 | 親切で / 親切くて / 親切な / 親切に | 親切 kata sifat な.
+t: この スーパーは 魚___ 安いです。 | が / を / に / で | N1は N2が A.
+t: A「___ 傘が 森さんのですか。」B「いちばん 右の 傘です。」 | どの / どれ / どちら / どう | Diikuti kata benda.
+adegan: Pesta kecil di rumah Mori. Lin belum pernah bertemu kakak Mori.
+d: リン: ディマスさん、森さんの お姉さんは どの 人ですか。 = Dimas, kakaknya Mori yang mana?
+d: ディマス: あの 背が 高くて、髪が 短い 人ですよ。 = Yang tinggi dan berambut pendek itu.
+d: リン: 窓の 近くの 人ですか。 = Yang di dekat jendela?
+d: ディマス: いいえ、その 隣の 目が 大きい 人です。 = Bukan, yang di sebelahnya, yang matanya besar.
+d: リン: ああ、わかりました。すてきな 人ですね。お仕事は？ = Oh, yang itu. Orangnya menarik, ya. Pekerjaannya?
+d: ディマス: 去年 大学を 出て、今は 銀行で 働いて います。 = Tahun lalu lulus universitas, sekarang bekerja di bank.
+d: リン: じゃ、きょうも 仕事でしたか。 = Jadi hari ini juga kerja?
+d: ディマス: ええ。仕事が 終わってから、すぐ タクシーに 乗って、ここへ 来ました。 = Iya. Selesai kerja, langsung naik taksi ke sini.
+q: Kakak Mori seperti apa? | Tinggi, rambut pendek, mata besar / Pendek, rambut panjang / Tinggi, rambut panjang | 背が 高くて、髪が 短い, 目が 大きい.
+q: Apa pekerjaannya sekarang? | Bekerja di bank / Mahasiswa / Sopir taksi | 今は 銀行で 働いて います.
+baca: Sehari di Nikko
+b: 先週の 日曜日、リンさんと 日光へ 行きました。 = Minggu lalu saya pergi ke Nikko bersama Lin.
+b: 駅で 切符を 買ってから、サンドイッチも 買いました。日光まで 電車で [2時間|にじかん]ぐらい かかりました。 = Di stasiun, setelah membeli tiket, kami juga membeli roti lapis. Naik kereta ke Nikko sekitar dua jam.
+b: 古い 神社を 見学して、川の 近くで サンドイッチを 食べて、写真を 撮りました。 = Kami melihat-lihat kuil tua, makan roti lapis di dekat sungai, lalu memotret.
+b: 日光は 涼しくて、水が とても きれいです。 = Nikko sejuk, dan airnya sangat jernih.
+b: 晩ごはんを 食べてから、東京へ 帰りました。 = Setelah makan malam, kami pulang ke Tokyo.
+bq: サンドイッチは いつ 買いましたか。 | 切符を 買ってから / 電車を [降|お]りてから / 神社を 見学してから | 切符を 買ってから、サンドイッチも 買いました.
+bq: 日光は どんな 所ですか。 | 涼しくて、水が きれいな 所 / 暑くて、にぎやかな 所 / 新しくて、明るい 所 | 涼しくて、水が とても きれいです.
+
+== 17 | Jangan dan harus | Bentuk ない, larangan halus, dan kewajiban
+goal: Mengubah kata kerja ke bentuk ない
+goal: Meminta orang supaya tidak melakukan sesuatu
+goal: Menyebut hal yang harus dan tidak harus dilakukan
+kanji: 病, sakit, やまい, ビョウ ; 医, pengobatan, , イ ; 者, orang, もの, シャ ; 薬, obat, くすり, ヤク ; 院, lembaga, , イン ; 心, hati, こころ, シン ; 赤, merah, あか.い, セキ ; 青, biru, あお.い, セイ
+pola: Bentuk ない | bentuk negatif biasa
+jelas: Golongan 1: ubah bunyi i sebelum ます menjadi a, lalu tambah ない. Kalau hurufnya い seperti pada 買います, い menjadi わ: 買わない. Golongan 2: ganti ます dengan ない. Golongan 3: しない, [来|こ]ない.
+tabel: Golongan | ます | ない ; 1 | 書きます | 書かない ; 1 | 飲みます | 飲まない ; 1 | 買います | 買わない ; 2 | 食べます | 食べない ; 3 | します | しない ; 3 | [来|き]ます | [来|こ]ない
+ex: 忘れます → 忘れない = lupa → tidak lupa
+ex: 吸います → 吸わない = mengisap → tidak mengisap
+awas: 買います menjadi 買わない, bukan 買あない. Dan [来|き]ます berubah bunyi menjadi [来|こ]ない.
+pola: Vないで ください | tolong jangan V
+jelas: Lebih halus daripada ～ては いけません. Bisa juga untuk menenangkan orang.
+ex: この 水は 飲まないで ください。 = Air ini tolong jangan diminum.
+ex: 試験は 簡単ですから、心配しないで ください。 = Ujiannya mudah, jadi jangan khawatir.
+pola: Vなければ なりません | harus V
+jelas: Buang い dari ない, tambahkan ければ なりません. Arti harfiahnya kira-kira "tidak bisa kalau tidak V", jadi maksudnya wajib.
+ex: 毎日 犬と 散歩しなければ なりません。 = Setiap hari saya harus jalan-jalan dengan anjing.
+ex: 土曜日も アルバイトに 行かなければ なりません。 = Hari Sabtu pun saya harus pergi kerja paruh waktu.
+awas: Kalimat ini terlihat negatif dua kali, tetapi artinya positif: harus dilakukan.
+pola: Vなくても いいです | tidak perlu V
+jelas: Menyatakan bahwa sesuatu tidak wajib.
+ex: この 漢字は 覚えなくても いいです。 = Kanji ini tidak perlu dihafal.
+ex: お土産は 買わなくても いいですよ。 = Tidak usah beli oleh-oleh, kok.
+pola: N(objek)は | objek yang menjadi topik
+jelas: Kalau objek ingin dijadikan pokok pembicaraan, を diganti は dan dipindah ke depan.
+ex: この 薬は 朝 飲んで ください。 = Obat ini tolong diminum pagi hari.
+ex: 漢字は 毎晩 勉強します。 = Kalau kanji, saya belajar setiap malam.
+pola: N(waktu)までに V | V paling lambat ~
+jelas: までに menandai batas waktu untuk satu tindakan. まで menandai kegiatan yang terus berlangsung sampai waktu itu.
+ex: あさってまでに お金を 払わなければ なりません。 = Saya harus membayar paling lambat lusa.
+ex: 金曜日まで 学校を 休みます。 = Saya tidak masuk sekolah sampai hari Jumat.
+g: 子どもが 寝て いますから、ここで ___ ください。 | 話さないで / 話しないで / 話さなくて | し menjadi さ. | Anak saya sedang tidur, jadi tolong jangan mengobrol di sini.
+g: 教室に 傘を ___ ください。 | 忘れないで / 忘れらないで / 忘らないで | Golongan 2, tinggal ganti ます. | Jangan sampai payungnya ketinggalan di kelas, ya.
+g: 毎朝 猫に 水を ___ なりません。 | あげなければ / あげなくて / あげないで | Kewajiban. | Setiap pagi saya harus memberi minum kucing.
+g: もう 元気ですから、薬は ___ いいです。 | 飲まなくても / 飲みなくても / 飲んでは | Tidak wajib, み menjadi ま. | Saya sudah sehat, jadi tidak perlu minum obat.
+g: 旅行の お金は [20日|はつか]___ 払って ください。 | までに / まで / までで | Batas waktu untuk satu tindakan. | Uang perjalanannya tolong dibayar paling lambat tanggal 20.
+g: まだ 絵を かいて いますから、___ ください。 | 見ないで / 見らないで / 見なくて | 見ます golongan 2. | Saya masih menggambar, jadi jangan dilihat dulu.
+s: 私の / 手紙を / 読まないで / ください。 = Tolong jangan baca surat saya.
+s: 私は / 妹を / 迎えに / 行かなければ / なりません。 = Saya harus pergi menjemput adik perempuan saya.
+s: この / 資料は / 返さなくても / いいです。 = Bahan ini tidak perlu dikembalikan.
+s: [3時|さんじ]までに / 銀行へ / 行かなければ / なりません。 = Saya harus ke bank paling lambat jam 3.
+t: 危ないですから、この エレベーターは ___ ください。 | 使わないで / 使あないで / 使いないで / 使わなくて | い menjadi わ.
+t: 晩ごはんは 私が 作りますから、何も ___。 | 買わなくても いいです / 買わなければ なりません / 買って ください / 買いましょう | Makan malam sudah ada yang memasak, jadi tidak perlu membeli.
+t: バスは [7時|しちじ]に 出ますから、[7時|しちじ]___ 駅へ [来|き]て ください。 | までに / まで / から / だけ | Batas waktu.
+t: この 牛乳は 古いですから、___。 | 飲まないで ください / 飲まなければ なりません / 飲んでも いいです / 飲みましょう | Susunya sudah lama, jadi jangan diminum.
+adegan: Pak Aoki menjelaskan rencana jalan-jalan sekolah ke gunung.
+d: 青木: あしたは 山へ 行きます。[8時|はちじ]までに 学校の 前へ [来|き]て ください。 = Besok kita ke gunung. Datang ke depan sekolah paling lambat jam delapan.
+d: ディマス: 先生、昼ごはんを 持って [来|こ]なければ なりませんか。 = Pak, harus membawa makan siang?
+d: 青木: ええ。飲み物も 忘れないで ください。 = Ya. Minumannya juga jangan lupa.
+d: ディマス: 新しい 靴を 買わなければ なりませんか。 = Harus membeli sepatu baru?
+d: 青木: いいえ、買わなくても いいです。それから、傘と 上着を 持って [来|き]て ください。山は よく 雨が [降|ふ]りますから。 = Tidak, tidak perlu beli. Lalu, bawalah payung dan jaket. Di gunung sering hujan.
+d: リン: 先生、私は きのうから 足が 痛いです。 = Pak, dari kemarin kaki saya sakit.
+d: 青木: じゃ、あしたは [来|こ]なくても いいですよ。うちで 休んで ください。 = Kalau begitu, besok tidak usah ikut. Istirahat saja di rumah.
+q: Apa yang tidak perlu dilakukan? | Membeli sepatu baru / Membawa makan siang / Membawa payung | 買わなくても いいです.
+q: Mengapa Lin tidak ikut? | Kakinya sakit / Dia demam / Dia tidak punya sepatu | きのうから 足が 痛いです.
+baca: Pesan dari Bu Mizuno
+b: ディマスさん、私は あしたから 日曜日まで 旅行に 行きます。コタロウを お願いします。 = Dimas, mulai besok sampai hari Minggu saya pergi jalan-jalan. Titip Kotaro, ya.
+b: ごはんは 朝と 晩 あげて ください。昼は あげなくても いいです。 = Beri dia makan pagi dan malam. Siang tidak perlu.
+b: コタロウは 外が 好きですが、夜は 外へ 出さないで ください。暗くて、危ないです。 = Kotaro suka di luar, tapi kalau malam jangan dikeluarkan. Gelap, berbahaya.
+b: 土曜日に コタロウの 薬を もらわなければ なりません。病院は 午後 [4時|よじ]に 終わりますから、[4時|よじ]までに 行って ください。 = Hari Sabtu obat Kotaro harus diambil. Kliniknya tutup jam 4 sore, jadi pergilah paling lambat jam 4.
+bq: 昼も ごはんを あげなければ なりませんか。 | いいえ、あげなくても いいです / はい、あげなければ なりません / いいえ、あげては いけません | 昼は あげなくても いいです.
+bq: 土曜日 何時までに 病院へ 行かなければ なりませんか。 | [4時|よじ] / [7時|しちじ] / [9時|くじ] | [4時|よじ]までに 行って ください.
+
+== 18 | Hobi dan kemampuan | Bentuk kamus, bisa, dan sebelum
+goal: Mengubah kata kerja ke bentuk kamus
+goal: Mengatakan bisa atau tidak bisa
+goal: Bercerita tentang hobi
+kanji: 集, mengumpulkan, あつ.める, シュウ ; 洗, mencuci, あら.う, セン ; 運, membawa/nasib, はこ.ぶ, ウン ; 転, berputar, ころ.ぶ, テン ; 動, bergerak, うご.く, ドウ ; 弾, memetik, ひ.く, ダン ; 趣, minat, おもむき, シュ
+pola: Bentuk kamus | bentuk dasar kata kerja
+jelas: Ini bentuk yang dicari di kamus. Golongan 1: bunyi i sebelum ます menjadi u. Golongan 2: ganti ます dengan る. Golongan 3: する, [来|く]る.
+tabel: Golongan | ます | Kamus ; 1 | 書きます | 書く ; 1 | 泳ぎます | 泳ぐ ; 1 | 待ちます | 待つ ; 2 | 食べます | 食べる ; 3 | します | する ; 3 | [来|き]ます | [来|く]る
+ex: 弾きます → 弾く = memainkan (alat musik)
+ex: 集めます → 集める = mengumpulkan
+pola: Nが できます・Vる ことが できます | bisa N, bisa V
+jelas: Menyatakan kemampuan, atau sesuatu yang dimungkinkan oleh keadaan.
+ex: リンさんは 日本語が できます。 = Lin bisa bahasa Jepang.
+ex: 弟は 川で 泳ぐ ことが できます。 = Adik laki-laki saya bisa berenang di sungai.
+ex: 駅の 前で 自転車を 借りる ことが できます。 = Di depan stasiun kita bisa meminjam sepeda.
+awas: Kata benda yang langsung diikuti できます memakai が: 日本語が できます. Di depan Vる, objeknya tetap memakai を: 漢字を 読む ことが できます.
+pola: 趣味は N・Vる ことです | hobi saya ~
+jelas: Tambahkan こと supaya kata kerja menjadi kata benda. 趣味は 写真です hanya menyebut "foto", sedangkan 写真を 撮る ことです menjelaskan kegiatannya.
+ex: 父の 趣味は 朝 公園を 散歩する ことです。 = Hobi ayah saya jalan-jalan di taman pada pagi hari.
+ex: ご趣味は 何ですか。……週末に 釣りを する ことです。 = Hobinya apa? ...Memancing di akhir pekan.
+awas: 私の 趣味は 本を 読みますです salah. Harus 本を 読む ことです.
+pola: Vる・Nの・(waktu) まえに、V | sebelum ~
+jelas: Kata kerja sebelum まえに selalu bentuk kamus, walaupun kejadiannya sudah lampau. Kata benda memakai の. Lama waktu, seperti [1年|いちねん], langsung diikuti まえに.
+ex: 泳ぐ まえに、シャワーを 浴びます。 = Sebelum berenang saya mandi dulu.
+ex: 旅行の まえに、靴を 買いました。 = Sebelum jalan-jalan saya membeli sepatu.
+ex: [1年|いちねん]まえに、この 自転車を 買いました。 = Saya membeli sepeda ini setahun lalu.
+awas: 日本へ [来|く]る まえに benar walaupun sudah terjadi. Jangan menulis 来た まえに.
+pola: なかなか Vません | tidak kunjung V, susah V
+jelas: Untuk hal yang diharapkan tetapi sulit terjadi.
+ex: エレベーターが なかなか [来|き]ません。 = Liftnya tidak datang-datang.
+ex: 仕事が 忙しいですから、なかなか 旅行する ことが できません。 = Pekerjaan saya sibuk, jadi susah sekali bisa jalan-jalan.
+pola: ぜひ | harus, ingin sekali
+jelas: Memperkuat ～て ください atau ～たいです.
+ex: ぜひ バンドンへ 遊びに [来|き]て ください。 = Kapan-kapan harus main ke Bandung, ya.
+g: この カードで バスに ___ ことが できますか。 | 乗る / 乗ります / 乗って | Sebelum こと pakai bentuk kamus. | Bisa naik bus dengan kartu ini?
+g: リンさんの 趣味は 新しい 料理を ___ ことです。 | 作る / 作り / 作って | Bentuk kamus. | Hobi Lin membuat masakan baru.
+g: ___ まえに、窓を 閉めて ください。 | 出かける / 出かけた / 出かけます | Selalu bentuk kamus. | Sebelum pergi, tolong tutup jendela.
+g: 試験___ まえに、鉛筆を 買いました。 | の / が / に | Kata benda + の まえに. | Saya membeli pensil sebelum ujian.
+g: 森さんは ピアノ___ できます。 | が / を / に | できます memakai が. | Mori bisa bermain piano.
+g: この 歌は 難しいですから、___ 覚える ことが できません。 | なかなか / ぜひ / 特に | Sulit terjadi, diikuti negatif. | Lagu ini susah, jadi saya tidak hafal-hafal.
+s: リンさんは / 車を / 運転する / ことが / できません。 = Lin tidak bisa menyetir mobil.
+s: 私の / 趣味は / 電車の / 写真を / 撮る / ことです。 = Hobi saya memotret kereta.
+s: 大学に / 入る / まえに、/ [1年|いちねん] / 働きました。 = Sebelum masuk universitas saya bekerja setahun.
+s: この / 水は / 飲む / ことが / できません。 = Air ini tidak bisa diminum.
+t: インターネットで 切符を ___ ことが できます。 | 買う / 買って / 買い / 買った | Bentuk kamus.
+t: [3か月|さんかげつ]___ この 寮に 入りました。 | まえに / の まえに / までに / から | Lama waktu langsung diikuti まえに, tanpa の.
+t: 日本へ [来|く]る ___、冬の 服を 買いました。 | まえに / の まえに / まえで / ことに | Kata kerja langsung diikuti まえに, tanpa の.
+t: A「ご趣味は 何ですか。」B「___。」 | 英語の 本を 読む ことです / 英語の 本を 読みますです / 英語の 本を 読むです / 英語の 本を 読んで ことです | Hobi berupa kegiatan memakai Vる ことです.
+adegan: Mori melihat Lin menulis di buku kecil.
+d: 森: リンさん、何を 書いて いますか。 = Lin, sedang menulis apa?
+d: リン: 日記です。私の 趣味は 日本語で 日記を 書く ことです。 = Buku harian. Hobi saya menulis buku harian dalam bahasa Jepang.
+d: 森: すごいですね。いつ 始めましたか。 = Hebat, ya. Mulainya kapan?
+d: リン: 日本へ [来|く]る まえに、始めました。まだ 長い 日記は 書く ことが できません。 = Sebelum datang ke Jepang. Saya belum bisa menulis yang panjang.
+d: 森: ちょっと 読んでも いいですか。 = Boleh saya baca sebentar?
+d: リン: それは ちょっと……。森さんの ご趣味は 何ですか。 = Itu... jangan, ya. Kalau Mori, hobinya apa?
+d: 森: 絵を かく ことです。リンさんの 顔も かく ことが できますよ。 = Menggambar. Saya bisa menggambar wajah Lin juga, lho.
+d: リン: ほんとうですか。じゃ、この ノートに かいて ください。 = Benarkah? Kalau begitu, tolong gambar di buku ini.
+d: 森: ええ。かく まえに、日記を 読んでも いいですか。 = Boleh. Sebelum menggambar, boleh saya baca buku hariannya?
+d: リン: だめです。 = Tidak boleh.
+q: Kapan Lin mulai menulis buku harian? | Sebelum datang ke Jepang / Setelah datang ke Jepang / Kemarin | 日本へ [来|く]る まえに、始めました.
+q: Apa hobi Mori? | Menggambar / Menulis buku harian / Memotret | 絵を かく ことです.
+baca: Catatan Dimas: Bu Mizuno dan masakannya
+b: 水野さんの 趣味は 料理を 作る ことです。日本料理も イタリア料理も 作る ことが できます。 = Hobi Bu Mizuno memasak. Dia bisa memasak masakan Jepang dan Italia.
+b: [10年|じゅうねん]まえに、イタリアの レストランで 働いて いました。 = Sepuluh tahun lalu dia bekerja di restoran di Italia.
+b: 料理を 始める まえに、いつも 古い ノートを 見ます。イタリアの レストランの ノートです。 = Sebelum mulai memasak, dia selalu melihat buku catatan lama. Buku itu dari restoran di Italia dulu.
+b: 私は まだ その ノートを 読む ことが できません。イタリア語ですから。 = Saya belum bisa membaca buku itu, karena isinya bahasa Italia.
+bq: 水野さんは いつ 古い ノートを 見ますか。 | 料理を 始める まえに / 寝る まえに / 仕事の まえに | 料理を 始める まえに.
+bq: どうして ディマスさんは ノートを 読む ことが できませんか。 | イタリア語ですから / 漢字が 多いですから / 字が 小さいですから | イタリア語ですから.
+
+== 19 | Pengalaman dan perubahan | Pernah, melakukan ini-itu, menjadi
+goal: Mengubah kata kerja ke bentuk た
+goal: Menceritakan pengalaman
+goal: Menyebut contoh kegiatan dan perubahan keadaan
+kanji: 強, kuat, つよ.い, キョウ ; 弱, lemah, よわ.い, ジャク ; 度, kali/derajat, たび, ド ; 茶, teh, , チャ ; 登, mendaki, のぼ.る, ト/トウ ; 終, selesai, お.わる, シュウ ; 楽, menyenangkan, たの.しい, ラク/ガク
+pola: Bentuk た | lampau biasa
+jelas: Cara membuatnya sama persis dengan bentuk て. Ganti て menjadi た dan で menjadi だ.
+tabel: ます | て | た ; 書きます | 書いて | 書いた ; 飲みます | 飲んで | 飲んだ ; 食べます | 食べて | 食べた ; します | して | した
+ex: 登ります → 登った = mendaki → sudah mendaki
+ex: 泳ぎます → 泳いだ = berenang → sudah berenang
+pola: Vた ことが あります | pernah V
+jelas: Menceritakan pengalaman, bukan kejadian biasa yang baru terjadi. Untuk "belum pernah", pakai Vた ことが ありません.
+ex: 船で 外国へ 行った ことが あります。 = Saya pernah pergi ke luar negeri naik kapal.
+ex: リンさんは 一度も 病院へ 行った ことが ありません。 = Lin belum pernah sekali pun ke rumah sakit.
+awas: Untuk kejadian biasa pada waktu tertentu, seperti きのう, pakai ました: きのう てんぷらを 食べました. Jangan pakai ことが あります di situ.
+pola: V1たり、V2たり します | melakukan V1, V2, dan semacamnya
+jelas: Menyebut beberapa contoh kegiatan tanpa urutan. します di akhir tidak boleh lupa, dan waktunya terlihat di situ.
+ex: 夏は 海で 泳いだり、魚を 食べたり します。 = Musim panas saya berenang di laut, makan ikan, dan semacamnya.
+ex: パーティーで 歌を 歌ったり、ピアノを 弾いたり しました。 = Di pesta kami menyanyi, bermain piano, dan lain-lain.
+awas: Bandingkan dengan ～て、～て yang berurutan. たり hanya contoh, urutannya tidak penting.
+pola: A(い)く・A(な)に・Nに なります | menjadi ~
+jelas: Menunjukkan perubahan. い berubah menjadi く, kata sifat な dan kata benda memakai に.
+ex: 今年は 野菜が 高く なりました。 = Tahun ini sayur jadi mahal.
+ex: 私は 冬が 好きに なりました。 = Saya jadi suka musim dingin.
+ex: 春に なりました。公園の 桜が きれいです。 = Musim semi sudah tiba. Sakura di taman indah.
+awas: 元気く なります dan 医者く なります salah. Untuk kata sifat な dan kata benda, selalu に. きれい juga kata sifat な, jadi きれいに なります.
+g: 京都の ホテルに 一度 ___ ことが あります。 | 泊まった / 泊まる / 泊まって | Pengalaman memakai bentuk た. | Saya pernah sekali menginap di hotel di Kyoto.
+g: 週末は 友達と カレーを ___、歌を 歌ったり します。 | 作ったり / 作りたり / 作るたり | Bentuk た + り. | Akhir pekan saya memasak kari dengan teman, menyanyi, dan semacamnya.
+g: もうすぐ 冬です。寒___ なりますよ。 | く / に / い | 寒い kata sifat い. | Sebentar lagi musim dingin. Udaranya akan jadi dingin, lho.
+g: 毎日 練習しましたから、字が きれい___ なりました。 | に / く / で | きれい kata sifat な. | Karena berlatih setiap hari, tulisan saya jadi bagus.
+g: リンさんは 一度___ お酒を 飲んだ ことが ありません。 | も / が / を | 一度も + negatif. | Lin belum pernah sekali pun minum minuman beralkohol.
+g: 夜 テレビを 見たり、手紙を 書いたり ___。 | します / あります / なります | たり selalu ditutup します. | Malam hari saya menonton TV, menulis surat, dan lain-lain.
+s: 父は / 飛行機に / 乗った / ことが / ありません。 = Ayah saya belum pernah naik pesawat.
+s: 週末は / 友達に / 会ったり、/ 買い物したり / します。 = Akhir pekan saya bertemu teman, berbelanja, dan lain-lain.
+s: [20歳|はたち]に / なりましたから、/ お酒を / 飲んでも / いいです。 = Karena sudah 20 tahun, saya boleh minum minuman beralkohol.
+s: 日本の / 生活が / とても / 楽しく / なりました。 = Kehidupan di Jepang jadi sangat menyenangkan.
+t: この 歌は まだ 一度も ___ ことが ありません。 | 歌った / 歌って / 歌う / 歌いた | Pengalaman memakai bentuk た.
+t: 駅の 近くは 店が 多く なって、___ なりました。 | にぎやかに / にぎやかく / にぎやかな / にぎやかで | にぎやか kata sifat な.
+t: きのうは 肉を 切ったり、野菜を 洗ったり ___。 | しました / します / ありました / なりました | Lampau ditunjukkan di akhir.
+t: 日が ___ なりました。もう [7時|しちじ]ですが、まだ 明るいです。 | 長く / 長いに / 長くて / 長いく | Kata sifat い menjadi く.
+adegan: Dimas menulis sesuatu di buku catatannya. Mori melihatnya.
+d: 森: ディマスさん、それは 何の ノートですか。 = Dimas, itu buku catatan apa?
+d: ディマス: 冬の ノートです。雪の 中で おふろに 入ったり、雪で 大きい 犬を 作ったり したいです。 = Rencana musim dingin. Saya ingin berendam di tengah salju, membuat anjing besar dari salju, dan semacamnya.
+d: 森: 雪を 見た ことが ありますか。 = Pernah melihat salju?
+d: ディマス: いいえ、ありません。バンドンは いつも 暖かいですから。 = Belum. Bandung kan selalu hangat.
+d: 森: じゃ、冬休みに いっしょに 長野へ 行きましょう。[12月|じゅうにがつ]ごろから 山が 白く なりますよ。 = Kalau begitu, liburan musim dingin kita ke Nagano, yuk. Mulai sekitar Desember gunungnya memutih, lho.
+d: ディマス: いいですね。森さんは よく 雪で 遊びましたか。 = Asyik. Mori dulu sering main salju?
+d: 森: ええ。一度 雪の 中で [3時間|さんじかん] 遊んで、病気に なった ことが あります。 = Iya. Pernah sekali saya main salju tiga jam, lalu jatuh sakit.
+d: ディマス: えっ……。じゃ、私は 窓から 見ます。 = Hah... Kalau begitu, saya lihat dari jendela saja.
+d: 森: 大丈夫ですよ。暖かい 上着を 貸しますから。 = Tenang. Nanti saya pinjami jaket yang hangat.
+q: Apa yang belum pernah dilihat Dimas? | Salju / Gunung / Anjing besar | 雪を 見た ことが ありますか。……いいえ、ありません.
+q: Mengapa Mori pernah jatuh sakit? | Bermain salju tiga jam / Berendam terlalu lama / Mendaki gunung pada malam hari | 雪の 中で [3時間|さんじかん] 遊んで、病気に なった ことが あります.
+baca: Catatan Dimas: delapan bulan di Jepang
+b: 日本へ [来|き]て、[8か月|はちかげつ]に なりました。 = Sudah delapan bulan sejak saya datang ke Jepang.
+b: [4月|しがつ]は 日本語が 全然 わかりませんでした。今は 先生の 日本語が だいたい わかります。 = Bulan April saya sama sekali tidak mengerti bahasa Jepang. Sekarang saya mengerti sebagian besar ucapan guru.
+b: 休みの 日は リンさんと 料理を 作ったり、森さんと 写真を 撮ったり します。 = Hari libur saya memasak dengan Lin, memotret dengan Mori, dan lain-lain.
+b: まだ 日本の お祭りを 見た ことが ありません。来年の 夏、ぜひ 見たいです。 = Saya belum pernah melihat festival Jepang. Musim panas tahun depan saya ingin sekali melihatnya.
+bq: ディマスさんは 日本の お祭りを 見た ことが ありますか。 | いいえ、ありません / はい、一度 あります / はい、去年 見ました | まだ 日本の お祭りを 見た ことが ありません.
+bq: 今、先生の 日本語は どうですか。 | だいたい わかります / 全然 わかりません / あまり わかりません | 今は 先生の 日本語が だいたい わかります.
+
+== 20 | Bicara santai | Bentuk biasa untuk teman dan keluarga
+goal: Membedakan bentuk sopan dan bentuk biasa
+goal: Mengobrol santai dengan teman
+goal: Tahu kapan bentuk biasa boleh dipakai
+kanji: 友, teman, とも, ユウ ; 言, berkata, い.う, ゲン ; 着, memakai/tiba, き.る/つ.く, チャク ; 始, mulai, はじ.める, シ ; 夜, malam, よる, ヤ ; 用, keperluan, もち.いる, ヨウ ; 意, maksud, , イ
+pola: Bentuk sopan dan bentuk biasa | ます dan [普通形|ふつうけい]
+jelas: Semua yang dipelajari sampai sekarang memakai bentuk sopan (です, ます). Bentuk biasa dipakai dengan keluarga dan teman dekat. Nanti bentuk ini juga dipakai di tengah kalimat yang lebih panjang.
+tabel: | Sopan | Biasa ; Kata kerja, ya | 書きます | 書く ; Kata kerja, tidak | 書きません | 書かない ; Lampau, ya | 書きました | 書いた ; Lampau, tidak | 書きませんでした | 書かなかった
+tabel: | Ya | Tidak | Lampau | Lampau tidak ; 高い | 高い | 高くない | 高かった | 高くなかった ; 静か | 静かだ | 静かじゃ ない | 静かだった | 静かじゃ なかった ; 雨 | 雨だ | 雨じゃ ない | 雨だった | 雨じゃ なかった
+ex: 今晩 うちで 映画を 見る。 = Nanti malam aku nonton film di rumah.
+ex: きのうは 忙しくなかった。 = Kemarin tidak sibuk.
+awas: Bentuk biasa dari あります adalah ある, dan negatifnya ない (bukan あらない).
+pola: Kapan memakai bentuk biasa | soal hubungan
+jelas: Dengan atasan, guru, dan orang yang baru dikenal, pakai bentuk sopan. Dengan teman dekat, bentuk sopan justru terasa berjarak. Kalau ragu, mulai dari bentuk sopan.
+jelas: Buku harian, laporan, dan koran juga memakai bentuk biasa.
+ex: 先生、あした 学校へ [来|き]ますか。 = Pak, besok ke sekolah? (kepada guru)
+ex: リンちゃん、あした 学校へ [来|く]る？ = Lin, besok ke sekolah? (kepada teman)
+pola: Percakapan santai | tanpa か, tanpa です
+jelas: Kalimat tanya tidak memakai か, cukup menaikkan nada. Partikel sering hilang. Kalau pertanyaannya berakhir dengan kata benda atau kata sifat な, だ tidak dipakai. うん berarti ya, ううん berarti tidak.
+ex: この 傘、使う？……うん、使う。 = Payung ini mau dipakai? ...Iya.
+ex: その かばん、リンちゃんの？……ううん、水野さんの。 = Tas itu punya Lin? ...Bukan, punya Bu Mizuno.
+ex: その 仕事、大変？……うん。でも、楽しい。 = Kerjaan itu berat? ...Iya. Tapi menyenangkan.
+awas: Jangan bertanya あした 暇だ？. Untuk bertanya, だ dibuang: あした 暇？
+pola: ～けど | ~, tapi
+jelas: けど adalah versi santai dari が. けど juga dipakai sebagai pengantar sebelum mengajak atau meminta. Artinya di situ tidak sampai "tapi".
+ex: この 部屋は 狭いけど、明るい。 = Kamar ini sempit, tapi terang.
+ex: カレーを たくさん 作ったけど、食べに [来|こ]ない？ = Aku masak kari banyak, nih. Mau datang makan?
+g: (santai) あした 映画、___？……うん、見る。 | 見る / 見ます / 見て | Percakapan santai. | Besok nonton film? ...Iya.
+g: (santai) きのう 学校へ ___。 | 行かなかった / 行かないだった / 行きなかった | Lampau negatif biasa. | Kemarin aku tidak ke sekolah.
+g: (santai) 今晩、用事 ある？……ううん、___。 | ない / あらない / あるない | Negatif dari ある. | Nanti malam ada urusan? ...Nggak ada.
+g: (santai) きのうの お祭り、とても にぎやか___。 | だった / かった / くなかった | にぎやか kata sifat な, bentuk biasa lampau. | Festival kemarin ramai sekali.
+g: (santai) この 店は 安い___、おいしくない。 | けど / だけど / でも | けど langsung setelah kata sifat い. | Toko ini murah, tapi tidak enak.
+g: (santai) いっしょに 帰ら___？ | ない / ません / なかった | Versi santai dari ませんか. | Mau pulang bareng?
+s: 僕は / 日本の / 歌を / 知らない。 = Aku tidak tahu lagu Jepang.
+s: きのうの / 試験は / 全然 / 難しくなかった。 = Ujian kemarin sama sekali tidak susah.
+s: その / 着物、/ どこで / 買った？ = Kimono itu beli di mana?
+s: 水野さんの / 猫は / 魚を / 食べなかった。 = Kucing Bu Mizuno tidak makan ikannya.
+t: 「きのう 本を 買いました。」→「きのう 本を ___。」 | 買った / 買う / 買いた / 買んだ | Bentuk biasa lampau.
+t: 「あれは 桜じゃ ありません。」→「あれは 桜___。」 | じゃ ない / じゃ なかった / くない / だない | Bentuk biasa negatif kata benda.
+t: A「この 本、読む？」B「ううん、___。」 | 読まない / 読む / 読みない / 読むない | ううん berarti tidak, jadi pakai bentuk ない.
+t: 「漢字が わかりませんでした。」→「漢字が ___。」 | わからなかった / わからない / わかりなかった / わからないだった | Lampau negatif biasa.
+adegan: Malam-malam Lin menelepon Dimas. Sekarang mereka sudah akrab dan memakai bahasa santai.
+d: リン: もしもし、ディマス君？まだ 起きて いる？ = Halo, Dimas? Masih bangun?
+d: ディマス: うん、起きて いる。どう した？ = Iya, masih. Kenapa?
+d: リン: パソコンの 中の レポートが ない。あした 出さなければ ならないけど……。 = Laporan di komputerku hilang. Padahal besok harus dikumpulkan...
+d: ディマス: えっ。どこまで 書いた？ = Hah? Sudah ditulis sampai mana?
+d: リン: 初めから 終わりまで 全部 書いた。でも、今は 何も ない。 = Sudah kutulis semua dari awal sampai akhir. Tapi sekarang tidak ada apa-apa.
+d: ディマス: メールは 調べた？きのう 僕に レポートの メールが [来|き]たよ。 = Email sudah dicek? Kemarin email laporanmu masuk ke aku, lho.
+d: リン: あ、ほんとうだ。あった！よかった。 = Eh, benar. Ada! Syukurlah.
+d: ディマス: じゃ、僕は もう 寝ても いい？ = Kalau begitu, aku boleh tidur?
+q: Apa masalah Lin? | Laporannya hilang dari komputer / Dia lupa menulis laporan / Dia tidak bisa tidur | パソコンの 中の レポートが ない.
+q: Di mana laporan itu ditemukan? | Di email / Di buku catatan / Di rumah Dimas | メールは 調べた？……あった！
+baca: Buku harian Dimas
+b: 土曜日。朝から 雨だった。アルバイトの 喫茶店は 暇だった。 = Sabtu. Hujan sejak pagi. Kafe tempatku bekerja sepi.
+b: [3時|さんじ]ごろ 水野さんが [来|き]た。いつもは お茶を 飲むけど、きょうは 僕の コーヒーを 全部 飲んだ。 = Sekitar jam tiga Bu Mizuno datang. Biasanya dia minum teh, tapi hari ini kopi buatanku dihabiskannya.
+b: でも、水野さんは 傘を 忘れた。 = Tapi payungnya ketinggalan.
+b: 僕は 傘を 持って、駅まで 急いだ。水野さんは まだ 駅に いた。 = Aku membawa payung itu dan bergegas ke stasiun. Bu Mizuno masih di sana.
+b: シャツも 靴も 冷たく なったけど、楽しい 日だった。今晩は 早く 寝る。 = Baju dan sepatuku jadi dingin, tapi hari ini menyenangkan. Malam ini aku tidur cepat.
+bq: 水野さんは きょう 何を 飲みましたか。 | コーヒー / お茶 / 牛乳 | きょうは 僕の コーヒーを 全部 飲んだ. お茶 minuman yang biasa.
+bq: ディマスさんは どうして 駅へ 行きましたか。 | 水野さんが 傘を 忘れましたから / アルバイトが 終わりましたから / 電車に 乗りたいですから | 水野さんは 傘を 忘れた。僕は 傘を 持って、駅まで 急いだ.

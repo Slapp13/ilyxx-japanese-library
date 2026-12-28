@@ -11,7 +11,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ilyxx.dev | Belajar bahasa dan main bersama</title>
-  <meta name="description" content="Materi JLPT N3, English Sidequest dari Pre-A1 sampai C2, lima game termasuk Late Sunday, dan asisten Ily Sensei.">
+  <meta name="description" content="Materi JLPT N5 sampai N3, English Sidequest dari Pre-A1 sampai C2, lima game termasuk Late Sunday, dan asisten Ily Sensei.">
   <meta name="theme-color" content="#faf8f0">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/images/logo-icon.png">
   <link rel="apple-touch-icon" href="assets/images/logo-icon.png">
@@ -19,7 +19,7 @@
   <meta property="og:site_name" content="ilyxx.dev">
   <meta property="og:url" content="https://ilyxx.dev/">
   <meta property="og:title" content="ilyxx.dev | Belajar bahasa dan main bersama">
-  <meta property="og:description" content="Belajar JLPT N3, lanjutkan misi bahasa Inggris, dan mainkan lima game di ilyxx.dev.">
+  <meta property="og:description" content="Belajar JLPT N5 sampai N3, lanjutkan misi bahasa Inggris, dan mainkan lima game di ilyxx.dev.">
   <meta property="og:image" content="https://ilyxx.dev/assets/images/og-banner.png">
   <meta property="og:image:secure_url" content="https://ilyxx.dev/assets/images/og-banner.png">
   <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
   <meta property="og:locale" content="id_ID">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ilyxx.dev | Belajar bahasa dan main bersama">
-  <meta name="twitter:description" content="Belajar JLPT N3, lanjutkan misi bahasa Inggris, dan mainkan lima game di ilyxx.dev.">
+  <meta name="twitter:description" content="Belajar JLPT N5 sampai N3, lanjutkan misi bahasa Inggris, dan mainkan lima game di ilyxx.dev.">
   <meta name="twitter:image" content="https://ilyxx.dev/assets/images/og-banner.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,7 +46,7 @@
   </script>
 
   <link rel="stylesheet" href="assets/ilyxx-id.css?v=6">
-  <link rel="stylesheet" href="assets/hub/station.css?v=7">
+  <link rel="stylesheet" href="assets/hub/station.css?v=8">
   <link rel="stylesheet" href="assets/hub/today.css?v=1">
 </head>
 <body id="home" data-welcome>
@@ -146,6 +146,15 @@
  <section id="library">
  <div class="section-head"><h2>Tempat belajar</h2><div class="filters" aria-label="Pilih bahasa"><button aria-pressed="true" data-lang="all">Semua</button><button aria-pressed="false" data-lang="jp">Jepang</button><button aria-pressed="false" data-lang="en">Inggris</button></div></div>
  <div class="shelf">
+
+<article class="book michi" id="michi" data-book-lang="jp">
+  <a class="lesson" href="michi/" data-book-link="michi/">
+   <div class="cover" aria-hidden="true"><strong lang="ja">道</strong><small>N5 - N4</small></div>
+   <div class="topic"><span>Bahasa Jepang</span><h3>Michi</h3><p>Mulai dari huruf kana, lalu 50 bab kosakata, tata bahasa, percakapan, dan tes sampai JLPT N4.</p></div>
+  </a>
+  <div class="progress"><span>Kosakata</span><span id="michi-prog-text">0 / 2.090 (0%)</span></div><div class="meter"><i id="michi-prog-fill"></i></div>
+  <div class="cardfoot"><a data-book-link="michi/" href="michi/">Buka Michi <span>→</span></a><details><summary>Isi</summary><div><a data-book-link="michi/#/kana" href="michi/#/kana">Hiragana dan katakana</a><a data-book-link="michi/#/bab/1" href="michi/#/bab/1">N5, bab 1 sampai 25</a><a data-book-link="michi/#/bab/26" href="michi/#/bab/26">N4, bab 26 sampai 50</a><a data-book-link="michi/#/kartu" href="michi/#/kartu">Kartu kosakata</a><a data-book-link="michi/#/kuis" href="michi/#/kuis">Kuis</a></div></details></div>
+</article>
  
 <article class="book mori" >
   <a class="lesson" href="nihongo-no-mori/" data-book-link="nihongo-no-mori/">
@@ -321,6 +330,16 @@
             if (tangoTxt) tangoTxt.textContent = countTango.toLocaleString("id-ID") + " / 1.393 (" + pctTango + "%)";
             if (tangoFill) tangoFill.style.width = pctTango + "%";
           }
+        }
+      } catch (_) {}
+
+      try {
+        var michi = JSON.parse(localStorage.getItem("ilyxx.michi.v1"));
+        if (michi && michi.kata) {
+          var countMichi = Object.values(michi.kata).filter(function (v) { return v[0] >= 3; }).length;
+          var pctMichi = Math.min(100, Math.round((countMichi / 2090) * 100));
+          document.getElementById("michi-prog-text").textContent = countMichi.toLocaleString("id-ID") + " / 2.090 (" + pctMichi + "%)";
+          document.getElementById("michi-prog-fill").style.width = pctMichi + "%";
         }
       } catch (_) {}
 

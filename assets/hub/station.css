@@ -371,6 +371,9 @@ h2 {
 .english {
   --tone: #345996;
 }
+.michi {
+  --tone: #3b3a66;
+}
 .lesson {
   gap: 19px;
   align-items: flex-start;
