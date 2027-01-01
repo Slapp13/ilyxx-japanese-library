@@ -90,7 +90,17 @@ THE SOFTWARE.
       text-transform: uppercase;
       white-space: nowrap;
     }
-  </style></head>
+  </style><style>
+.touch-guide {display:none}
+@media(pointer:coarse),(max-width:760px) {
+  #load:not(.error) .touch-guide {display:block;grid-column:1/-1;line-height:1.4;color:#fff;font-size:clamp(13px,3.4vw,16px);text-shadow:0 1px 6px #000;margin:0 0 8px}
+  #load .loadMeter {background:linear-gradient(110deg,#121316de,#151c23b8);padding:14px 16px;border-radius:8px}
+  #load .boarding {display:none}
+}
+@media(max-width:590px) and (orientation:portrait){#load .photoNote {bottom:calc(6.4vh + env(safe-area-inset-bottom) + 154px)}}
+@media(max-height:390px){#load:not(.error) .touch-guide {display:none}}
+</style>
+</head>
 <body>
   <canvas id="world" aria-label="Late Sunday driving game"></canvas>
   <main id="hud" hidden></main>
@@ -113,9 +123,10 @@ THE SOFTWARE.
         <span><kbd>W</kbd> Drive</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>S</kbd> Brake</span><span><kbd>C</kbd> Camera</span><span><kbd>Esc</kbd> Menu</span>
       </aside>
       <div class="loadMeter">
+        <p class="touch-guide" lang="id">Kemudi di kiri. Tahan pedal kanan untuk melaju.</p>
         <p id="loadMessage" role="status">Opening the route</p>
         <span class="loadNumber" aria-hidden="true"></span>
-        <div id="bar"></div>
+        <div id="bar" aria-hidden="true"></div>
       </div>
     </div>
   </div>

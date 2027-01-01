@@ -9,6 +9,15 @@
   <link rel="stylesheet" href="./style.css?v=5">
 <link rel="stylesheet" href="../../assets/ilyxx-id.css?v=2">
   <link rel="stylesheet" href="./arena.css?v=6">
+<style>
+#connection-warning:not([hidden]) {display:flex;align-items:center;gap:14px;justify-content:space-between;padding:12px 16px;margin:0 0 16px;background:#172539;color:#ffe1a0;border-left:3px solid #ffd275;line-height:1.45}
+#retry-online {flex:none}
+#online-hub .hero {background:radial-gradient(ellipse at top right,#0a495a,transparent 72%),#0b1c32}
+#online-hub .hero h1 {line-height:1.16}
+#online-hub .hero-actions a {min-height:44px}
+#online-hub :is(button,a,input):focus-visible {outline:3px solid #ffdc8f;outline-offset:3px}
+@media(max-width:420px){#connection-warning:not([hidden]){font-size:15px;gap:8px;padding:10px}}
+</style>
 </head>
 <body>
   <main class="shell" id="online-hub">
@@ -19,10 +28,14 @@
       </div>
     </header>
 
+    <div id="connection-warning" hidden role="status">
+        <span>Belum bisa menjangkau server. Kamu tetap bisa bermain lokal.</span>
+        <button type="button" class="button ghost" id="retry-online">Coba lagi</button>
+      </div>
     <section class="hero panel">
       <p class="eyebrow">RUANG KOMUNITAS</p>
       <h1>Selam bersama.</h1>
-      <p>Temukan teman, buat ruang, dan bertahan sampai menjadi penyelam terakhir.</p>
+      <p>Buat ruang untuk temanmu atau gabung dengan kode undangan. Siapa yang bertahan paling lama?</p>
       <div class="hero-actions">
         <a class="button primary" href="#pesta">Buka Pesta Daring</a>
         <a class="button ghost" href="../">Kembali ke Selam Harian</a>
@@ -35,7 +48,7 @@
         <div id="identity-summary" class="identity-summary">
           <div class="identity-head">
             <img id="identity-avatar" src="../assets/krill.svg" alt="" width="48" height="48">
-            <div><strong id="display-name">Memuat profil...</strong><small id="username">Username disiapkan otomatis</small></div>
+            <div><strong id="display-name">Memuat profil...</strong><small id="username">Menyiapkan nama pengguna…</small></div>
           </div>
           <p class="muted">Nama dan avatar mengikuti Ilyxx ID dari beranda. Tidak perlu login lagi di sini. Browser tanpa profil tetap bisa bermain sebagai penyelam tamu.</p>
           <a class="button ghost" href="../../">Kelola Ilyxx ID di beranda</a>
@@ -141,6 +154,6 @@
   <div id="arena-mascot" aria-hidden="true"><img src="../assets/krill.svg" alt="" width="64" height="64"></div>
 </section>
 <script src="../../assets/ilyxx-id.js?v=2"></script>
-<script type="module" src="./app.mjs?v=6"></script>
+<script type="module" src="./app.mjs?v=7"></script>
 </body>
 </html>

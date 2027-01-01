@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Ily Sensei | Curiosity has no limits.</title>
+  <title>Ily Sensei | Ily Sensei</title>
   <meta name="description"
     content="Ily Sensei adalah asisten AI serbaguna untuk belajar, menulis, coding, analisis gambar, mencari ide, dan menjawab berbagai pertanyaan.">
   <meta property="og:type" content="website">
@@ -3264,6 +3264,27 @@
       }
     }
   </style>
+<style>
+.starter-card {text-align:left}
+@media(max-width:385px){
+  .topbar .brand-enso {display:none}
+  .topbar .topbar-left,.topbar .topbar-right {gap:2px}
+  .topbar .brand {font-size:13px;white-space:nowrap}
+  .topbar .theme-btn {width:29px;padding:0}
+}
+@media(max-width:344px){.topbar #network-status-chip {display:none}.topbar .theme-btn {width:26px}}
+@media(max-width:700px) {
+  .is-empty-state .empty-state {margin:0 auto;padding:4px 0 18px}
+  .empty-state .hero-enso-wrap {width:56px;height:56px;margin:6px auto}
+  .empty-state .empty-kicker {display:none}
+  .empty-state .empty-title {font-size:1.45rem;margin:6px 0}
+  .empty-state .empty-desc {margin:0 auto 12px;font-size:14px}
+  .empty-state .starter-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+  .empty-state .starter-card {padding:12px 10px;gap:5px;align-items:flex-start}
+  .empty-state .starter-label {font-size:10px;letter-spacing:.04em}
+  .empty-state .starter-text {font-size:13px;line-height:1.4}
+}
+</style>
 </head>
 
 <body>
@@ -3688,32 +3709,32 @@
         {
           mode: "umum",
           label: "Konsep & Sains",
-          text: "Jelaskan sesuatu yang sulit dengan sederhana."
+          text: "Kenapa langit sore berwarna jingga?"
         },
         {
           mode: "umum",
           label: "Ide & Karya",
-          text: "Bantu aku menemukan ide kreatif."
+          text: "Beri tiga ide cerita di stasiun kereta."
         },
         {
           mode: "coding",
           label: "Coding & Debugging",
-          text: "Bantu aku menulis kode."
+          text: "Buat contoh kuis kecil dengan HTML."
         },
         {
           mode: "umum",
           label: "Matematika & Logika",
-          text: "Bantu aku memahami soal matematika."
+          text: "Ajari aku pecahan lewat contoh pizza."
         },
         {
           mode: "umum",
           label: "Analisis Gambar",
-          text: "Analisis gambar ini."
+          text: "Bantu aku membaca teks di foto ini."
         },
         {
           mode: "kanji",
           label: "Bahasa Jepang",
-          text: "Bantu aku belajar bahasa Jepang."
+          text: "Apa bedanya は dan が? Beri contoh."
         }
       ];
 
@@ -4591,8 +4612,8 @@
             '</svg>' +
             '</div>' +
             '<div class="empty-kicker hero-anim-item hero-anim-2">Curiosity has no limits.</div>' +
-            '<h2 class="empty-title hero-anim-item hero-anim-3">Apa yang sedang kamu pikirkan?</h2>' +
-            '<p class="empty-desc hero-anim-item hero-anim-4">Belajar, bertanya, berkarya, dan menemukan hal baru bersama Ily Sensei.</p>' +
+            '<h2 class="empty-title hero-anim-item hero-anim-3">Mau bahas apa?</h2>' +
+            '<p class="empty-desc hero-anim-item hero-anim-4">Pilih contoh pertanyaan, lalu ubah sesuai kebutuhanmu.</p>' +
             '<div class="starter-grid hero-anim-item hero-anim-5" id="starter-grid"></div>';
 
           var grid = empty.querySelector("#starter-grid");
@@ -4619,6 +4640,7 @@
           });
 
           messagesContainerEl.appendChild(empty);
+          messagesScrollEl.scrollTop = 0;
           return;
         }
 
@@ -5082,7 +5104,7 @@
       }
 
       function scrollMessagesToBottom() {
-        messagesScrollEl.scrollTop = messagesScrollEl.scrollHeight;
+        messagesScrollEl.scrollTop = mainPaneEl.classList.contains("is-empty-state") ? 0 : messagesScrollEl.scrollHeight;
       }
 
       // Composer Controls

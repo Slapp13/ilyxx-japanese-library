@@ -270,12 +270,19 @@ body:has(#titleDlg.open) #siteBack{visibility:hidden}
 @media(max-width:360px){header .brand{gap:3px}header .logo{width:23px;height:23px}}
 @media(max-height:520px){#titleDlg .ilyxx-home-link{top:calc(4px + env(safe-area-inset-top))}}
 </style>
+<style>
+body:has(#titleDlg.open) main>header {visibility:hidden}
+#titleDlg .start-tip {font:500 15px/1.5 system-ui,sans-serif;color:#745542;max-width:26ch;margin:0 auto 16px}
+#titleDlg .language-setting select {min-height:40px}
+#titleDlg .title-card {background:linear-gradient(145deg,#fffdf7,#fff6e6)}
+@media(max-height:600px){#titleDlg .start-tip {display:none}}
+</style>
 </head>
 <body>
 <main>
 <header>
   <div class="brand">
-    <a id="siteBack" class="ilyxx-home-link" href="https://ilyxx.dev/" data-i18n-aria-label="backToIlyxx" aria-label="Back to ilyxx.dev" data-i18n-title="backToIlyxx" title="Back to ilyxx.dev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="site-label">ilyxx.dev</span></a>
+    <a id="siteBack" class="ilyxx-home-link" href="../" data-i18n-aria-label="backToIlyxx" aria-label="Back to ilyxx.dev" data-i18n-title="backToIlyxx" title="Back to ilyxx.dev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="site-label">ilyxx.dev</span></a>
     <svg class="logo block-logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12h26v13h18v29H10z" fill="#ff7a5c" stroke="#b5432c" stroke-width="3.4" stroke-linejoin="round"/><path d="M10 12h26v13h18" fill="none" stroke="#ffb59e" stroke-width="2.4" transform="translate(3 3) scale(.92)"/><circle cx="24" cy="38" r="5.4" fill="#fff"/><circle cx="39" cy="38" r="5.4" fill="#fff"/><circle cx="24.6" cy="39.2" r="2.8" fill="#2a211b"/><circle cx="39.6" cy="39.2" r="2.8" fill="#2a211b"/><path d="M26 46q6 5 12 0" stroke="#2a211b" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
     <svg class="logo bin-logo" viewBox="0 0 64 64" role="img" data-i18n-aria-label="bin.name">
       <defs>
@@ -352,7 +359,7 @@ body:has(#titleDlg.open) #siteBack{visibility:hidden}
   <p class="sub" id="clearSub">레벨 1</p><h2 data-i18n="levelClear">레벨 클리어</h2>
   <button class="primary" id="nextBtn" data-i18n="nextLevel">다음 레벨</button>
 </div></div>
-<div class="dialog open" id="titleDlg"><a id="titleSiteBack" class="ilyxx-home-link" href="https://ilyxx.dev/" data-i18n-aria-label="backToIlyxx" aria-label="Back to ilyxx.dev" data-i18n-title="backToIlyxx" title="Back to ilyxx.dev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="site-label">ilyxx.dev</span></a><div class="card title-card">
+<div class="dialog open" id="titleDlg"><a id="titleSiteBack" class="ilyxx-home-link" href="../" data-i18n-aria-label="backToIlyxx" aria-label="Back to ilyxx.dev" data-i18n-title="backToIlyxx" title="Back to ilyxx.dev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="site-label">ilyxx.dev</span></a><div class="card title-card">
   <svg class="big-logo" viewBox="0 0 120 96" aria-hidden="true">
     <g transform="rotate(-6 60 48)">
       <path d="M14 22h40v18h24v40H14z" fill="#ff6a52" stroke="#b5432c" stroke-width="4" stroke-linejoin="round"/>
@@ -368,6 +375,7 @@ body:has(#titleDlg.open) #siteBack{visibility:hidden}
     </g>
   </svg>
   <h2 class="title-name" data-i18n="game.title">블록 퍼즐</h2>
+  <p class="start-tip" lang="id">Geser balok hingga semua petak terisi.</p>
   <button class="primary" id="startBtn" data-i18n="start">시작하기</button>
   <button class="secondary" id="titleReplayBtn" hidden data-i18n="replay">지난 판 다시 하기</button>
   <fieldset class="effects-setting" id="effectsSetting" hidden inert style="display:none!important">

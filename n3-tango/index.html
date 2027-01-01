@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>N3 Tango 2000 | Buku Kosakata JLPT N3 Bahasa Indonesia · ilyxx.dev</title>
   <meta name="description"
-    content="Terjemahan lengkap buku 2000 Kosakata Penting JLPT N3 (はじめての日本語能力試験 N3単語2000) ke Bahasa Indonesia. Dilengkapi furigana, mode kartu dan list, lembar merah, kartu kilat, dan indeks 50 bunyi.">
+    content="Terjemahan lengkap buku Kosakata JLPT N3 (はじめての日本語能力試験 N3単語2000) ke Bahasa Indonesia. Dilengkapi furigana, mode kartu dan list, lembar merah, kartu kilat, dan indeks 50 bunyi.">
   <meta name="theme-color" content="#BE185D">
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/images/tango-icon.png">
   <link rel="apple-touch-icon" href="../assets/images/tango-icon.png">
@@ -2227,6 +2227,26 @@ body.mask-both mark.hl rt {
 }
 
 </style>
+<style>
+.hero {background:linear-gradient(135deg,var(--surface-accent),var(--surface) 53%);border-color:var(--border-strong)}
+.hero h1 {letter-spacing:-.035em;font-size:clamp(1.75rem,4vw,2.6rem);line-height:1.14}
+.hero .stat-val {color:var(--accent)}
+.hero .stat-box {background:var(--surface)}
+.hero-actions .btn {min-height:44px}
+@media(max-width:768px){
+  .topbar-actions {flex-wrap:nowrap;overflow-x:auto;gap:2px;scrollbar-width:thin}
+  .topbar-actions>* {flex-shrink:0}
+  .topbar-actions :is(.tool-btn,.square-mode-btn) {width:clamp(32px,9.5vw,44px);padding:0;min-width:0;height:40px}
+  .topbar-actions :is(.tool-btn,.view-switch-btn) span {display:none}
+  .topbar-actions :is(.theme-squares,.view-mode-group) {gap:1px;padding:0}
+  .chapter-select {width:106px;height:40px}
+  .brand-title {font-size:13px}
+  .hero-actions {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hero-actions .btn {white-space:normal;padding:8px;text-align:center}
+  .hero-actions .btn:first-child {grid-column:1/-1}
+}
+@media(max-width:375px){.brand-badge-img{display:none}}
+</style>
 </head>
 
 <body>
@@ -2277,7 +2297,7 @@ body.mask-both mark.hl rt {
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m15 18-6-6 6-6" />
           </svg>
-          <span>Kembali ke Library</span>
+          <span>Kembali ke beranda</span>
         </a>
         <a href="../nihongo-no-mori/" class="lib-switch-btn" title="Pindah ke Buku Nihongo no Mori N3">
           <span>Nihongo no Mori</span>
@@ -2296,9 +2316,9 @@ body.mask-both mark.hl rt {
         </a>
       </div>
       <div class="chapter-picker-wrap">
-        <label for="chapter-select" class="sr-only">Pilih Chapter</label>
-        <select id="chapter-select" class="chapter-select" aria-label="Pilih Chapter untuk ditampilkan">
-          <option value="home">Pilih Chapter...</option>
+        <label for="chapter-select" class="sr-only">Pilih bab</label>
+        <select id="chapter-select" class="chapter-select" aria-label="Pilih bab untuk ditampilkan">
+          <option value="home">Pilih bab...</option>
         </select>
       </div>
     </div>
@@ -2465,7 +2485,7 @@ body.mask-both mark.hl rt {
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m15 18-6-6 6-6" />
             </svg>
-            <span>Kembali ke Library</span>
+            <span>Kembali ke beranda</span>
           </a>
           <a href="../nihongo-no-mori/" class="nav-link lib-nav-switch">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -2501,7 +2521,7 @@ body.mask-both mark.hl rt {
               <line x1="3" y1="12" x2="3.01" y2="12" />
               <line x1="3" y1="18" x2="3.01" y2="18" />
             </svg>
-            <span>List Semua Kosakata</span>
+            <span>Semua kosakata</span>
           </a>
           <a href="#index" class="nav-link" data-route="index">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -2525,7 +2545,7 @@ body.mask-both mark.hl rt {
           </a>
         </div>
 
-        <div class="nav-heading">Daftar Chapter (1-12)</div>
+        <div class="nav-heading">Daftar bab (1–12)</div>
         <div id="toc-chapters" class="toc-chapters"></div>
 
         <div class="nav-heading">Kolom Tambahan</div>
@@ -3002,9 +3022,9 @@ body.mask-both mark.hl rt {
         .join("");
 
       selectEl.innerHTML = `
-        <option value="home">Ringkasan Buku (Semua Chapter)</option>
-        <option value="all">List Semua Kosakata (#1-1393)</option>
-        <optgroup label="Pilih Chapter (1-12)">
+        <option value="home">Beranda</option>
+        <option value="all">Semua kosakata (#1-1393)</option>
+        <optgroup label="Pilih bab (1-12)">
           ${chOptions}
         </optgroup>
         <optgroup label="Kolom Tambahan">
@@ -3119,7 +3139,7 @@ body.mask-both mark.hl rt {
       )
       .join("");
     return `<nav class="chapter-menu-bar" aria-label="Menu pilih Chapter">
-      <span class="chapter-menu-label">Pilih Chapter (1-12)</span>
+      <span class="chapter-menu-label">Pilih bab (1-12)</span>
       <div class="chapter-menu-grid">${pills}</div>
     </nav>`;
   }
@@ -3517,28 +3537,29 @@ body.mask-both mark.hl rt {
     document.getElementById("view-container").innerHTML = `
       <section class="hero">
         <div class="hero-kicker">はじめての日本語能力試験 N3単語2000</div>
-        <h1>2000 Kosakata Penting JLPT N3</h1>
+        <h1>Kosakata JLPT N3</h1>
         <p class="hero-desc">
           Edisi terjemahan bahasa Indonesia dari seri kosakata N3 terbitan ARC Academy / ASK Publishing.
-          Seluruh 12 Chapter, 60 Section, contoh kalimat, catatan pemakaian, dan 8 kolom tambahan disusun ulang dalam format web ringan agar nyaman dibaca, dicari, dan dipakai berlatih hafalan.
+          Buka satu bab, baca contoh pemakaian, lalu uji ingatanmu dengan kartu kilat.
         </p>
         <div class="stats-grid">
           <div class="stat-box"><div class="stat-val">${total.toLocaleString("id-ID")}</div><div class="stat-lbl">Kosakata Utama</div></div>
           <div class="stat-box"><div class="stat-val">+${(relatedTotal + bonusItemsTotal).toLocaleString("id-ID")}</div><div class="stat-lbl">Kata Terkait & Kolom</div></div>
-          <div class="stat-box"><div class="stat-val">12 Chapter</div><div class="stat-lbl">60 Section Tematik</div></div>
+          <div class="stat-box"><div class="stat-val">12 bab</div><div class="stat-lbl">60 topik</div></div>
           <div class="stat-box"><div class="stat-val">${knownCount.toLocaleString("id-ID")}</div><div class="stat-lbl">Sudah Dihafal</div></div>
         </div>
         <div class="hero-actions">
-          <a href="#${continueRoute}" class="btn btn-primary">${continueRoute === "ch1" ? "Mulai dari Chapter 1" : "Lanjutkan Belajar"}</a>
-          <a href="#all" class="btn btn-secondary">List Semua Kosakata</a>
+          <a href="#${continueRoute}" class="btn btn-primary">${continueRoute === "ch1" ? "Mulai bab 1" : "Lanjutkan Belajar"}</a>
+          <a href="#all" class="btn btn-secondary">Semua kosakata</a>
           <a href="#index" class="btn btn-secondary">Buka Indeks 50 Bunyi</a>
-          <button type="button" class="btn btn-secondary" id="hero-fc-btn">Latihan Kartu Kilat</button>
+          <button type="button" class="btn btn-secondary" id="hero-fc-btn">Kartu kilat</button>
+          <a class="btn btn-secondary" href="#bookmarks">Buka penanda</a>
         </div>
       </section>
 
       ${renderChapterMenuBar(null)}
 
-      <h2 class="section-heading">Pilih Chapter (1-12)</h2>
+      <h2 class="section-heading">Pilih bab (1-12)</h2>
       <div class="chapter-grid">${chapterCards}</div>
 
       <h2 class="section-heading">Kolom Komunikasi & Materi Tambahan</h2>
@@ -3857,7 +3878,7 @@ body.mask-both mark.hl rt {
     document.getElementById("view-container").innerHTML = `
       <div class="page-header">
         <div>
-          <nav class="breadcrumb"><a href="#home">Beranda</a><span aria-hidden="true">/</span><span>List Semua Kosakata</span></nav>
+          <nav class="breadcrumb"><a href="#home">Beranda</a><span aria-hidden="true">/</span><span>Semua kosakata</span></nav>
           <h1 class="page-title-jp">Daftar Lengkap 1.393 Kosakata</h1>
           <p class="page-title-id">Seluruh kosakata Chapter 1-12 memanjang ke bawah (#1-1393).</p>
         </div>
@@ -4150,7 +4171,7 @@ body.mask-both mark.hl rt {
       if (ew) return [`Menuju Kosakata #${ew.id}: ${ew.word}`, `${ew.reading} · ${ew.meaning_id}`];
     }
     if (path === "home" || path === "") return ["Membuka Ringkasan Buku", "N3 Tango 2000 · Daftar 12 Chapter"];
-    if (path === "all") return ["Membuka List Semua Kosakata", "Menyusun 1.393 kosakata utama & bagian akhir Chapter…"];
+    if (path === "all") return ["Membuka Semua kosakata", "Menyusun 1.393 kosakata utama & bagian akhir Chapter…"];
     if (path === "index") return ["Membuka Indeks 50 Bunyi (あ-わ)", "Mengurutkan kosakata menurut bunyi Jepang…"];
     if (path === "bookmarks") return ["Membuka Kata Ditandai", "Memuat daftar kosakata tersimpan…"];
     if (path.startsWith("bonus-")) {
@@ -4534,7 +4555,7 @@ body.mask-both mark.hl rt {
 
 </script>
 <script defer src="../assets/ily-sensei-core.js?v=20261210a"></script>
-<script defer src="../assets/ily-sensei-bridge.js?v=20261210a" data-sensei-base="../ily-sensei/"></script>
+<script defer src="../assets/ily-sensei-bridge.js?v=20270101" data-sensei-base="../ily-sensei/"></script>
 </body>
 
 </html>

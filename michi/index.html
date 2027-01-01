@@ -23,6 +23,18 @@
 <link rel="stylesheet" href="app.css">
 <link rel="modulepreload" href="js/app.mjs">
 <link rel="preload" href="data/daftar.json" as="fetch" crossorigin>
+<style>
+.hari-ini {position:relative; isolation:isolate; background:linear-gradient(130deg,var(--aksen-muda),var(--kertas) 74%); border-color:var(--garis-kuat)}
+.hari-ini:after {content:"道";font:700 7rem/1 serif;position:absolute;right:10px;top:12px;opacity:.06;color:var(--aksen);pointer-events:none;z-index:-1}
+.hari-ini figcaption,.angka dd {color:var(--aksen)}
+main > .angka {margin-block:24px 30px}
+.cari-bab {display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.cari-bab label {font-size:1.35rem;font-weight:700}
+.cari-bab input {background:var(--kertas);color:var(--tinta);padding:12px 16px;border:1px solid var(--garis-kuat);border-radius:12px;min-width:0;font:inherit;flex:1}
+.cari-bab span {color:var(--redup)}
+.rak-bab[hidden],.kotak-bab li[hidden] {display:none}
+@media(max-width:600px){.cari-bab {justify-content:space-between;gap:8px}.cari-bab input{flex-basis:100%;order:3}.angka div{padding-block:10px}}
+</style>
 </head>
 <body>
 <a class="lewati" href="#isi" onclick="event.preventDefault();document.querySelector('#isi h1')?.focus()">Langsung ke isi</a>

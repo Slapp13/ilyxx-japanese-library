@@ -3626,6 +3626,13 @@
     }
 
   </style>
+<style>
+.hero-kicker {text-wrap:balance}
+body.is-web-app .hero-title {font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.035em;line-height:1.16}
+.hero-desc {max-width:63ch;text-wrap:pretty}
+.hero-stats-grid .stat-card {border-radius:14px}
+@media(max-width:580px){.hero-stats-grid .stat-card {padding:12px}.hero-kicker {font-size:.72rem}.hero-desc {line-height:1.58}}
+</style>
 </head>
 
 <body class="is-web-app" oncontextmenu="return false;"
@@ -3904,7 +3911,7 @@
           <div class="lib-nav-group">
             <a href="../" class="lib-back-link" title="Kembali ke Perpustakaan ilyxx.dev">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-              <span>Kembali ke Library</span>
+              <span>Kembali ke beranda</span>
             </a>
             <a href="../n3-tango/" class="lib-switch-link" title="Buka Buku N3 Tango 2000">
               <span>N3 Tango 2000</span>
@@ -3925,7 +3932,7 @@
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
           <input type="search" id="global-search-input" class="global-search-input"
-            placeholder="Cari kata, kanji, grammar..." autocomplete="off" aria-label="Cari kosakata atau tata bahasa">
+            placeholder="Cari kata, kanji, atau pola…" autocomplete="off" aria-label="Cari kosakata atau tata bahasa">
           <kbd class="search-kbd" id="search-kbd-hint">Ctrl+K</kbd>
           <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Hapus pencarian">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -3970,7 +3977,7 @@
               <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
               <line x1="12" y1="17" x2="12.01" y2="17" />
             </svg>
-            <span>Quiz</span>
+            <span>Kuis</span>
           </button>
         </div>
 
@@ -4026,7 +4033,7 @@
 
       <div class="lib-sidebar-bar">
         <a href="../" class="lib-sidebar-btn">
-          <span>← Kembali ke Library (ilyxx.dev)</span>
+          <span>← Kembali ke ilyxx.dev</span>
         </a>
         <a href="../n3-tango/" class="lib-sidebar-btn">
           <span>Buka Buku: N3 Tango 2000</span>
@@ -4113,11 +4120,8 @@
     <main class="main-content">
       <div class="hero-dashboard">
         <div class="hero-kicker">日本語能力試験 JLPT N3 この一冊で合格する · EDISI INDONESIA</div>
-        <h1 class="hero-title">JLPT N3: Lulus dengan Satu Buku Ini (Nihongo no Mori) · Terjemahan Lengkap Bahasa
-          Indonesia</h1>
-        <p class="hero-desc">Edisi Belajar Cepat Gaya Minna no Nihongo: Seluruh Penjelasan &amp; Kosakata dalam Bahasa
-          Indonesia, Lengkap dengan Kalimat Jepang Ber-Furigana + Terjemahan Indonesia, 381 Soal Kosakata, 110 Tata
-          Bahasa, Reading, Listening &amp; 2 Simulasi Ujian.</p>
+        <h1 class="hero-title">Nihongo no Mori</h1>
+        <p class="hero-desc">Siapkan diri untuk JLPT N3 dengan contoh kalimat berfurigana dan penjelasan dalam bahasa Indonesia. Latih kemampuan membaca dan menyimak, lalu coba simulasi ujian.</p>
         <div class="hero-stats-grid">
           <div class="stat-card">
             <div class="stat-val">2.164</div>
@@ -6762,6 +6766,14 @@
           sub: "Memuat halaman tujuan…",
           minMs: 200,
           onAfterMount: qJump ? function () {
+            if (qBab === "vocab-list" && /^word-[0-9]+$/.test(qJump)) {
+              var row = document.querySelector('tr[data-vocab-id="' + qJump.slice(5) + '"]');
+              if (row) {
+                scrollTargetInstant(row, "center");
+                row.classList.add("search-hit-flash");
+                return;
+              }
+            }
             var jEl = document.getElementById(qJump);
             if (jEl) scrollTargetInstant(jEl, "start");
           } : null
@@ -6789,7 +6801,7 @@
 })();
   </script>
   <script defer src="../assets/ily-sensei-core.js?v=20261210a"></script>
-  <script defer src="../assets/ily-sensei-bridge.js?v=20261210a" data-sensei-base="../ily-sensei/"></script>
+  <script defer src="../assets/ily-sensei-bridge.js?v=20270101" data-sensei-base="../ily-sensei/"></script>
 
 </body>
 </html>

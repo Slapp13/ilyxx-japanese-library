@@ -518,6 +518,15 @@ async function boot() {
     await loadMe();
   } catch (error) {
     $('account-label').textContent = 'Server belum terhubung';
+    $('display-name').textContent = 'Profil belum tersedia';
+    $('username').textContent = 'Periksa koneksi internetmu.';
+    $('connection-warning').hidden = false;
+    $('retry-online').onclick = () => {
+      $('connection-warning').hidden = true;
+      $('account-label').textContent = 'Menghubungkan…';
+      setStatus('account-status', '');
+      boot();
+    };
     setStatus('account-status', error.message);
     return;
   }

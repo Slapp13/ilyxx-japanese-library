@@ -25,6 +25,14 @@
   <script defer src="assets/sfx.js?v=1"></script>
   <script defer src="skill-ui.js?v=8"></script>
   <script defer src="race.js?v=8"></script>
+<style>
+#pilotSetup .pilot-back {display:flex;justify-content:center;align-items:center;min-height:44px;color:#d6f5ff;text-underline-offset:4px;font-size:14px;font-weight:650}
+#pilotSetup input::placeholder {color:#ccdee8;opacity:.9}
+#pilotSetup {max-height:96%;overflow:auto}
+#pilotSetup form {display:grid;gap:6px}
+#pilotSetup #pilotError {color:#ffceac}
+@media(max-height:480px),(max-width:480px){#pilotSetup p {margin:2px 0;font-size:14px}#pilotSetup .pilot-back {min-height:36px}}
+</style>
 </head>
 <body data-state="menu">
   <script>try { if (matchMedia("(pointer:coarse) and (orientation:portrait)").matches && localStorage.getItem("ilyxx:skyrush:v1:landscape")!=="off") document.body.classList.add("mobile","turned"); } catch {}</script>
@@ -249,10 +257,11 @@
     <dialog id="pilotSetup" aria-labelledby="pilotTitle">
       <form id="pilotForm">
         <h2 id="pilotTitle">Mau dipanggil siapa?</h2>
-        <p>Nama dan waktu terbaikmu akan terlihat di peringkat global.</p>
-        <label>Nama panggilan<input id="pilotName" maxlength="24" autocomplete="nickname" required></label>
+        <p>Nama ini juga dipakai untuk Ilyxx ID. Nama dan waktu terbaikmu terlihat di peringkat global.</p>
+        <label>Nama panggilan<input id="pilotName" placeholder="2–24 karakter" minlength="2" maxlength="24" autocomplete="nickname" required></label>
         <p id="pilotError" role="alert"></p>
         <button type="submit" class="bar primary">Pakai nama ini</button>
+        <a class="pilot-back" href="../">← Kembali ke ilyxx.dev</a>
       </form>
     </dialog>
     <dialog id="weekly" aria-labelledby="rankTitle"><button class="round dismiss" aria-label="Tutup"><svg><use href="#close"/></svg></button><h2 id="rankTitle">Peringkat mingguan</h2><p id="rankPeriod"></p><strong id="rankTrack"></strong><div id="rankStatus" role="status"></div><ol id="rankList"></ol><p id="rankNotice"></p><button class="bar primary" id="rankClose">Selesai</button></dialog>

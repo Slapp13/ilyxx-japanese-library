@@ -11,7 +11,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ilyxx.dev | Belajar bahasa dan main bersama</title>
-  <meta name="description" content="Materi JLPT N5 sampai N3, English Sidequest dari Pre-A1 sampai C2, lima game termasuk Late Sunday, dan asisten Ily Sensei.">
+  <meta name="description" content="Materi JLPT N5 sampai N3, English Sidequest dari Pre-A1 sampai C2, enam game termasuk Late Sunday, dan asisten Ily Sensei.">
   <meta name="theme-color" content="#faf8f0">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/images/logo-icon.png">
   <link rel="apple-touch-icon" href="assets/images/logo-icon.png">
@@ -19,7 +19,7 @@
   <meta property="og:site_name" content="ilyxx.dev">
   <meta property="og:url" content="https://ilyxx.dev/">
   <meta property="og:title" content="ilyxx.dev | Belajar bahasa dan main bersama">
-  <meta property="og:description" content="Belajar JLPT N5 sampai N3, lanjutkan misi bahasa Inggris, dan mainkan lima game di ilyxx.dev.">
+  <meta property="og:description" content="Belajar JLPT N5 sampai N3, lanjutkan misi bahasa Inggris, dan mainkan enam game di ilyxx.dev.">
   <meta property="og:image" content="https://ilyxx.dev/assets/images/og-banner.png">
   <meta property="og:image:secure_url" content="https://ilyxx.dev/assets/images/og-banner.png">
   <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
   <meta property="og:locale" content="id_ID">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ilyxx.dev | Belajar bahasa dan main bersama">
-  <meta name="twitter:description" content="Belajar JLPT N5 sampai N3, lanjutkan misi bahasa Inggris, dan mainkan lima game di ilyxx.dev.">
+  <meta name="twitter:description" content="Belajar JLPT N5 sampai N3, lanjutkan misi bahasa Inggris, dan mainkan enam game di ilyxx.dev.">
   <meta name="twitter:image" content="https://ilyxx.dev/assets/images/og-banner.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,14 +48,16 @@
   <link rel="stylesheet" href="assets/ilyxx-id.css?v=6">
   <link rel="stylesheet" href="assets/hub/station.css?v=8">
   <link rel="stylesheet" href="assets/hub/today.css?v=1">
+<link rel="stylesheet" href="assets/hub/discover.css">
+<script defer src="assets/hub/discover.js"></script>
 </head>
-<body id="home" data-welcome>
+<body id="home">
 <a class="skip" href="#main-content">Langsung ke isi utama</a>
 <header class="sitebar">
  <div class="wrap mast">
  <a class="wordmark" href="#home" aria-label="Beranda ilyxx.dev"><svg width="42" height="36" viewBox="0 0 48 40" aria-hidden="true"><circle fill="#ea593b" cx="29" cy="14" r="12"/><path d="m1 32 15-24 10 14 6-6 15 16H29L16 15 7 32zM15 22l-6 10h14z" fill="currentColor"/></svg>ilyxx<span>.dev</span></a>
  <nav aria-label="Navigasi utama"><a href="#library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q6-2 10 1 4-3 10-1V5q-5-2-10 1v14"/></svg>Tempat Belajar</a><a href="#games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h10q3 0 4 5l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-5 4-5Z M8 9v5m-2.5-2.5h5M15 12h.2m2.5-2h.2"/></svg>Game</a><a href="#ai-tutor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5q0-2 2-2h14q2 0 2 2v11q0 2-2 2h-8l-6 4v-4q-2 0-2-2zM12 6l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z"/></svg>AI</a><a href="#fitur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Fitur</a></nav>
- <div class="tools"><div class="themes"><button type="button" class="square-mode-btn" data-set-theme="light" aria-pressed="true" aria-label="Mode Light (Terang)" title="Mode Light (Terang)">
+ <div class="tools"><button class="find-site" type="button" aria-label="Cari materi dan game" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Cari <kbd>/</kbd></span></button><div class="themes"><button type="button" class="square-mode-btn" data-set-theme="light" aria-pressed="true" aria-label="Mode Light (Terang)" title="Mode Light (Terang)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           </button>
           <button type="button" class="square-mode-btn" data-set-theme="paper" aria-pressed="false" aria-label="Mode Paper (Kertas)" title="Mode Paper (Kertas)">
@@ -131,13 +133,14 @@
  <div class="wrap"><div class="intro">
  <div class="kicker"><span lang="ja">ようこそ</span> <i></i> <span id="welcome">Selamat datang</span></div>
  <h1>Mau belajar<br><em>apa hari ini?</em></h1>
- <p>Coba satu soal JLPT N3 atau lanjutkan misi bahasa Inggrismu. Kalau mau rehat, ada lima game yang bisa kamu mainkan.</p>
+ <p>Mulai dari hiragana, siapkan diri untuk JLPT, atau lanjutkan misi bahasa Inggris. Mau rehat? Pilih satu dari enam game.</p>
  <div class="buttons"><a class="cta" href="#library"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q6-2 10 1 4-3 10-1V5q-5-2-10 1v14"/></svg>Pilih materi</a>
  <a class="cta outline" href="#games"><svg viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 5l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-5 4-5Z M8 9v5m-2.5-2.5h5M15 12h.2m2.5-2h.2"/></svg>Pilih game</a></div>
  </div></div>
  </section>
  <div class="wrap sections">
- <section id="hari-ini"><div class="section-head"><h2>Hari ini</h2></div>
+ <nav id="saved" aria-label="Favorit saya" hidden></nav>
+ <section id="hari-ini"><div class="section-head"><h2>Hari ini</h2><button id="daily" type="button" aria-haspopup="dialog">Kuis N3 · 5 soal</button></div>
  <div class="today">
   <article><span class="label">Kata Inggris</span><div class="word"><span lang="en" id="today-en">curious</span><button type="button" data-speak="en" aria-label="Dengarkan kata Inggris"><svg class="speak" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/></svg></button></div><p><b id="today-en-id">ingin tahu</b></p><p class="example" lang="en" id="today-en-ex">Children are naturally curious.</p></article>
   <article><span class="label">Kata Jepang</span><div class="word"><span lang="ja" id="today-jp">約束</span><button type="button" data-speak="ja" aria-label="Dengarkan kata Jepang"><svg class="speak" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/></svg></button></div><p lang="ja" id="today-jp-kana">やくそく</p><p><b id="today-jp-id">janji</b></p></article>
@@ -162,7 +165,7 @@
    <div class="topic"><span>Bahasa Jepang</span><h3>Nihongo no Mori</h3><p>Pelajari 110 pola tata bahasa dan coba dua simulasi JLPT N3.</p></div>
   </a>
   <div class="progress"><span>Kosakata</span><span id="mori-prog-text">0 / 2.164 (0%)</span></div><div class="meter"><i id="mori-prog-fill"></i></div>
-  <div class="cardfoot"><a data-book-link="nihongo-no-mori/" href="nihongo-no-mori/">Buka buku <span>→</span></a><details><summary>Bab</summary><div><a data-book-link="nihongo-no-mori/?bab=vocab-list" href="nihongo-no-mori/?bab=vocab-list"  data-book-link="nihongo-no-mori/?bab=vocab-list">Daftar Kosakata</a><a data-book-link="nihongo-no-mori/?bab=grammar-part-1" href="nihongo-no-mori/?bab=grammar-part-1"  data-book-link="nihongo-no-mori/?bab=grammar-part-1">110 Tata Bahasa</a><a data-book-link="nihongo-no-mori/?bab=reading" href="nihongo-no-mori/?bab=reading"  data-book-link="nihongo-no-mori/?bab=reading">Reading (読解)</a><a data-book-link="nihongo-no-mori/?bab=listening" href="nihongo-no-mori/?bab=listening"  data-book-link="nihongo-no-mori/?bab=listening">Listening (聴解)</a><a data-book-link="nihongo-no-mori/?bab=mock-exam-1" href="nihongo-no-mori/?bab=mock-exam-1"  data-book-link="nihongo-no-mori/?bab=mock-exam-1">2 Simulasi Ujian</a></div></details></div>
+  <div class="cardfoot"><a data-book-link="nihongo-no-mori/" href="nihongo-no-mori/">Buka buku <span>→</span></a><details><summary>Bab</summary><div><a data-book-link="nihongo-no-mori/?bab=vocab-list" href="nihongo-no-mori/?bab=vocab-list">Daftar Kosakata</a><a data-book-link="nihongo-no-mori/?bab=grammar-part-1" href="nihongo-no-mori/?bab=grammar-part-1">110 pola tata bahasa</a><a data-book-link="nihongo-no-mori/?bab=reading" href="nihongo-no-mori/?bab=reading">Membaca (読解)</a><a data-book-link="nihongo-no-mori/?bab=listening" href="nihongo-no-mori/?bab=listening">Menyimak (聴解)</a><a data-book-link="nihongo-no-mori/?bab=mock-exam-1" href="nihongo-no-mori/?bab=mock-exam-1">2 Simulasi Ujian</a></div></details></div>
 </article>
  
 <article class="book tango" >
@@ -171,12 +174,12 @@
    <div class="topic"><span>Bahasa Jepang</span><h3>N3 Tango 2000</h3><p>Latih 1.393 kosakata sehari-hari dalam 12 bab.</p></div>
   </a>
   <div class="progress"><span>Kosakata</span><span id="tango-prog-text">0 / 1.393 (0%)</span></div><div class="meter"><i id="tango-prog-fill"></i></div>
-  <div class="cardfoot"><a data-book-link="n3-tango/" href="n3-tango/">Buka buku <span>→</span></a><details><summary>Bab</summary><div><a data-book-link="n3-tango/#ch1" href="n3-tango/#ch1"  data-book-link="n3-tango/#ch1">Chapter 1-12</a><a data-book-link="n3-tango/#all" href="n3-tango/#all"  data-book-link="n3-tango/#all">List Semua Kosakata</a><a data-book-link="n3-tango/#bonus-comm-1" href="n3-tango/#bonus-comm-1"  data-book-link="n3-tango/#bonus-comm-1">Kolom Keigo &amp; これも覚えよう</a><a data-book-link="n3-tango/#index" href="n3-tango/#index"  data-book-link="n3-tango/#index">Indeks 50 Bunyi (あ-わ)</a></div></details></div>
+  <div class="cardfoot"><a data-book-link="n3-tango/" href="n3-tango/">Buka buku <span>→</span></a><details><summary>Bab</summary><div><a data-book-link="n3-tango/#ch1" href="n3-tango/#ch1">Bab 1–12</a><a data-book-link="n3-tango/#all" href="n3-tango/#all">Semua kosakata</a><a data-book-link="n3-tango/#bonus-comm-1" href="n3-tango/#bonus-comm-1">Kolom Keigo &amp; これも覚えよう</a><a data-book-link="n3-tango/#index" href="n3-tango/#index">Indeks 50 Bunyi (あ-わ)</a></div></details></div>
 </article>
  
 <article class="book english" id="english-sidequest">
   <a class="lesson" href="english/" data-book-link="english/">
-   <div class="cover" aria-hidden="true"><strong>Aa</strong><small>A1 - C2</small></div>
+   <div class="cover" aria-hidden="true"><strong>Aa</strong><small>Pre-A1 – C2</small></div>
    <div class="topic"><span>Bahasa Inggris</span><h3>English Sidequest</h3><p>Bangun jembatan kereta dari kata-katamu dan hidupkan kembali sebuah planet. Pre-A1 sampai C2.</p></div>
   </a>
   <div class="progress"><span>Pelajaran</span><span id="english-prog-text">0 / 504 (0%)</span></div><div class="meter"><i id="english-prog-fill"></i></div>
@@ -187,26 +190,38 @@
 <article class="book yomify" id="yomify-reader" data-book-lang="jp">
   <a class="lesson" href="yomify/" data-book-link="yomify/">
    <div class="cover" aria-hidden="true" style="background:linear-gradient(135deg,#FECE00 0%,#FF970A 100%);color:#1c1c1c;"><strong lang="ja">読</strong><small>WEB APP</small></div>
-   <div class="topic"><span>Bahasa Jepang</span><h3>Yomify</h3><p>Baca cerita dan subtitle YouTube dengan furigana, kamus tap, flashcard SRS, latihan kanji, dan import/export gratis.</p></div>
+   <div class="topic"><span>Bahasa Jepang</span><h3>Yomify</h3><p>Baca cerita atau ikuti takarir YouTube. Ketuk kata untuk melihat arti, lalu simpan ke kartu latihan.</p></div>
   </a>
   <div class="cardfoot"><a data-book-link="yomify/" href="yomify/">Buka Yomify <span>→</span></a></div>
 </article>
+  <article id="route-ticket" hidden>
+    <div class="ticket-line"><span>Rute belajar</span><svg viewBox="0 0 104 28" width="104" height="28" aria-hidden="true"><path d="M6 21h28c14 0 16-14 30-14h34" stroke="currentColor" stroke-width="3" fill="none"/><g fill="var(--surface)" stroke="currentColor" stroke-width="3"><circle cx="6" cy="21" r="4"/><circle cx="49" cy="14" r="4"/><circle cx="98" cy="7" r="4"/></g></svg></div>
+    <label for="journey">Tujuanmu</label>
+    <select id="journey">
+      <option value="kana">Mulai dari nol</option>
+      <option value="n4">Naik ke N4</option>
+      <option value="n3">Persiapan N3</option>
+      <option value="english">Bahasa Inggris</option>
+    </select>
+    <ol aria-live="polite"></ol>
+  </article>
  </div>
  </section>
- <section id="games"><div class="section-head"><h2>Game</h2></div>
+ <section id="games"><div class="section-head"><h2>Game</h2><div class="filters" role="group" aria-label="Genre game"><button aria-pressed="true" data-genre="">Semua</button><button aria-pressed="false" data-genre="Jelajah">Jelajah</button><button aria-pressed="false" data-genre="Balapan">Balapan</button><button aria-pressed="false" data-genre="Asah otak">Asah otak</button></div></div>
  <div class="games">
- <article class="race" id="kampus-fib-game"><span class="game-new-badge">Game baru</span><img width="1152" height="648" loading="lazy" src="assets/hub/kampus-fib.webp" alt="Kampus FIB Unsoed dilihat dari atas saat sore, dengan panggung bundar di tengah taman"><div><h3>Kampus FIB</h3><p>Jalan-jalan di replika 3D Kampus FIB Unsoed bareng pengunjung lain. Semua orang ada di kampus yang sama.</p><div class="buttons"><a class="cta" href="kampus/" data-book-link="kampus/">Masuk kampus <span>→</span></a></div></div></article>
+ <article class="race" id="kampus-fib-game"><span class="game-new-badge">Game baru</span><img width="1152" height="648" loading="lazy" src="assets/hub/kampus-fib.webp" alt="Kampus FIB Unsoed dilihat dari atas saat sore, dengan panggung bundar di tengah taman"><div><h3>Kampus FIB</h3><p>Jalan-jalan di replika 3D Kampus FIB Unsoed bareng pengunjung lain. Temui mereka di taman atau panggung terbuka.</p><div class="buttons"><a class="cta" href="kampus/" data-book-link="kampus/">Masuk kampus <span>→</span></a></div></div></article>
  <article class="race"><img width="1152" height="648" loading="lazy" src="assets/hub/sky-rush-race.jpg" alt="Balapan burung di Teluk Biru">
- <div><h3>Sky Rush</h3><p>Terbang menembus cincin untuk menambah kecepatan. Siapa yang sampai di garis Finish duluan?</p>
+ <div><h3>Sky Rush</h3><p>Terbang menembus cincin untuk menambah kecepatan. Bisakah kamu mencapai garis finis lebih dulu?</p>
  <div class="buttons"><a class="cta" href="skyrush/" data-book-link="skyrush/">Main Sky Rush <span>→</span></a><a data-book-link="skyrush/#weekly" href="skyrush/#weekly">Peringkat mingguan</a></div></div></article>
  <article class="race" id="late-sunday-game"><span class="game-new-badge">Game baru</span><img width="1440" height="810" loading="lazy" src="late-sunday/assets/late-sunday-cover.webp" alt="Mobil sport melaju di jalan pegunungan Italia"><div><h3>Late Sunday</h3><p>Jelajahi jalan pegunungan Italia dari Lago di Sera sampai Punta Stella dalam simulator mengemudi 3D.</p><div class="buttons"><a class="cta" href="late-sunday/" data-book-link="late-sunday/">Mulai menyetir <span>→</span></a></div></div></article>
  <article class="krillnesia-feature" id="trivia-indonesia"><img src="krillnesia/assets/krill.svg" width="140" height="140" alt="" loading="lazy"><div class="krillnesia-feature-copy"><h3>Krillnesia</h3><p>Seberapa jauh kamu bisa menyelam? Jawab pertanyaan seputar Indonesia untuk turun lebih dalam.</p>
  <div class="krill-actions buttons"><a class="cta" href="krillnesia/" data-book-link="krillnesia/">Mulai menyelam <span>→</span></a><a data-book-link="krillnesia/online/" href="krillnesia/online/">Main daring</a></div></div></article>
- <article class="race" id="arrow-game"><img width="600" height="550" loading="lazy" src="assets/hub/arrows-gameplay.jpg" alt="Teka-teki jalur panah dalam Arrows"><div><h3>Arrows</h3><p>Geser panah sesuai arahnya tanpa menabrak panah lain. Pecahkan teka-teki dan taklukkan setiap level.</p><div class="buttons"><a class="cta" href="arrow/" data-book-link="arrow/">Main Arrows <span>→</span></a></div></div></article>
+ <article class="race" id="arrow-game"><img width="600" height="550" loading="lazy" src="assets/hub/arrows-gameplay.jpg" alt="Teka-teki jalur panah dalam Arrows"><div><h3>Arrows</h3><p>Ketuk panah yang jalurnya bebas. Tentukan urutan yang tepat agar semua panah bisa keluar.</p><div class="buttons"><a class="cta" href="arrow/" data-book-link="arrow/">Main Arrows <span>→</span></a></div></div></article>
  <article class="race" id="block-puzzle-game"><img width="1050" height="535" loading="lazy" src="assets/hub/block-puzzle-gameplay.jpg" alt="Papan puzzle, balok berwarna dan tong sampah dalam Block Puzzle"><div><h3>Block Puzzle</h3><p>Susun balok untuk mengisi papan dan selesaikan setiap teka-teki.</p><div class="buttons"><a class="cta" href="block-puzzle/" data-book-link="block-puzzle/">Main Block Puzzle <span>→</span></a></div></div></article>
  </div></section>
  <section id="ai-tutor"><div class="section-head"><h2>Asisten AI</h2></div><div class="ai-box"><img loading="lazy" src="assets/images/creator.webp" alt="" width="82" height="82"><div><h3>Ily Sensei</h3><p>Kirim foto soal yang bikin bingung atau pilih topik di bawah ini.</p><div class="topics"><button class="sensei-topic" type="button" data-sensei-popup-prompt="Bantu aku memahami konsep matematika atau sains dengan contoh sehari-hari.">Matematika & sains</button><button class="sensei-topic" type="button" data-sensei-popup-prompt="Bantu aku mengembangkan ide untuk proyek coding atau tulisan.">Coding & tulisan</button><button class="sensei-topic" type="button" data-sensei-popup-prompt="Aku ingin membahas sebuah gambar. Bantu aku melihat detailnya setelah aku mengunggahnya.">Analisis gambar</button><button class="sensei-topic" type="button" data-sensei-popup-prompt="Bantu aku belajar bahasa Jepang sesuai level JLPT-ku, dari N5 sampai N1.">Bahasa Jepang</button></div></div><div class="sensei-links"><button class="cta" data-open-sensei-popup="1">Tanya Ily Sensei</button><a data-book-link="ily-sensei/" href="ily-sensei/">Buka halaman penuh ↗</a></div></div></section>
  <section id="fitur"><h2>Fitur &amp; bantuan</h2>
+ <details><summary>Pencarian, favorit, dan kuis harian</summary><p>Ketuk kaca pembesar atau tekan <kbd>/</kbd> untuk mencari materi, game, atau kata Jepang. Ikon penanda di kartu menyimpan pintasan di atas bagian Hari ini. Kuis N3 menyajikan lima kata baru setiap hari. Setelah selesai, ketuk kata yang terlewat untuk membuka penjelasannya.</p></details>
  <details><summary>Cara membaca dan menghafal kanji</summary><p>Nyalakan furigana untuk melihat cara baca kanji. Saat sudah hafal, tutupi jawabannya dengan lembar merah.</p></details>
  <details><summary>Latihan dan simulasi JLPT</summary><p>Buka Nihongo no Mori untuk berlatih membaca, menyimak, atau mengikuti salah satu dari dua simulasi ujian N3. Gunakan kartu kilat dan kuis untuk mengulang kosakata.</p></details>
  <details><summary>Profil dan progres di perangkat ini</summary><p>Kamu bisa belajar dan bermain gratis tanpa iklan. Browser ini menyimpan progres dan nama Ilyxx ID kamu. Sky Rush menampilkan nama panggilan dan waktu terbaikmu di peringkat mingguan tiap lintasan. Di Kampus FIB, nama panggilan dan gerakanmu terlihat oleh pengunjung lain.</p></details>
@@ -228,6 +243,7 @@
  currentCategory();window.addEventListener('scroll',currentCategory,{passive:true});
  const filters=document.querySelectorAll('[data-lang]');
  function choose(lang){
+   document.getElementById('route-ticket').hidden=lang!=='all';
    filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
    document.querySelectorAll('.shelf .book').forEach(book=>{const bl=book.dataset.bookLang||(book.id==='english-sidequest'?'en':'jp');book.hidden=lang!=='all'&&lang!==bl;});
  }
@@ -360,7 +376,7 @@
     })();
   </script>
   <script defer src="assets/ily-sensei-core.js?v=20261210a"></script>
-  <script defer src="assets/ily-sensei-bridge.js?v=20261210a" data-sensei-base="ily-sensei/"></script>
+  <script defer src="assets/ily-sensei-bridge.js?v=20270101" data-sensei-base="ily-sensei/"></script>
   <script id="krillnesia-card-identity-sync">
     (function () {
       var LS_KRILL_IDENTITY = "ily:selam:v1:identity";
